@@ -1,0 +1,8 @@
+// Déploiement Cloudflare Workers : site statique servi depuis dist/ (pas de code serveur).
+{
+  "name": "moodboxing",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
