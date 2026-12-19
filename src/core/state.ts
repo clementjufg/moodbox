@@ -1,4 +1,4 @@
-import type { Tab } from './types';
+import type { Platform, Tab } from './types';
 import { items, SKINS, type Skin } from './constants';
 
 export interface SurprisePick { i: number; n: number }
@@ -25,10 +25,12 @@ export interface Prefs {
   anim: boolean;
   recent: number[];
   last: { tab: Tab; row: number; sel: number } | null;
+  /** Plateforme d'écoute ; null = pas encore choisie (demandée au premier titre). */
+  platform: Platform | null;
 }
 
 const PK = 'moodbox-mobile-prefs';
-export const prefs: Prefs = { skin: 'auto', anim: true, recent: [], last: null };
+export const prefs: Prefs = { skin: 'auto', anim: true, recent: [], last: null, platform: null };
 
 export function loadPrefs(): void {
   try {
@@ -37,6 +39,7 @@ export function loadPrefs(): void {
     if (p.skin === 'auto' || p.skin in SKINS) prefs.skin = p.skin;
     prefs.anim = p.anim !== false;
     if (Array.isArray(p.recent)) prefs.recent = p.recent.filter((i: number) => i >= 0 && i < items.length).slice(0, 8);
+    if (p.platform === 'apple' || p.platform === 'spotify' || p.platform === 'deezer') prefs.platform = p.platform;
     if (p.last && p.last.sel >= 0 && p.last.sel < items.length) prefs.last = p.last;
   } catch { /* stockage indisponible */ }
 }

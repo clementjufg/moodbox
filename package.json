@@ -9,7 +9,10 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "check:data": "node tools/check-playlists.mjs"
+    "check:data": "node tools/check-playlists.mjs",
+    "links": "node tools/resolve-apple-links.mjs",
+    "links:deezer": "node tools/resolve-deezer-links.mjs",
+    "links:spotify": "node --env-file=.env tools/resolve-spotify-links.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.0",

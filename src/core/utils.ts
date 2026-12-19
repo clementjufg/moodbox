@@ -1,4 +1,4 @@
-import type { Mood, Track, Wave } from './types';
+import type { Mood, Wave } from './types';
 import { LETTERS, RS } from './constants';
 
 export const TAU = Math.PI * 2;
@@ -10,10 +10,6 @@ export const esc = (s: unknown): string => String(s ?? '').replace(/[&<>"']/g, (
 
 /** Code d'un mood : lettre d'univers + rang (A1 … J10). */
 export const code = (i: number): string => LETTERS[Math.floor(i / RS)] + (i % RS + 1);
-
-/** Lien d'écoute : URL directe si connue, sinon recherche Apple Music. */
-export const link = (t: Track): string =>
-  t.url || 'https://music.apple.com/fr/search?term=' + encodeURIComponent(t.artist + ' ' + t.title);
 
 export const meter = (e: number): string => {
   let h = '<span class="meter">';

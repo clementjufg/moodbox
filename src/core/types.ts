@@ -1,9 +1,13 @@
 export interface Track {
   title: string;
   artist: string;
-  /** Lien Apple Music direct ; vide = recherche Apple Music. */
-  url: string;
+  /** Identifiants du morceau sur Apple Music, Deezer et Spotify (absent = recherche sur la plateforme). */
+  am?: string;
+  dz?: string;
+  sp?: string;
 }
+
+export type Platform = 'apple' | 'spotify' | 'deezer';
 
 export type Wave = 'sine' | 'tri' | 'square' | 'saw' | 'acid' | 'clip' | 'jazz' | 'lissajous';
 

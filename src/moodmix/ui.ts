@@ -1,6 +1,7 @@
 import type { Mood } from '../core/types';
 import { ROW_NAMES, reduceMotion } from '../core/constants';
-import { code, esc as E, link } from '../core/utils';
+import { code, esc as E } from '../core/utils';
+import { listenAttrs, onName } from '../core/platform';
 import { MX_Q, mxBuild, mxEvent, type MixAnswers, type MixResult } from './engine';
 
 /** Catégories d'évènements affichées à l'étape 1. */
@@ -139,8 +140,8 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
       '<div class="mx-actions top"><button type="button" class="btn play" data-mx-save>' + E(o.saveLabel) + '</button><button type="button" class="btn" data-mx-regen>⟳ Autre tirage</button><button type="button" class="btn ghost" data-mx-edit>Modifier</button><button type="button" class="btn ghost" data-mx-copy>Copier</button></div>' +
       '<p class="mx-note" id="mx-note" role="status"></p>' +
       '<ol class="mx-list">' + r.tracks.map((x, n) => '<li><span class="mx-num">' + (n + 1) + '</span><span class="mx-dot" style="background:' + MX_UCOL[uOf(x.i)] + '"></span><span class="mx-x"><b>' + E(x.t.title) +
-        '</b><span>' + E(x.t.artist) + ' · ' + code(x.i) + ' ' + E(its[x.i].name) + '</span></span><a href="' + E(link({ url: '', ...x.t })) + '" target="_blank" rel="noopener" aria-label="Écouter ' + E(x.t.title) +
-        ' dans Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M7 4l13 8-13 8z"/></svg></a></li>').join('') + '</ol></div>';
+        '</b><span>' + E(x.t.artist) + ' · ' + code(x.i) + ' ' + E(its[x.i].name) + '</span></span><a ' + listenAttrs(x.t) + ' aria-label="Écouter ' + E(x.t.title) +
+        onName() + '"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M7 4l13 8-13 8z"/></svg></a></li>').join('') + '</ol></div>';
   }
   return h;
 }

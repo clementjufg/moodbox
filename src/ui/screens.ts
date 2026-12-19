@@ -1,7 +1,9 @@
 import type { Track } from '../core/types';
 import { ENERGY, items, LETTERS, ROW_NAMES, ROW_SKINS, RS, SKINS, SW, type Skin } from '../core/constants';
 import { prefs, st } from '../core/state';
-import { code, esc, link, meter, totalTracks, trackCount } from '../core/utils';
+import { code, esc, meter, totalTracks, trackCount } from '../core/utils';
+import { listenAttrs, onName, PLATFORMS } from '../core/platform';
+import type { Platform } from '../core/types';
 import { mxHtml, mxRecent, mxs } from '../moodmix/ui';
 
 const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
@@ -54,7 +56,7 @@ export function tracksHtml(list: Row[]): string {
     return '<li class="empty">' + (trackCount(items[st.sel]) ? 'Aucun titre ne correspond.' : 'Playlist à venir : les morceaux de ce mood restent à choisir.') + '</li>';
   }
   return list.map((o) => '<li><span class="n">' + (o.n + 1) + '</span><span class="x"><b>' + esc(o.t.title) + '</b><span>' + esc(o.t.artist) +
-    '</span></span><a href="' + esc(link(o.t)) + '" target="_blank" rel="noopener" aria-label="Écouter ' + esc(o.t.title) + ' dans Apple Music">' + PLAY_ICON + '</a></li>').join('');
+    '</span></span><a ' + listenAttrs(o.t) + ' aria-label="Écouter ' + esc(o.t.title) + onName() + '">' + PLAY_ICON + '</a></li>').join('');
 }
 
 export function screenPlaylist(): string {
@@ -66,7 +68,7 @@ export function screenPlaylist(): string {
     '<div class="pmeta">' + meter(m.energy) + ENERGY[m.energy] + (m.bpm ? ' · ' + esc(m.bpm) + ' bpm' : '') + ' · ' + trackCount(m) + ' titres</div>' +
     '<div class="pact">' +
     (m.url ? '<a class="btn play" href="' + esc(m.url) + '" target="_blank" rel="noopener">▶ Playlist</a>' : '<span class="btn play" aria-disabled="true">Playlist non reliée</span>') +
-    (rnd ? '<a class="btn" href="' + esc(link(rnd)) + '" target="_blank" rel="noopener">⤮ Titre au hasard</a>' : '<span class="btn" aria-disabled="true">⤮ Titre au hasard</span>') +
+    (rnd ? '<a class="btn" ' + listenAttrs(rnd) + '>⤮ Titre au hasard</a>' : '<span class="btn" aria-disabled="true">⤮ Titre au hasard</span>') +
     '</div>' +
     '<input class="field" id="tq" type="search" placeholder="Filtrer : titre ou artiste" value="' + esc(st.tq) + '" aria-label="Filtrer la playlist">' +
     '<ol class="tl" id="tl">' + tracksHtml(filteredTracks()) + '</ol>';
@@ -93,7 +95,7 @@ export function searchHtml(): string {
   }
   if (ts.length) {
     h += '<div class="res-h">Titres</div><ol class="tl">' + ts.map((o) => '<li><span class="n">' + code(o.i) + '</span><span class="x"><b>' + esc(o.t.title) + '</b><span>' + esc(o.t.artist) +
-      ' · ' + esc(items[o.i].name) + '</span></span><a href="' + esc(link(o.t)) + '" target="_blank" rel="noopener" aria-label="Écouter ' + esc(o.t.title) + '">' + PLAY_ICON + '</a></li>').join('') + '</ol>';
+      ' · ' + esc(items[o.i].name) + '</span></span><a ' + listenAttrs(o.t) + ' aria-label="Écouter ' + esc(o.t.title) + onName() + '">' + PLAY_ICON + '</a></li>').join('') + '</ol>';
   }
   return h || '<p class="empty">Rien trouvé pour « ' + esc(st.q) + ' ».</p>';
 }
@@ -115,7 +117,7 @@ export function screenSurprise(): string {
   const sp = st.sp!, m = items[sp.i], t = m.tracks[sp.n];
   return '<div class="sp"><div class="sp-card"><div class="hero"><canvas data-cover="' + sp.i + '"></canvas><span class="code">' + code(sp.i) + '</span></div>' +
     '<div class="sp-body"><div class="sp-from">Tiré de ' + code(sp.i) + ' · ' + esc(m.name) + '</div><div class="sp-title">' + esc(t.title) + '</div><div class="sp-artist">' + esc(t.artist) + '</div></div></div>' +
-    '<div class="sp-actions"><a class="btn play wide" href="' + esc(link(t)) + '" target="_blank" rel="noopener">▶ Écouter dans Apple Music</a>' +
+    '<div class="sp-actions"><a class="btn play wide" ' + listenAttrs(t) + '>▶ Écouter' + onName() + '</a>' +
     '<button type="button" class="btn" data-again="1">⤮ Un autre</button><button type="button" class="btn" data-open="' + sp.i + '">Voir le mood</button></div>' +
     '<p class="sp-hint">Un morceau tiré au hasard parmi les ' + totalTracks(items) + '. L’interface prend le style de son mood' +
     (prefs.skin !== 'auto' ? ' (désactivé : interface fixée dans Style)' : '') + '.</p></div>';
@@ -124,7 +126,9 @@ export function screenSurprise(): string {
 /* ---------- Style ---------- */
 
 export function screenStyle(): string {
-  let h = '<div class="st-h">Interface</div><div class="skins" role="group" aria-label="Interface">';
+  let h = '<div class="st-h">Écouter sur</div><div class="pf-seg" role="group" aria-label="Plateforme d’écoute">' +
+    (Object.keys(PLATFORMS) as Platform[]).map((p) => '<button type="button" class="btn" data-platform="' + p + '" aria-pressed="' + (prefs.platform === p) + '">' + PLATFORMS[p] + '</button>').join('') + '</div>';
+  h += '<div class="st-h">Interface</div><div class="skins" role="group" aria-label="Interface">';
   h += '<button type="button" class="skin" data-skin="auto" aria-pressed="' + (prefs.skin === 'auto') + '"><span class="sw"><i style="background:' + SW.veille[0] + '"></i><i style="background:' +
     SW.lounge[0] + '"></i><i style="background:' + SW.studio[2] + '"></i><i style="background:' + SW.club[2] + '"></i><i style="background:' + SW.overdrive[2] + '"></i></span><span class="nm">Auto · suit le mood</span></button>';
   (Object.keys(SKINS) as Skin[]).forEach((k) => {

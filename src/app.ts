@@ -4,6 +4,9 @@ import { loadPrefs, prefs, savePrefs, st, type Snapshot } from './core/state';
 import { $, code } from './core/utils';
 import { drawCovers } from './ui/covers';
 import { openIntro, type IntroExit } from './ui/intro';
+import { openPlatformSheet } from './ui/platform';
+import { linkOn, trackOf } from './core/platform';
+import type { Platform } from './core/types';
 import { frame, initScope, readScope, resizeScope, scopeTarget } from './ui/scope';
 import {
   filteredTracks, pickSurprise, screenMix, screenMoods, screenPlaylist, screenSearch, screenStyle, screenSurprise, searchHtml, tracksHtml,
@@ -141,15 +144,27 @@ function onMixClick(mb: Element): void {
 function onClick(e: MouseEvent): void {
   const target = e.target as Element;
   if (target.closest('[data-intro]')) { openIntro($('app'), introClose, { surprise: true, mix: true }); return; }
+  const listen = target.closest('a[data-listen]');
+  if (listen && !prefs.platform) {
+    // Premier titre : on demande la plateforme, puis on ouvre le morceau dessus.
+    e.preventDefault();
+    const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
+    openPlatformSheet($('app'), (p) => {
+      setPlatform(p);
+      if (tr) window.open(linkOn(p, tr), '_blank', 'noopener');
+    });
+    return;
+  }
   if (st.tab === 'mix') {
     const mb = target.closest(MX_SEL);
     if (mb) { onMixClick(mb); return; }
   }
-  const t = target.closest('[data-back],[data-tab],[data-row],[data-open],[data-again],[data-skin],[data-anim]');
+  const t = target.closest('[data-back],[data-tab],[data-row],[data-open],[data-again],[data-skin],[data-anim],[data-platform]');
   if (!t) return;
   if (t.hasAttribute('data-back')) { goBack(); return; }
   if (t.hasAttribute('data-again')) { st.sp = null; render(); return; }
   if (t.hasAttribute('data-skin')) { prefs.skin = t.getAttribute('data-skin') as Skin | 'auto'; savePrefs(); render(); return; }
+  if (t.hasAttribute('data-platform')) { setPlatform(t.getAttribute('data-platform') as Platform); return; }
   if (t.hasAttribute('data-anim')) { prefs.anim = !prefs.anim; savePrefs(); if (!prefs.anim) frame(1.5, true); render(); return; }
   if (t.hasAttribute('data-row')) {
     st.row = +(t.getAttribute('data-row') ?? 0);
@@ -172,6 +187,13 @@ function onClick(e: MouseEvent): void {
   st.tab = tab;
   remember();
   render();
+}
+
+/** Change la plateforme d'écoute et réaffiche les liens sans perdre le défilement. */
+function setPlatform(p: Platform): void {
+  prefs.platform = p;
+  savePrefs();
+  render($('screen').scrollTop);
 }
 
 /** Balayage depuis le bord gauche = retour (comme sur iOS). */

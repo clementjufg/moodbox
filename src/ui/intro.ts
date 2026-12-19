@@ -26,7 +26,7 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     '<ol class="i-steps">' +
     '<li data-s="0"><span class="num">1</span><span><b>Choisis un univers</b><small>10 univers, chacun avec son look.</small></span></li>' +
     '<li data-s="1"><span class="num">2</span><span><b>Choisis ton mood</b><small>Des moods de 100 titres triés à la main.</small></span></li>' +
-    '<li data-s="3"><span class="num">3</span><span><b>Lance la musique</b><small>Chaque titre s’ouvre dans Apple Music.</small></span></li>' +
+    '<li data-s="3"><span class="num">3</span><span><b>Lance la musique</b><small>Dans Apple Music, Spotify ou Deezer.</small></span></li>' +
     '</ol>' +
     '<div class="i-ticker" aria-hidden="true"><div>' + tick + '<i>✦</i>' + tick + '<i>✦</i></div></div>' +
     '<div class="i-cta"><button type="button" class="btn play" data-i-close>Entrer dans la Mood Box</button>' +

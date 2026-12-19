@@ -71,3 +71,17 @@
 .tabbar{border-top:0;height:58px}
 .tabbar::before{content:"";position:absolute;left:0;right:0;top:0;border-top:var(--panel-border);pointer-events:none}
 @media (max-width:520px){.tabbar{height:calc(58px + env(safe-area-inset-bottom))}.top{height:calc(130px)}}
+/* Plateforme d'écoute */
+.pf-seg{display:flex;gap:8px;margin-bottom:16px}
+.pf-seg .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 3px 0 var(--accent-shadow)}
+.pf-ov{position:absolute;inset:0;z-index:70;display:flex;align-items:flex-end;background:color-mix(in srgb,#000 45%,transparent);animation:pf-fade .2s ease-out both}
+.pf-sheet{width:100%;background:var(--panel-bg);color:var(--ink);border-radius:calc(var(--radius) + 8px) calc(var(--radius) + 8px) 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.35);animation:pf-up .25s ease-out both}
+.pf-t{margin:0 0 4px;font-family:var(--display);font-style:var(--display-style);font-weight:var(--display-weight);text-transform:var(--display-tt);letter-spacing:var(--display-ls);font-size:22px}
+.pf-sub{margin:0 0 14px;font-size:13px;color:var(--ink-soft)}
+.pf-list{display:grid;gap:8px}
+.pf-btn{height:48px;font-size:13px}
+.pf-cancel{width:100%;height:40px;margin-top:8px;background:transparent;color:var(--ink);box-shadow:none}
+.pf-note{margin:6px 0 0;font-size:11px;color:var(--ink-soft);text-align:center}
+@keyframes pf-fade{from{opacity:0}}
+@keyframes pf-up{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.pf-ov,.pf-sheet{animation:none}}
