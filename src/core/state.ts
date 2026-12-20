@@ -27,10 +27,15 @@ export interface Prefs {
   last: { tab: Tab; row: number; sel: number } | null;
   /** Plateforme d'écoute ; null = pas encore choisie (demandée au premier titre). */
   platform: Platform | null;
+  /** Moods favoris (index). */
+  favMoods: number[];
+  /** Titres favoris et derniers écoutés (« mood.rang », voir core/library). */
+  favTracks: string[];
+  played: string[];
 }
 
 const PK = 'moodbox-mobile-prefs';
-export const prefs: Prefs = { skin: 'auto', anim: true, recent: [], last: null, platform: null };
+export const prefs: Prefs = { skin: 'auto', anim: true, recent: [], last: null, platform: null, favMoods: [], favTracks: [], played: [] };
 
 export function loadPrefs(): void {
   try {
@@ -40,6 +45,11 @@ export function loadPrefs(): void {
     prefs.anim = p.anim !== false;
     if (Array.isArray(p.recent)) prefs.recent = p.recent.filter((i: number) => i >= 0 && i < items.length).slice(0, 8);
     if (p.platform === 'apple' || p.platform === 'spotify' || p.platform === 'deezer') prefs.platform = p.platform;
+    const okMood = (i: unknown) => typeof i === 'number' && i >= 0 && i < items.length;
+    const okTrack = (k: unknown) => typeof k === 'string' && /^\d+\.\d+$/.test(k) && !!items[+k.split('.')[0]]?.tracks?.[+k.split('.')[1]];
+    if (Array.isArray(p.favMoods)) prefs.favMoods = p.favMoods.filter(okMood);
+    if (Array.isArray(p.favTracks)) prefs.favTracks = p.favTracks.filter(okTrack).slice(0, 500);
+    if (Array.isArray(p.played)) prefs.played = p.played.filter(okTrack).slice(0, 30);
     if (p.last && p.last.sel >= 0 && p.last.sel < items.length) prefs.last = p.last;
   } catch { /* stockage indisponible */ }
 }

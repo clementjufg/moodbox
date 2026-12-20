@@ -1,12 +1,21 @@
-import type { Track } from '../core/types';
+import type { Mood, Track } from '../core/types';
 import { ENERGY, items, LETTERS, ROW_NAMES, ROW_SKINS, RS, SKINS, SW, type Skin } from '../core/constants';
 import { prefs, st } from '../core/state';
 import { code, esc, meter, totalTracks, trackCount } from '../core/utils';
-import { listenAttrs, onName, PLATFORMS } from '../core/platform';
+import { listenAttrs, onName, PLATFORMS, playlistOn } from '../core/platform';
 import type { Platform } from '../core/types';
 import { mxHtml, mxRecent, mxs } from '../moodmix/ui';
+import { favLabel, favTrackBtn, HEART_ICON, isFavMood, parseKey } from '../core/library';
 
 const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
+const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>';
+
+/** Ligne de titre : repère, titre, sous-titre, cœur, lecture. */
+function trackRow(t: Track, lead: string, sub: string): string {
+  return '<li><span class="n">' + lead + '</span><span class="x"><b>' + esc(t.title) + '</b><span>' + esc(sub) + '</span></span>' + favTrackBtn(t) +
+    '<a ' + listenAttrs(t) + ' aria-label="Écouter ' + esc(t.title) + onName() + '">' + PLAY_ICON + '</a></li>';
+}
+
 const BACK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>';
 
 /* ---------- Moods ---------- */
@@ -18,9 +27,15 @@ function recentHtml(): string {
     r.map((i) => '<button type="button" data-open="' + i + '"><b>' + code(i) + '</b>' + esc(items[i].name) + '</button>').join('') + '</div></div>';
 }
 
+function libLink(): string {
+  const nm = prefs.favMoods.length, nt = prefs.favTracks.length;
+  const sub = nm || nt ? [nm ? nm + ' mood' + (nm > 1 ? 's' : '') : '', nt ? nt + ' titre' + (nt > 1 ? 's' : '') : ''].filter(Boolean).join(' · ') : 'Tes favoris et tes dernières écoutes';
+  return '<button type="button" class="lib-link" data-tab="library">' + HEART_ICON + '<span><b>Ma sélection</b><span>' + sub + '</span></span><i aria-hidden="true">›</i></button>';
+}
+
 export function screenMoods(): string {
   let h = '<button type="button" class="mx-cta" data-tab="mix"><span><b>Créer un MoodMix</b><span>100 titres pour ton évènement, en 3 questions</span></span><em>Go</em></button>' +
-    recentHtml() + '<div class="rows" role="group" aria-label="Univers">';
+    recentHtml() + libLink() + '<div class="rows" role="group" aria-label="Univers">';
   for (let r = 0; r < ROW_NAMES.length; r++) {
     h += '<button type="button" class="rowtab" data-row="' + r + '" aria-pressed="' + (st.row === r) + '">' + LETTERS[r] + ' · ' + ROW_NAMES[r] + '</button>';
   }
@@ -39,7 +54,7 @@ export function backLabel(): string {
   const p = st.hist[st.hist.length - 1];
   if (!p) return 'Univers ' + LETTERS[Math.floor(st.sel / RS)];
   return p.tab === 'moods' ? 'Univers ' + LETTERS[p.row] : p.tab === 'search' ? 'Recherche' : p.tab === 'surprise' ? 'Surprise'
-    : p.tab === 'mix' ? 'MoodMix' : p.tab === 'playlist' ? code(p.sel) : 'Retour';
+    : p.tab === 'mix' ? 'MoodMix' : p.tab === 'library' ? 'Ma sélection' : p.tab === 'playlist' ? code(p.sel) : 'Retour';
 }
 
 interface Row { t: Track; n: number }
@@ -55,8 +70,22 @@ export function tracksHtml(list: Row[]): string {
   if (!list.length) {
     return '<li class="empty">' + (trackCount(items[st.sel]) ? 'Aucun titre ne correspond.' : 'Playlist à venir : les morceaux de ce mood restent à choisir.') + '</li>';
   }
-  return list.map((o) => '<li><span class="n">' + (o.n + 1) + '</span><span class="x"><b>' + esc(o.t.title) + '</b><span>' + esc(o.t.artist) +
-    '</span></span><a ' + listenAttrs(o.t) + ' aria-label="Écouter ' + esc(o.t.title) + onName() + '">' + PLAY_ICON + '</a></li>').join('');
+  return list.map((o) => trackRow(o.t, String(o.n + 1), o.t.artist)).join('');
+}
+
+export function favMoodBtn(i: number): string {
+  const on = isFavMood(i);
+  return '<button type="button" class="btn ghost fav-m" data-fav="m:' + i + '" data-fav-name="' + esc(items[i].name) + '" aria-pressed="' + on + '" aria-label="' +
+    esc(favLabel(on, items[i].name)) + '">' + HEART_ICON + '<span>' + (on ? 'Dans tes favoris' : 'Favori') + '</span></button>';
+}
+
+function playlistBtn(m: Mood): string {
+  const p = prefs.platform;
+  // Plateforme pas encore choisie : le clic la demande (app.ts), si au moins une playlist existe.
+  if (!p) return m.sp || m.url ? '<a class="btn play" href="#" data-playlist="' + st.sel + '">▶ Playlist</a>' : '<span class="btn play" aria-disabled="true">Playlist non reliée</span>';
+  const href = playlistOn(p, m);
+  return href ? '<a class="btn play" href="' + esc(href) + '" target="_blank" rel="noopener">▶ Playlist' + onName() + '</a>'
+    : '<span class="btn play" aria-disabled="true">Pas encore sur ' + PLATFORMS[p] + '</span>';
 }
 
 export function screenPlaylist(): string {
@@ -67,9 +96,11 @@ export function screenPlaylist(): string {
     '<h2 class="pname">' + esc(m.name) + '</h2><p class="pdesc">' + esc(m.desc) + '</p>' +
     '<div class="pmeta">' + meter(m.energy) + ENERGY[m.energy] + (m.bpm ? ' · ' + esc(m.bpm) + ' bpm' : '') + ' · ' + trackCount(m) + ' titres</div>' +
     '<div class="pact">' +
-    (m.url ? '<a class="btn play" href="' + esc(m.url) + '" target="_blank" rel="noopener">▶ Playlist</a>' : '<span class="btn play" aria-disabled="true">Playlist non reliée</span>') +
+    playlistBtn(m) +
     (rnd ? '<a class="btn" ' + listenAttrs(rnd) + '>⤮ Titre au hasard</a>' : '<span class="btn" aria-disabled="true">⤮ Titre au hasard</span>') +
     '</div>' +
+    '<div class="pact2">' + favMoodBtn(st.sel) + '<button type="button" class="btn ghost" data-share="m:' + st.sel + '">' + SHARE_ICON + 'Partager</button></div>' +
+    '<p class="share-note" id="share-note" role="status"></p>' +
     '<input class="field" id="tq" type="search" placeholder="Filtrer : titre ou artiste" value="' + esc(st.tq) + '" aria-label="Filtrer la playlist">' +
     '<ol class="tl" id="tl">' + tracksHtml(filteredTracks()) + '</ol>';
 }
@@ -94,8 +125,7 @@ export function searchHtml(): string {
       esc(items[i].name) + '</b><span>' + ROW_NAMES[Math.floor(i / RS)] + '</span></span></button>').join('');
   }
   if (ts.length) {
-    h += '<div class="res-h">Titres</div><ol class="tl">' + ts.map((o) => '<li><span class="n">' + code(o.i) + '</span><span class="x"><b>' + esc(o.t.title) + '</b><span>' + esc(o.t.artist) +
-      ' · ' + esc(items[o.i].name) + '</span></span><a ' + listenAttrs(o.t) + ' aria-label="Écouter ' + esc(o.t.title) + onName() + '">' + PLAY_ICON + '</a></li>').join('') + '</ol>';
+    h += '<div class="res-h">Titres</div><ol class="tl">' + ts.map((o) => trackRow(o.t, code(o.i), o.t.artist + ' · ' + items[o.i].name)).join('') + '</ol>';
   }
   return h || '<p class="empty">Rien trouvé pour « ' + esc(st.q) + ' ».</p>';
 }
@@ -116,7 +146,7 @@ export function screenSurprise(): string {
   if (!st.sp) pickSurprise();
   const sp = st.sp!, m = items[sp.i], t = m.tracks[sp.n];
   return '<div class="sp"><div class="sp-card"><div class="hero"><canvas data-cover="' + sp.i + '"></canvas><span class="code">' + code(sp.i) + '</span></div>' +
-    '<div class="sp-body"><div class="sp-from">Tiré de ' + code(sp.i) + ' · ' + esc(m.name) + '</div><div class="sp-title">' + esc(t.title) + '</div><div class="sp-artist">' + esc(t.artist) + '</div></div></div>' +
+    '<div class="sp-body"><div class="sp-from">Tiré de ' + code(sp.i) + ' · ' + esc(m.name) + '</div><div class="sp-title">' + esc(t.title) + '</div><div class="sp-artist">' + esc(t.artist) + '</div>' + favTrackBtn(t) + '</div></div>' +
     '<div class="sp-actions"><a class="btn play wide" ' + listenAttrs(t) + '>▶ Écouter' + onName() + '</a>' +
     '<button type="button" class="btn" data-again="1">⤮ Un autre</button><button type="button" class="btn" data-open="' + sp.i + '">Voir le mood</button></div>' +
     '<p class="sp-hint">Un morceau tiré au hasard parmi les ' + totalTracks(items) + '. L’interface prend le style de son mood' +
@@ -144,4 +174,28 @@ export function screenStyle(): string {
 
 export function screenMix(): string {
   return '<div class="mx-wrap">' + mxHtml(mxs, { items, RS, saveLabel: 'Garder ce mix', recent: mxs.step === 'event' ? mxRecent() : null }) + '</div>';
+}
+
+/* ---------- Ma sélection ---------- */
+
+function moodRows(list: number[]): string {
+  return list.map((i) => '<button type="button" class="mrow" data-open="' + i + '"><canvas data-cover="' + i + '"></canvas><span><b>' + code(i) + ' · ' +
+    esc(items[i].name) + '</b><span>' + ROW_NAMES[Math.floor(i / RS)] + '</span></span></button>').join('');
+}
+
+function trackList(keys: string[]): string {
+  const rows = keys.map(parseKey).filter((r) => r).map((r) => trackRow(r!.t, code(r!.i), r!.t.artist + ' · ' + items[r!.i].name));
+  return '<ol class="tl">' + rows.join('') + '</ol>';
+}
+
+export function screenLibrary(): string {
+  let h = '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + 'Moods</button><span class="nav-title">Ma sélection</span></div>';
+  h += '<h2 class="pname">Ma sélection</h2><p class="pdesc">Gardé sur ce téléphone, sans compte.</p>';
+  h += '<div class="res-h">Moods favoris</div>' + (prefs.favMoods.length ? moodRows(prefs.favMoods)
+    : '<p class="empty">Touche le cœur sur la page d’un mood pour le retrouver ici.</p>');
+  h += '<div class="res-h">Titres favoris</div>' + (prefs.favTracks.length ? trackList(prefs.favTracks)
+    : '<p class="empty">Touche le cœur à côté d’un titre.</p>');
+  h += '<div class="res-h lib-h">Écoutés récemment' + (prefs.played.length ? '<button type="button" class="mx-link" data-clear-played>Effacer</button>' : '') + '</div>' +
+    (prefs.played.length ? trackList(prefs.played) : '<p class="empty">Les titres que tu lances apparaîtront ici.</p>');
+  return h;
 }

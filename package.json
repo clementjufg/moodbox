@@ -12,7 +12,8 @@
     "check:data": "node tools/check-playlists.mjs",
     "links": "node tools/resolve-apple-links.mjs",
     "links:deezer": "node tools/resolve-deezer-links.mjs",
-    "links:spotify": "node --env-file=.env tools/resolve-spotify-links.mjs"
+    "links:spotify": "node --env-file=.env tools/resolve-spotify-links.mjs",
+    "playlists:spotify": "node --env-file=.env tools/spotify-playlists.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.0",

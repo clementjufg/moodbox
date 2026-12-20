@@ -5,12 +5,14 @@ import { $, code } from './core/utils';
 import { drawCovers } from './ui/covers';
 import { openIntro, type IntroExit } from './ui/intro';
 import { openPlatformSheet } from './ui/platform';
-import { linkOn, trackOf } from './core/platform';
+import { linkOn, playlistOn, trackOf } from './core/platform';
 import type { Platform } from './core/types';
 import { frame, initScope, readScope, resizeScope, scopeTarget } from './ui/scope';
 import {
-  filteredTracks, pickSurprise, screenMix, screenMoods, screenPlaylist, screenSearch, screenStyle, screenSurprise, searchHtml, tracksHtml,
+  favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenSearch, screenStyle, screenSurprise, searchHtml, tracksHtml,
 } from './ui/screens';
+import { favLabel, pushPlayed, toggleFav } from './core/library';
+import { mixUrl, moodUrl, parseHash, shareLink, shareNote } from './core/share';
 import { mxAfter, mxClick, mxGenerate, mxRestore, mxs, mxSave, mxText } from './moodmix/ui';
 
 /* ---------- Interface ---------- */
@@ -56,7 +58,7 @@ function renderTabs(): void {
 }
 
 const SCREENS: Record<Tab, () => string> = {
-  moods: screenMoods, playlist: screenPlaylist, mix: screenMix, search: screenSearch, surprise: screenSurprise, style: screenStyle,
+  moods: screenMoods, playlist: screenPlaylist, mix: screenMix, search: screenSearch, surprise: screenSurprise, style: screenStyle, library: screenLibrary,
 };
 
 export function render(scrollTo = 0, anim?: 'in' | 'back'): void {
@@ -138,20 +140,46 @@ function onMixClick(mb: Element): void {
   else if (a === 'copy') {
     navigator.clipboard?.writeText(mxText(mxs)).then(() => say('Liste copiée.'), () => say('Copie impossible ici.')) ?? say('Copie impossible ici.');
   } else if (a === 'save') say(mxSave(mxs) ? 'Mix gardé sur ce téléphone.' : 'Impossible d’enregistrer sur cet appareil.');
-  else if (a === 'recent' && mxRestore(mxs, +(mb.getAttribute('data-mx-recent') ?? -1))) render();
+  else if (a === 'share' && mxs.res && mxs.ev) {
+    shareLink('MoodMix · ' + mxs.res.label, mixUrl(mxs.ev, mxs.ans, mxs.res)).then((r) => say(shareNote(r)));
+  } else if (a === 'recent' && mxRestore(mxs, +(mb.getAttribute('data-mx-recent') ?? -1))) render();
 }
 
 function onClick(e: MouseEvent): void {
   const target = e.target as Element;
   if (target.closest('[data-intro]')) { openIntro($('app'), introClose, { surprise: true, mix: true }); return; }
   const listen = target.closest('a[data-listen]');
+  if (listen) {
+    const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
+    if (tr && prefs.platform) pushPlayed(tr);
+  }
+  const fav = target.closest('[data-fav]');
+  if (fav) { onFav(fav.getAttribute('data-fav') || ''); return; }
+  const sh = target.closest('[data-share]');
+  if (sh) {
+    const i = +(sh.getAttribute('data-share') || '').slice(2), note = document.getElementById('share-note');
+    shareLink(items[i].name + ' · Mood Box', moodUrl(i)).then((r) => { if (note) note.textContent = shareNote(r); });
+    return;
+  }
+  if (target.closest('[data-clear-played]')) { prefs.played = []; savePrefs(); render($('screen').scrollTop); return; }
   if (listen && !prefs.platform) {
     // Premier titre : on demande la plateforme, puis on ouvre le morceau dessus.
     e.preventDefault();
     const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
     openPlatformSheet($('app'), (p) => {
       setPlatform(p);
-      if (tr) window.open(linkOn(p, tr), '_blank', 'noopener');
+      if (tr) { pushPlayed(tr); window.open(linkOn(p, tr), '_blank', 'noopener'); }
+    });
+    return;
+  }
+  const pl = target.closest('a[data-playlist]');
+  if (pl && !prefs.platform) {
+    e.preventDefault();
+    const m = items[+(pl.getAttribute('data-playlist') ?? -1)];
+    openPlatformSheet($('app'), (p) => {
+      setPlatform(p);
+      const href = m && playlistOn(p, m);
+      if (href) window.open(href, '_blank', 'noopener');
     });
     return;
   }
@@ -187,6 +215,37 @@ function onClick(e: MouseEvent): void {
   st.tab = tab;
   remember();
   render();
+}
+
+/** Bascule un favori ; met à jour tous ses cœurs sans redessiner (sauf dans Ma sélection). */
+function onFav(id: string): void {
+  const on = toggleFav(id);
+  if (st.tab === 'library') { render($('screen').scrollTop); return; }
+  document.querySelectorAll('[data-fav="' + id + '"]').forEach((b) => {
+    if (b.classList.contains('fav-m')) { b.outerHTML = favMoodBtn(+id.slice(2)); return; }
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', favLabel(on, b.getAttribute('data-fav-name') || ''));
+  });
+}
+
+/** Ouvre un lien partagé (#m/… ou #x/…) ; renvoie false si l'adresse n'en contient pas. */
+function openShared(): boolean {
+  const s = parseHash(location.hash);
+  if (!location.hash) return false;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!s) return false;
+  st.hist = [];
+  if (s.kind === 'mood') {
+    st.sel = s.i;
+    st.row = Math.floor(s.i / RS);
+    st.tq = '';
+    st.tab = 'playlist';
+  } else {
+    Object.assign(mxs, { ev: s.ev, ans: s.ans, res: s.res, step: 'result', qi: 2 });
+    st.tab = 'mix';
+  }
+  render();
+  return true;
 }
 
 /** Change la plateforme d'écoute et réaffiche les liens sans perdre le défilement. */
@@ -233,7 +292,9 @@ export function start(): void {
   initScope(items[st.sel]);
   render();
   readScope();
-  openIntro($('app'), introClose, { surprise: true, mix: true });
+  // Lien partagé : on ouvre directement le mood ou le mix, sans la présentation.
+  if (!openShared()) openIntro($('app'), introClose, { surprise: true, mix: true });
+  addEventListener('hashchange', openShared);
   addEventListener('resize', () => { resizeScope(); drawCovers(); });
   document.fonts?.ready.then(drawCovers);
 }

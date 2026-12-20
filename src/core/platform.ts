@@ -1,4 +1,4 @@
-import type { Platform, Track } from './types';
+import type { Mood, Platform, Track } from './types';
 import { prefs } from './state';
 import { esc } from './utils';
 
@@ -34,4 +34,11 @@ export function listenAttrs(t: Listenable): string {
   let id = ids.get(t);
   if (id === undefined) { id = registry.push(t) - 1; ids.set(t, id); }
   return 'href="' + esc(link(t)) + '" target="_blank" rel="noopener" data-listen="' + id + '"';
+}
+
+/** Lien de la playlist du mood sur une plateforme, ou '' si elle n'y existe pas encore. */
+export function playlistOn(p: Platform, m: Pick<Mood, 'url' | 'sp'>): string {
+  if (p === 'spotify') return m.sp ? 'https://open.spotify.com/playlist/' + m.sp : '';
+  if (p === 'apple') return m.url || '';
+  return '';
 }

@@ -85,3 +85,26 @@
 @keyframes pf-fade{from{opacity:0}}
 @keyframes pf-up{from{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.pf-ov,.pf-sheet{animation:none}}
+
+/* ---------- Favoris, partage, Ma sélection ---------- */
+.fav{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink-soft);display:grid;place-items:center;cursor:pointer;padding:0}
+.fav svg{width:18px;height:18px;transition:transform .15s}
+.fav[aria-pressed="true"]{color:var(--accent)}
+.fav[aria-pressed="true"] svg{fill:currentColor}
+.fav:active svg{transform:scale(.85)}
+.sp-body{position:relative}
+.sp-body .fav{position:absolute;right:8px;bottom:8px}
+.pact2{display:flex;gap:8px;margin:-4px 0 6px}
+.pact2 .btn{background:none;box-shadow:none;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);color:var(--ink);padding:9px 10px}
+.pact2 svg{width:15px;height:15px;flex:none}
+.pact2 .fav-m[aria-pressed="true"]{color:var(--accent);border-color:currentColor}
+.pact2 .fav-m[aria-pressed="true"] svg{fill:currentColor}
+.share-note{min-height:16px;margin:0 0 6px;font-size:12px;color:var(--ink-soft)}
+.lib-link{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:calc(var(--radius)*.5 + 4px);background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
+.lib-link>svg{width:20px;height:20px;flex:none;color:var(--accent)}
+.lib-link>span{flex:1;min-width:0}
+.lib-link b{display:block;font-size:14px}
+.lib-link span span{font-size:12px;color:var(--ink-soft)}
+.lib-link i{font-style:normal;font-size:20px;color:var(--ink-soft)}
+.lib-h{display:flex;justify-content:space-between;align-items:baseline}
+@media (prefers-reduced-motion:reduce){.fav svg{transition:none}}

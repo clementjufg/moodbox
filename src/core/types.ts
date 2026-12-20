@@ -23,9 +23,11 @@ export interface Mood {
   pal: number;
   /** Lien vers la playlist Apple Music, si elle existe. */
   url: string;
+  /** Id de la playlist Spotify publique du mood (tools/spotify-playlists.mjs). */
+  sp?: string;
   tracks: Track[];
   wave: Wave | '';
   skin: string;
 }
 
-export type Tab = 'moods' | 'playlist' | 'mix' | 'search' | 'surprise' | 'style';
+export type Tab = 'moods' | 'playlist' | 'mix' | 'search' | 'surprise' | 'style' | 'library';

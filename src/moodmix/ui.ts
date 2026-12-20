@@ -2,6 +2,7 @@ import type { Mood } from '../core/types';
 import { ROW_NAMES, reduceMotion } from '../core/constants';
 import { code, esc as E } from '../core/utils';
 import { listenAttrs, onName } from '../core/platform';
+import { favTrackBtn, findTrack } from '../core/library';
 import { MX_Q, mxBuild, mxEvent, type MixAnswers, type MixResult } from './engine';
 
 /** Catégories d'évènements affichées à l'étape 1. */
@@ -62,7 +63,8 @@ export function mxRestore(st: MixState, n: number): boolean {
   st.ans = R.ans;
   st.res = {
     ev: mxEvent(R.ev), target: R.target, dom: R.dom, comp: R.comp, label: R.label,
-    tracks: R.tracks.map((x) => ({ i: x.i, e: x.e || 3, t: { title: x.title, artist: x.artist } })),
+    // Retrouve les titres d'origine : liens directs et favoris restent disponibles.
+    tracks: R.tracks.map((x) => ({ i: x.i, e: x.e || 3, t: findTrack(x.i, x) || { title: x.title, artist: x.artist } })),
   };
   st.step = 'result';
   return true;
@@ -137,16 +139,16 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
       '<div class="mx-legend">' + us.map((u) => '<span><i style="background:' + MX_UCOL[u] + '"></i>' + ROW_NAMES[u] + ' ' + tot[u] + '</span>').join('') + '</div>' +
       '<div class="mx-comp">' + r.comp.slice(0, 6).map((c) => '<button type="button" class="mx-pill" data-open="' + c.i + '"><b>' + code(c.i) + '</b> ' + E(its[c.i].name) + ' <i>' + c.n + '</i></button>').join('') +
       (r.comp.length > 6 ? '<span class="mx-pill">+' + (r.comp.length - 6) + ' moods</span>' : '') + '</div>' +
-      '<div class="mx-actions top"><button type="button" class="btn play" data-mx-save>' + E(o.saveLabel) + '</button><button type="button" class="btn" data-mx-regen>⟳ Autre tirage</button><button type="button" class="btn ghost" data-mx-edit>Modifier</button><button type="button" class="btn ghost" data-mx-copy>Copier</button></div>' +
+      '<div class="mx-actions top"><button type="button" class="btn play" data-mx-save>' + E(o.saveLabel) + '</button><button type="button" class="btn" data-mx-regen>⟳ Autre tirage</button><button type="button" class="btn ghost" data-mx-edit>Modifier</button><button type="button" class="btn ghost" data-mx-share>Partager</button><button type="button" class="btn ghost" data-mx-copy>Copier</button></div>' +
       '<p class="mx-note" id="mx-note" role="status"></p>' +
       '<ol class="mx-list">' + r.tracks.map((x, n) => '<li><span class="mx-num">' + (n + 1) + '</span><span class="mx-dot" style="background:' + MX_UCOL[uOf(x.i)] + '"></span><span class="mx-x"><b>' + E(x.t.title) +
-        '</b><span>' + E(x.t.artist) + ' · ' + code(x.i) + ' ' + E(its[x.i].name) + '</span></span><a ' + listenAttrs(x.t) + ' aria-label="Écouter ' + E(x.t.title) +
+        '</b><span>' + E(x.t.artist) + ' · ' + code(x.i) + ' ' + E(its[x.i].name) + '</span></span>' + favTrackBtn(x.t) + '<a ' + listenAttrs(x.t) + ' aria-label="Écouter ' + E(x.t.title) +
         onName() + '"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M7 4l13 8-13 8z"/></svg></a></li>').join('') + '</ol></div>';
   }
   return h;
 }
 
-export type MixAction = '' | 'render' | 'gen' | 'copy' | 'save' | 'recent';
+export type MixAction = '' | 'render' | 'gen' | 'copy' | 'save' | 'recent' | 'share';
 
 /** Interprète un clic dans le MoodMix et met l'état à jour. */
 export function mxClick(st: MixState, t: Element): MixAction {
@@ -172,6 +174,7 @@ export function mxClick(st: MixState, t: Element): MixAction {
   if (t.hasAttribute('data-mx-edit')) { st.step = 'quiz'; st.qi = 0; return 'render'; }
   if (t.hasAttribute('data-mx-regen')) { st.step = 'gen'; return 'gen'; }
   if (t.hasAttribute('data-mx-copy')) return 'copy';
+  if (t.hasAttribute('data-mx-share')) return 'share';
   if (t.hasAttribute('data-mx-save')) return 'save';
   if (t.hasAttribute('data-mx-recent')) return 'recent';
   return '';

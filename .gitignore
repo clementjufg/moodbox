@@ -6,3 +6,6 @@ dist/
 .env.*
 __pycache__/
 .claude/settings.local.json
+
+# Jeton utilisateur Spotify (tools/spotify-playlists.mjs)
+tools/.spotify-user-token.json
