@@ -8,6 +8,7 @@ import { mxHtml, mxRecent, mxs } from '../moodmix/ui';
 import { favLabel, favTrackBtn, HEART_ICON, isFavMood, parseKey } from '../core/library';
 
 const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
+const SHUFFLE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.3 0 2.2-.4 3-1.2M14.2 8.2c.8-.8 1.7-1.2 3-1.2H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>';
 const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>';
 
 /** Ligne de titre : repère, titre, sous-titre, cœur, lecture. */
@@ -82,9 +83,9 @@ export function favMoodBtn(i: number): string {
 function playlistBtn(m: Mood): string {
   const p = prefs.platform;
   // Plateforme pas encore choisie : le clic la demande (app.ts), si au moins une playlist existe.
-  if (!p) return m.sp || m.url ? '<a class="btn play" href="#" data-playlist="' + st.sel + '">▶ Playlist</a>' : '<span class="btn play" aria-disabled="true">Playlist non reliée</span>';
+  if (!p) return m.sp || m.url ? '<a class="btn play" href="#" data-playlist="' + st.sel + '">' + PLAY_ICON + 'Playlist</a>' : '<span class="btn play" aria-disabled="true">Playlist non reliée</span>';
   const href = playlistOn(p, m);
-  return href ? '<a class="btn play" href="' + esc(href) + '" target="_blank" rel="noopener">▶ Playlist' + onName() + '</a>'
+  return href ? '<a class="btn play" href="' + esc(href) + '" target="_blank" rel="noopener">' + PLAY_ICON + 'Playlist' + onName() + '</a>'
     : '<span class="btn play" aria-disabled="true">Pas encore sur ' + PLATFORMS[p] + '</span>';
 }
 
@@ -97,7 +98,7 @@ export function screenPlaylist(): string {
     '<div class="pmeta">' + meter(m.energy) + ENERGY[m.energy] + (m.bpm ? ' · ' + esc(m.bpm) + ' bpm' : '') + ' · ' + trackCount(m) + ' titres</div>' +
     '<div class="pact">' +
     playlistBtn(m) +
-    (rnd ? '<a class="btn" ' + listenAttrs(rnd) + '>⤮ Titre au hasard</a>' : '<span class="btn" aria-disabled="true">⤮ Titre au hasard</span>') +
+    (rnd ? '<a class="btn" ' + listenAttrs(rnd) + '>' + SHUFFLE_ICON + 'Titre au hasard</a>' : '<span class="btn" aria-disabled="true">' + SHUFFLE_ICON + 'Titre au hasard</span>') +
     '</div>' +
     '<div class="pact2">' + favMoodBtn(st.sel) + '<button type="button" class="btn ghost" data-share="m:' + st.sel + '">' + SHARE_ICON + 'Partager</button></div>' +
     '<p class="share-note" id="share-note" role="status"></p>' +
@@ -147,8 +148,8 @@ export function screenSurprise(): string {
   const sp = st.sp!, m = items[sp.i], t = m.tracks[sp.n];
   return '<div class="sp"><div class="sp-card"><div class="hero"><canvas data-cover="' + sp.i + '"></canvas><span class="code">' + code(sp.i) + '</span></div>' +
     '<div class="sp-body"><div class="sp-from">Tiré de ' + code(sp.i) + ' · ' + esc(m.name) + '</div><div class="sp-title">' + esc(t.title) + '</div><div class="sp-artist">' + esc(t.artist) + '</div>' + favTrackBtn(t) + '</div></div>' +
-    '<div class="sp-actions"><a class="btn play wide" ' + listenAttrs(t) + '>▶ Écouter' + onName() + '</a>' +
-    '<button type="button" class="btn" data-again="1">⤮ Un autre</button><button type="button" class="btn" data-open="' + sp.i + '">Voir le mood</button></div>' +
+    '<div class="sp-actions"><a class="btn play wide" ' + listenAttrs(t) + '>' + PLAY_ICON + 'Écouter' + onName() + '</a>' +
+    '<button type="button" class="btn" data-again="1">' + SHUFFLE_ICON + 'Un autre</button><button type="button" class="btn" data-open="' + sp.i + '">Voir le mood</button></div>' +
     '<p class="sp-hint">Un morceau tiré au hasard parmi les ' + totalTracks(items) + '. L’interface prend le style de son mood' +
     (prefs.skin !== 'auto' ? ' (désactivé : interface fixée dans Style)' : '') + '.</p></div>';
 }
@@ -166,7 +167,7 @@ export function screenStyle(): string {
       ';flex:.5"></i><i style="background:' + SW[k][2] + ';flex:.5"></i></span><span class="nm">' + SKINS[k] + '</span></button>';
   });
   h += '</div><div class="st-h">Affichage</div><div class="toggle"><span id="anim-l">Oscilloscope animé</span><button type="button" class="sw-btn" role="switch" aria-labelledby="anim-l" aria-checked="' +
-    prefs.anim + '" data-anim="1"></button></div><p class="st-note">Tes choix restent enregistrés sur cet appareil.</p>';
+    prefs.anim + '" data-anim="1"></button></div><p class="st-note">Tes choix sont gardés le temps de ta visite.</p>';
   return h;
 }
 
@@ -190,7 +191,7 @@ function trackList(keys: string[]): string {
 
 export function screenLibrary(): string {
   let h = '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + 'Moods</button><span class="nav-title">Ma sélection</span></div>';
-  h += '<h2 class="pname">Ma sélection</h2><p class="pdesc">Gardé sur ce téléphone, sans compte.</p>';
+  h += '<h2 class="pname">Ma sélection</h2><p class="pdesc">Gardé le temps de ta visite, sans compte.</p>';
   h += '<div class="res-h">Moods favoris</div>' + (prefs.favMoods.length ? moodRows(prefs.favMoods)
     : '<p class="empty">Touche le cœur sur la page d’un mood pour le retrouver ici.</p>');
   h += '<div class="res-h">Titres favoris</div>' + (prefs.favTracks.length ? trackList(prefs.favTracks)

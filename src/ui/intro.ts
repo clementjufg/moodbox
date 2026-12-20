@@ -31,7 +31,7 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     '<div class="i-ticker" aria-hidden="true"><div>' + tick + '<i>✦</i>' + tick + '<i>✦</i></div></div>' +
     '<div class="i-cta"><button type="button" class="btn play" data-i-close>Entrer dans la Mood Box</button>' +
     (opts.mix ? '<button type="button" class="btn" data-i-mix>Créer un MoodMix</button>' : '') +
-    (opts.surprise ? '<button type="button" class="btn ghost" data-i-surprise>⤮ Surprise</button>' : '') + '</div>' +
+    (opts.surprise ? '<button type="button" class="btn ghost" data-i-surprise>Surprise</button>' : '') + '</div>' +
     '</div>';
   host.appendChild(ov);
 

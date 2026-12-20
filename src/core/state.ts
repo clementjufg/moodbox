@@ -35,11 +35,17 @@ export interface Prefs {
 }
 
 const PK = 'moodbox-mobile-prefs';
+
+// Phase de test : chaque nouvelle ouverture (lien, nouvel onglet, app relancée) repart comme un
+// nouvel utilisateur. Un rafraîchissement garde tout : l'état vit dans sessionStorage.
+// Pour revenir à une mémoire durable, remplacer `store` par localStorage.
+export const store: Storage | null = (() => { try { return sessionStorage; } catch { return null; } })();
+try { localStorage.removeItem(PK); localStorage.removeItem('moodbox-mobile-mixes'); } catch { /* ancien stockage durable */ }
 export const prefs: Prefs = { skin: 'auto', anim: true, recent: [], last: null, platform: null, favMoods: [], favTracks: [], played: [] };
 
 export function loadPrefs(): void {
   try {
-    const p = JSON.parse(localStorage.getItem(PK) || 'null');
+    const p = JSON.parse(store?.getItem(PK) || 'null');
     if (!p) return;
     if (p.skin === 'auto' || p.skin in SKINS) prefs.skin = p.skin;
     prefs.anim = p.anim !== false;
@@ -55,5 +61,5 @@ export function loadPrefs(): void {
 }
 
 export function savePrefs(): void {
-  try { localStorage.setItem(PK, JSON.stringify(prefs)); } catch { /* stockage indisponible */ }
+  try { store?.setItem(PK, JSON.stringify(prefs)); } catch { /* stockage indisponible */ }
 }

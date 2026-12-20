@@ -3,6 +3,7 @@ import { ROW_NAMES, reduceMotion } from '../core/constants';
 import { code, esc as E } from '../core/utils';
 import { listenAttrs, onName } from '../core/platform';
 import { favTrackBtn, findTrack } from '../core/library';
+import { store } from '../core/state';
 import { MX_Q, mxBuild, mxEvent, type MixAnswers, type MixResult } from './engine';
 
 /** Catégories d'évènements affichées à l'étape 1. */
@@ -40,7 +41,7 @@ export interface SavedMix {
 }
 
 export function mxRecent(): SavedMix[] {
-  try { return JSON.parse(localStorage.getItem(MXK) || '[]') || []; } catch { return []; }
+  try { return JSON.parse(store?.getItem(MXK) || '[]') || []; } catch { return []; }
 }
 
 /** Garde le mix courant (6 derniers). Renvoie false si le stockage est indisponible. */
@@ -52,7 +53,7 @@ export function mxSave(st: MixState): boolean {
     label: r.label, ev: r.ev.id, ans: JSON.parse(JSON.stringify(st.ans)), target: r.target, dom: r.dom, comp: r.comp,
     tracks: r.tracks.map((x) => ({ i: x.i, e: x.e, title: x.t.title, artist: x.t.artist })),
   });
-  try { localStorage.setItem(MXK, JSON.stringify(L.slice(0, 6))); return true; } catch { return false; }
+  try { if (!store) return false; store.setItem(MXK, JSON.stringify(L.slice(0, 6))); return true; } catch { return false; }
 }
 
 /** Recharge un mix gardé comme résultat courant. */
@@ -139,7 +140,7 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
       '<div class="mx-legend">' + us.map((u) => '<span><i style="background:' + MX_UCOL[u] + '"></i>' + ROW_NAMES[u] + ' ' + tot[u] + '</span>').join('') + '</div>' +
       '<div class="mx-comp">' + r.comp.slice(0, 6).map((c) => '<button type="button" class="mx-pill" data-open="' + c.i + '"><b>' + code(c.i) + '</b> ' + E(its[c.i].name) + ' <i>' + c.n + '</i></button>').join('') +
       (r.comp.length > 6 ? '<span class="mx-pill">+' + (r.comp.length - 6) + ' moods</span>' : '') + '</div>' +
-      '<div class="mx-actions top"><button type="button" class="btn play" data-mx-save>' + E(o.saveLabel) + '</button><button type="button" class="btn" data-mx-regen>⟳ Autre tirage</button><button type="button" class="btn ghost" data-mx-edit>Modifier</button><button type="button" class="btn ghost" data-mx-share>Partager</button><button type="button" class="btn ghost" data-mx-copy>Copier</button></div>' +
+      '<div class="mx-actions top"><button type="button" class="btn play" data-mx-save>' + E(o.saveLabel) + '</button><button type="button" class="btn" data-mx-regen>Autre tirage</button><button type="button" class="btn ghost" data-mx-edit>Modifier</button><button type="button" class="btn ghost" data-mx-share>Partager</button><button type="button" class="btn ghost" data-mx-copy>Copier</button></div>' +
       '<p class="mx-note" id="mx-note" role="status"></p>' +
       '<ol class="mx-list">' + r.tracks.map((x, n) => '<li><span class="mx-num">' + (n + 1) + '</span><span class="mx-dot" style="background:' + MX_UCOL[uOf(x.i)] + '"></span><span class="mx-x"><b>' + E(x.t.title) +
         '</b><span>' + E(x.t.artist) + ' · ' + code(x.i) + ' ' + E(its[x.i].name) + '</span></span>' + favTrackBtn(x.t) + '<a ' + listenAttrs(x.t) + ' aria-label="Écouter ' + E(x.t.title) +

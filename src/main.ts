@@ -4,6 +4,7 @@ import './styles/screens.css';
 import './styles/intro.css';
 import './styles/moodmix.css';
 import './styles/navigation.css';
+import './styles/club.css';
 import { start } from './app';
 
 start();

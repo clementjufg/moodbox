@@ -108,3 +108,5 @@
 .lib-link i{font-style:normal;font-size:20px;color:var(--ink-soft)}
 .lib-h{display:flex;justify-content:space-between;align-items:baseline}
 @media (prefers-reduced-motion:reduce){.fav svg{transition:none}}
+
+.btn svg{width:14px;height:14px;flex:none}

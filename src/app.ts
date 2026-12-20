@@ -139,7 +139,7 @@ function onMixClick(mb: Element): void {
   else if (a === 'gen') startMixGeneration();
   else if (a === 'copy') {
     navigator.clipboard?.writeText(mxText(mxs)).then(() => say('Liste copiée.'), () => say('Copie impossible ici.')) ?? say('Copie impossible ici.');
-  } else if (a === 'save') say(mxSave(mxs) ? 'Mix gardé sur ce téléphone.' : 'Impossible d’enregistrer sur cet appareil.');
+  } else if (a === 'save') say(mxSave(mxs) ? 'Mix gardé pour cette visite.' : 'Impossible de garder le mix ici.');
   else if (a === 'share' && mxs.res && mxs.ev) {
     shareLink('MoodMix · ' + mxs.res.label, mixUrl(mxs.ev, mxs.ans, mxs.res)).then((r) => say(shareNote(r)));
   } else if (a === 'recent' && mxRestore(mxs, +(mb.getAttribute('data-mx-recent') ?? -1))) render();
