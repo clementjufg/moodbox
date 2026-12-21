@@ -1,7 +1,8 @@
-import { items, LETTERS, ROW_SKINS, RS, reduceMotion } from '../core/constants';
+import { items, LETTERS, ROW_NAMES, ROW_SKINS, RS, SKINS, reduceMotion } from '../core/constants';
 import { esc, totalTracks, waveOf, waveY } from '../core/utils';
 
-export type IntroExit = false | true | 'mix';
+/** false : fermée ; true : Surprise ; 'mix' : MoodMix ; nombre : univers choisi. */
+export type IntroExit = false | true | 'mix' | number;
 
 /**
  * Page d'accueil animée : les interfaces défilent, l'oscilloscope joue un mood
@@ -29,7 +30,7 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     '<li data-s="3"><span class="num">3</span><span><b>Lance la musique</b><small>Dans Apple Music, Spotify ou Deezer.</small></span></li>' +
     '</ol>' +
     '<div class="i-ticker" aria-hidden="true"><div>' + tick + '<i>✦</i>' + tick + '<i>✦</i></div></div>' +
-    '<div class="i-cta"><button type="button" class="btn play" data-i-close>Entrer dans la Mood Box</button>' +
+    '<div class="i-cta"><button type="button" class="btn play" data-i-enter>Entrer dans la Mood Box</button>' +
     (opts.mix ? '<button type="button" class="btn" data-i-mix>Créer un MoodMix</button>' : '') +
     (opts.surprise ? '<button type="button" class="btn ghost" data-i-surprise>Surprise</button>' : '') + '</div>' +
     '</div>';
@@ -104,10 +105,33 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     document.removeEventListener('keydown', kd);
     onClose(exit);
   }
+  /** Deuxième écran : on choisit son univers (l'interface se prévisualise au survol ou au focus). */
+  function pickUniverse() {
+    clearInterval(timer);
+    cancelAnimationFrame(raf);
+    const card = ov.querySelector('.intro-card') as HTMLElement;
+    card.classList.add('i-pick');
+    card.innerHTML = '<button type="button" class="i-x" data-i-close aria-label="Fermer la présentation">×</button>' +
+      '<div class="i-kicker">Mood Box · étape 2</div><h2 class="i-title" id="i-title">Choisis ton univers.</h2>' +
+      '<p class="i-psub">Chacun a son look. Tu pourras en changer à tout moment.</p>' +
+      '<div class="i-univ" role="group" aria-labelledby="i-title">' + ROW_NAMES.map((n, r) =>
+        '<button type="button" class="i-u" data-i-row="' + r + '"><span class="l">' + LETTERS[r] + '</span><span class="tx"><b>' + esc(n) +
+        '</b><small>Interface ' + SKINS[ROW_SKINS[r]] + ' · ' + RS + ' moods</small></span></button>').join('') + '</div>';
+    const preview = (e: Event) => {
+      const b = (e.target as Element).closest('[data-i-row]');
+      if (b) document.documentElement.setAttribute('data-skin', ROW_SKINS[+(b.getAttribute('data-i-row') ?? 0)]);
+    };
+    card.addEventListener('pointerover', preview);
+    card.addEventListener('focusin', preview);
+    (card.querySelector('.i-u') as HTMLElement | null)?.focus();
+  }
   document.addEventListener('keydown', kd);
   ov.addEventListener('click', (e) => {
     const t = e.target as Element;
-    if (t.closest('[data-i-close]')) close(false);
+    const u = t.closest('[data-i-row]');
+    if (u) close(+(u.getAttribute('data-i-row') ?? 0));
+    else if (t.closest('[data-i-enter]')) pickUniverse();
+    else if (t.closest('[data-i-close]')) close(false);
     else if (t.closest('[data-i-surprise]')) close(true);
     else if (t.closest('[data-i-mix]')) close('mix');
     else if (t === ov) close(false);

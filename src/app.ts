@@ -115,7 +115,12 @@ function goBack(): void {
 
 function introClose(exit: IntroExit): void {
   document.documentElement.removeAttribute('data-skin');
-  if (exit === 'mix') st.tab = 'mix';
+  if (typeof exit === 'number') {
+    st.row = exit;
+    st.sel = exit * RS;
+    st.tab = 'moods';
+    remember();
+  } else if (exit === 'mix') st.tab = 'mix';
   else if (exit) { st.sp = null; st.tab = 'surprise'; }
   render();
   readScope();
