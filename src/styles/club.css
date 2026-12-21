@@ -84,7 +84,7 @@
 [data-skin="club"] .mx-steps b{height:1px;background:var(--silk);opacity:.5}
 [data-skin="club"] .mx-qcount{font:700 10px/16px var(--body);letter-spacing:.14em;color:var(--silk)}
 [data-skin="club"] :is(.mx-ev,.mx-tile){border-radius:2px;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1px var(--hair);border:0;transition:none}
-[data-skin="club"] :is(.mx-ev,.mx-tile):hover{transform:none;box-shadow:inset 0 0 0 1px var(--silk)}
+@media (hover:hover){[data-skin="club"] :is(.mx-ev,.mx-tile):hover{transform:none;box-shadow:inset 0 0 0 1px var(--silk)}}
 [data-skin="club"] .mx-ev::before{width:4px}
 [data-skin="club"] .mx-tile[aria-pressed="true"]{background:var(--key-face);color:#fff;box-shadow:0 2px 0 var(--key-edge)}
 [data-skin="club"] .mx-tile[aria-pressed="true"] span{color:#b9bdc0}

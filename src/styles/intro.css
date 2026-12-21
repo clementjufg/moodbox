@@ -56,6 +56,7 @@
 .i-u .tx{min-width:0}
 .i-u b{display:block;font-size:14px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .i-u small{display:block;font-size:11.5px;line-height:15px;color:var(--ink-soft)}
-.i-u:hover,.i-u:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.i-u:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
 .app .intro-card.i-pick{justify-content:flex-start;padding-top:56px}
 @media (max-width:520px){.app .intro-card.i-pick{padding-top:calc(48px + env(safe-area-inset-top))}}
+@media (hover:hover){.i-u:hover{box-shadow:inset 0 0 0 2px var(--accent)}}

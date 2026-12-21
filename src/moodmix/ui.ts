@@ -28,7 +28,7 @@ export interface MixState {
   res: MixResult | null;
 }
 
-export const mxs: MixState = { step: 'event', ev: null, qi: 0, ans: { int: '0', univ: [], disc: 'mix' }, res: null };
+export const mxs: MixState = { step: 'event', ev: null, qi: 0, ans: { int: '', univ: [], disc: '' }, res: null };
 
 /* ---------- Mix gardés sur l'appareil ---------- */
 
@@ -155,7 +155,7 @@ export type MixAction = '' | 'render' | 'gen' | 'copy' | 'save' | 'recent' | 'sh
 export function mxClick(st: MixState, t: Element): MixAction {
   if (t.hasAttribute('data-mx-go')) { st.step = 'gen'; return 'gen'; }
   if (t.hasAttribute('data-mx-prev') && st.step === 'result') { st.step = 'quiz'; st.qi = 2; return 'render'; }
-  if (t.hasAttribute('data-mx-ev')) { st.ev = t.getAttribute('data-mx-ev'); st.step = 'quiz'; st.qi = 0; return 'render'; }
+  if (t.hasAttribute('data-mx-ev')) { st.ev = t.getAttribute('data-mx-ev'); st.ans = { int: '', univ: [], disc: '' }; st.step = 'quiz'; st.qi = 0; return 'render'; }
   if (t.hasAttribute('data-mx-ans')) {
     const [q, v] = (t.getAttribute('data-mx-ans') || '').split(':') as [keyof MixAnswers, string];
     if (q === 'univ') {

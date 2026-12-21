@@ -51,8 +51,10 @@ function renderTop(): void {
 }
 
 function renderTabs(): void {
-  document.querySelectorAll('[data-tab]').forEach((b) => {
-    if (b.getAttribute('data-tab') === st.tab) b.setAttribute('aria-current', 'page');
+  // Une page de mood ou Ma sélection s'ouvrent depuis Moods : l'onglet Moods reste allumé.
+  const cur = st.tab === 'playlist' || st.tab === 'library' ? 'moods' : st.tab;
+  document.querySelectorAll('.tabbar [data-tab]').forEach((b) => {
+    if (b.getAttribute('data-tab') === cur) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
 }
