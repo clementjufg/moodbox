@@ -13,10 +13,23 @@
     "links": "node tools/resolve-apple-links.mjs",
     "links:deezer": "node tools/resolve-deezer-links.mjs",
     "links:spotify": "node --env-file=.env tools/resolve-spotify-links.mjs",
-    "playlists:spotify": "node --env-file=.env tools/spotify-playlists.mjs"
+    "playlists:spotify": "node --env-file=.env tools/spotify-playlists.mjs",
+    "ios": "npm run build && npx cap sync ios && npx cap open ios",
+    "android": "npm run build && npx cap sync android && npx cap open android",
+    "native:assets": "node tools/make-native-assets.mjs && npx capacitor-assets generate --iconBackgroundColor '#131116' --iconBackgroundColorDark '#131116' --splashBackgroundColor '#131116' --splashBackgroundColorDark '#131116' && git checkout -- public && rm -rf icons"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
     "typescript": "^5.6.0",
     "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
   }
 }

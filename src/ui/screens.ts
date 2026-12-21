@@ -1,3 +1,4 @@
+import { WEB_URL } from '../core/native';
 import type { Mood, Track } from '../core/types';
 import { ENERGY, items, ROW_NAMES, RS, SKINS, SW, type Skin } from '../core/constants';
 import { prefs, st } from '../core/state';
@@ -167,7 +168,8 @@ export function screenStyle(): string {
   });
   h += '</div>';
   h += '<div class="st-h">Affichage</div><div class="toggle"><span id="anim-l">Oscilloscope animé</span><button type="button" class="sw-btn" role="switch" aria-labelledby="anim-l" aria-checked="' +
-    prefs.anim + '" data-anim="1"></button></div><p class="st-note">Tes choix sont gardés le temps de ta visite.</p>';
+    prefs.anim + '" data-anim="1"></button></div><p class="st-note">Tes choix sont gardés le temps de ta visite.</p>' +
+    '<p class="st-note st-links"><a href="' + WEB_URL + 'support.html" target="_blank" rel="noopener">Aide</a> · <a href="' + WEB_URL + 'confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p>';
   return h;
 }
 

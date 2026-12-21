@@ -13,6 +13,7 @@ import {
 } from './ui/screens';
 import { favLabel, pushPlayed, toggleFav } from './core/library';
 import { mixUrl, moodUrl, parseHash, shareLink, shareNote } from './core/share';
+import { syncStatusBar, tap } from './core/native';
 import { mxAfter, mxClick, mxGenerate, mxRestore, mxs, mxSave, mxText } from './moodmix/ui';
 
 /* ---------- Interface ---------- */
@@ -28,7 +29,7 @@ function applySkin(): void {
   const s = skinFor();
   if (document.documentElement.getAttribute('data-skin') !== s) {
     document.documentElement.setAttribute('data-skin', s);
-    requestAnimationFrame(() => { readScope(); drawCovers(); });
+    requestAnimationFrame(() => { readScope(); drawCovers(); void syncStatusBar(); });
   }
 }
 
@@ -185,6 +186,7 @@ function onMixClick(mb: Element): void {
 
 function onClick(e: MouseEvent): void {
   const target = e.target as Element;
+  if (target.closest('button,a,[role="button"]')) tap();
   if (target.closest('[data-intro]')) { openIntro($('app'), introClose, { surprise: true, mix: true }); return; }
   const listen = target.closest('a[data-listen]');
   if (listen) {
@@ -353,6 +355,7 @@ export function start(): void {
     st.tab = prefs.last.tab === 'playlist' ? 'moods' : prefs.last.tab;
   }
   document.addEventListener('click', onClick);
+  void syncStatusBar();
   // Afficheur réduit au défilement, avec une marge pour éviter le va-et-vient.
   const scr = $('screen'), top = document.querySelector('.top');
   scr.addEventListener('scroll', () => {

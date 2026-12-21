@@ -1,0 +1,72 @@
+# Mood Box sur l'App Store — tout est prêt, voici le jour J
+
+Tout ce qui ne dépend pas du compte Apple est déjà fait : projet iOS (Capacitor, `ios/`), icônes, écran de lancement, fiche App Store, captures, pages Aide et Confidentialité en ligne, réponses aux questionnaires Apple.
+
+## Valeurs à reporter chez Apple
+
+| Champ | Valeur |
+| --- | --- |
+| Bundle ID | `com.clementjunes.moodbox` (dans `capacitor.config.ts`, modifiable tant que l'App ID n'est pas créé) |
+| Nom | Mood Box (si pris : « Mood Box – jukebox à humeurs », 28 caractères) |
+| SKU | `moodbox-ios-1` |
+| Langue principale | Français |
+| Catégories | Musique, puis Divertissement |
+| Appareils | iPhone uniquement, portrait (pas de captures iPad à fournir) |
+| Version / build | 1.0 / 1 |
+| Prix | Gratuit |
+| Chiffrement | Non (`ITSAppUsesNonExemptEncryption = false` déjà dans Info.plist) |
+| URLs | voir `fastlane/metadata/fr-FR/*_url.txt` |
+
+## Avant le jour J (sans compte Apple)
+1. Installer **Xcode** depuis le Mac App Store (≈ 15 Go), l'ouvrir une fois pour accepter la licence et installer les composants iOS.
+2. Choisir l'**adresse de contact** à afficher sur les pages Aide et Confidentialité (actuellement « à compléter », marquée `data-contact` dans `public/support.html` et `public/confidentialite.html`).
+3. Tester l'app dans le simulateur : `npm run ios` puis Run (▶︎) dans Xcode.
+
+## Jour J (avec le compte Apple Developer)
+1. Xcode → Settings → Accounts : ajouter l'identifiant Apple du compte développeur.
+2. `npm run ios` → dans Xcode, cible **App** → Signing & Capabilities → cocher *Automatically manage signing*, choisir l'équipe. Xcode crée l'App ID et les certificats.
+3. App Store Connect → Mes apps → **+** → Nouvelle app, avec les valeurs du tableau.
+4. Xcode : appareil « Any iOS Device (arm64) » → Product → **Archive** → Distribute App → App Store Connect → Upload.
+5. App Store Connect, onglet de la version 1.0 :
+   - textes : copier `fastlane/metadata/fr-FR/` (ou `fastlane deliver`, voir plus bas) ;
+   - captures 6,9" : `screenshots/fr-FR/01…06.png` ;
+   - **Confidentialité de l'app** : « Aucune donnée collectée » (détail ci-dessous) ;
+   - **Classification par âge** : voir ci-dessous ;
+   - **Informations pour la vérification** : coller `review-notes.md`, pas de compte de démo nécessaire ;
+   - choisir le build envoyé à l'étape 4.
+6. Optionnel mais conseillé : TestFlight d'abord sur ton iPhone (onglet TestFlight, ajout de toi comme testeur interne).
+7. **Soumettre pour vérification.** Compter 24–48 h.
+
+## Questionnaire « Confidentialité de l'app »
+- Collectez-vous des données ? **Non.**
+  Justification : pas de compte, pas d'analytics, pas de pub ; les réglages restent en `sessionStorage` sur l'appareil et ne sont jamais envoyés. Google Fonts reçoit l'adresse IP pour servir les polices (pas de collecte au sens d'Apple, mais voir « Améliorations possibles »).
+- À refaire si la connexion Spotify arrive (identifiant utilisateur, lié à l'utilisateur, non utilisé pour le pistage).
+
+## Classification par âge (réponses conseillées)
+- Thèmes matures ou suggestifs : **Peu fréquent / léger** (univers « Love making », titres de chansons sensuels)
+- Grossièretés ou humour cru : **Peu fréquent / léger** (certains titres de chansons)
+- Tout le reste : **Aucun**. Accès web non restreint : **Non** (l'app ouvre seulement les services de streaming).
+- Résultat attendu : **12+**.
+
+## Risque principal à la vérification : règle 4.2 (app trop proche d'un site)
+Déjà fait pour le limiter : retour haptique, barre d'état native qui suit l'univers, feuille de partage native, icône et écran de lancement natifs, iPhone seul, portrait. Arguments dans `review-notes.md`.
+Si Apple refuse quand même, pistes rapides : polices et données embarquées pour un fonctionnement 100 % hors ligne, widget « mood du jour », raccourcis Siri.
+
+## Envoi automatique des textes (optionnel)
+Le dossier `fastlane/metadata` suit le format de `fastlane deliver` :
+```
+cd store && fastlane deliver --skip_binary_upload --skip_screenshots --app_identifier com.clementjunes.moodbox
+```
+(nécessite `brew install fastlane` et une clé API App Store Connect.)
+
+## Régénérer
+- Icônes et écran de lancement : `npm run native:assets`.
+- Captures : `npm run dev`, puis `sh tools/shots/shots.sh` (brutes) et `sh tools/shots/frames.sh` (avec légende).
+- Après toute modif du site : `npm run ios` (build + copie dans le projet iOS).
+
+## Android (plus tard)
+Le projet `android/` est généré avec les mêmes icônes. Il faudra Android Studio et un compte Google Play Console (25 $ une fois). La fiche peut reprendre les textes fr-FR.
+
+## Améliorations possibles avant envoi
+- Embarquer les polices (aujourd'hui chargées depuis Google Fonts) : l'app marcherait hors ligne et plus rien ne sort de l'appareil.
+- Remplacer les captures par celles du simulateur (barre d'état réelle) une fois Xcode installé : simulateur iPhone 16 Pro Max, ⌘S.

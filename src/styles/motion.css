@@ -68,3 +68,5 @@ html[data-vt="fade"]::view-transition-new(root){animation:.14s linear both vt-i}
 .i-kicker{display:flex;align-items:center;gap:6px}
 .i-kicker .i-logo{flex:none;display:block}
 .i-kicker .i-brand{font-family:var(--mb-brand-font);font-weight:700;letter-spacing:-.02em;text-transform:none;font-size:13px;color:var(--ink)}
+
+.st-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}

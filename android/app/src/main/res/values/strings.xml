@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mood Box</string>
+    <string name="title_activity_main">Mood Box</string>
+    <string name="package_name">com.clementjunes.moodbox</string>
+    <string name="custom_url_scheme">com.clementjunes.moodbox</string>
+</resources>

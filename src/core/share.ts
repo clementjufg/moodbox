@@ -2,6 +2,7 @@ import { items } from './constants';
 import type { MixAnswers, MixResult, MixTrack } from '../moodmix/engine';
 import { mxResult } from '../moodmix/engine';
 import { refOf } from './library';
+import { isNative, WEB_URL } from './native';
 
 // Liens partagés :
 //   #m/<id du mood>
@@ -9,7 +10,7 @@ import { refOf } from './library';
 // Les titres d'un mix tiennent en 3 caractères chacun (base 36 de i*100+n) : le même mix,
 // dans le même ordre, s'ouvre chez la personne qui reçoit le lien.
 
-const base = (): string => location.origin + location.pathname;
+const base = (): string => (isNative() ? WEB_URL : location.origin + location.pathname);
 
 export const moodUrl = (i: number): string => base() + '#m/' + items[i].id;
 
