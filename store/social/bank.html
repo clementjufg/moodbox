@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Banque de visuels réseaux sociaux, générés depuis les moods. bank.html?v=<id> ; servie par Vite (npm run dev).
+     Rendu PNG : sh tools/social/bank.sh -->
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--nuit:#131116;--papier:#F3EEE6;--signal:#FF6A2B;--graphite:#5E5862;--soft:#A59EA8;--e1:#7C8CFF;--e2:#4FB8B0;--e3:#E8C547;--e4:#FF8A3D;--e5:#E8413C}
+html,body{margin:0;overflow:hidden;background:var(--nuit)}
+.f{position:relative;width:100vw;height:100vh;overflow:hidden;background:var(--nuit);color:var(--papier);font-family:Inter,sans-serif;box-sizing:border-box}
+.in{position:absolute;inset:0;padding:30px 28px;display:flex;flex-direction:column}
+.g{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.035em;line-height:.98;margin:0}
+.m{font-family:"IBM Plex Mono",monospace;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:9px}
+.p{margin:0;font-size:13.5px;line-height:1.45;color:var(--soft)}
+.wm{display:flex;align-items:center;gap:6px;font:700 14px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.top{display:flex;justify-content:space-between;align-items:center}
+canvas.cv{display:block;border-radius:14px}
+.pg{position:absolute;bottom:16px;right:22px;color:var(--soft)}
+.pill{display:inline-block;font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--nuit);background:var(--signal);padding:12px 18px;border-radius:999px}
+.slot{border:1.5px dashed rgba(243,238,230,.18);border-radius:18px}
+svg{display:block}
+</style></head>
+<body><div class="f" id="f"></div>
+<script type="module" src="./bank.ts"></script>
+</body></html>

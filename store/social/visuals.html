@@ -53,13 +53,6 @@ avatar:()=>`<div style="position:absolute;inset:0;display:grid;place-items:cente
 'ca-3':()=>`<div style="position:absolute;inset:0;padding:30px;display:flex;flex-direction:column;align-items:center;background:#1c0f15"><div class="m" style="color:#d9b48f;align-self:flex-start">Love making</div><h2 class="g" style="font-size:28px;align-self:flex-start;margin:8px 0 22px">Chic, jamais cliché.</h2>${shot('04-mood-velours',230)}</div>`+pg(3,5),
 'ca-4':()=>`<div style="position:absolute;inset:0;padding:30px;display:flex;flex-direction:column;align-items:center;background:#151a2e"><div class="m" style="color:var(--e1);align-self:flex-start">Calme & acoustique</div><h2 class="g" style="font-size:28px;align-self:flex-start;margin:8px 0 22px">La nuit bleutée.</h2>${shot('05-calme',230)}</div>`+pg(4,5),
 'ca-5':()=>cover('','Et 7 autres<br>à découvrir.','Rock, Cinéma, Classique & jazz, Fêtes, Machine à remonter le temps, Urbain… Lien en bio.')+pg(5,5),
-// Carrousel B : un dimanche en 5 moods
-'cb-1':()=>cover('Carrousel · dimanche','Ton dimanche<br>en 5 moods.','Du premier café au dernier verre.')+pg(1,7),
-...Object.fromEntries([['9 h','Réveil en douceur',1,'70–95','Premières lumières, café qui coule, rien ne presse.'],['11 h','Dimanche lent',1,'60–90','Ambient et nappes, la journée n\u2019a pas d\u2019heure.'],['15 h','Pluie dehors',2,'70–95','Downtempo mélancolique, nez contre la vitre.'],['19 h','Coucher de soleil',2,'95–115','Balearic et guitares lentes face à la mer.'],['22 h','Fête à la maison',4,'115–128','Tubes que tout le monde connaît, salon transformé en piste.']].map(([h,n,e,b,d],i)=>['cb-'+(i+2),()=>`<div style="position:absolute;inset:0;padding:34px 30px;display:flex;flex-direction:column">
-  <div class="g" style="font-size:80px;color:${E[e-1]}">${h}</div>
-  <div style="margin-top:auto">${dots(e,12)}<div class="m" style="color:var(--soft);margin-top:12px">${LEV[e-1]} · ${b} bpm</div>
-  <h2 class="g" style="font-size:42px;margin-top:12px">${n}</h2><p style="margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--soft)">${d}</p></div></div>`+pg(i+2,7)])),
-'cb-7':()=>cover('','Et toi, c\u2019est<br>quoi ton mood ?','100 moods de 100 titres, dans Apple Music, Spotify ou Deezer. Lien en bio.')+pg(7,7),
 // Stories 9:16
 'story-lancement':()=>`<div style="position:absolute;inset:0;padding:60px 30px;display:flex;flex-direction:column;align-items:center;text-align:center">${wm('var(--papier)',16)}
   <div style="margin-top:70px">${meter(200)}</div>
