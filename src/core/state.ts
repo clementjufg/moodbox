@@ -25,6 +25,8 @@ export const st = {
 export interface Prefs {
   skin: 'auto' | Skin;
   anim: boolean;
+  /** Style de transition (phase de test : l'utilisateur compare). */
+  trans: Trans;
   recent: number[];
   last: { tab: Tab; row: number; sel: number } | null;
   /** Plateforme d'écoute ; null = pas encore choisie (demandée au premier titre). */
@@ -43,7 +45,10 @@ const PK = 'moodbox-mobile-prefs';
 // Pour revenir à une mémoire durable, remplacer `store` par localStorage.
 export const store: Storage | null = (() => { try { return sessionStorage; } catch { return null; } })();
 try { localStorage.removeItem(PK); localStorage.removeItem('moodbox-mobile-mixes'); } catch { /* ancien stockage durable */ }
-export const prefs: Prefs = { skin: 'auto', anim: true, recent: [], last: null, platform: null, favMoods: [], favTracks: [], played: [] };
+export type Trans = 'none' | 'fade' | 'ios' | 'rise' | 'cover';
+export const TRANS: Record<Trans, string> = { ios: 'Glissé iOS', fade: 'Fondu court', rise: 'Feuille', cover: 'Pochette', none: 'Aucune' };
+
+export const prefs: Prefs = { skin: 'auto', anim: true, trans: 'ios', recent: [], last: null, platform: null, favMoods: [], favTracks: [], played: [] };
 
 export function loadPrefs(): void {
   try {
@@ -51,6 +56,7 @@ export function loadPrefs(): void {
     if (!p) return;
     if (p.skin === 'auto' || p.skin in SKINS) prefs.skin = p.skin;
     prefs.anim = p.anim !== false;
+    if (p.trans && p.trans in TRANS) prefs.trans = p.trans;
     if (Array.isArray(p.recent)) prefs.recent = p.recent.filter((i: number) => i >= 0 && i < items.length).slice(0, 8);
     if (p.platform === 'apple' || p.platform === 'spotify' || p.platform === 'deezer') prefs.platform = p.platform;
     const okMood = (i: unknown) => typeof i === 'number' && i >= 0 && i < items.length;

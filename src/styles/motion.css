@@ -33,38 +33,70 @@
 .card:active,.lib-link:active,.mrow:active{transform:scale(.98)}
 .btn:active,.rowtab:active{transform:scale(.96)}
 
-/* Écrans : fondu de secours (sans View Transitions) */
-.screen.fade-in{animation:sc-fade .2s ease-out}
-@keyframes sc-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ---------- Transitions (5 variantes à comparer, html[data-tr]) ---------- */
+.tr-seg{flex-wrap:wrap}
+.tr-seg .btn{flex:1 1 30%}
 
-/* Cartes qui arrivent en cascade quand on change d'univers */
-.screen.fade-in .grid .card,html[data-vt="fade"] .grid .card{animation:card-in .32s cubic-bezier(.2,.7,.2,1) both}
+/* En-tête et onglets fixes pendant les transitions */
+.top{view-transition-name:top}
+.tabbar{view-transition-name:tabbar}
+::view-transition-old(top),::view-transition-new(top),::view-transition-old(tabbar),::view-transition-new(tabbar){animation-duration:.15s}
+
+/* Fondu court : tout en opacité, très bref */
+html[data-tr="fade"]::view-transition-old(root){animation:.1s linear both vt-o}
+html[data-tr="fade"]::view-transition-new(root){animation:.16s linear both vt-i}
+
+/* Glissé iOS : le nouvel écran couvre l'ancien, qui recule et s'assombrit ; onglets en fondu */
+html[data-tr="ios"][data-vt="in"]::view-transition-old(root){animation:.34s cubic-bezier(.2,.8,.2,1) both ios-old-in}
+html[data-tr="ios"][data-vt="in"]::view-transition-new(root){animation:.34s cubic-bezier(.2,.8,.2,1) both ios-new-in;box-shadow:-8px 0 24px rgba(0,0,0,.25)}
+html[data-tr="ios"][data-vt="back"]::view-transition-old(root){animation:.3s cubic-bezier(.2,.8,.2,1) both ios-old-back;z-index:1;box-shadow:-8px 0 24px rgba(0,0,0,.25)}
+html[data-tr="ios"][data-vt="back"]::view-transition-new(root){animation:.3s cubic-bezier(.2,.8,.2,1) both ios-new-back}
+html[data-tr="ios"][data-vt="fade"]::view-transition-old(root){animation:.1s linear both vt-o}
+html[data-tr="ios"][data-vt="fade"]::view-transition-new(root){animation:.14s linear both vt-i}
+@keyframes ios-new-in{from{transform:translateX(100%)}}
+@keyframes ios-old-in{to{transform:translateX(-28%);filter:brightness(.8)}}
+@keyframes ios-old-back{to{transform:translateX(100%)}}
+@keyframes ios-new-back{from{transform:translateX(-28%);filter:brightness(.8)}}
+
+/* Feuille : le nouvel écran monte un peu, l'ancien redescend au retour */
+html[data-tr="rise"]::view-transition-old(root){animation:.12s linear both vt-o}
+html[data-tr="rise"]::view-transition-new(root){animation:.26s cubic-bezier(.2,.8,.2,1) both rise-in}
+html[data-tr="rise"][data-vt="back"]::view-transition-old(root){animation:.22s cubic-bezier(.4,0,1,1) both rise-out;z-index:1}
+html[data-tr="rise"][data-vt="back"]::view-transition-new(root){animation:.18s linear both vt-i}
+@keyframes rise-in{from{opacity:0;transform:translateY(28px) scale(.985)}}
+@keyframes rise-out{to{opacity:0;transform:translateY(28px) scale(.985)}}
+
+/* Pochette : morphing de la pochette, léger glissé, cartes en cascade */
+html[data-tr="cover"]::view-transition-group(*){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+html[data-tr="cover"][data-vt="in"]::view-transition-old(root){animation:.24s cubic-bezier(.4,0,1,1) both vt-out-l}
+html[data-tr="cover"][data-vt="in"]::view-transition-new(root){animation:.28s cubic-bezier(.2,.7,.2,1) both vt-in-r}
+html[data-tr="cover"][data-vt="back"]::view-transition-old(root){animation:.24s cubic-bezier(.4,0,1,1) both vt-out-r}
+html[data-tr="cover"][data-vt="back"]::view-transition-new(root){animation:.28s cubic-bezier(.2,.7,.2,1) both vt-in-l}
+html[data-tr="cover"][data-vt="fade"]::view-transition-old(root){animation:.14s ease-in both vt-o}
+html[data-tr="cover"][data-vt="fade"]::view-transition-new(root){animation:.22s ease-out both vt-fade-in}
+::view-transition-old(cover),::view-transition-new(cover){height:100%;object-fit:cover}
+html[data-tr="cover"][data-vt="fade"] .grid .card{animation:card-in .32s cubic-bezier(.2,.7,.2,1) both}
 .grid .card:nth-child(2){animation-delay:.03s}.grid .card:nth-child(3){animation-delay:.06s}
 .grid .card:nth-child(4){animation-delay:.09s}.grid .card:nth-child(5){animation-delay:.12s}
 .grid .card:nth-child(6){animation-delay:.15s}.grid .card:nth-child(n+7){animation-delay:.18s}
 @keyframes card-in{from{opacity:0;transform:translateY(10px)}}
-
-/* View Transitions : l'en-tête et la barre d'onglets restent en place, l'écran glisse */
-.top{view-transition-name:top}
-.tabbar{view-transition-name:tabbar}
-::view-transition-group(*){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
-::view-transition-old(top),::view-transition-new(top),::view-transition-old(tabbar),::view-transition-new(tabbar){animation-duration:.2s}
-html[data-vt="in"]::view-transition-old(root){animation:.24s cubic-bezier(.4,0,1,1) both vt-out-l}
-html[data-vt="in"]::view-transition-new(root){animation:.28s cubic-bezier(.2,.7,.2,1) both vt-in-r}
-html[data-vt="back"]::view-transition-old(root){animation:.24s cubic-bezier(.4,0,1,1) both vt-out-r}
-html[data-vt="back"]::view-transition-new(root){animation:.28s cubic-bezier(.2,.7,.2,1) both vt-in-l}
-html[data-vt="fade"]::view-transition-old(root){animation:.14s ease-in both vt-fade-out}
-html[data-vt="fade"]::view-transition-new(root){animation:.22s ease-out both vt-fade-in}
-::view-transition-old(cover),::view-transition-new(cover){animation-duration:.3s;height:100%;object-fit:cover}
 @keyframes vt-out-l{to{opacity:0;transform:translateX(-30px)}}
 @keyframes vt-in-r{from{opacity:0;transform:translateX(40px)}}
 @keyframes vt-out-r{to{opacity:0;transform:translateX(30px)}}
 @keyframes vt-in-l{from{opacity:0;transform:translateX(-40px)}}
-@keyframes vt-fade-out{to{opacity:0}}
 @keyframes vt-fade-in{from{opacity:0;transform:translateY(6px)}}
+@keyframes vt-o{to{opacity:0}}
+@keyframes vt-i{from{opacity:0}}
+
+/* Secours sans View Transitions (iOS < 18) */
+.screen.fade-in{animation:vt-i .16s linear}
+html[data-tr="fade"] .screen.slide-in,html[data-tr="fade"] .screen.slide-back{animation:vt-i .16s linear}
+html[data-tr="rise"] .screen.slide-in{animation:rise-in .26s cubic-bezier(.2,.8,.2,1)}
+html[data-tr="ios"] .screen.slide-in{animation:ios-new-in .32s cubic-bezier(.2,.8,.2,1)}
+html[data-tr="ios"] .screen.slide-back{animation:ios-new-back .3s cubic-bezier(.2,.8,.2,1)}
 
 @media (prefers-reduced-motion:reduce){
   .top,.top .scope,.top .lcd,.tq-wrap,.card,.btn{transition:none}
-  .screen.fade-in,.screen.fade-in .grid .card,html[data-vt] .grid .card{animation:none}
+  .screen,.screen.fade-in,.grid .card{animation:none!important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
