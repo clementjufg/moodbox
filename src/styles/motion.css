@@ -18,7 +18,7 @@
 
 /* Lecture : zone tactile de 44px autour d'un bouton de 32px */
 .tl a{position:relative}
-.tl a::after{content:"";position:absolute;inset:-6px}
+.tl a::after{content:"";position:absolute;inset:calc((var(--mb-play) - var(--mb-hit)) / 2)}
 
 /* Afficheur réduit au défilement */
 .top{transition:height .24s ease}
@@ -38,8 +38,8 @@
 .top{view-transition-name:top}
 .tabbar{view-transition-name:tabbar}
 ::view-transition-old(top),::view-transition-new(top),::view-transition-old(tabbar),::view-transition-new(tabbar){animation-duration:.15s}
-html[data-vt="in"]::view-transition-old(root){animation:.34s cubic-bezier(.2,.8,.2,1) both ios-old-in}
-html[data-vt="in"]::view-transition-new(root){animation:.34s cubic-bezier(.2,.8,.2,1) both ios-new-in;box-shadow:-8px 0 24px rgba(0,0,0,.25)}
+html[data-vt="in"]::view-transition-old(root){animation:var(--mb-push) var(--mb-ease) both ios-old-in}
+html[data-vt="in"]::view-transition-new(root){animation:var(--mb-push) var(--mb-ease) both ios-new-in;box-shadow:-8px 0 24px rgba(0,0,0,.25)}
 html[data-vt="back"]::view-transition-old(root){animation:.3s cubic-bezier(.2,.8,.2,1) both ios-old-back;z-index:1;box-shadow:-8px 0 24px rgba(0,0,0,.25)}
 html[data-vt="back"]::view-transition-new(root){animation:.3s cubic-bezier(.2,.8,.2,1) both ios-new-back}
 html[data-vt="fade"]::view-transition-old(root){animation:.1s linear both vt-o}
@@ -63,8 +63,8 @@ html[data-vt="fade"]::view-transition-new(root){animation:.14s linear both vt-i}
 }
 
 /* ---------- Marque : logo vumètre + « mood box » en Space Grotesk, identiques dans tous les univers ---------- */
-.brandline b.brand{display:inline-flex;align-items:center;gap:7px;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-style:normal;font-size:19px;letter-spacing:-.03em;text-transform:none;color:var(--ink)}
+.brandline b.brand{display:inline-flex;align-items:center;gap:7px;font-family:var(--mb-brand-font);font-weight:700;font-style:normal;font-size:19px;letter-spacing:-.03em;text-transform:none;color:var(--ink)}
 .brandline b.brand img{flex:none;display:block}
 .i-kicker{display:flex;align-items:center;gap:6px}
 .i-kicker .i-logo{flex:none;display:block}
-.i-kicker .i-brand{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;text-transform:none;font-size:13px;color:var(--ink)}
+.i-kicker .i-brand{font-family:var(--mb-brand-font);font-weight:700;letter-spacing:-.02em;text-transform:none;font-size:13px;color:var(--ink)}

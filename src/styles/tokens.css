@@ -1,0 +1,15 @@
+/* Mood Box — tokens de marque, partagés par les 10 univers (miroir du design system « Mood Box · design system »).
+   Les univers changent les couleurs (skins.css) ; ces valeurs-là ne changent jamais. */
+:root{
+  /* Palette de marque */
+  --mb-nuit:#131116; --mb-papier:#F3EEE6; --mb-signal:#FF6A2B; --mb-graphite:#5E5862;
+  /* Échelle d'énergie (1 très calme → 5 intense) */
+  --mb-e1:#7C8CFF; --mb-e2:#4FB8B0; --mb-e3:#E8C547; --mb-e4:#FF8A3D; --mb-e5:#E8413C;
+  /* Marque */
+  --mb-brand-font:'Space Grotesk',system-ui,sans-serif;
+  /* Boutons : identiques dans tous les univers */
+  --mb-btn-h:40px; --mb-btn-radius:8px; --mb-btn-font:'IBM Plex Mono',ui-monospace,Menlo,monospace; --mb-btn-size:11px;
+  --mb-pill-h:34px; --mb-play:32px; --mb-hit:44px; --mb-tabbar-h:58px;
+  /* Mouvement */
+  --mb-push:.34s; --mb-fade:.14s; --mb-ease:cubic-bezier(.2,.8,.2,1);
+}
