@@ -33,7 +33,7 @@
 [data-skin="club"] .rowtab[aria-pressed="true"]{background:var(--key-face);color:#fff}
 [data-skin="club"] .rowtab[aria-pressed="true"]::before{background:var(--led);box-shadow:0 0 6px var(--led),0 0 2px #fff inset}
 
-[data-skin="club"] .nav-back{background:transparent;border:1px solid var(--silk);height:32px;font-size:12px}
+[data-skin="club"] .nav-back{background:transparent;border:1px solid var(--silk);font-size:12px}
 [data-skin="club"] .navbar{border-bottom:1px solid var(--silk)}
 
 /* MoodMix : fonction de la machine, pas une bannière dégradée */
@@ -45,25 +45,25 @@
 [data-skin="club"] .mx-cta em{background:none;padding:0;color:var(--lcd-ink);font:400 18px/1 var(--lcdfont);text-shadow:var(--lcd-glow);letter-spacing:0}
 
 /* Récents : petites touches carrées */
-[data-skin="club"] .recent-row button{background:transparent;border:1px solid var(--hair);height:32px;font-weight:600}
+[data-skin="club"] .recent-row button{background:transparent;border:1px solid var(--hair);font-weight:600}
 [data-skin="club"] .recent-row b{border-radius:2px}
 
 /* Ma sélection : une ligne du panneau, pas une carte */
-[data-skin="club"] .lib-link{background:transparent;border:0;border-top:1px solid var(--silk);border-bottom:1px solid var(--silk);border-radius:0;padding:9px 2px}
+[data-skin="club"] .lib-link{background:transparent;border:0;border-top:1px solid var(--silk);border-bottom:1px solid var(--silk);border-radius:0;padding:0 2px}
 [data-skin="club"] .lib-link>svg{color:var(--led)}
 
 /* Bacs de moods : pochette encadrée, étiquette imprimée sur le panneau */
 [data-skin="club"] .grid{gap:14px 10px}
 [data-skin="club"] .card{background:none;box-shadow:none;border-radius:0;overflow:visible}
 [data-skin="club"] .card .cv{border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px #000,0 3px 0 rgba(0,0,0,.25)}
-[data-skin="club"] .card .t{padding:7px 1px 0;height:44px}
+[data-skin="club"] .card .t{padding:7px 1px 0}
 [data-skin="club"] .card b{font-size:14px}
 [data-skin="club"] .code{border-radius:2px}
 
 /* Playlist */
 [data-skin="club"] .hero{border-radius:2px;box-shadow:0 0 0 1px #000,0 4px 0 rgba(0,0,0,.25)}
 [data-skin="club"] .tl li{border-bottom-color:var(--hair)}
-[data-skin="club"] .tl a{border-radius:3px;background:linear-gradient(#f7a24f,#e07a1f);box-shadow:0 2px 0 #8d4a0c;width:34px;height:30px}
+[data-skin="club"] .tl a{border-radius:3px;background:linear-gradient(#f7a24f,#e07a1f);box-shadow:0 2px 0 #8d4a0c}
 [data-skin="club"] .fav[aria-pressed="true"]{color:var(--led)}
 [data-skin="club"] .field{border-radius:2px;border-color:var(--silk);background:#f4f5f5}
 [data-skin="club"] .mrow canvas{border-radius:2px;box-shadow:0 0 0 1px #000}
@@ -104,7 +104,7 @@
 [data-skin="club"] .mx-list{border-top-color:var(--silk)}
 [data-skin="club"] .mx-list li{border-bottom-color:var(--hair)}
 [data-skin="club"] .mx-dot{border-radius:0;width:4px;height:22px}
-[data-skin="club"] .mx-list a{border-radius:3px;background:linear-gradient(#f7a24f,#e07a1f);box-shadow:0 2px 0 #8d4a0c;width:34px;height:30px}
+[data-skin="club"] .mx-list a{border-radius:3px;background:linear-gradient(#f7a24f,#e07a1f);box-shadow:0 2px 0 #8d4a0c}
 [data-skin="club"] .mx-gobar{border-top-color:var(--silk)}
 [data-skin="club"] .mx-recent .chip{border-radius:2px}
 
