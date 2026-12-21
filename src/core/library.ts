@@ -35,6 +35,9 @@ export function parseKey(k: string): (TrackRef & { t: Track }) | null {
 
 /* ---------- Favoris ---------- */
 
+/** Favoris désactivés pendant la phase de test : l'état repart de zéro à chaque ouverture. */
+export const FAVS = false;
+
 export const isFavMood = (i: number): boolean => prefs.favMoods.includes(i);
 export const isFavTrack = (k: string): boolean => prefs.favTracks.includes(k);
 
@@ -68,6 +71,7 @@ export const favLabel = (on: boolean, name: string): string => (on ? 'Retirer ' 
 
 /** Bouton cœur d'un titre (rien si le titre n'est pas dans les données). */
 export function favTrackBtn(t: Titled): string {
+  if (!FAVS) return '';
   const r = refOf(t);
   if (!r) return '';
   const k = keyOf(r), on = isFavTrack(k);

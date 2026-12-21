@@ -84,3 +84,11 @@ export function shuffle<T>(a: T[]): T[] {
   }
   return a;
 }
+
+/** Fourchette de BPM d'un mood (« 70–95 ») ou d'une liste de moods. */
+export function bpmRange(list: Mood[]): string {
+  const ns = list.flatMap((m) => (m.bpm.match(/\d+/g) || []).map(Number));
+  if (!ns.length) return '';
+  const lo = Math.min(...ns), hi = Math.max(...ns);
+  return lo === hi ? String(lo) : lo + '–' + hi;
+}

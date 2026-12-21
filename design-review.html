@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mood Box · revue des univers</title>
+<style>
+  body{margin:0;padding:24px;background:#111;color:#ddd;font:14px/1.4 system-ui,sans-serif}
+  h1{font-size:18px;margin:0 0 4px}
+  p{margin:0 0 20px;color:#999}
+  .u{margin:0 0 36px}
+  .u h2{font-size:15px;margin:0 0 10px;color:#fff}
+  .u h2 span{color:#888;font-weight:400}
+  .row{display:flex;gap:16px;overflow-x:auto}
+  figure{margin:0;flex:none}
+  figcaption{font-size:12px;color:#888;margin-top:6px}
+  iframe{width:390px;height:844px;border:0;border-radius:18px;background:#000;display:block}
+  .ov{display:grid;grid-template-columns:repeat(5,195px);gap:14px 12px;margin:0 0 40px}
+  .ov figure{width:195px;height:422px;overflow:hidden}
+  .ov iframe{transform:scale(.5);transform-origin:0 0}
+  .ov figcaption{margin-top:-2px}
+  .ov .cap{font-size:12px;color:#bbb;margin:4px 0 0}
+</style>
+</head>
+<body>
+<h1>Mood Box · revue des univers</h1>
+<p>Chaque univers : accueil, page d'un mood, page d'un autre mood. Les écrans sont vivants : on peut cliquer dedans.</p>
+<h2 style="font-size:15px;margin:0 0 10px">Vue d'ensemble · accueil de chaque univers</h2>
+<div class="ov" id="ov"></div>
+<h2 style="font-size:15px;margin:0 0 10px">Vue d'ensemble · page d'un mood</h2>
+<div class="ov" id="ov2"></div>
+<div id="list"></div>
+<script type="module">
+  import moods from '/src/data/moods.json';
+  sessionStorage.clear();
+  const names = ['Calme & acoustique','Soul, jazz & racines','Pop & variété','Électronique','Rock','Cinéma, séries & jeux vidéo','Concert classique & grand jazz','Fêtes & saisons','Machine à remonter le temps','Urbain'];
+  const skins = ['Veille','Lounge','Studio','Club','Overdrive','Projection','Concert','Calendrier','Chrome','Block'];
+  const L = 'ABCDEFGHIJ';
+  const frame = (src, cap) => '<figure><iframe loading="lazy" src="' + src + '"></iframe><figcaption>' + cap + '</figcaption></figure>';
+  const mini = (src, cap) => '<div><figure><iframe src="' + src + '"></iframe></figure><p class="cap">' + cap + '</p></div>';
+  document.getElementById('ov').innerHTML = names.map((n, r) => mini('/?o=' + r + '#u/' + L[r], L[r] + ' · ' + skins[r])).join('');
+  document.getElementById('ov2').innerHTML = names.map((n, r) => mini('/?p=' + r + '#m/' + moods[r * 10 + 1].id, L[r] + '2 · ' + skins[r])).join('');
+  document.getElementById('list').innerHTML = names.map((n, r) => {
+    const a = moods[r * 10], b = moods[r * 10 + 5];
+    return '<section class="u" id="' + L[r] + '"><h2>' + L[r] + ' · ' + n + ' <span>· interface ' + skins[r] + '</span></h2><div class="row">' +
+      frame('/?v=' + r + '#u/' + L[r], 'Accueil de l\'univers') + frame('/?v=' + r + 'a#m/' + a.id, L[r] + '1 · ' + a.name) + frame('/?v=' + r + 'b#m/' + b.id, L[r] + '6 · ' + b.name) + '</div></section>';
+  }).join('');
+</script>
+</body>
+</html>

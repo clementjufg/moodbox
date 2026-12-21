@@ -18,9 +18,11 @@ export function mixUrl(ev: string, ans: MixAnswers, res: MixResult): string {
   return base() + '#x/' + [ev, ans.int || '0', (ans.univ || []).join(''), ans.disc || 'mix', codes].join('.');
 }
 
-export type Shared = { kind: 'mood'; i: number } | { kind: 'mix'; ev: string; ans: MixAnswers; res: MixResult } | null;
+export type Shared = { kind: 'univ'; r: number } | { kind: 'mood'; i: number } | { kind: 'mix'; ev: string; ans: MixAnswers; res: MixResult } | null;
 
 export function parseHash(h: string): Shared {
+  const u = h.match(/^#u\/([A-Ja-j])$/);
+  if (u) return { kind: 'univ', r: u[1].toUpperCase().charCodeAt(0) - 65 };
   const m = h.match(/^#m\/([\w-]+)$/);
   if (m) {
     const i = items.findIndex((x) => x.id === m[1]);

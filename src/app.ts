@@ -1,7 +1,7 @@
 import type { Tab } from './core/types';
-import { items, ROW_SKINS, RS, reduceMotion, type Skin } from './core/constants';
+import { ENERGY, items, ROW_NAMES, ROW_SKINS, RS, reduceMotion, type Skin } from './core/constants';
 import { loadPrefs, prefs, savePrefs, st, type Snapshot } from './core/state';
-import { $, code } from './core/utils';
+import { $, bpmRange } from './core/utils';
 import { drawCovers } from './ui/covers';
 import { openIntro, type IntroExit } from './ui/intro';
 import { openPlatformSheet } from './ui/platform';
@@ -34,19 +34,27 @@ function applySkin(): void {
 
 /** Écran LCD du haut : code, nom et tempo du mood (ou du MoodMix). */
 function renderTop(): void {
-  $('cnt').textContent = items.length + ' moods';
   if (st.tab === 'mix') {
     const done = mxs.step === 'result' && mxs.res;
-    $('lcode').textContent = 'MIX';
+    $('llab').textContent = 'MoodMix';
+    $('lcode').textContent = '';
     $('lname').textContent = done ? mxs.res!.label : 'MoodMix';
     $('lbpm').textContent = mxs.step === 'result' ? '100 titres' : '';
     scopeTarget(items[done ? mxs.res!.dom : st.sel], false);
     return;
   }
   const m = items[st.sel], sp = st.tab === 'surprise' ? st.sp : null;
-  $('lcode').textContent = code(st.sel);
-  $('lname').textContent = sp ? m.tracks[sp.n].title : m.name;
-  $('lbpm').textContent = sp ? m.tracks[sp.n].artist : m.bpm ? m.bpm + ' BPM' : '';
+  const lcd = (lab: string, mid: string, name: string, right: string) => {
+    $('llab').textContent = lab; $('lcode').textContent = mid; $('lname').textContent = name; $('lbpm').textContent = right;
+  };
+  if (sp) lcd('Surprise', '', m.tracks[sp.n].title, m.tracks[sp.n].artist);
+  else if (st.tab === 'playlist') lcd('Mood', ENERGY[m.energy] || '', m.name, m.bpm ? m.bpm + ' BPM' : '');
+  else {
+    // Accueil, recherche, réglages : on affiche l'univers, pas une playlist au hasard.
+    const list = items.slice(st.row * RS, st.row * RS + RS), es = list.map((x) => x.energy);
+    const lo = ENERGY[Math.min(...es)], hi = ENERGY[Math.max(...es)];
+    lcd('Univers', lo === hi ? lo : lo + ' → ' + hi, ROW_NAMES[st.row], bpmRange(list) + ' BPM');
+  }
   scopeTarget(m);
 }
 
@@ -63,7 +71,29 @@ const SCREENS: Record<Tab, () => string> = {
   moods: screenMoods, playlist: screenPlaylist, mix: screenMix, search: screenSearch, surprise: screenSurprise, style: screenStyle, library: screenLibrary,
 };
 
-export function render(scrollTo = 0, anim?: 'in' | 'back'): void {
+export type Anim = 'in' | 'back' | 'fade';
+
+/**
+ * Redessine l'écran. Avec anim, la navigation est animée : View Transitions si le navigateur
+ * les connaît (fondu entre interfaces compris), sinon une animation CSS de l'écran seul.
+ */
+export function render(scrollTo = 0, anim?: Anim): void {
+  const vt = (document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> } }).startViewTransition;
+  if (anim && vt && !reduceMotion()) {
+    document.documentElement.dataset.vt = anim;
+    const t = vt.call(document, () => draw(scrollTo, anim));
+    // Un tap rapide en lance une autre : la précédente est sautée, ce n'est pas une erreur.
+    t.ready.catch(() => {});
+    t.finished.catch(() => {}).finally(() => { if (document.documentElement.dataset.vt === anim) delete document.documentElement.dataset.vt; });
+    return;
+  }
+  draw(scrollTo, anim);
+  const sc = $('screen');
+  sc.classList.remove('slide-in', 'slide-back', 'fade-in');
+  if (anim && !reduceMotion()) { void sc.offsetWidth; sc.classList.add(anim === 'in' ? 'slide-in' : anim === 'back' ? 'slide-back' : 'fade-in'); }
+}
+
+function draw(scrollTo: number, anim?: Anim): void {
   if (st.tab === 'surprise' && !st.sp) pickSurprise();
   applySkin();
   renderTop();
@@ -71,8 +101,7 @@ export function render(scrollTo = 0, anim?: 'in' | 'back'): void {
   const sc = $('screen');
   sc.innerHTML = SCREENS[st.tab]();
   sc.scrollTop = scrollTo;
-  sc.classList.remove('slide-in', 'slide-back');
-  if (anim) { void sc.offsetWidth; sc.classList.add(anim === 'in' ? 'slide-in' : 'slide-back'); }
+  compactTop(sc.scrollTop > 40);
 
   // Garde l'univers actif visible dans la barre d'univers.
   const rw = sc.querySelector<HTMLElement>('.rows'), on = rw?.querySelector<HTMLElement>('[aria-pressed="true"]');
@@ -80,7 +109,13 @@ export function render(scrollTo = 0, anim?: 'in' | 'back'): void {
 
   $('tq')?.addEventListener('input', (e) => { st.tq = (e.target as HTMLInputElement).value; $('tl').innerHTML = tracksHtml(filteredTracks()); });
   $('sq')?.addEventListener('input', (e) => { st.q = (e.target as HTMLInputElement).value; $('sres').innerHTML = searchHtml(); requestAnimationFrame(drawCovers); });
-  requestAnimationFrame(drawCovers);
+  // Retour vers une liste : la pochette du mood quitté redevient la carte (morphing partagé).
+  if (anim === 'back' && st.tab !== 'playlist') {
+    const cv = sc.querySelector<HTMLElement>('[data-open="' + st.sel + '"] .cv, [data-open="' + st.sel + '"] canvas');
+    if (cv) cv.style.viewTransitionName = 'cover';
+  }
+  // Synchrone : la capture de la transition doit voir les pochettes déjà dessinées.
+  drawCovers();
   if (st.tab === 'mix') requestAnimationFrame(() => mxAfter(sc, mxs, '--accent'));
 }
 
@@ -102,6 +137,7 @@ function openMood(i: number): void {
   st.sel = i;
   st.row = Math.floor(i / RS);
   st.tq = '';
+  st.tqOpen = false;
   st.tab = 'playlist';
   prefs.recent = [i].concat((prefs.recent || []).filter((x) => x !== i)).slice(0, 8);
   remember();
@@ -168,6 +204,7 @@ function onClick(e: MouseEvent): void {
     shareLink(items[i].name + ' · Mood Box', moodUrl(i)).then((r) => { if (note) note.textContent = shareNote(r); });
     return;
   }
+  if (target.closest('[data-filter]')) { toggleFilter(); return; }
   if (target.closest('[data-clear-played]')) { prefs.played = []; savePrefs(); render($('screen').scrollTop); return; }
   if (listen && !prefs.platform) {
     // Premier titre : on demande la plateforme, puis on ouvre le morceau dessus.
@@ -205,10 +242,15 @@ function onClick(e: MouseEvent): void {
     st.row = +(t.getAttribute('data-row') ?? 0);
     st.sel = st.row * RS;
     remember();
-    render($('screen').scrollTop);
+    render($('screen').scrollTop, 'fade');
     return;
   }
-  if (t.hasAttribute('data-open')) { openMood(+(t.getAttribute('data-open') ?? 0)); return; }
+  if (t.hasAttribute('data-open')) {
+    const cv = t.querySelector<HTMLElement>('.cv, canvas');
+    if (cv) cv.style.viewTransitionName = 'cover';
+    openMood(+(t.getAttribute('data-open') ?? 0));
+    return;
+  }
 
   const tab = t.getAttribute('data-tab') as Tab, inTabBar = !!t.closest('.tabbar');
   if (inTabBar && tab === st.tab && tab !== 'surprise') {
@@ -218,10 +260,25 @@ function onClick(e: MouseEvent): void {
     return;
   }
   st.hist = [];
-  if (tab === 'surprise') { st.sp = null; st.tab = 'surprise'; render(); return; }
+  if (tab === 'surprise') { st.sp = null; st.tab = 'surprise'; render(0, 'fade'); return; }
   st.tab = tab;
   remember();
-  render();
+  render(0, 'fade');
+}
+
+/** Déplie ou replie le filtre de la playlist (le replier efface la recherche). */
+function toggleFilter(): void {
+  st.tqOpen = !(st.tqOpen || !!st.tq);
+  const wrap = document.getElementById('tq-wrap'), input = $<HTMLInputElement>('tq');
+  wrap?.classList.toggle('open', st.tqOpen);
+  document.querySelector('[data-filter]')?.setAttribute('aria-expanded', String(st.tqOpen));
+  if (st.tqOpen) input?.focus();
+  else if (st.tq) { st.tq = ''; if (input) input.value = ''; $('tl').innerHTML = tracksHtml(filteredTracks()); }
+}
+
+/** Afficheur réduit quand on fait défiler l'écran. */
+function compactTop(on: boolean): void {
+  document.querySelector('.top')?.classList.toggle('compact', on);
 }
 
 /** Bascule un favori ; met à jour tous ses cœurs sans redessiner (sauf dans Ma sélection). */
@@ -242,7 +299,11 @@ function openShared(): boolean {
   history.replaceState(null, '', location.pathname + location.search);
   if (!s) return false;
   st.hist = [];
-  if (s.kind === 'mood') {
+  if (s.kind === 'univ') {
+    st.row = s.r;
+    st.sel = s.r * RS;
+    st.tab = 'moods';
+  } else if (s.kind === 'mood') {
     st.sel = s.i;
     st.row = Math.floor(s.i / RS);
     st.tq = '';
@@ -267,13 +328,17 @@ function bindSwipeBack(app: HTMLElement): void {
   let sx: number | null = null, sy = 0;
   app.addEventListener('touchstart', (e) => {
     const r = app.getBoundingClientRect(), t = e.touches[0];
-    sx = t.clientX - r.left < 28 && st.tab === 'playlist' ? t.clientX : null;
+    const can = st.tab === 'playlist' || st.tab === 'library' || (st.tab === 'mix' && mxs.step !== 'event' && mxs.step !== 'gen');
+    sx = t.clientX - r.left < 28 && can ? t.clientX : null;
     sy = t.clientY;
   }, { passive: true });
   app.addEventListener('touchend', (e) => {
     if (sx === null) return;
     const t = e.changedTouches[0];
-    if (t.clientX - sx > 70 && Math.abs(t.clientY - sy) < 60) goBack();
+    if (t.clientX - sx > 70 && Math.abs(t.clientY - sy) < 60) {
+      if (st.tab === 'mix') (document.querySelector('[data-mx-prev]') as HTMLElement | null)?.click();
+      else goBack();
+    }
     sx = null;
   }, { passive: true });
 }
@@ -295,6 +360,13 @@ export function start(): void {
     st.tab = prefs.last.tab === 'playlist' ? 'moods' : prefs.last.tab;
   }
   document.addEventListener('click', onClick);
+  // Afficheur réduit au défilement, avec une marge pour éviter le va-et-vient.
+  const scr = $('screen'), top = document.querySelector('.top');
+  scr.addEventListener('scroll', () => {
+    const y = scr.scrollTop, c = top?.classList.contains('compact');
+    if (!c && y > 40) compactTop(true);
+    else if (c && y < 8) compactTop(false);
+  }, { passive: true });
   bindSwipeBack($('app'));
   initScope(items[st.sel]);
   render();

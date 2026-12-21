@@ -22,7 +22,7 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     '<div class="i-kicker">Mood Box · le jukebox à humeurs</div>' +
     '<h2 class="i-title" id="i-title">Une humeur, une playlist.</h2>' +
     '<p class="i-sub"><b id="i-n1">0</b> moods · <b id="i-n2">0</b> titres · <b>' + ROW_SKINS.length + '</b> ambiances</p>' +
-    '<div class="i-scope" aria-hidden="true"><div class="i-lab"><span id="i-code">A1</span><span id="i-mood"></span></div><canvas id="i-cv"></canvas></div>' +
+    '<div class="i-scope" aria-hidden="true"><div class="i-lab"><span id="i-code"></span><span id="i-mood"></span></div><canvas id="i-cv"></canvas></div>' +
     '<div class="i-rows" aria-hidden="true">' + ROW_SKINS.map((_, r) => '<span data-r="' + r + '">' + LETTERS[r] + '</span>').join('') + '</div>' +
     '<ol class="i-steps">' +
     '<li data-s="0"><span class="num">1</span><span><b>Choisis un univers</b><small>10 univers, chacun avec son look.</small></span></li>' +
@@ -46,7 +46,7 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     document.documentElement.setAttribute('data-skin', ROW_SKINS[k]);
     const idx = k * RS + Math.floor(Math.random() * RS);
     mood = items[idx] || items[0];
-    (ov.querySelector('#i-code') as HTMLElement).textContent = LETTERS[k] + (idx % RS + 1);
+    (ov.querySelector('#i-code') as HTMLElement).textContent = ROW_NAMES[k];
     (ov.querySelector('#i-mood') as HTMLElement).textContent = mood.name;
     ov.querySelectorAll('.i-rows span').forEach((s) => s.classList.toggle('on', +(s.getAttribute('data-r') ?? -1) === k));
     ov.querySelectorAll('.i-steps li').forEach((li, i) => li.classList.toggle('on', i === step));

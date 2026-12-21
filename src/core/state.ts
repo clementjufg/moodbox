@@ -16,6 +16,8 @@ export const st = {
   q: '',
   /** Filtre de la playlist ouverte. */
   tq: '',
+  /** Champ de filtre de la playlist déplié. */
+  tqOpen: false,
   sp: null as SurprisePick | null,
   hist: [] as Snapshot[],
 };

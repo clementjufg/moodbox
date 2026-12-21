@@ -110,3 +110,4 @@
 @media (prefers-reduced-motion:reduce){.fav svg{transition:none}}
 
 .btn svg{width:14px;height:14px;flex:none}
+.rowtitle{margin-bottom:10px}
