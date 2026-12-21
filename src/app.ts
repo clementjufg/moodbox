@@ -1,6 +1,6 @@
 import type { Tab } from './core/types';
 import { ENERGY, items, ROW_NAMES, ROW_SKINS, RS, reduceMotion, type Skin } from './core/constants';
-import { loadPrefs, prefs, savePrefs, st, type Snapshot, type Trans } from './core/state';
+import { loadPrefs, prefs, savePrefs, st, type Snapshot } from './core/state';
 import { $, bpmRange } from './core/utils';
 import { drawCovers } from './ui/covers';
 import { openIntro, type IntroExit } from './ui/intro';
@@ -78,24 +78,22 @@ export type Anim = 'in' | 'back' | 'fade';
  * les connaît (fondu entre interfaces compris), sinon une animation CSS de l'écran seul.
  */
 export function render(scrollTo = 0, anim?: Anim): void {
-  document.documentElement.dataset.tr = prefs.trans;
-  if (prefs.trans === 'none') anim = undefined;
   const vt = (document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> } }).startViewTransition;
   if (anim && vt && !reduceMotion()) {
     document.documentElement.dataset.vt = anim;
-    const t = vt.call(document, () => draw(scrollTo, anim));
+    const t = vt.call(document, () => draw(scrollTo));
     // Un tap rapide en lance une autre : la précédente est sautée, ce n'est pas une erreur.
     t.ready.catch(() => {});
     t.finished.catch(() => {}).finally(() => { if (document.documentElement.dataset.vt === anim) delete document.documentElement.dataset.vt; });
     return;
   }
-  draw(scrollTo, anim);
+  draw(scrollTo);
   const sc = $('screen');
   sc.classList.remove('slide-in', 'slide-back', 'fade-in');
   if (anim && !reduceMotion()) { void sc.offsetWidth; sc.classList.add(anim === 'in' ? 'slide-in' : anim === 'back' ? 'slide-back' : 'fade-in'); }
 }
 
-function draw(scrollTo: number, anim?: Anim): void {
+function draw(scrollTo: number): void {
   if (st.tab === 'surprise' && !st.sp) pickSurprise();
   applySkin();
   renderTop();
@@ -111,11 +109,6 @@ function draw(scrollTo: number, anim?: Anim): void {
 
   $('tq')?.addEventListener('input', (e) => { st.tq = (e.target as HTMLInputElement).value; $('tl').innerHTML = tracksHtml(filteredTracks()); });
   $('sq')?.addEventListener('input', (e) => { st.q = (e.target as HTMLInputElement).value; $('sres').innerHTML = searchHtml(); requestAnimationFrame(drawCovers); });
-  // Retour vers une liste : la pochette du mood quitté redevient la carte (morphing partagé).
-  if (anim === 'back' && st.tab !== 'playlist' && prefs.trans === 'cover') {
-    const cv = sc.querySelector<HTMLElement>('[data-open="' + st.sel + '"] .cv, [data-open="' + st.sel + '"] canvas');
-    if (cv) cv.style.viewTransitionName = 'cover';
-  }
   // Synchrone : la capture de la transition doit voir les pochettes déjà dessinées.
   drawCovers();
   if (st.tab === 'mix') requestAnimationFrame(() => mxAfter(sc, mxs, '--accent'));
@@ -233,8 +226,6 @@ function onClick(e: MouseEvent): void {
     const mb = target.closest(MX_SEL);
     if (mb) { onMixClick(mb); return; }
   }
-  const tr = target.closest<HTMLElement>('[data-trans]');
-  if (tr) { prefs.trans = tr.dataset.trans as Trans; savePrefs(); render($('screen').scrollTop); return; }
   const t = target.closest('[data-back],[data-tab],[data-row],[data-open],[data-again],[data-skin],[data-anim],[data-platform]');
   if (!t) return;
   if (t.hasAttribute('data-back')) { goBack(); return; }
@@ -250,8 +241,6 @@ function onClick(e: MouseEvent): void {
     return;
   }
   if (t.hasAttribute('data-open')) {
-    const cv = t.querySelector<HTMLElement>('.cv, canvas');
-    if (cv && prefs.trans === 'cover') cv.style.viewTransitionName = 'cover';
     openMood(+(t.getAttribute('data-open') ?? 0));
     return;
   }

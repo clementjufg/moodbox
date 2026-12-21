@@ -1,6 +1,6 @@
 import type { Mood, Track } from '../core/types';
 import { ENERGY, items, ROW_NAMES, RS, SKINS, SW, type Skin } from '../core/constants';
-import { prefs, st, TRANS, type Trans } from '../core/state';
+import { prefs, st } from '../core/state';
 import { esc, meter, totalTracks, trackCount } from '../core/utils';
 import { listenAttrs, onName, PLATFORMS, playlistOn } from '../core/platform';
 import type { Platform } from '../core/types';
@@ -92,7 +92,7 @@ export function screenPlaylist(): string {
   const rnd = m.tracks && m.tracks.length ? m.tracks[Math.floor(Math.random() * m.tracks.length)] : null;
   const pl = playlistBtn(m), open = st.tqOpen || !!st.tq;
   return '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + esc(backLabel()) + '</button><span class="nav-title">' + esc(ROW_NAMES[Math.floor(st.sel / RS)]) + '</span></div>' +
-    '<div class="hero"' + (prefs.trans === 'cover' ? ' style="view-transition-name:cover"' : '') + '><canvas data-cover="' + st.sel + '"></canvas></div>' +
+    '<div class="hero"><canvas data-cover="' + st.sel + '"></canvas></div>' +
     '<h2 class="pname">' + esc(m.name) + '</h2><p class="pdesc">' + esc(m.desc) + '</p>' +
     '<div class="pmeta">' + meter(m.energy) + ENERGY[m.energy] + (m.bpm ? ' · ' + esc(m.bpm) + ' bpm' : '') + '</div>' +
     '<div class="pact">' + pl +
@@ -158,9 +158,6 @@ export function screenSurprise(): string {
 export function screenStyle(): string {
   let h = '<h2 class="pname st-title">Settings</h2><div class="st-h">Écouter sur</div><div class="pf-seg" role="group" aria-label="Plateforme d’écoute">' +
     (Object.keys(PLATFORMS) as Platform[]).map((p) => '<button type="button" class="btn" data-platform="' + p + '" aria-pressed="' + (prefs.platform === p) + '">' + PLATFORMS[p] + '</button>').join('') + '</div>';
-  h += '<div class="st-h">Transitions · test</div><p class="st-note st-lead">Choisis-en une puis navigue (ouvrir un mood, revenir, changer d’onglet) pour la comparer.</p>' +
-    '<div class="pf-seg tr-seg" role="group" aria-label="Transitions">' + (Object.keys(TRANS) as Trans[]).map((k) =>
-      '<button type="button" class="btn" data-trans="' + k + '" aria-pressed="' + (prefs.trans === k) + '">' + TRANS[k] + '</button>').join('') + '</div>';
   h += '<div class="st-h">Interface</div><p class="st-note st-lead">Par défaut, l’interface suit l’univers que tu explores.</p><div class="skins" role="group" aria-label="Interface">';
   h += '<button type="button" class="skin" data-skin="auto" aria-pressed="' + (prefs.skin === 'auto') + '"><span class="sw"><i style="background:' + SW.veille[0] + '"></i><i style="background:' +
     SW.lounge[0] + '"></i><i style="background:' + SW.studio[2] + '"></i><i style="background:' + SW.club[2] + '"></i><i style="background:' + SW.overdrive[2] + '"></i></span><span class="nm">Suit l’univers</span></button>';
