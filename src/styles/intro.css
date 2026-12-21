@@ -60,3 +60,6 @@
 .app .intro-card.i-pick{justify-content:flex-start;padding-top:56px}
 @media (max-width:520px){.app .intro-card.i-pick{padding-top:calc(48px + env(safe-area-inset-top))}}
 @media (hover:hover){.i-u:hover{box-shadow:inset 0 0 0 2px var(--accent)}}
+.i-u .tx{flex:1}
+.i-u .sw{flex:none;display:flex;width:42px;height:22px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.i-u .sw i{flex:1}

@@ -1,4 +1,4 @@
-import { items, LETTERS, ROW_NAMES, ROW_SKINS, RS, SKINS, reduceMotion } from '../core/constants';
+import { items, LETTERS, ROW_NAMES, ROW_SKINS, RS, SKINS, SW, reduceMotion } from '../core/constants';
 import { esc, totalTracks, waveOf, waveY } from '../core/utils';
 
 /** false : fermée ; true : Surprise ; 'mix' : MoodMix ; nombre : univers choisi. */
@@ -105,24 +105,20 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     document.removeEventListener('keydown', kd);
     onClose(exit);
   }
-  /** Deuxième écran : on choisit son univers (l'interface se prévisualise au survol ou au focus). */
+  /** Deuxième écran : on choisit son univers. L'écran garde un style fixe ; chaque univers montre ses couleurs. */
   function pickUniverse() {
     clearInterval(timer);
     cancelAnimationFrame(raf);
     const card = ov.querySelector('.intro-card') as HTMLElement;
+    document.documentElement.setAttribute('data-skin', 'club');
     card.classList.add('i-pick');
     card.innerHTML = '<button type="button" class="i-x" data-i-close aria-label="Fermer la présentation">×</button>' +
       '<div class="i-kicker">Mood Box · étape 2</div><h2 class="i-title" id="i-title">Choisis ton univers.</h2>' +
       '<p class="i-psub">Chacun a son look. Tu pourras en changer à tout moment.</p>' +
       '<div class="i-univ" role="group" aria-labelledby="i-title">' + ROW_NAMES.map((n, r) =>
         '<button type="button" class="i-u" data-i-row="' + r + '"><span class="l">' + LETTERS[r] + '</span><span class="tx"><b>' + esc(n) +
-        '</b><small>Interface ' + SKINS[ROW_SKINS[r]] + ' · ' + RS + ' moods</small></span></button>').join('') + '</div>';
-    const preview = (e: Event) => {
-      const b = (e.target as Element).closest('[data-i-row]');
-      if (b) document.documentElement.setAttribute('data-skin', ROW_SKINS[+(b.getAttribute('data-i-row') ?? 0)]);
-    };
-    card.addEventListener('pointerover', preview);
-    card.addEventListener('focusin', preview);
+        '</b><small>Interface ' + SKINS[ROW_SKINS[r]] + ' · ' + RS + ' moods</small></span><span class="sw" aria-hidden="true">' +
+        SW[ROW_SKINS[r]].map((c) => '<i style="background:' + c + '"></i>').join('') + '</span></button>').join('') + '</div>';
     (card.querySelector('.i-u') as HTMLElement | null)?.focus();
   }
   document.addEventListener('keydown', kd);
