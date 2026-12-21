@@ -61,3 +61,10 @@ html[data-vt="fade"]::view-transition-new(root){animation:.14s linear both vt-i}
   .screen{animation:none!important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
+
+/* ---------- Marque : logo vumètre + « mood box » en Space Grotesk, identiques dans tous les univers ---------- */
+.brandline b.brand{display:inline-flex;align-items:center;gap:7px;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-style:normal;font-size:19px;letter-spacing:-.03em;text-transform:none;color:var(--ink)}
+.brandline b.brand img{flex:none;display:block}
+.i-kicker{display:flex;align-items:center;gap:6px}
+.i-kicker .i-logo{flex:none;display:block}
+.i-kicker .i-brand{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;text-transform:none;font-size:13px;color:var(--ink)}

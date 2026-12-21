@@ -19,7 +19,7 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
   ov.setAttribute('aria-labelledby', 'i-title');
   ov.innerHTML = '<div class="intro-card">' +
     '<button type="button" class="i-x" data-i-close aria-label="Fermer la présentation">×</button>' +
-    '<div class="i-kicker">Mood Box · le jukebox à humeurs</div>' +
+    '<div class="i-kicker"><img class="i-logo" src="/logo.svg" alt="" width="16" height="16"><b class="i-brand">mood box</b> · le jukebox à humeurs</div>' +
     '<h2 class="i-title" id="i-title">Une humeur, une playlist.</h2>' +
     '<p class="i-sub"><b id="i-n1">0</b> moods · <b id="i-n2">0</b> titres · <b>' + ROW_SKINS.length + '</b> ambiances</p>' +
     '<div class="i-scope" aria-hidden="true"><div class="i-lab"><span id="i-code"></span><span id="i-mood"></span></div><canvas id="i-cv"></canvas></div>' +
