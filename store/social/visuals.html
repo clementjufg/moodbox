@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Visuels réseaux sociaux Mood Box. Chaque visuel : visuals.html?v=<id>. Rendus en PNG par tools/social/render.sh. -->
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--nuit:#131116;--papier:#F3EEE6;--signal:#FF6A2B;--graphite:#5E5862;--soft:#A59EA8;--e1:#7C8CFF;--e2:#4FB8B0;--e3:#E8C547;--e4:#FF8A3D;--e5:#E8413C}
+html,body{margin:0;overflow:hidden;background:var(--nuit)}
+.f{position:relative;width:100vw;height:100vh;overflow:hidden;background:var(--nuit);color:var(--papier);font-family:Inter,sans-serif;box-sizing:border-box}
+.g{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.035em;line-height:.98;margin:0}
+.m{font-family:"IBM Plex Mono",monospace;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:9px}
+.wm{display:flex;align-items:center;gap:6px;font:700 14px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.ph{border-radius:26px;overflow:hidden;box-shadow:0 0 0 5px #2a262e,0 24px 50px rgba(0,0,0,.55)}
+.ph img{display:block;width:100%}
+.pg{position:absolute;bottom:18px;right:22px;color:var(--soft)}
+svg{display:block}
+</style></head>
+<body><div class="f" id="f"></div>
+<script>
+const E=['var(--e1)','var(--e2)','var(--e3)','var(--e4)','var(--e5)'];
+const LEV=['Très calme','Posé','Entraînant','Dansant','Intense'];
+// Vumètre du logo (2-4-5-3-2) à une taille donnée
+const meter=(s,h=[2,4,5,3,2])=>`<svg width="${s}" height="${s}" viewBox="18 18 84 84" aria-hidden="true">${h.map((n,i)=>Array.from({length:n},(_,j)=>`<circle cx="${24+18*i}" cy="${92-16*j}" r="6" fill="${E[i]}"/>`).join('')).join('')}</svg>`;
+// Jauge d'énergie d'un mood
+const dots=(e,s=9)=>`<span style="display:inline-flex;gap:${s/3}px">${[0,1,2,3,4].map(i=>`<i style="width:${s}px;height:${s}px;border-radius:50%;background:${i<e?E[e-1]:'#2e2a33'}"></i>`).join('')}</span>`;
+const wm=(c='var(--papier)',s=14)=>`<div class="wm" style="color:${c};font-size:${s}px">${meter(s*1.15)}mood box</div>`;
+const shot=(n,w)=>`<div class="ph" style="width:${w}px">${'<img src="../screenshots/raw/'+n+'.png" alt="">'}</div>`;
+const pg=(a,b)=>`<div class="pg m">${a} / ${b}</div>`;
+const cover=(k,t,sub)=>`<div style="position:absolute;inset:0;padding:34px 30px;display:flex;flex-direction:column">${wm()}<div style="margin-top:auto">${k?`<div class="m" style="color:var(--signal);margin-bottom:14px">${k}</div>`:''}<h1 class="g" style="font-size:44px">${t}</h1>${sub?`<p style="margin:16px 0 0;font-size:14px;line-height:1.45;color:var(--soft);max-width:270px">${sub}</p>`:''}</div></div>`;
+const V={
+avatar:()=>`<div style="position:absolute;inset:0;display:grid;place-items:center">${meter(220)}</div>`,
+'banner-x':()=>`<div style="position:absolute;inset:0;display:flex;align-items:center;padding:0 56px;gap:40px">
+  <div style="flex:1"><h1 class="g" style="font-size:54px">mood box</h1><p style="margin:12px 0 0;font-size:17px;color:var(--soft)">Le jukebox à humeurs. Une humeur, une playlist.</p></div>
+  <div style="opacity:.95">${meter(190)}</div></div>`,
+'post-lancement':()=>`<div style="position:absolute;inset:0;padding:34px 30px;display:flex;flex-direction:column;align-items:flex-start">
+  <div class="m" style="color:var(--soft)">Nouveau · iPhone et web</div>
+  <div style="margin:34px 0 0 -6px">${meter(170)}</div>
+  <h1 class="g" style="font-size:50px;margin-top:auto">Une humeur,<br>une playlist.</h1>
+  <p style="margin:16px 0 0;font-size:14px;color:var(--soft)">100 moods · 10 000 titres choisis à la main · 10 univers</p>
+  <div style="margin-top:22px;display:flex;justify-content:space-between;width:100%;align-items:center">${wm()}<span class="m" style="color:var(--signal)">Lien en bio</span></div></div>`,
+'post-humeur':()=>`<div style="position:absolute;inset:0;padding:34px 30px;display:flex;flex-direction:column">${wm()}
+  <h1 class="g" style="font-size:46px;margin-top:30px">Comment tu<br>te sens ?</h1>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:13px">${[5,4,3,2,1].map(e=>`<div style="display:flex;align-items:center;gap:14px">${dots(e,12)}<span class="g" style="font-size:20px;color:${e===3?'var(--papier)':'var(--soft)'}">${LEV[e-1]}</span></div>`).join('')}</div>
+  <p style="margin:24px 0 0;font-size:13px;color:var(--soft)">Choisis ton niveau, Mood Box choisit la musique.</p></div>`,
+'post-main':()=>`<div style="position:absolute;inset:0;background:var(--signal);color:var(--nuit);padding:34px 30px;display:flex;flex-direction:column">${wm('var(--nuit)')}
+  <h1 class="g" style="font-size:46px;margin-top:auto">10 000 titres.<br>Choisis à la main.</h1>
+  <p style="margin:18px 0 0;font-size:14px;font-weight:500">Pas d'algorithme qui tourne en rond. 100 moods, 100 titres chacun.</p></div>`,
+'post-univers':()=>`<div style="position:absolute;inset:0;padding:30px 30px 0;display:flex;flex-direction:column;align-items:center;text-align:center">${wm()}
+  <h1 class="g" style="font-size:31px;margin-top:18px;white-space:nowrap">10 univers, 10 looks.</h1>
+  <p style="margin:10px 0 22px;font-size:13px;color:var(--soft)">Du lounge feutré à la machine de club.</p>${shot('02-electronique',250)}</div>`,
+// Carrousel A : les univers
+'ca-1':()=>cover('Carrousel · 10 univers','Chaque humeur<br>a son décor.','Mood Box change d\u2019interface selon l\u2019univers. Fais défiler.')+pg(1,5),
+'ca-2':()=>`<div style="position:absolute;inset:0;padding:30px;display:flex;flex-direction:column;align-items:center"><div class="m" style="color:var(--e4);align-self:flex-start">Électronique</div><h2 class="g" style="font-size:28px;align-self:flex-start;margin:8px 0 22px">La machine de club.</h2>${shot('03-mood-club',230)}</div>`+pg(2,5),
+'ca-3':()=>`<div style="position:absolute;inset:0;padding:30px;display:flex;flex-direction:column;align-items:center;background:#1c0f15"><div class="m" style="color:#d9b48f;align-self:flex-start">Love making</div><h2 class="g" style="font-size:28px;align-self:flex-start;margin:8px 0 22px">Chic, jamais cliché.</h2>${shot('04-mood-velours',230)}</div>`+pg(3,5),
+'ca-4':()=>`<div style="position:absolute;inset:0;padding:30px;display:flex;flex-direction:column;align-items:center;background:#151a2e"><div class="m" style="color:var(--e1);align-self:flex-start">Calme & acoustique</div><h2 class="g" style="font-size:28px;align-self:flex-start;margin:8px 0 22px">La nuit bleutée.</h2>${shot('05-calme',230)}</div>`+pg(4,5),
+'ca-5':()=>cover('','Et 7 autres<br>à découvrir.','Rock, Cinéma, Classique & jazz, Fêtes, Machine à remonter le temps, Urbain… Lien en bio.')+pg(5,5),
+// Carrousel B : un dimanche en 5 moods
+'cb-1':()=>cover('Carrousel · dimanche','Ton dimanche<br>en 5 moods.','Du premier café au dernier verre.')+pg(1,7),
+...Object.fromEntries([['9 h','Réveil en douceur',1,'70–95','Premières lumières, café qui coule, rien ne presse.'],['11 h','Dimanche lent',1,'60–90','Ambient et nappes, la journée n\u2019a pas d\u2019heure.'],['15 h','Pluie dehors',2,'70–95','Downtempo mélancolique, nez contre la vitre.'],['19 h','Coucher de soleil',2,'95–115','Balearic et guitares lentes face à la mer.'],['22 h','Fête à la maison',4,'115–128','Tubes que tout le monde connaît, salon transformé en piste.']].map(([h,n,e,b,d],i)=>['cb-'+(i+2),()=>`<div style="position:absolute;inset:0;padding:34px 30px;display:flex;flex-direction:column">
+  <div class="g" style="font-size:80px;color:${E[e-1]}">${h}</div>
+  <div style="margin-top:auto">${dots(e,12)}<div class="m" style="color:var(--soft);margin-top:12px">${LEV[e-1]} · ${b} bpm</div>
+  <h2 class="g" style="font-size:42px;margin-top:12px">${n}</h2><p style="margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--soft)">${d}</p></div></div>`+pg(i+2,7)])),
+'cb-7':()=>cover('','Et toi, c\u2019est<br>quoi ton mood ?','100 moods de 100 titres, dans Apple Music, Spotify ou Deezer. Lien en bio.')+pg(7,7),
+// Stories 9:16
+'story-lancement':()=>`<div style="position:absolute;inset:0;padding:60px 30px;display:flex;flex-direction:column;align-items:center;text-align:center">${wm('var(--papier)',16)}
+  <div style="margin-top:70px">${meter(200)}</div>
+  <h1 class="g" style="font-size:46px;margin-top:auto">Une humeur,<br>une playlist.</h1>
+  <p style="margin:16px 0 0;font-size:14px;color:var(--soft)">100 moods · 10 000 titres · 10 univers</p>
+  <div class="m" style="margin:40px 0 30px;color:var(--nuit);background:var(--signal);padding:12px 18px;border-radius:999px;font-size:10px">Lien en bio</div></div>`,
+'story-sondage':()=>`<div style="position:absolute;inset:0;padding:60px 30px;display:flex;flex-direction:column">${wm('var(--papier)',16)}
+  <h1 class="g" style="font-size:44px;margin-top:60px">Quel mood<br>ce soir ?</h1>
+  
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">${[[1,'Insomnie'],[3,'Afterwork'],[4,'Fête à la maison']].map(([e,n])=>`<div style="display:flex;gap:12px;align-items:center">${dots(e,10)}<span class="g" style="font-size:18px">${n}</span></div>`).join('')}</div></div>`,
+'story-moodmix':()=>`<div style="position:absolute;inset:0;padding:56px 30px 0;display:flex;flex-direction:column;align-items:center;text-align:center">${wm('var(--papier)',16)}
+  <h1 class="g" style="font-size:40px;margin-top:26px">MoodMix</h1>
+  <p style="margin:12px 0 26px;font-size:14px;line-height:1.45;color:var(--soft);max-width:260px">L\u2019occasion, l\u2019intensité, tes univers. On compose ton mix de 100 titres.</p>${shot('06-moodmix',250)}</div>`,
+};
+const v=new URLSearchParams(location.search).get('v');
+document.getElementById('f').innerHTML=(V[v]||(()=>'?'))();
+</script></body></html>

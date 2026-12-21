@@ -1,4 +1,4 @@
-// Capture d'écran App Store 6,9" (1320 × 2868) d'une page Mood Box rendue par WebKit.
+// Capture PNG d'une page rendue par WebKit (captures App Store, visuels réseaux sociaux).
 // La fenêtre est quasi transparente : WebKit ne dessine pas une fenêtre hors écran.
 // usage : swift tools/shots/capture.swift <url> <fichier.png> [js à exécuter avant la capture]
 import AppKit
@@ -6,7 +6,9 @@ import WebKit
 
 let args = CommandLine.arguments
 let url = URL(string: args[1])!, out = args[2], js = args.count > 3 ? args[3] : ""
-let W: CGFloat = 440, H: CGFloat = 956, SCALE: CGFloat = 3
+let env = ProcessInfo.processInfo.environment
+// Taille en points et échelle : 440 × 956 × 3 = capture App Store 6,9". SHOT_W / SHOT_H / SHOT_SCALE pour les autres formats.
+let W = CGFloat(Double(env["SHOT_W"] ?? "") ?? 440), H = CGFloat(Double(env["SHOT_H"] ?? "") ?? 956), SCALE = CGFloat(Double(env["SHOT_SCALE"] ?? "") ?? 3)
 
 class Shot: NSObject, WKNavigationDelegate {
   let web: WKWebView; let win: NSWindow

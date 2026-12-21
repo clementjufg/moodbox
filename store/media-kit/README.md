@@ -30,5 +30,5 @@ Mood Box propose 100 moods de 100 titres choisis à la main, rangés dans 10 uni
 
 ## Liens
 - Site : https://moodboxing.cjunes.workers.dev/
-- Aide : https://moodboxing.cjunes.workers.dev/support.html
-- Confidentialité : https://moodboxing.cjunes.workers.dev/confidentialite.html
+- Aide : https://moodboxing.cjunes.workers.dev/support
+- Confidentialité : https://moodboxing.cjunes.workers.dev/confidentialite
