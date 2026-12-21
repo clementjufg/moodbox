@@ -1,4 +1,4 @@
-/* Club : refonte « machine acid ». Panneau alu sérigraphié, touches rectangulaires à LED,
+/* Club : refonte « machine acid ». Panneau alu sérigraphié ; boutons communs à tous les univers,
    pas de pilules ni de dégradés décoratifs. Les capitales sont réservées à la sérigraphie et à l'afficheur. */
 :root[data-skin="club"]{
   --radius:4px; --rec-radius:2px;
@@ -17,23 +17,8 @@
 [data-skin="club"] .rowsub{color:var(--ink-soft)}
 [data-skin="club"] .pmeta{font-size:12px;font-weight:600}
 
-/* Touches : rectangulaires, en relief, LED rouge quand actives */
-[data-skin="club"] :is(.btn,.rowtab,.nav-back,.recent-row button){border-radius:3px;font-family:var(--body);font-weight:700;letter-spacing:.02em;text-transform:none;font-size:13px}
-[data-skin="club"] .btn{background:var(--key-face);color:#f2f2f2;box-shadow:0 2px 0 var(--key-edge),inset 0 1px 0 rgba(255,255,255,.12)}
-[data-skin="club"] .btn.play{background:linear-gradient(#f7a24f,#e07a1f);color:#1b1d1f;box-shadow:0 2px 0 #8d4a0c,inset 0 1px 0 rgba(255,255,255,.35)}
-[data-skin="club"] .btn:active{transform:translateY(2px);box-shadow:none}
-[data-skin="club"] .btn[aria-disabled="true"]{opacity:1;background:transparent;color:var(--ink-soft);box-shadow:inset 0 0 0 1px var(--hair);font-weight:600}
-[data-skin="club"] .pact2 .btn{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--silk);border:0}
-[data-skin="club"] .pact2 .fav-m[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--silk)}
-[data-skin="club"] .pact2 .fav-m[aria-pressed="true"] svg{color:var(--led)}
 
-[data-skin="club"] .rows{gap:4px}
-[data-skin="club"] .rowtab{position:relative;border:0;background:var(--key-face);color:#e9e9e9;box-shadow:0 2px 0 var(--key-edge);padding:0 12px 0 22px;font-size:12px;font-weight:600}
-[data-skin="club"] .rowtab::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#4a1810;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
-[data-skin="club"] .rowtab[aria-pressed="true"]{background:var(--key-face);color:#fff}
-[data-skin="club"] .rowtab[aria-pressed="true"]::before{background:var(--led);box-shadow:0 0 6px var(--led),0 0 2px #fff inset}
 
-[data-skin="club"] .nav-back{background:transparent;border:1px solid var(--silk);font-size:12px}
 [data-skin="club"] .navbar{border-bottom:1px solid var(--silk)}
 
 /* MoodMix : fonction de la machine, pas une bannière dégradée */
@@ -45,7 +30,6 @@
 [data-skin="club"] .mx-cta em{background:none;padding:0;color:var(--lcd-ink);font:400 18px/1 var(--lcdfont);text-shadow:var(--lcd-glow);letter-spacing:0}
 
 /* Récents : petites touches carrées */
-[data-skin="club"] .recent-row button{background:transparent;border:1px solid var(--hair);font-weight:600}
 [data-skin="club"] .recent-row b{border-radius:2px}
 
 /* Ma sélection : une ligne du panneau, pas une carte */
@@ -63,18 +47,10 @@
 /* Playlist */
 [data-skin="club"] .hero{border-radius:2px;box-shadow:0 0 0 1px #000,0 4px 0 rgba(0,0,0,.25)}
 [data-skin="club"] .tl li{border-bottom-color:var(--hair)}
-[data-skin="club"] .tl a{border-radius:3px;background:linear-gradient(#f7a24f,#e07a1f);box-shadow:0 2px 0 #8d4a0c}
 [data-skin="club"] .fav[aria-pressed="true"]{color:var(--led)}
 [data-skin="club"] .field{border-radius:2px;border-color:var(--silk);background:#f4f5f5}
 [data-skin="club"] .mrow canvas{border-radius:2px;box-shadow:0 0 0 1px #000}
 
-/* Barre d'onglets : LED au-dessus de l'onglet actif */
-[data-skin="club"] .tab{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:11px;font-weight:600;position:relative}
-[data-skin="club"] .tab::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:3px;margin-left:-7px;border-radius:2px;background:#4a1810}
-[data-skin="club"] .tab svg{flex:none}
-[data-skin="club"] .tab[data-tab="mix"] svg{background:linear-gradient(#f7a24f,#e07a1f);color:#1b1d1f;border-radius:3px;box-shadow:0 1px 0 #8d4a0c}
-[data-skin="club"] .tab[aria-current="page"]::before{background:var(--led);box-shadow:0 0 6px var(--led)}
-[data-skin="club"] .tab[aria-current="page"] svg{color:var(--ink)}
 
 /* ---------- MoodMix ---------- */
 [data-skin="club"] .mx-steps{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
@@ -83,28 +59,15 @@
 [data-skin="club"] .mx-steps span.done i{background:var(--silk);color:#e9e9e9}
 [data-skin="club"] .mx-steps b{height:1px;background:var(--silk);opacity:.5}
 [data-skin="club"] .mx-qcount{font:700 10px/16px var(--body);letter-spacing:.14em;color:var(--silk)}
-[data-skin="club"] :is(.mx-ev,.mx-tile){border-radius:2px;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1px var(--hair);border:0;transition:none}
-@media (hover:hover){[data-skin="club"] :is(.mx-ev,.mx-tile):hover{transform:none;box-shadow:inset 0 0 0 1px var(--silk)}}
-[data-skin="club"] .mx-ev::before{width:4px}
-[data-skin="club"] .mx-tile[aria-pressed="true"]{background:var(--key-face);color:#fff;box-shadow:0 2px 0 var(--key-edge)}
-[data-skin="club"] .mx-tile[aria-pressed="true"] span{color:#b9bdc0}
-[data-skin="club"] .mx-tile{position:relative}
-[data-skin="club"] .mx-tile::after{content:"";position:absolute;top:10px;right:10px;width:6px;height:6px;border-radius:50%;background:#4a1810}
-[data-skin="club"] .mx-tile[aria-pressed="true"]::after{background:var(--led);box-shadow:0 0 6px var(--led)}
-[data-skin="club"] .mx-tiles.multi .mx-tile{border-top:0;box-shadow:inset 0 4px 0 var(--ec),inset 0 0 0 1px var(--hair)}
-[data-skin="club"] .mx-tiles.multi .mx-tile[aria-pressed="true"]{background:var(--key-face);box-shadow:inset 0 4px 0 var(--ec),0 2px 0 var(--key-edge)}
 [data-skin="club"] .mx-stats span{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:11px}
 [data-skin="club"] .mx-stats b{font:400 22px/1 var(--lcdfont)}
 [data-skin="club"] .mx-curve{border-radius:2px;background:var(--lcd);box-shadow:inset 0 0 0 2px rgba(0,0,0,.6)}
 [data-skin="club"] .mx-cl{font-family:var(--lcdfont);font-size:14px;letter-spacing:0;color:var(--lcd-ink);text-shadow:var(--lcd-glow)}
 [data-skin="club"] .mx-bar{border-radius:0;gap:1px}
 [data-skin="club"] .mx-legend i{border-radius:0}
-[data-skin="club"] .mx-pill{border-radius:2px;background:transparent;box-shadow:inset 0 0 0 1px var(--hair)}
-[data-skin="club"] .mx-pill b{font-family:var(--lcdfont);font-weight:400;font-size:15px}
 [data-skin="club"] .mx-list{border-top-color:var(--silk)}
 [data-skin="club"] .mx-list li{border-bottom-color:var(--hair)}
 [data-skin="club"] .mx-dot{border-radius:0;width:4px;height:22px}
-[data-skin="club"] .mx-list a{border-radius:3px;background:linear-gradient(#f7a24f,#e07a1f);box-shadow:0 2px 0 #8d4a0c}
 [data-skin="club"] .mx-gobar{border-top-color:var(--silk)}
 [data-skin="club"] .mx-recent .chip{border-radius:2px}
 
@@ -117,5 +80,4 @@
 [data-skin="club"] .skin{border-radius:2px;box-shadow:inset 0 0 0 1px var(--hair);border:0;background:rgba(255,255,255,.35)}
 [data-skin="club"] .skin[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--silk)}
 [data-skin="club"] .skin .nm{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
-[data-skin="club"] .pf-seg .btn[aria-pressed="true"]{background:linear-gradient(#f7a24f,#e07a1f);color:#1b1d1f;box-shadow:0 2px 0 #8d4a0c}
 [data-skin="club"] .toggle{font-weight:600}

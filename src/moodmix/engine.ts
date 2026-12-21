@@ -39,7 +39,7 @@ export interface MixResult {
 export const MX_EVENTS: MixEvent[] = [
  {id:'anniversaire',name:'Soirée d’anniversaire',desc:'Des tubes pour souffler les bougies et danser',e:4,curve:'peak',w:{'fete-maison':5,'pop-sucree':3,'nostalgie-80s':3,'variete':3,'apero-soleil':3,'funk':2,'coup-de-boost':2,'oldies':2,'french-touch':2,'hip-hop-golden':1,'power-ballads':1,'salsa':1}},
  {id:'apero',name:'Apéro entre amis',desc:'Groove léger, ça discute et ça trinque',e:3,curve:'flat',w:{'apero-soleil':4,'coucher-soleil':3,'funk':2,'soul-motown':2,'bossa-nova':2,'french-touch':2,'city-pop':2,'neo-soul':2,'afterwork':2,'reggae-roots':1,'indie-britpop':1}},
- {id:'diner',name:'Dîner romantique',desc:'Lumière tamisée et voix chaudes',e:2,curve:'flat',w:{'neo-soul':4,'jazz-club':3,'bossa-nova':3,'soul-motown':3,'chanson-francaise':2,'grand-ecran':2,'coucher-soleil':2,'power-ballads':1,'ailleurs':1}},
+ {id:'diner',name:'Dîner romantique',desc:'Lumière tamisée et voix chaudes',e:2,curve:'flat',w:{'neo-soul':4,'sous-les-draps':2,'jazz-club':3,'bossa-nova':3,'soul-motown':3,'chanson-francaise':2,'grand-ecran':2,'coucher-soleil':2,'power-ballads':1,'ailleurs':1}},
  {id:'dansante',name:'Soirée dansante',desc:'Le salon devient une piste',e:5,curve:'peak',w:{'fete-maison':4,'coup-de-boost':4,'french-touch':3,'funk':3,'salsa':2,'pop-sucree':2,'rave-90s':2,'afterwork':2,'nostalgie-80s':2,'hip-hop-golden':1,'uk-garage':1}},
  {id:'mariage',name:'Mariage',desc:'Toutes les générations sur la piste',e:4,curve:'peak',w:{'fete-maison':4,'oldies':3,'soul-motown':3,'variete':3,'power-ballads':2,'pop-sucree':2,'nostalgie-80s':2,'salsa':2,'funk':2,'apero-soleil':2,'chanson-francaise':1}},
  {id:'reveillon',name:'Réveillon du Nouvel An',desc:'Monter en puissance jusqu’à minuit',e:5,curve:'peak',w:{'fete-maison':4,'coup-de-boost':3,'pop-sucree':3,'nostalgie-80s':3,'french-touch':2,'rave-90s':2,'variete':2,'funk':2,'oldies':1}},
@@ -60,7 +60,7 @@ export const MX_EVENTS: MixEvent[] = [
 ];
 export const MX_Q: MixQuestion[] = [
  {id:'int',q:'Quelle intensité ?',opts:[['-1','Tout en douceur'],['0','Équilibrée'],['1','À fond']]},
- {id:'univ',q:'Tes oreilles penchent vers…',multi:2,opts:[['0','Acoustique & calme'],['1','Soul, jazz & racines'],['2','Pop & variété'],['3','Électro'],['4','Rock']]},
+ {id:'univ',q:'Tes oreilles penchent vers…',multi:2,opts:[['0','Acoustique & calme'],['1','Soul, hip-hop & racines'],['2','Love making'],['3','Électro'],['4','Rock']]},
  {id:'disc',q:'Côté découverte ?',opts:[['sure','Valeurs sûres'],['mix','Un peu des deux'],['new','Fais-moi découvrir']]}
 ];
 /** Moods « valeurs sûres ». */

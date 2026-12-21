@@ -2783,12 +2783,26 @@
   "t": "Shea Butter Baby",
   "c": "Shea Butter Baby"
  },
+ "ariana grande & the weeknd | love me harder": {
+  "u": "https://music.apple.com/fr/album/love-me-harder/1764333984?i=1764333987",
+  "s": "ok",
+  "a": "Ariana Grande & The Weeknd",
+  "t": "Love Me Harder",
+  "c": "Love Me Harder - Single"
+ },
  "ariana grande | 7 rings": {
   "u": "https://music.apple.com/fr/album/7-rings-live-from-the-eternal-sunshine-tour/6839353606?i=6839353782",
   "s": "check",
   "a": "Ariana Grande",
   "t": "7 rings (live from the eternal sunshine tour)",
   "c": "the eternal sunshine tour live"
+ },
+ "ariana grande | dangerous woman": {
+  "u": "https://music.apple.com/fr/album/dangerous-woman/1440843597?i=1440843916",
+  "s": "ok",
+  "a": "Ariana Grande",
+  "t": "Dangerous Woman",
+  "c": "Dangerous Woman"
  },
  "ariana grande | into you": {
   "u": "https://music.apple.com/fr/album/into-you/1568020268?i=1568020292",
@@ -3903,6 +3917,13 @@
   "t": "Can't Get Enough of Your Love, Babe",
   "c": "Barry White - The Collection"
  },
+ "barry white | practice what you preach": {
+  "u": "https://music.apple.com/fr/album/practice-what-you-preach/1442552211?i=1442552215",
+  "s": "ok",
+  "a": "Barry White",
+  "t": "Practice What You Preach",
+  "c": "The Icon Is Love"
+ },
  "barry white | you're the first, the last, my everything": {
   "u": "https://music.apple.com/fr/album/youre-the-first-the-last-my-everything/1500938302?i=1500938576",
   "s": "ok",
@@ -4788,6 +4809,20 @@
   "t": "Crazy in Love (feat. JAŸ-Z)",
   "c": "Dangerously in Love"
  },
+ "beyoncé | dangerously in love 2": {
+  "u": "https://music.apple.com/fr/album/dangerously-in-love-2/201274359?i=201277862",
+  "s": "ok",
+  "a": "Beyoncé",
+  "t": "Dangerously in Love 2",
+  "c": "Dangerously in Love"
+ },
+ "beyoncé | drunk in love": {
+  "u": "https://music.apple.com/fr/album/drunk-in-love-homecoming-live/1690402352?i=1690403354",
+  "s": "check",
+  "a": "Beyoncé",
+  "t": "Drunk in Love (Homecoming Live)",
+  "c": "HOMECOMING: THE LIVE ALBUM"
+ },
  "beyoncé | formation": {
   "u": "https://music.apple.com/fr/album/formation-homecoming-live/1690402352?i=1690402725",
   "s": "check",
@@ -4808,6 +4843,20 @@
   "a": "Beyoncé",
   "t": "LISTEN (OYE)",
   "c": "B'DAY (20th ANNIVERSARY DELUXE EDITION)"
+ },
+ "beyoncé | partition": {
+  "u": "https://music.apple.com/fr/album/partition-homecoming-live/1690402352?i=1690404251",
+  "s": "check",
+  "a": "Beyoncé",
+  "t": "Partition (Homecoming Live)",
+  "c": "HOMECOMING: THE LIVE ALBUM"
+ },
+ "beyoncé | rocket": {
+  "u": "https://music.apple.com/fr/album/rocket/1440906952?i=1440906965",
+  "s": "doubt",
+  "a": "Def Leppard",
+  "t": "Rocket",
+  "c": "Hysteria (Super Deluxe Edition)"
  },
  "beyoncé | single ladies (put a ring on it)": {
   "u": "https://music.apple.com/fr/album/single-ladies-put-a-ring-on-it/295783816?i=295784137",
@@ -5899,6 +5948,13 @@
   "a": "Bob Dylan",
   "t": "Knockin' On Heaven's Door",
   "c": "Rock the Kasbah (Original Motion Picture Soundtrack)"
+ },
+ "bob dylan | lay lady lay": {
+  "u": "https://music.apple.com/fr/album/lay-lady-lay/177980677?i=177981171",
+  "s": "ok",
+  "a": "Bob Dylan",
+  "t": "Lay, Lady, Lay",
+  "c": "Nashville Skyline"
  },
  "bob dylan | like a rolling stone": {
   "u": "https://music.apple.com/fr/album/like-a-rolling-stone/201281514?i=201281527",
@@ -7097,6 +7153,13 @@
   "a": "Bryan Adams",
   "t": "Summer Of '69",
   "c": "Reckless"
+ },
+ "bryan ferry | slave to love": {
+  "u": "https://music.apple.com/fr/album/slave-to-love/724305502?i=724306487",
+  "s": "ok",
+  "a": "Bryan Ferry",
+  "t": "Slave to Love",
+  "c": "Boys and Girls"
  },
  "bryce dessner | aheym": {
   "u": "https://music.apple.com/fr/album/aheym/1485058940?i=1485058943",
@@ -9336,6 +9399,13 @@
   "t": "Run It! (A Cappella)",
   "c": "Run It!"
  },
+ "chris brown | under the influence": {
+  "u": "https://music.apple.com/fr/album/under-the-influence/1481598822?i=1481598829",
+  "s": "ok",
+  "a": "Chris Brown",
+  "t": "Under the Influence",
+  "c": "Indigo (Extended)"
+ },
  "chris brown | with you": {
   "u": "https://music.apple.com/fr/album/with-you/267264811?i=267264889",
   "s": "ok",
@@ -9682,12 +9752,33 @@
   "t": "The Mother We Share",
   "c": "MBM Performs CHVRCHES"
  },
+ "ciara | body party": {
+  "u": "https://music.apple.com/fr/album/body-party/632895294?i=632895522",
+  "s": "ok",
+  "a": "Ciara",
+  "t": "Body Party",
+  "c": "Ciara"
+ },
  "ciara | goodies": {
   "u": "https://music.apple.com/fr/album/goodies-no-rap/1750602110?i=1750602117",
   "s": "ok",
   "a": "Ciara",
   "t": "Goodies (No Rap)",
   "c": "Goodies"
+ },
+ "ciara | promise": {
+  "u": "https://music.apple.com/fr/album/promise/250715079?i=250715201",
+  "s": "ok",
+  "a": "Ciara",
+  "t": "Promise",
+  "c": "The Evolution (Bonus Track Version)"
+ },
+ "ciara | ride": {
+  "u": "https://music.apple.com/fr/album/ride-feat-ludacris/404239944?i=404239960",
+  "s": "ok",
+  "a": "Ciara",
+  "t": "Ride (feat. Ludacris)",
+  "c": "Basic Instinct"
  },
  "cigarettes after sex | apocalypse": {
   "u": "https://music.apple.com/fr/album/apocalypse/1217977525?i=1217977755",
@@ -12987,6 +13078,13 @@
   "t": "The Sound of Silence",
   "c": "Immortalized (Deluxe Edition)"
  },
+ "divinyls | i touch myself": {
+  "u": "https://music.apple.com/fr/album/i-touch-myself/723730873?i=723731585",
+  "s": "ok",
+  "a": "Divinyls",
+  "t": "I Touch Myself",
+  "c": "Divinyls"
+ },
  "dixon | phantom": {
   "u": "https://music.apple.com/fr/album/phantom-of-the-opera/979942735?i=979943905",
   "s": "doubt",
@@ -14873,6 +14971,13 @@
   "a": "Ella Fitzgerald",
   "t": "Spring Will Be a Little Late This Year",
   "c": "Hello Love"
+ },
+ "ella mai | trip": {
+  "u": "https://music.apple.com/fr/album/trip/1436555269?i=1436555518",
+  "s": "ok",
+  "a": "Ella Mai",
+  "t": "Trip",
+  "c": "Ella Mai"
  },
  "ellen allien & apparat | way out": {
   "u": "https://music.apple.com/fr/album/way-out/960737549?i=960738545",
@@ -17020,6 +17125,13 @@
   "t": "This Is a Call",
   "c": "Foo Fighters"
  },
+ "force md's | tender love": {
+  "u": "https://music.apple.com/fr/album/tender-love/1604622412?i=1604622418",
+  "s": "doubt",
+  "a": "Force M.D.'s",
+  "t": "Tender Love",
+  "c": "Chillin'"
+ },
  "force of nature | tale of mystic": {
   "miss": true
  },
@@ -17305,6 +17417,13 @@
   "a": "Ahmad Jamal",
   "t": "Ivy",
   "c": "Tangerine"
+ },
+ "frank ocean | novacane": {
+  "u": "https://music.apple.com/fr/album/novacane/1445278500?i=1445278502",
+  "s": "ok",
+  "a": "Frank Ocean",
+  "t": "Novacane",
+  "c": "Novacane - Single"
  },
  "frank ocean | pink + white": {
   "u": "https://music.apple.com/fr/album/pink-white/1146195596?i=1146195714",
@@ -18724,12 +18843,26 @@
   "t": "Faith",
   "c": "Twenty Five"
  },
+ "george michael | father figure": {
+  "u": "https://music.apple.com/fr/album/father-figure/395918916?i=395918959",
+  "s": "ok",
+  "a": "George Michael",
+  "t": "Father Figure",
+  "c": "Faith (2010 Remastered)"
+ },
  "george michael | freedom! '90": {
   "u": "https://music.apple.com/fr/album/freedom-90/282658449?i=282658471",
   "s": "ok",
   "a": "George Michael",
   "t": "Freedom! '90",
   "c": "Twenty Five"
+ },
+ "george michael | i want your sex": {
+  "u": "https://music.apple.com/fr/album/i-want-your-sex/1444196363?i=1444196895",
+  "s": "ok",
+  "a": "George Michael",
+  "t": "I Want Your Sex",
+  "c": "Beverly Hills Cop II (The Motion Picture Soundtrack Album)"
  },
  "georges bizet | carmen : habanera": {
   "u": "https://music.apple.com/fr/album/carmen-habanera/449495202?i=449495229",
@@ -19187,6 +19320,13 @@
   "a": "Ginuwine",
   "t": "In Those Jeans",
   "c": "Greatest Hits"
+ },
+ "ginuwine | pony": {
+  "u": "https://music.apple.com/fr/album/pony-black-market-slow-ride/1392268797?i=1392269483",
+  "s": "ok",
+  "a": "Ginuwine",
+  "t": "Pony (Black Market Slow Ride)",
+  "c": "Pony (Remixes) - EP"
  },
  "ginuwine | so anxious": {
   "u": "https://music.apple.com/fr/album/so-anxious/190422765?i=190423084",
@@ -20146,6 +20286,13 @@
   "a": "Groove Armada",
   "t": "Superstylin'",
   "c": "Goodbye Country (Hello Nightclub)"
+ },
+ "groove theory | tell me": {
+  "u": "https://music.apple.com/fr/album/tell-me/157329594?i=157330334",
+  "s": "ok",
+  "a": "Groove Theory",
+  "t": "Tell Me",
+  "c": "Groove Theory"
  },
  "groundation | undivided": {
   "u": "https://music.apple.com/fr/album/undivided-feat-don-carlos-cedric-myton/1553892802?i=1553893002",
@@ -23771,12 +23918,33 @@
   "t": "Been Caught Stealing",
   "c": "Ritual de lo Habitual"
  },
+ "janelle monáe | make me feel": {
+  "u": "https://music.apple.com/fr/album/make-me-feel/1448895706?i=1448895712",
+  "s": "ok",
+  "a": "Janelle Monáe",
+  "t": "Make Me Feel",
+  "c": "2019 GRAMMY® Nominees"
+ },
+ "janet jackson | any time, any place": {
+  "u": "https://music.apple.com/fr/album/any-time-any-place/1388413681?i=1388414756",
+  "s": "ok",
+  "a": "Janet Jackson",
+  "t": "Any Time, Any Place",
+  "c": "Janet."
+ },
  "janet jackson | rhythm nation": {
   "u": "https://music.apple.com/fr/album/rhythm-nation/1440838561?i=1440838749",
   "s": "ok",
   "a": "Janet Jackson",
   "t": "Rhythm Nation",
   "c": "Rhythm Nation 1814"
+ },
+ "janet jackson | that's the way love goes": {
+  "u": "https://music.apple.com/fr/album/thats-the-way-love-goes/1388413681?i=1388413850",
+  "s": "ok",
+  "a": "Janet Jackson",
+  "t": "That's the Way Love Goes",
+  "c": "Janet."
  },
  "janis joplin | piece of my heart": {
   "u": "https://music.apple.com/fr/album/piece-of-my-heart/1736213599?i=1736215985",
@@ -27224,6 +27392,13 @@
   "t": "My Love (feat. T.I.)",
   "c": "FutureSex/LoveSounds (Deluxe Edition)"
  },
+ "justin timberlake | pusher love girl": {
+  "u": "https://music.apple.com/fr/album/pusher-love-girl/1441493446?i=1441493468",
+  "s": "ok",
+  "a": "Justin Timberlake",
+  "t": "Pusher Love Girl",
+  "c": "The 20/20 Experience (Deluxe Version)"
+ },
  "justin timberlake | rock your body": {
   "u": "https://music.apple.com/fr/album/rock-your-body/252606580?i=252606598",
   "s": "ok",
@@ -29440,6 +29615,13 @@
   "a": "L.A. Guns",
   "t": "The Ballad of Jayne",
   "c": "Cocked & Loaded"
+ },
+ "l.t.d. | love ballad": {
+  "u": "https://music.apple.com/fr/album/love-ballad-feat-jeffrey-osborne/1444011114?i=1444011373",
+  "s": "ok",
+  "a": "L.T.D.",
+  "t": "Love Ballad (feat. Jeffrey Osborne)",
+  "c": "Love to the World"
  },
  "l7 | pretend we're dead": {
   "u": "https://music.apple.com/fr/album/pretend-were-dead/1563758410?i=1563758555",
@@ -32135,6 +32317,13 @@
   "t": "Die Another Day",
   "c": "American Life"
  },
+ "madonna | erotica": {
+  "u": "https://music.apple.com/fr/album/erotica/80814761?i=80814369",
+  "s": "ok",
+  "a": "Madonna",
+  "t": "Erotica",
+  "c": "Erotica"
+ },
  "madonna | frozen": {
   "u": "https://music.apple.com/fr/album/frozen/952887?i=952683",
   "s": "ok",
@@ -32162,6 +32351,13 @@
   "a": "Madonna",
   "t": "Into the Groove",
   "c": "Celebration (Deluxe Video Edition)"
+ },
+ "madonna | justify my love": {
+  "u": "https://music.apple.com/fr/album/justify-my-love/80812428?i=80812412",
+  "s": "ok",
+  "a": "Madonna",
+  "t": "Justify My Love",
+  "c": "The Immaculate Collection"
  },
  "madonna | like a prayer": {
   "u": "https://music.apple.com/fr/album/like-a-prayer/83448003?i=83445997",
@@ -33105,6 +33301,13 @@
   "a": "Marvin Gaye",
   "t": "I Heard It Through the Grapevine",
   "c": "In the Groove"
+ },
+ "marvin gaye | i want you": {
+  "u": "https://music.apple.com/fr/album/i-want-you-vocal/1440815358?i=1440815366",
+  "s": "ok",
+  "a": "Marvin Gaye",
+  "t": "I Want You (Vocal)",
+  "c": "I Want You"
  },
  "marvin gaye | let's get it on": {
   "u": "https://music.apple.com/fr/album/lets-get-it-on/1442021816?i=1442022255",
@@ -34671,6 +34874,27 @@
   "a": "Migos",
   "t": "Walk It Talk It (feat. Drake)",
   "c": "Culture II"
+ },
+ "miguel | adorn": {
+  "u": "https://music.apple.com/fr/album/adorn/547367816?i=547367822",
+  "s": "ok",
+  "a": "Miguel",
+  "t": "Adorn",
+  "c": "Kaleidoscope Dream: The Water Preview - Single"
+ },
+ "miguel | come through and chill": {
+  "u": "https://music.apple.com/fr/album/come-through-esta-remix/1457764752?i=1457764753",
+  "s": "doubt",
+  "a": "Zilo",
+  "t": "Come Through (ESTA. Remix)",
+  "c": "Nature of the Beast: Unleashed - Single"
+ },
+ "miguel | sure thing": {
+  "u": "https://music.apple.com/fr/album/sure-thing/1739394210?i=1739396745",
+  "s": "ok",
+  "a": "Miguel",
+  "t": "Sure Thing",
+  "c": "Músicas Pop para Lojas 2023"
  },
  "mika | relax, take it easy": {
   "u": "https://music.apple.com/fr/album/relax-take-it-easy/1440802991?i=1440803062",
@@ -36819,6 +37043,13 @@
   "a": "NewJeans",
   "t": "Super Shy",
   "c": "NewJeans 'Super Shy' - Single"
+ },
+ "next | too close": {
+  "u": "https://music.apple.com/fr/album/too-close-re-records/821307130?i=821307165",
+  "s": "ok",
+  "a": "Next",
+  "t": "Too Close (Re-Records)",
+  "c": "Too Close - Greatest Hits"
  },
  "next | wifey": {
   "u": "https://music.apple.com/fr/album/wifey/1244760008?i=1244760915",
@@ -40589,12 +40820,26 @@
   "t": "Controversy",
   "c": "Controversy"
  },
+ "prince | do me, baby": {
+  "u": "https://music.apple.com/fr/album/do-me-baby/214145071?i=214145294",
+  "s": "ok",
+  "a": "Prince",
+  "t": "Do Me, Baby",
+  "c": "Controversy"
+ },
  "prince | erotic city": {
   "u": "https://music.apple.com/fr/album/erotic-city-make-love-not-war-erotic-city-come-alive/260365676?i=260365693",
   "s": "check",
   "a": "Prince & The Revolution",
   "t": "Erotic City (Make Love Not War Erotic City Come Alive) [Original 12\" Version]",
   "c": "Let's Go Crazy - EP"
+ },
+ "prince | insatiable": {
+  "u": "https://music.apple.com/fr/album/insatiable-2023-remaster/1708115844?i=1708116411",
+  "s": "ok",
+  "a": "Prince",
+  "t": "Insatiable (2023 Remaster)",
+  "c": "Diamonds and Pearls (Remaster)"
  },
  "prince | kiss": {
   "u": "https://music.apple.com/fr/album/kiss/260336005?i=260336471",
@@ -41679,6 +41924,13 @@
   "t": "Being Alive",
   "c": "Company (Original Broadway Cast) [Bonus Track]"
  },
+ "ready for the world | love you down": {
+  "u": "https://music.apple.com/fr/album/love-you-down/1434908770?i=1434908880",
+  "s": "ok",
+  "a": "Ready for the World",
+  "t": "Love You Down",
+  "c": "Love Soul Classics"
+ },
  "rebecca clarke | viola sonata: i. impetuoso": {
   "u": "https://music.apple.com/fr/album/viola-sonata-1918-19-i-impetuoso/1452149371?i=1452150360",
   "s": "perf",
@@ -42183,6 +42435,13 @@
   "t": "Don't Stop the Music",
   "c": "Don't Stop the Music - Single"
  },
+ "rihanna | kiss it better": {
+  "u": "https://music.apple.com/fr/album/kiss-it-better/1440924615?i=1440924789",
+  "s": "ok",
+  "a": "Rihanna",
+  "t": "Kiss It Better",
+  "c": "ANTI (Deluxe)"
+ },
  "rihanna | only girl (in the world)": {
   "u": "https://music.apple.com/fr/album/only-girl-in-the-world-the-bimbo-jones-radio/1442286224?i=1442286441",
   "s": "ok",
@@ -42203,6 +42462,20 @@
   "a": "Rihanna",
   "t": "Rude Boy",
   "c": "Rude Boy - Single"
+ },
+ "rihanna | s&m": {
+  "u": "https://music.apple.com/fr/album/s-m-joe-bermudez-chico-dub/1444900041?i=1444900365",
+  "s": "ok",
+  "a": "Rihanna",
+  "t": "S&M (Joe Bermudez Chico Dub)",
+  "c": "S&M (Remixes)"
+ },
+ "rihanna | skin": {
+  "u": "https://music.apple.com/fr/album/skin/1440895867?i=1440896203",
+  "s": "ok",
+  "a": "Rihanna",
+  "t": "Skin",
+  "c": "Loud (Deluxe)"
  },
  "rihanna | umbrella": {
   "u": "https://music.apple.com/fr/album/umbrella-feat-ja%C3%BF-z-seamus-haji-paul-emanuel/1442286376?i=1442286383",
@@ -42504,6 +42777,13 @@
   "a": "Stuttgart Radio Symphony Orchestra",
   "t": "Symphony No.3 'rhenish: I. Lebhaft",
   "c": "Schumann, Sinfonia No. 3 Renana, Manfredo Op. 115"
+ },
+ "roberta flack | feel like makin' love": {
+  "u": "https://music.apple.com/fr/album/feel-like-makin-love-2026-remaster/1872202713?i=1872202837",
+  "s": "ok",
+  "a": "Roberta Flack",
+  "t": "Feel Like Makin' Love (2026 Remaster)",
+  "c": "Feel Like Makin' Love (2026 Remaster)"
  },
  "roberta flack | killing me softly with his song": {
   "u": "https://music.apple.com/fr/album/killing-me-softly-with-his-song-ben-liebrand-radio-rework/1736426711?i=1736426715",
@@ -42932,6 +43212,13 @@
   "t": "Avalon",
   "c": "Avalon"
  },
+ "roxy music | love is the drug": {
+  "u": "https://music.apple.com/fr/album/love-is-the-drug/714826740?i=714827009",
+  "s": "ok",
+  "a": "Roxy Music",
+  "t": "Love Is the Drug",
+  "c": "The Thrill of It All"
+ },
  "roxy music | more than this": {
   "u": "https://music.apple.com/fr/album/more-than-this/723875837?i=723876319",
   "s": "ok",
@@ -43113,6 +43400,13 @@
   "a": "Chaka Khan",
   "t": "Once You Get Started",
   "c": "One Classic Night"
+ },
+ "rufus & chaka khan | sweet thing": {
+  "u": "https://music.apple.com/fr/album/sweet-thing-feat-chaka-khan/1443806525?i=1443807267",
+  "s": "ok",
+  "a": "Rufus",
+  "t": "Sweet Thing (feat. Chaka Khan)",
+  "c": "Rufus featuring Chaka Khan"
  },
  "rufus & chaka khan | tell me something good": {
   "u": "https://music.apple.com/fr/album/tell-me-something-good-feat-chaka-khan/1444100904?i=1444101111",
@@ -44183,12 +44477,26 @@
   "t": "Blue Serge",
   "c": "The Classic Years, Vol. 1"
  },
+ "serge gainsbourg & jane birkin | 69 année érotique": {
+  "u": "https://music.apple.com/fr/album/69-ann%C3%A9e-%C3%A9rotique-feat-jane-birkin/1443220479?i=1443220971",
+  "s": "ok",
+  "a": "Serge Gainsbourg",
+  "t": "69 année érotique (feat. Jane Birkin)",
+  "c": "Jane Birkin & Serge Gainsbourg"
+ },
  "serge gainsbourg & jane birkin | je t'aime... moi non plus": {
   "u": "https://music.apple.com/fr/album/je-taime-moi-non-plus/6776868126?i=6776868294",
   "s": "ok",
   "a": "Serge Gainsbourg & Jane Birkin",
   "t": "Je t'aime moi non plus",
   "c": "Je t'aime moi non plus - EP"
+ },
+ "serge gainsbourg & jane birkin | la décadanse": {
+  "u": "https://music.apple.com/fr/album/la-d%C3%A9cadanse-bande-originale-du-film-sex-shop/1391621152?i=1391622933",
+  "s": "ok",
+  "a": "Jane Birkin & Serge Gainsbourg",
+  "t": "La décadanse (Bande originale du film \"Sex Shop\")",
+  "c": "Comme un boomerang"
  },
  "serge gainsbourg | aux armes et cætera": {
   "u": "https://music.apple.com/fr/album/aux-armes-et-c%C3%A6tera-live-casino-de-paris-1985/1453156236?i=1453156872",
@@ -44971,6 +45279,13 @@
   "a": "Silk Sonic, Bruno Mars & Anderson .Paak",
   "t": "Leave The Door Open",
   "c": "An Evening With Silk Sonic"
+ },
+ "silk | freak me": {
+  "u": "https://music.apple.com/fr/album/freak-me/603538?i=603463",
+  "s": "ok",
+  "a": "Silk",
+  "t": "Freak Me",
+  "c": "Lose Control"
  },
  "silverchair | freak": {
   "u": "https://music.apple.com/fr/album/freak/313361775?i=313361904",
@@ -47559,6 +47874,13 @@
   "t": "Por Causa De Você",
   "c": "O Talento De Silvia Telles"
  },
+ "sylvia | pillow talk": {
+  "u": "https://music.apple.com/fr/album/pillow-talk/1436627987?i=1436627994",
+  "s": "ok",
+  "a": "Sylvia",
+  "t": "Pillow Talk",
+  "c": "The Best of Sylvia"
+ },
  "sylvie vartan | la plus belle pour aller danser": {
   "u": "https://music.apple.com/fr/album/la-plus-belle-pour-aller-danser/1614485201?i=1614485203",
   "s": "ok",
@@ -47621,6 +47943,13 @@
   "a": "SZA",
   "t": "Kill Bill",
   "c": "SOS"
+ },
+ "sza | love galore": {
+  "u": "https://music.apple.com/fr/album/love-galore/767767055?i=767767062",
+  "s": "doubt",
+  "a": "Debra Debs",
+  "t": "Love Galore",
+  "c": "Lifecycles"
  },
  "sza | snooze": {
   "u": "https://music.apple.com/fr/album/snooze/1704183235?i=1704183239",
@@ -47937,6 +48266,13 @@
   "t": "The Less I Know (The Better)",
   "c": "Deux"
  },
+ "tamia | so into you": {
+  "u": "https://music.apple.com/fr/album/so-into-you/390307455?i=390307611",
+  "s": "ok",
+  "a": "Tamia",
+  "t": "So Into You",
+  "c": "Tamia"
+ },
  "tangerine dream | love on a real train": {
   "u": "https://music.apple.com/fr/album/love-on-a-real-train-from-risky-business-original/1530385211?i=1530389457",
   "s": "ok",
@@ -48195,6 +48531,20 @@
   "t": "Stranglehold",
   "c": "Ted Nugent (Bonus Tracks)"
  },
+ "teddy pendergrass | close the door": {
+  "u": "https://music.apple.com/fr/album/close-the-door/1549956651?i=1549956763",
+  "s": "ok",
+  "a": "Teddy Pendergrass",
+  "t": "Close the Door",
+  "c": "Ain't No Stoppin' Us Now: 50 Years of P.I.R."
+ },
+ "teddy pendergrass | turn off the lights": {
+  "u": "https://music.apple.com/fr/album/turn-off-the-lights/1227088818?i=1227089117",
+  "s": "ok",
+  "a": "Teddy Pendergrass",
+  "t": "Turn Off the Lights",
+  "c": "Teddy (Expanded Edition)"
+ },
  "teddy swims | lose control": {
   "u": "https://music.apple.com/fr/album/lose-control/1691699589?i=1691699836",
   "s": "ok",
@@ -48375,6 +48725,13 @@
   "a": "Testament",
   "t": "Into the Pit",
   "c": "The New Order"
+ },
+ "tevin campbell | can we talk": {
+  "u": "https://music.apple.com/fr/album/can-we-talk/321975623?i=321975626",
+  "s": "ok",
+  "a": "Tevin Campbell",
+  "t": "Can We Talk",
+  "c": "I'm Ready"
  },
  "tex ritter | high noon (do not forsake me)": {
   "u": "https://music.apple.com/fr/album/high-noon-from-high-noon-original-soundtrack/658457705?i=658458091",
@@ -49887,12 +50244,26 @@
   "t": "Girl (feat. KAYTRANADA)",
   "c": "Everything, Everything (Original Motion Picture Soundtrack)"
  },
+ "the isley brothers | between the sheets": {
+  "u": "https://music.apple.com/fr/album/between-the-sheets/193013174?i=193013183",
+  "s": "ok",
+  "a": "The Isley Brothers",
+  "t": "Between the Sheets",
+  "c": "Between the Sheets, Vol. 1"
+ },
  "the isley brothers | fight the power, pt. 1": {
   "u": "https://music.apple.com/fr/album/fight-the-power-pt-1-radio-edit/1030451209?i=1030451216",
   "s": "check",
   "a": "The Isley Brothers",
   "t": "Fight the Power, Pt. 1 (Radio Edit)",
   "c": "The Heat Is On"
+ },
+ "the isley brothers | for the love of you": {
+  "u": "https://music.apple.com/fr/album/for-the-love-of-you-pt-1-2/426328145?i=426328337",
+  "s": "ok",
+  "a": "The Isley Brothers",
+  "t": "For the Love of You (Pt. 1 & 2)",
+  "c": "It's Your Thing: The Story Of The Isley Brothers"
  },
  "the isley brothers | shout": {
   "u": "https://music.apple.com/fr/album/shout-parts-1-2/348704203?i=348704290",
@@ -50867,6 +51238,13 @@
   "t": "Jumpin' Jack Flash (Mono)",
   "c": "Stray Cats"
  },
+ "the rolling stones | let's spend the night together": {
+  "u": "https://music.apple.com/fr/album/lets-spend-the-night-together/1440759277?i=1440760118",
+  "s": "ok",
+  "a": "The Rolling Stones",
+  "t": "Let's Spend The Night Together",
+  "c": "The Rolling Stones Singles Collection: The London Years"
+ },
  "the rolling stones | not fade away": {
   "u": "https://music.apple.com/fr/album/not-fade-away-mono/1440774096?i=1440775537",
   "s": "ok",
@@ -51651,6 +52029,20 @@
   "t": "Can't Feel My Face",
   "c": "The Highlights"
  },
+ "the weeknd | earned it": {
+  "u": "https://music.apple.com/fr/album/earned-it-fifty-shades-of-grey/1550877895?i=1550878106",
+  "s": "ok",
+  "a": "The Weeknd",
+  "t": "Earned It (Fifty Shades Of Grey)",
+  "c": "The Highlights"
+ },
+ "the weeknd | often": {
+  "u": "https://music.apple.com/fr/album/often/1550877895?i=1550878100",
+  "s": "ok",
+  "a": "The Weeknd",
+  "t": "Often",
+  "c": "The Highlights"
+ },
  "the weeknd | out of time": {
   "u": "https://music.apple.com/fr/album/out-of-time/1603171516?i=1603171870",
   "s": "ok",
@@ -51670,6 +52062,13 @@
   "s": "ok",
   "a": "The Weeknd",
   "t": "Starboy (feat. Daft Punk)",
+  "c": "The Highlights"
+ },
+ "the weeknd | wicked games": {
+  "u": "https://music.apple.com/fr/album/wicked-games/1550877895?i=1550878110",
+  "s": "ok",
+  "a": "The Weeknd",
+  "t": "Wicked Games",
   "c": "The Highlights"
  },
  "the weepies | world spins madly on": {
@@ -53845,12 +54244,26 @@
   "t": "Burn",
   "c": "Confessions (20th Anniversary Edition)"
  },
+ "usher | climax": {
+  "u": "https://music.apple.com/fr/album/climax/1448420461?i=1448420465",
+  "s": "ok",
+  "a": "USHER",
+  "t": "Climax",
+  "c": "Looking 4 Myself (Expanded Edition)"
+ },
  "usher | confessions part ii": {
   "u": "https://music.apple.com/fr/album/confessions-part-ii/1797791201?i=1797791531",
   "s": "ok",
   "a": "USHER",
   "t": "Confessions Part II",
   "c": "Clássicos R&B - Anos 2000 (Top Hits de 1999 a 2000)"
+ },
+ "usher | nice & slow": {
+  "u": "https://music.apple.com/fr/album/nice-slow/278845426?i=278845479",
+  "s": "ok",
+  "a": "USHER",
+  "t": "Nice & Slow",
+  "c": "My Way"
  },
  "usher | u got it bad": {
   "u": "https://music.apple.com/fr/album/u-got-it-bad/268532446?i=268532564",

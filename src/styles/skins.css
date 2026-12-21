@@ -59,24 +59,24 @@
   --lcdfont:'VT323',ui-monospace,monospace; --lcd-scale:1;
   color-scheme:light;
 }
-:root[data-skin="studio"]{
-  /* Studio : électroménager hi-fi allemand, blanc cassé, orange signal (énergie 3) */
-  --bg:#d8d5ce; --bg-img:none;
-  --panel-bg:linear-gradient(180deg,#f8f7f3,#ecebe5);
-  --panel-border:1px solid #c7c4bb;
-  --panel-shadow:0 1px 0 #fff inset,0 10px 24px rgba(0,0,0,.12);
-  --ink:#1f1f1f; --ink-soft:#66645f; --rule:#1f1f1f;
-  --accent:#e8571e; --accent-ink:#ffffff; --accent-shadow:#9a3510; --led:#e8571e;
-  --lcd:#2a2c2b; --lcd-ink:#e6efe0; --lcd-hi:#ffffff; --lcd-glow:none; --scan:0;
-  --card:#ffffff; --field:#ffffff; --field-border:#bdbab1;
-  --key:linear-gradient(#f6f5f1,#dddbd4); --key-ink:#1f1f1f; --key-on:linear-gradient(#f37a45,#e8571e); --key-on-ink:#ffffff; --key-shadow:#b5b2a9;
-  --btn:#1f1f1f; --btn-ink:#ffffff; --btn-shadow:#000000;
-  --radius:4px; --rec-radius:2px; --screw:none;
-  --status:#55534e;
-  --display:'Archivo','Helvetica Neue',Arial,sans-serif; --display-size:30px; --display-tt:uppercase; --display-ls:-.01em; --display-style:normal; --display-weight:800;
-  --body:'Archivo','Helvetica Neue',Arial,sans-serif;
-  --lcdfont:'IBM Plex Mono',ui-monospace,monospace; --lcd-scale:.58;
-  color-scheme:light;
+:root[data-skin="velours"]{
+  /* Velours : coffret de parfum, satin noir prune, filets champagne, serif italique (univers Love making) */
+  --bg:#120a0e; --bg-img:radial-gradient(120% 70% at 50% -10%,rgba(142,44,63,.35),transparent 60%),radial-gradient(80% 50% at 100% 100%,rgba(217,180,143,.08),transparent 70%);
+  --panel-bg:linear-gradient(180deg,#24121a,#170b11);
+  --panel-border:1px solid rgba(217,180,143,.28);
+  --panel-shadow:0 18px 40px rgba(0,0,0,.55);
+  --ink:#f2e6dc; --ink-soft:#b59a8f; --rule:rgba(217,180,143,.35);
+  --accent:#d9b48f; --accent-ink:#1c0f15; --accent-shadow:#8a6a4b; --led:#c9475c;
+  --lcd:#0d0709; --lcd-ink:#e9c2a6; --lcd-hi:#fff1e4; --lcd-glow:0 0 10px rgba(233,194,166,.35); --scan:0;
+  --card:#1e1016; --field:#1a0d13; --field-border:rgba(217,180,143,.35);
+  --key:linear-gradient(#2b1720,#1d0f15); --key-ink:#f2e6dc; --key-on:linear-gradient(#e6c3a0,#c99c74); --key-on-ink:#1c0f15; --key-shadow:#000;
+  --btn:#2b1720; --btn-ink:#f2e6dc; --btn-shadow:#000;
+  --radius:2px; --rec-radius:1px; --screw:none;
+  --status:#b59a8f;
+  --display:'Cormorant Garamond','Playfair Display',Georgia,serif; --display-size:36px; --display-tt:none; --display-ls:0; --display-style:italic; --display-weight:600;
+  --body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
+  --lcdfont:'Cormorant Garamond',Georgia,serif; --lcd-scale:.82;
+  color-scheme:dark;
 }
 :root[data-skin="overdrive"]{
   /* Overdrive : rangée rock. Tête d'ampli en tolex noir, passepoil doré, rouge sang et roses tatouées, titrage gothique façon flash de tatoueur (énergie rock) */

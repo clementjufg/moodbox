@@ -1,15 +1,15 @@
 # Liens Apple Music : rapport
 
-Généré par `npm run links` (store FR). 8224 titres uniques.
+Généré par `npm run links` (store FR). 8222 titres uniques.
 
 | Statut | Titres | Au clic |
 |---|---|---|
-| Sûr | 6569 | morceau |
+| Sûr | 6583 | morceau |
 | Corrigé à la main | 0 | morceau |
-| Classique, interprétation choisie | 371 | morceau |
-| Version à vérifier (live, remix…) | 215 | morceau |
-| Reprise probable | 856 | recherche |
-| Introuvable | 213 | recherche |
+| Classique, interprétation choisie | 356 | morceau |
+| Version à vérifier (live, remix…) | 217 | morceau |
+| Reprise probable | 860 | recherche |
+| Introuvable | 206 | recherche |
 | Pas encore cherché | 0 | recherche |
 
 Pour valider ou corriger un lien : dans `tools/apple-links-cache.json`, mettre `"s": "manual"` (et `"u"` si besoin) sur l’entrée, puis `npm run links -- --apply`.
@@ -36,6 +36,14 @@ Bon artiste, mais le titre trouvé porte une mention (live, remix, version…). 
 | Yann Tiersen – Sur le fil | Yann Tiersen – Sur le fil (Live) | C'était ici | [ouvrir](https://music.apple.com/fr/album/sur-le-fil-live/696672816?i=696673012) |
 | Tinariwen – Imidiwan Ma Tenam | Tinariwen – Imidiwan Ma Tenam (Portugal the Man Remix) | Remixed - EP | [ouvrir](https://music.apple.com/fr/album/imidiwan-ma-tenam-portugal-the-man-remix/1818626227?i=1818626229) |
 | Erykah Badu – On & On | Erykah Badu – On & On (Jazz Mix) | Baduizm (Special Edition) | [ouvrir](https://music.apple.com/fr/album/on-on-jazz-mix/1452803889?i=1452804112) |
+| Mobb Deep – Shook Ones, Pt. II | Mobb Deep – Shook Ones, Pt. II (Instrumental) | The Infamous (25th Anniversary Expanded Edition) | [ouvrir](https://music.apple.com/fr/album/shook-ones-pt-ii-instrumental/1508621774?i=1508623114) |
+| A Tribe Called Quest – Scenario | A Tribe Called Quest – Scenario (Edit) | Scenario (Remixes) | [ouvrir](https://music.apple.com/fr/album/scenario-edit/1585893042?i=1585893043) |
+| Snoop Doggy Dogg – Who Am I (What's My Name)? | Snoop Dogg – Who Am I (What’s My Name)? | The Very Best of Death Row | [ouvrir](https://music.apple.com/fr/album/who-am-i-whats-my-name/1683195625?i=1683195631) |
+| The Pharcyde – Drop | The Pharcyde – Drop (Instrumental) | Labcabincalifornia (Deluxe Edition) | [ouvrir](https://music.apple.com/fr/album/drop-instrumental/1440951995?i=1440953044) |
+| Talib Kweli & Hi-Tek – The Blast | Talib Kweli – The Blast (feat. Erykah Badu) [Live] | Dave Chappelle's Block Party (Live) | [ouvrir](https://music.apple.com/fr/album/the-blast-feat-erykah-badu-live/1452857328?i=1452857333) |
+| Showbiz & A.G. – Fat Pockets | Showbiz & A.G. – Fat Pockets Remix (Instrumental) | Runaway Beats Instrumentals | [ouvrir](https://music.apple.com/fr/album/fat-pockets-remix-instrumental/1478353492?i=1478353655) |
+| Jeru the Damaja – Come Clean | Jeru the Damaja – Come Clean (Instrumental) | The Sun Rises In The East (Expanded Edition) | [ouvrir](https://music.apple.com/fr/album/come-clean-instrumental/1744476229?i=1744476342) |
+| Organized Konfusion – Stray Bullet | Organized Konfusion – Stray Bullet (Instrumental) | Stress: The Extinction Agenda (Instrumentals) | [ouvrir](https://music.apple.com/fr/album/stray-bullet-instrumental/1591903482?i=1591903492) |
 | Prince – Erotic City | Prince & The Revolution – Erotic City (Make Love Not War Erotic City Come Alive) [Original 12" Version] | Let's Go Crazy - EP | [ouvrir](https://music.apple.com/fr/album/erotic-city-make-love-not-war-erotic-city-come-alive/260365676?i=260365693) |
 | Maceo Parker – Shake Everything You've Got | Maceo Parker – Shake Everything You've Got (Live) | Roots Revisited: The Bremen Concert (Live) | [ouvrir](https://music.apple.com/fr/album/shake-everything-youve-got-live/1046450784?i=1046451527) |
 | The Isley Brothers – Fight the Power, Pt. 1 | The Isley Brothers – Fight the Power, Pt. 1 (Radio Edit) | The Heat Is On | [ouvrir](https://music.apple.com/fr/album/fight-the-power-pt-1-radio-edit/1030451209?i=1030451216) |
@@ -51,14 +59,8 @@ Bon artiste, mais le titre trouvé porte une mention (live, remix, version…). 
 | Outkast – Ms. Jackson | OutKast – Ms. Jackson (Radio Mix) | Stankonia | [ouvrir](https://music.apple.com/fr/album/ms-jackson-radio-mix/1536683935?i=1536684150) |
 | Black Eyed Peas – Let's Get It Started | Black Eyed Peas – Let's Get It Started (Spike Mix) | Let's Get It Started - EP | [ouvrir](https://music.apple.com/fr/album/lets-get-it-started-spike-mix/1455129836?i=1455129838) |
 | The Human League – Together in Electric Dreams | The Human League – Together In Electric Dreams (Live 2003) | Live at the Dome | [ouvrir](https://music.apple.com/fr/album/together-in-electric-dreams-live-2003/427009341?i=427009564) |
-| Mobb Deep – Shook Ones, Pt. II | Mobb Deep – Shook Ones, Pt. II (Instrumental) | The Infamous (25th Anniversary Expanded Edition) | [ouvrir](https://music.apple.com/fr/album/shook-ones-pt-ii-instrumental/1508621774?i=1508623114) |
-| A Tribe Called Quest – Scenario | A Tribe Called Quest – Scenario (Edit) | Scenario (Remixes) | [ouvrir](https://music.apple.com/fr/album/scenario-edit/1585893042?i=1585893043) |
-| Snoop Doggy Dogg – Who Am I (What's My Name)? | Snoop Dogg – Who Am I (What’s My Name)? | The Very Best of Death Row | [ouvrir](https://music.apple.com/fr/album/who-am-i-whats-my-name/1683195625?i=1683195631) |
-| The Pharcyde – Drop | The Pharcyde – Drop (Instrumental) | Labcabincalifornia (Deluxe Edition) | [ouvrir](https://music.apple.com/fr/album/drop-instrumental/1440951995?i=1440953044) |
-| Talib Kweli & Hi-Tek – The Blast | Talib Kweli – The Blast (feat. Erykah Badu) [Live] | Dave Chappelle's Block Party (Live) | [ouvrir](https://music.apple.com/fr/album/the-blast-feat-erykah-badu-live/1452857328?i=1452857333) |
-| Showbiz & A.G. – Fat Pockets | Showbiz & A.G. – Fat Pockets Remix (Instrumental) | Runaway Beats Instrumentals | [ouvrir](https://music.apple.com/fr/album/fat-pockets-remix-instrumental/1478353492?i=1478353655) |
-| Jeru the Damaja – Come Clean | Jeru the Damaja – Come Clean (Instrumental) | The Sun Rises In The East (Expanded Edition) | [ouvrir](https://music.apple.com/fr/album/come-clean-instrumental/1744476229?i=1744476342) |
-| Organized Konfusion – Stray Bullet | Organized Konfusion – Stray Bullet (Instrumental) | Stress: The Extinction Agenda (Instrumentals) | [ouvrir](https://music.apple.com/fr/album/stray-bullet-instrumental/1591903482?i=1591903492) |
+| Beyoncé – Partition | Beyoncé – Partition (Homecoming Live) | HOMECOMING: THE LIVE ALBUM | [ouvrir](https://music.apple.com/fr/album/partition-homecoming-live/1690402352?i=1690404251) |
+| Beyoncé – Drunk in Love | Beyoncé – Drunk in Love (Homecoming Live) | HOMECOMING: THE LIVE ALBUM | [ouvrir](https://music.apple.com/fr/album/drunk-in-love-homecoming-live/1690402352?i=1690403354) |
 | Georg Friedrich Haendel – Music for the Royal Fireworks : La Réjouissance | Georg Friedrich Haendel – Music for the Royal Fireworks, La Rejouissance (Version 1) | Cavendish Classical presents Cavendish Players: Handel - Music for the Royal Fireworks | [ouvrir](https://music.apple.com/fr/album/music-for-the-royal-fireworks-la-rejouissance-version-1/1735502115?i=1735502388) |
 | Bruno Mars – Treasure | Bruno Mars – Treasure (Sharam Radio Remix) | Treasure (Remixes) - EP | [ouvrir](https://music.apple.com/fr/album/treasure-sharam-radio-remix/683636599?i=683636623) |
 | Akiko Yano – Ramen Tabetai | Akiko Yano – Ramen Tabetai (Live at Blue Note Tokyo 2025.09.04) | AKIKO YANO TRIO featuring Will Lee & Chris Parker Live at Blue Note Tokyo 2025.09.04 | [ouvrir](https://music.apple.com/fr/album/ramen-tabetai-live-at-blue-note-tokyo-2025-09-04/1853463527?i=1853463600) |
@@ -277,6 +279,14 @@ Titre trouvé, mais par un autre artiste : on garde la recherche. Passer en `man
 | Dulce Pontes – Lágrimas | Orquesta Inmensidad – Lágrimas | Alegria | [ouvrir](https://music.apple.com/fr/album/l%C3%A1grimas/1521943817?i=1521943818) |
 | Kaytranada – 10% | Aphex Twin – #10 | Selected Ambient Works, Vol. II | [ouvrir](https://music.apple.com/fr/album/10/280649372?i=280649451) |
 | Kaytranada – Glowed Up | Rum Nitty – Glowed Up | Glowed Up - Single | [ouvrir](https://music.apple.com/fr/album/glowed-up/1470504451?i=1470504453) |
+| 2Pac – Changes | David Bowie – Changes | Hunky Dory (2015 Remaster) | [ouvrir](https://music.apple.com/fr/album/changes/1039798000?i=1039798010) |
+| Black Star – Definition | Yo-Yo Ma, The Philip Glass Ensemble, Lisa Bielawa, Albert De Ruiter, Michael Riesman, Andrew Sterman, Richard Peck & Jon Gibson – Definition | Naqoyqatsi (Original Motion Picture Soundtrack) | [ouvrir](https://music.apple.com/fr/album/definition/1035009837?i=1035010450) |
+| Mos Def – Ms. Fat Booty | G E N I U S – Ms. Fat Booty (Genius Vision) | Vision | [ouvrir](https://music.apple.com/fr/album/ms-fat-booty-genius-vision/1197571605?i=1197571706) |
+| The Roots – You Got Me | Toto – You Got Me | The Seventh One | [ouvrir](https://music.apple.com/fr/album/you-got-me/186708637?i=186708745) |
+| Lord Finesse – Hip 2 da Game | Benizakura – Hip 2 da Game | Back to the Hiphop | [ouvrir](https://music.apple.com/fr/album/hip-2-da-game/6793902414?i=6793902653) |
+| Group Home – Supa Star | The Mavis's – Supa Star | Venus Returning | [ouvrir](https://music.apple.com/fr/album/supa-star/213624393?i=213624733) |
+| Redman – Time 4 Sum Aksion | Neko Salvaje – Time 4 Sum Aksion | Make No Sense | [ouvrir](https://music.apple.com/fr/album/time-4-sum-aksion/6783956215?i=6783956668) |
+| Big Pun – Still Not a Player | Big Punisher – Still Not a Player (feat. Joe) | Back In the Day ... Hip Hop Classics | [ouvrir](https://music.apple.com/fr/album/still-not-a-player-feat-joe/444480438?i=444480485) |
 | The Gap Band – Oops Up Side Your Head | Sharlok Poems – Oops Up Side Your Head | Left | [ouvrir](https://music.apple.com/fr/album/oops-up-side-your-head/216480278?i=216480285) |
 | Bruno Mars – Uptown Funk | Mark Ronson – Uptown Funk (feat. Bruno Mars) | Uptown Funk (feat. Bruno Mars) [Remixes] - EP | [ouvrir](https://music.apple.com/fr/album/uptown-funk-feat-bruno-mars/984607458?i=984607460) |
 | Bob Andy – Too Experienced | Sanchez – Too Experienced | We Remember Bob Andy | [ouvrir](https://music.apple.com/fr/album/too-experienced/1665884941?i=1665885343) |
@@ -305,14 +315,11 @@ Titre trouvé, mais par un autre artiste : on garde la recherche. Passer en `man
 | OMD – Electricity | Orchestral Manoeuvres In the Dark – Electricity | Orchestral Manoeuvres In the Dark | [ouvrir](https://music.apple.com/fr/album/electricity/714727396?i=714727521) |
 | OMD – Souvenir | Orchestral Manoeuvres In the Dark – Souvenir | Architecture & Morality | [ouvrir](https://music.apple.com/fr/album/souvenir/714757729?i=714758172) |
 | OMD – Maid of Orleans | Orchestral Manoeuvres In the Dark – Maid of Orleans | Architecture & Morality | [ouvrir](https://music.apple.com/fr/album/maid-of-orleans/714757729?i=714758182) |
-| 2Pac – Changes | David Bowie – Changes | Hunky Dory (2015 Remaster) | [ouvrir](https://music.apple.com/fr/album/changes/1039798000?i=1039798010) |
-| Black Star – Definition | Yo-Yo Ma, The Philip Glass Ensemble, Lisa Bielawa, Albert De Ruiter, Michael Riesman, Andrew Sterman, Richard Peck & Jon Gibson – Definition | Naqoyqatsi (Original Motion Picture Soundtrack) | [ouvrir](https://music.apple.com/fr/album/definition/1035009837?i=1035010450) |
-| Mos Def – Ms. Fat Booty | G E N I U S – Ms. Fat Booty (Genius Vision) | Vision | [ouvrir](https://music.apple.com/fr/album/ms-fat-booty-genius-vision/1197571605?i=1197571706) |
-| The Roots – You Got Me | Toto – You Got Me | The Seventh One | [ouvrir](https://music.apple.com/fr/album/you-got-me/186708637?i=186708745) |
-| Lord Finesse – Hip 2 da Game | Benizakura – Hip 2 da Game | Back to the Hiphop | [ouvrir](https://music.apple.com/fr/album/hip-2-da-game/6793902414?i=6793902653) |
-| Group Home – Supa Star | The Mavis's – Supa Star | Venus Returning | [ouvrir](https://music.apple.com/fr/album/supa-star/213624393?i=213624733) |
-| Redman – Time 4 Sum Aksion | Neko Salvaje – Time 4 Sum Aksion | Make No Sense | [ouvrir](https://music.apple.com/fr/album/time-4-sum-aksion/6783956215?i=6783956668) |
-| Big Pun – Still Not a Player | Big Punisher – Still Not a Player (feat. Joe) | Back In the Day ... Hip Hop Classics | [ouvrir](https://music.apple.com/fr/album/still-not-a-player-feat-joe/444480438?i=444480485) |
+| SZA – Love Galore | Debra Debs – Love Galore | Lifecycles | [ouvrir](https://music.apple.com/fr/album/love-galore/767767055?i=767767062) |
+| Beyoncé – Rocket | Def Leppard – Rocket | Hysteria (Super Deluxe Edition) | [ouvrir](https://music.apple.com/fr/album/rocket/1440906952?i=1440906965) |
+| Nine Inch Nails – Closer | Goapele – Closer | Even Closer | [ouvrir](https://music.apple.com/fr/album/closer/1332790790?i=1332790939) |
+| Miguel – Come Through and Chill | Zilo – Come Through (ESTA. Remix) | Nature of the Beast: Unleashed - Single | [ouvrir](https://music.apple.com/fr/album/come-through-esta-remix/1457764752?i=1457764753) |
+| Force MD's – Tender Love | Force M.D.'s – Tender Love | Chillin' | [ouvrir](https://music.apple.com/fr/album/tender-love/1604622412?i=1604622418) |
 | Antonín Dvořák – Symphonie n° 9 « Du Nouveau Monde » : IV. Allegro con fuoco | Gilles Pellegrini – Symphonie n° 9 - Nouveau  Monde (4 ème Mouvement Allegro con fuoco) | Trompettes Célestes | [ouvrir](https://music.apple.com/fr/album/symphonie-n-9-nouveau-monde-4-%C3%A8me-mouvement-allegro/459527778?i=459527789) |
 | Richard Wagner – La Chevauchée des Walkyries | Orchestre Symphonique de Radio-Télé-Luxembourg & Louis de Froment – La chevauchée des Walkyries | Fantasia | [ouvrir](https://music.apple.com/fr/album/la-chevauch%C3%A9e-des-walkyries/380029663?i=380030596) |
 | Gustav Holst – Les Planètes : Mars | Julien Jefferson – Les planètes | Chez nous | [ouvrir](https://music.apple.com/fr/album/les-plan%C3%A8tes/1839261079?i=1839261481) |
@@ -483,7 +490,6 @@ Titre trouvé, mais par un autre artiste : on garde la recherche. Passer en `man
 | Cockney Rejects – Oi! Oi! Oi! | Decibelios – Oi! Oi! Oi! | Las 100 Mejores Canciones del Rock Español | [ouvrir](https://music.apple.com/fr/album/oi-oi-oi/587010806?i=587011200) |
 | Fear – I Love Livin' in the City | Fun Lovin' Criminals – I Love Livin' in the City | Livin' in the City | [ouvrir](https://music.apple.com/fr/album/i-love-livin-in-the-city/1629092686?i=1629092687) |
 | Crass – Do They Owe Us a Living? | Conflict – Do They Owe Us a Living | Turning Rebellion Into Money | [ouvrir](https://music.apple.com/fr/album/do-they-owe-us-a-living/258986648?i=258987521) |
-| Nine Inch Nails – Closer | Goapele – Closer | Even Closer | [ouvrir](https://music.apple.com/fr/album/closer/1332790790?i=1332790939) |
 | Nine Inch Nails – March of the Pigs | Fordirelifesake – March of the Pigs | Dance.Pretend.Forget.Defend | [ouvrir](https://music.apple.com/fr/album/march-of-the-pigs/370413119?i=370413159) |
 | Die Krupps – Machineries of Joy | Albert's Alibi – Machineries of Joy | Albert's Alibi | [ouvrir](https://music.apple.com/fr/album/machineries-of-joy/305803079?i=305803097) |
 | Marilyn Manson – The Beautiful People | Vitamin String Quartet – The Beautiful People | VSQ Performs Marilyn Manson | [ouvrir](https://music.apple.com/fr/album/the-beautiful-people/1000070561?i=1000070565) |
@@ -1104,14 +1110,13 @@ Titre trouvé, mais par un autre artiste : on garde la recherche. Passer en `man
 Absents du store ou écrits trop différemment : la recherche est utilisée.
 
 - Nils Frahm – Toilet Brushes _(Dimanche lent)_
-- Midori Takada – Mr. Henri Rousseau's Dream _(Dimanche lent, Minimalistes)_
+- Midori Takada – Mr. Henri Rousseau's Dream _(Dimanche lent)_
 - Mary Lattimore – Wawona, August 1984 _(Dimanche lent)_
 - Ólafur Arnalds – Living Room Songs: Fyrsta _(Dimanche lent)_
 - Low – Lullaby _(Pluie dehors)_
 - Craig Leon – Donaldson Ring _(Rêverie cosmique)_
 - Khruangbin – Two Fish and an Egg _(Coucher de soleil)_
 - Mychael Danna – Pi's Lullaby _(Grand écran)_
-- Sarah Vaughan – Lullaby of Birdland _(Jazz club enfumé)_
 - Ludwig van Beethoven – Symphonie n° 5 : I. Allegro con brio _(Classique majestueux)_
 - Ludwig van Beethoven – Symphonie n° 9 : IV. Ode à la joie _(Classique majestueux)_
 - Ludwig van Beethoven – Symphonie n° 7 : II. Allegretto _(Classique majestueux)_
@@ -1259,13 +1264,7 @@ Absents du store ou écrits trop différemment : la recherche est utilisée.
 - Amy Beach – Gaelic Symphony: III. Lento con molta espressione _(Romantiques)_
 - Philip Glass – Akhnaten: Hymn to the Aten _(Opéra)_
 - Hauschka – Constant Growth of Fear _(Piano solo)_
-- Max Richter – Recomposed: Spring 1 _(Minimalistes)_
-- La Monte Young – The Well-Tuned Piano (excerpt) _(Minimalistes)_
-- Caroline Shaw – Partita for 8 Voices: Allemande _(Minimalistes)_
-- Suzanne Ciani – The Fifth Wave: Water Lullaby _(Minimalistes)_
-- Terry Riley – Sun Rise of the Planetary Dream Collector _(Minimalistes)_
-- Terry Riley – Salome Dances for Peace: Half-Wolf Dances Mad in Moonlight _(Minimalistes)_
-- John Adams – Nixon in China: The Chairman Dances _(Minimalistes)_
+- Sarah Vaughan – Lullaby of Birdland _(Jazz club enfumé)_
 - Franz Schubert – Piano Quintet in A Major "Trout": IV. Andantino _(Musique de chambre)_
 - Johannes Brahms – Piano Quintet in F Minor: III. Scherzo _(Musique de chambre)_
 - Joseph Haydn – String Quartet Op. 76 No. 3 "Emperor": II. Poco adagio cantabile _(Musique de chambre)_

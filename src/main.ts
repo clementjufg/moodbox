@@ -5,6 +5,7 @@ import './styles/intro.css';
 import './styles/moodmix.css';
 import './styles/navigation.css';
 import './styles/club.css';
+import './styles/velours.css';
 import './styles/motion.css';
 import { start } from './app';
 

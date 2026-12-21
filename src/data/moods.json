@@ -6693,616 +6693,610 @@
   "skin": ""
  },
  {
-  "id": "jazz-club",
-  "name": "Jazz club enfumé",
-  "desc": "Contrebasse, balais sur la caisse claire, verre de whisky.",
-  "energy": 2,
-  "bpm": "60–140",
+  "id": "hip-hop-golden",
+  "name": "Hip-hop golden age",
+  "desc": "Boom bap, samples de jazz et flows de la grande époque.",
+  "energy": 3,
+  "bpm": "85–100",
   "tags": [
-   "jazz"
+   "hip-hop",
+   "90s"
   ],
-  "pal": 9,
-  "wave": "jazz",
+  "pal": 2,
+  "wave": "square",
   "skin": "",
   "url": "",
   "tracks": [
    {
-    "title": "So What",
-    "artist": "Miles Davis",
-    "dz": "2711778",
-    "am": "268443097"
+    "title": "Can I Kick It?",
+    "artist": "A Tribe Called Quest",
+    "dz": "873321",
+    "am": "1806751241"
    },
    {
-    "title": "Naima",
-    "artist": "John Coltrane",
-    "dz": "1653260612",
-    "am": "1502751319"
+    "title": "N.Y. State of Mind",
+    "artist": "Nas",
+    "dz": "77096688",
+    "am": "856131732"
    },
    {
-    "title": "Take Five",
-    "artist": "The Dave Brubeck Quartet",
-    "dz": "72203431",
-    "am": "639823191"
+    "title": "C.R.E.A.M.",
+    "artist": "Wu-Tang Clan",
+    "dz": "541322",
+    "am": "269846347"
    },
    {
-    "title": "Waltz for Debby",
-    "artist": "Bill Evans Trio",
-    "dz": "2278881747",
-    "am": "1443195687"
+    "title": "Juicy",
+    "artist": "The Notorious B.I.G.",
+    "dz": "2793753",
+    "am": "204669680"
    },
    {
-    "title": "'Round Midnight",
-    "artist": "Thelonious Monk",
-    "dz": "408575702",
-    "am": "723534390"
+    "title": "Nuthin' but a 'G' Thang",
+    "artist": "Dr. Dre",
+    "dz": "2132919007",
+    "am": "1440836236"
    },
    {
-    "title": "My Funny Valentine",
-    "artist": "Chet Baker",
-    "dz": "3363459",
-    "am": "1440865800"
+    "title": "Mass Appeal",
+    "artist": "Gang Starr",
+    "dz": "3130920",
+    "am": "720099920"
    },
    {
-    "title": "Goodbye Pork Pie Hat",
-    "artist": "Charles Mingus",
-    "dz": "831033",
-    "am": "282907093"
+    "title": "They Reminisce Over You (T.R.O.Y.)",
+    "artist": "Pete Rock & C.L. Smooth",
+    "dz": "719754",
+    "am": "792507352"
    },
    {
-    "title": "Moanin'",
-    "artist": "Art Blakey & The Jazz Messengers",
-    "dz": "3105360",
-    "am": "725816843"
+    "title": "Me Myself and I",
+    "artist": "De La Soul",
+    "dz": "2048503687",
+    "am": "1673854199"
    },
    {
-    "title": "Cantaloupe Island",
-    "artist": "Herbie Hancock",
-    "dz": "3104591",
-    "am": "1443829786"
+    "title": "Paid in Full",
+    "artist": "Eric B. & Rakim",
+    "dz": "1158616",
+    "am": "1445296955"
    },
    {
-    "title": "Autumn Leaves",
-    "artist": "Cannonball Adderley",
-    "dz": "3105353",
-    "am": "721271348"
+    "title": "Fight the Power",
+    "artist": "Public Enemy",
+    "dz": "2120901",
+    "am": "1440838444"
    },
    {
-    "title": "In a Sentimental Mood",
-    "artist": "Duke Ellington & John Coltrane",
-    "dz": "911085",
-    "am": "1440810227"
+    "title": "Shook Ones, Pt. II",
+    "artist": "Mobb Deep",
+    "dz": "1044157",
+    "am": "1508623114"
    },
    {
-    "title": "The Sidewinder",
-    "artist": "Lee Morgan",
-    "dz": "3105342",
-    "am": "724729390"
+    "title": "Passin' Me By",
+    "artist": "The Pharcyde",
+    "dz": "84107655",
+    "am": "1440914160"
    },
    {
-    "title": "Song for My Father",
-    "artist": "Horace Silver",
-    "dz": "3104557",
-    "am": "724730735"
+    "title": "Rebirth of Slick (Cool Like Dat)",
+    "artist": "Digable Planets",
+    "dz": "3440374",
+    "am": "725211798"
    },
    {
-    "title": "Summertime",
-    "artist": "Ella Fitzgerald & Louis Armstrong",
-    "dz": "540203402",
-    "am": "1579682591"
+    "title": "Je danse le mia",
+    "artist": "IAM",
+    "dz": "91045659",
+    "am": "945574656"
    },
    {
-    "title": "Feeling Good",
-    "artist": "Nina Simone",
-    "dz": "62375102",
-    "am": "1469585983"
+    "title": "Caroline",
+    "artist": "MC Solaar",
+    "dz": "1421656882",
+    "am": "1572972309"
    },
    {
-    "title": "Freddie Freeloader",
-    "artist": "Miles Davis",
-    "dz": "2711779",
-    "am": "300865221"
+    "title": "Electric Relaxation",
+    "artist": "A Tribe Called Quest",
+    "dz": "13159670",
+    "am": "265670650"
    },
    {
-    "title": "Giant Steps",
-    "artist": "John Coltrane",
-    "dz": "767693",
-    "am": "1502751242"
+    "title": "The World Is Yours",
+    "artist": "Nas",
+    "dz": "77096690",
+    "am": "856131734"
    },
    {
-    "title": "Blue Rondo à la Turk",
-    "artist": "The Dave Brubeck Quartet",
-    "dz": "72203429",
-    "am": "393987639"
+    "title": "Protect Ya Neck",
+    "artist": "Wu-Tang Clan",
+    "dz": "541327",
+    "am": "1746567085"
    },
    {
-    "title": "Autumn Leaves",
-    "artist": "Bill Evans Trio",
-    "dz": "932449",
-    "am": "922356709"
+    "title": "Bring the Pain",
+    "artist": "Method Man",
+    "dz": "129633212",
+    "am": "982131419"
    },
    {
-    "title": "Blue in Green",
-    "artist": "Miles Davis",
-    "dz": "2711780",
-    "am": "1017950895"
+    "title": "Check the Rhime",
+    "artist": "A Tribe Called Quest",
+    "dz": "14881320",
+    "am": "278911473"
    },
    {
-    "title": "My Favorite Things",
-    "artist": "John Coltrane",
-    "dz": "1744121957",
-    "am": "962193194"
+    "title": "It Ain't Hard to Tell",
+    "artist": "Nas",
+    "dz": "77096696",
+    "am": "856131740"
    },
    {
-    "title": "Unsquare Dance",
-    "artist": "The Dave Brubeck Quartet",
-    "dz": "582447",
-    "am": "615967571"
+    "title": "Da Mystery of Chessboxin'",
+    "artist": "Wu-Tang Clan",
+    "dz": "541318",
+    "am": "1438653333"
    },
    {
-    "title": "My Foolish Heart",
-    "artist": "Bill Evans Trio",
-    "dz": "7146251",
-    "am": "1443238702"
+    "title": "Shimmy Shimmy Ya",
+    "artist": "Ol' Dirty Bastard",
+    "dz": "4288219",
+    "am": "294374281"
    },
    {
-    "title": "All Blues",
-    "artist": "Miles Davis",
-    "dz": "2711781",
-    "am": "268443200"
+    "title": "Scenario",
+    "artist": "A Tribe Called Quest",
+    "dz": "14881313",
+    "am": "1585893043"
    },
    {
-    "title": "A Love Supreme, Pt. I – Acknowledgement",
-    "artist": "John Coltrane",
-    "dz": "2155111",
-    "am": "1445757555"
+    "title": "Halftime",
+    "artist": "Nas",
+    "dz": "77096691",
+    "am": "856131735"
    },
    {
-    "title": "Straight, No Chaser",
-    "artist": "Thelonious Monk",
-    "dz": "69261512",
-    "am": "723571429"
+    "title": "Triumph",
+    "artist": "Wu-Tang Clan",
+    "dz": "865480",
+    "am": "1568606492"
    },
    {
-    "title": "Peace Piece",
-    "artist": "Bill Evans",
-    "dz": "1141122",
-    "am": "786511812"
+    "title": "Daytona 500",
+    "artist": "Ghostface Killah",
+    "dz": "622449",
+    "am": "294374288"
    },
    {
-    "title": "I Fall in Love Too Easily",
-    "artist": "Chet Baker",
-    "dz": "3363462",
-    "am": "1450725778"
+    "title": "Ice Cream",
+    "artist": "Raekwon",
+    "dz": "13163034",
+    "am": "1017962436"
    },
    {
-    "title": "Moanin'",
-    "artist": "Charles Mingus",
-    "dz": "679564",
-    "am": "213005327"
+    "title": "Big Poppa",
+    "artist": "The Notorious B.I.G.",
+    "dz": "2793756",
+    "am": "204669732"
    },
    {
-    "title": "Ruby, My Dear",
-    "artist": "Thelonious Monk",
-    "dz": "1171128",
-    "am": "1881776322"
+    "title": "California Love",
+    "artist": "2Pac",
+    "dz": "65163036",
+    "am": "1440662041"
    },
    {
-    "title": "Blues March",
-    "artist": "Art Blakey & The Jazz Messengers",
-    "dz": "3105364",
-    "am": "1459438996"
+    "title": "Still D.R.E.",
+    "artist": "Dr. Dre",
+    "dz": "128743581",
+    "am": "1444156738"
    },
    {
-    "title": "Almost Blue",
-    "artist": "Chet Baker",
-    "dz": "684573392",
-    "am": "1468200423"
+    "title": "Gin and Juice",
+    "artist": "Snoop Doggy Dogg",
+    "dz": "2182691847",
+    "am": "1809855568"
    },
    {
-    "title": "Better Git It in Your Soul",
-    "artist": "Charles Mingus",
-    "dz": "831041",
-    "am": "253545335"
+    "title": "Hypnotize",
+    "artist": "The Notorious B.I.G.",
+    "dz": "1256900892",
+    "am": "906586716"
    },
    {
-    "title": "Blue Monk",
-    "artist": "Thelonious Monk",
-    "dz": "6904623",
-    "am": "322806849"
+    "title": "Dear Mama",
+    "artist": "2Pac",
+    "dz": "12901264",
+    "am": "1440662208"
    },
    {
-    "title": "Watermelon Man",
-    "artist": "Herbie Hancock",
-    "dz": "1012605",
-    "am": "724380056"
+    "title": "It Was a Good Day",
+    "artist": "Ice Cube",
+    "dz": "3099876",
+    "am": "1444057383"
    },
    {
-    "title": "Time After Time",
-    "artist": "Chet Baker",
-    "dz": "350920311",
-    "am": "1440865792"
+    "title": "Who Am I (What's My Name)?",
+    "artist": "Snoop Doggy Dogg",
+    "dz": "2182691897",
+    "am": "1683195631"
    },
    {
-    "title": "Haitian Fight Song",
-    "artist": "Charles Mingus",
-    "dz": "668565",
-    "am": "298682128"
+    "title": "Ten Crack Commandments",
+    "artist": "The Notorious B.I.G.",
+    "dz": "82492154",
+    "am": "906586724"
    },
    {
-    "title": "Mercy, Mercy, Mercy",
-    "artist": "Cannonball Adderley",
-    "dz": "3152183",
-    "am": "1469578540"
+    "title": "Changes",
+    "artist": "2Pac",
+    "dz": "1045832562"
    },
    {
-    "title": "Maiden Voyage",
-    "artist": "Herbie Hancock",
-    "dz": "3105348",
-    "am": "1476740045"
+    "title": "Straight Outta Compton",
+    "artist": "N.W.A",
+    "dz": "105364500",
+    "am": "1440835797"
    },
    {
-    "title": "Ceora",
-    "artist": "Lee Morgan",
-    "dz": "3529937",
-    "am": "1440954346"
+    "title": "Moment of Truth",
+    "artist": "Gang Starr",
+    "dz": "3137062",
+    "am": "420790985"
    },
    {
-    "title": "Señor Blues",
-    "artist": "Horace Silver",
-    "dz": "391234782",
-    "am": "724835120"
+    "title": "Straighten It Out",
+    "artist": "Pete Rock & C.L. Smooth",
+    "dz": "719729",
+    "am": "1550619600"
    },
    {
-    "title": "Work Song",
-    "artist": "Cannonball Adderley",
-    "dz": "2996417981",
-    "am": "1308384767"
+    "title": "Eye Know",
+    "artist": "De La Soul",
+    "dz": "2070202617",
+    "am": "1657705231"
    },
    {
-    "title": "Misty",
-    "artist": "Sarah Vaughan",
-    "dz": "543099772",
-    "am": "1437194539"
+    "title": "Don't Sweat the Technique",
+    "artist": "Eric B. & Rakim",
+    "dz": "2300863",
+    "am": "420790915"
    },
    {
-    "title": "What a Wonderful World",
-    "artist": "Louis Armstrong",
-    "dz": "906625",
-    "am": "1644158128"
+    "title": "Full Clip",
+    "artist": "Gang Starr",
+    "dz": "3104092",
+    "am": "1636652554"
    },
    {
-    "title": "I Put a Spell on You",
-    "artist": "Nina Simone",
-    "dz": "593690882",
-    "am": "1440671259"
+    "title": "Bring the Noise",
+    "artist": "Public Enemy",
+    "dz": "69170898",
+    "am": "1440837951"
    },
    {
-    "title": "Strange Fruit",
-    "artist": "Billie Holiday",
-    "dz": "542807362",
-    "am": "1429177627"
+    "title": "Ring Ring Ring (Ha Ha Hey)",
+    "artist": "De La Soul",
+    "dz": "595646932",
+    "am": "1664602606"
    },
    {
-    "title": "Misty",
-    "artist": "Ella Fitzgerald",
-    "dz": "410091552",
-    "am": "1434905419"
+    "title": "I Know You Got Soul",
+    "artist": "Eric B. & Rakim",
+    "dz": "1158614",
+    "am": "1449756132"
    },
    {
-    "title": "West End Blues",
-    "artist": "Louis Armstrong",
-    "dz": "112719092",
-    "am": "939765769"
+    "title": "DWYCK",
+    "artist": "Gang Starr",
+    "dz": "3104106",
+    "am": "720099921"
    },
    {
-    "title": "Sinnerman",
-    "artist": "Nina Simone",
-    "dz": "709830252",
-    "am": "250952734"
+    "title": "Rebel Without a Pause",
+    "artist": "Public Enemy",
+    "dz": "89825283",
+    "am": "1443639711"
    },
    {
-    "title": "God Bless the Child",
-    "artist": "Billie Holiday",
-    "dz": "346060521",
-    "am": "1016463621"
+    "title": "Survival of the Fittest",
+    "artist": "Mobb Deep",
+    "dz": "1044131",
+    "am": "200587605"
    },
    {
-    "title": "Cheek to Cheek",
-    "artist": "Ella Fitzgerald & Louis Armstrong",
-    "dz": "1942643",
-    "am": "1469584193"
+    "title": "Drop",
+    "artist": "The Pharcyde",
+    "dz": "83972001",
+    "am": "1440953044"
    },
    {
-    "title": "Lullaby of Birdland",
-    "artist": "Sarah Vaughan"
+    "title": "Where I'm From",
+    "artist": "Digable Planets",
+    "dz": "3440371",
+    "am": "725211795"
    },
    {
-    "title": "My Baby Just Cares for Me",
-    "artist": "Nina Simone",
-    "dz": "3786018902",
-    "am": "1716001920"
+    "title": "Definition",
+    "artist": "Black Star",
+    "dz": "2439301"
    },
    {
-    "title": "All of Me",
-    "artist": "Billie Holiday",
-    "dz": "101020216",
-    "am": "1484104470"
+    "title": "Ms. Fat Booty",
+    "artist": "Mos Def",
+    "dz": "2112351"
    },
    {
-    "title": "What a Diff'rence a Day Makes",
-    "artist": "Dinah Washington",
-    "dz": "1246807482",
-    "am": "1526443699"
+    "title": "The Blast",
+    "artist": "Talib Kweli & Hi-Tek",
+    "am": "1452857333"
    },
    {
-    "title": "Take the \"A\" Train",
-    "artist": "Duke Ellington",
-    "dz": "560721",
-    "am": "204123464"
+    "title": "I Used to Love H.E.R.",
+    "artist": "Common",
+    "dz": "13186889",
+    "am": "1090955633"
    },
    {
-    "title": "One O'Clock Jump",
-    "artist": "Count Basie",
-    "dz": "610397",
-    "am": "1443743302"
+    "title": "You Got Me",
+    "artist": "The Roots",
+    "dz": "88476275"
    },
    {
-    "title": "Ornithology",
-    "artist": "Charlie Parker",
-    "dz": "858208",
-    "am": "1446458779"
+    "title": "Quality Control",
+    "artist": "Jurassic 5",
+    "dz": "2157911937",
+    "am": "1673109875"
    },
    {
-    "title": "A Night in Tunisia",
-    "artist": "Dizzy Gillespie",
-    "dz": "285714",
-    "am": "1713853271"
+    "title": "93 'til Infinity",
+    "artist": "Souls of Mischief",
+    "dz": "13271729",
+    "am": "369570892"
    },
    {
-    "title": "Caravan",
-    "artist": "Duke Ellington",
-    "dz": "3444113",
-    "am": "1379844907"
+    "title": "Mistadobalina",
+    "artist": "Del the Funky Homosapien",
+    "dz": "6630426",
+    "am": "298117917"
    },
    {
-    "title": "St. Thomas",
-    "artist": "Sonny Rollins",
-    "dz": "1165887",
-    "am": "1440738072"
+    "title": "The Next Movement",
+    "artist": "The Roots",
+    "dz": "88476251",
+    "am": "1443353828"
    },
    {
-    "title": "Donna Lee",
-    "artist": "Charlie Parker",
-    "dz": "1928598797",
-    "am": "1518880956"
+    "title": "Insane in the Brain",
+    "artist": "Cypress Hill",
+    "dz": "1015862",
+    "am": "181585057"
    },
    {
-    "title": "Four on Six",
-    "artist": "Wes Montgomery",
-    "dz": "942221382",
-    "am": "1443178262"
+    "title": "Jump Around",
+    "artist": "House of Pain",
+    "dz": "1584589772",
+    "am": "1604628161"
    },
    {
-    "title": "C Jam Blues",
-    "artist": "Oscar Peterson",
-    "dz": "7290401",
-    "am": "1440761383"
+    "title": "O.P.P.",
+    "artist": "Naughty by Nature",
+    "dz": "1584432772",
+    "am": "1604630329"
    },
    {
-    "title": "Tenor Madness",
-    "artist": "Sonny Rollins",
-    "dz": "1176273",
-    "am": "1443069731"
+    "title": "Intergalactic",
+    "artist": "Beastie Boys",
+    "dz": "4013664",
+    "am": "721224385"
    },
    {
-    "title": "Poinciana",
-    "artist": "Ahmad Jamal",
-    "dz": "5726092",
-    "am": "153449990"
+    "title": "How I Could Just Kill a Man",
+    "artist": "Cypress Hill",
+    "dz": "85912299",
+    "am": "920156782"
    },
    {
-    "title": "Bumpin' on Sunset",
-    "artist": "Wes Montgomery",
-    "dz": "2537494",
-    "am": "1434897263"
+    "title": "Walk This Way",
+    "artist": "Run-DMC",
+    "dz": "994702",
+    "am": "254344996"
    },
    {
-    "title": "Misty",
-    "artist": "Erroll Garner",
-    "dz": "2237627",
-    "am": "1713833818"
+    "title": "Hip Hop Hooray",
+    "artist": "Naughty by Nature",
+    "dz": "1584431742",
+    "am": "1604622951"
    },
    {
-    "title": "Desafinado",
-    "artist": "Stan Getz",
-    "dz": "602454252",
-    "am": "581177110"
+    "title": "So What'cha Want",
+    "artist": "Beastie Boys",
+    "dz": "3148262",
+    "am": "724971752"
    },
    {
-    "title": "Cheese Cake",
-    "artist": "Dexter Gordon",
-    "dz": "3437569",
-    "am": "566982706"
+    "title": "Mama Said Knock You Out",
+    "artist": "LL Cool J",
+    "dz": "920886",
+    "am": "1443811550"
    },
    {
-    "title": "Soul Station",
-    "artist": "Hank Mobley",
-    "dz": "3105340",
-    "am": "944548499"
+    "title": "Ain't No Half-Steppin'",
+    "artist": "Big Daddy Kane",
+    "dz": "12343614",
+    "am": "442164866"
    },
    {
-    "title": "Chitlins con Carne",
-    "artist": "Kenny Burrell",
-    "dz": "3234526",
-    "am": "724537185"
+    "title": "Children's Story",
+    "artist": "Slick Rick",
+    "dz": "79183283",
+    "am": "315875252"
    },
    {
-    "title": "The Cat",
-    "artist": "Jimmy Smith",
-    "dz": "2515289",
-    "am": "1442447730"
+    "title": "Sound of da Police",
+    "artist": "KRS-One",
+    "dz": "13212290",
+    "am": "267252035"
    },
    {
-    "title": "Lonely Woman",
-    "artist": "Ornette Coleman",
-    "dz": "671852",
-    "am": "896564104"
+    "title": "South Bronx",
+    "artist": "Boogie Down Productions",
+    "dz": "122324666",
+    "am": "1514730227"
    },
    {
-    "title": "Hat and Beard",
-    "artist": "Eric Dolphy",
-    "dz": "115957088",
-    "am": "1442926276"
+    "title": "Looking at the Front Door",
+    "artist": "Main Source",
+    "dz": "4256654951",
+    "am": "1696556917"
    },
    {
-    "title": "Passion Dance",
-    "artist": "McCoy Tyner",
-    "dz": "3808713402",
-    "am": "721274504"
+    "title": "Hip 2 da Game",
+    "artist": "Lord Finesse",
+    "dz": "1584611462"
    },
    {
-    "title": "Back at the Chicken Shack",
-    "artist": "Jimmy Smith",
-    "dz": "3127817",
-    "am": "724622746"
+    "title": "Fat Pockets",
+    "artist": "Showbiz & A.G.",
+    "dz": "3987734721",
+    "am": "1478353655"
    },
    {
-    "title": "Footprints",
-    "artist": "Wayne Shorter",
-    "dz": "534387182",
-    "am": "1443300509"
+    "title": "Who Got da Props?",
+    "artist": "Black Moon",
+    "dz": "884736842",
+    "am": "264143762"
    },
    {
-    "title": "Red Clay",
-    "artist": "Freddie Hubbard",
-    "dz": "7245752",
-    "am": "459433110"
+    "title": "Bucktown",
+    "artist": "Smif-N-Wessun",
+    "dz": "1190347",
+    "am": "1622118609"
    },
    {
-    "title": "Fly Little Bird Fly",
-    "artist": "Donald Byrd",
-    "dz": "3443375",
-    "am": "724775004"
+    "title": "Supa Star",
+    "artist": "Group Home",
+    "dz": "83219850"
    },
    {
-    "title": "Idle Moments",
-    "artist": "Grant Green",
-    "dz": "3477262",
-    "am": "1443768988"
+    "title": "Come Clean",
+    "artist": "Jeru the Damaja",
+    "dz": "548844602",
+    "am": "1744476342"
    },
    {
-    "title": "Speak No Evil",
-    "artist": "Wayne Shorter",
-    "dz": "3104570",
-    "am": "723473852"
+    "title": "They Want EFX",
+    "artist": "Das EFX",
+    "dz": "3890383",
+    "am": "305123994"
    },
    {
-    "title": "Recorda Me",
-    "artist": "Joe Henderson",
-    "dz": "3148706",
-    "am": "702981550"
+    "title": "Strictly Business",
+    "artist": "EPMD",
+    "dz": "5400325",
+    "am": "721248407"
    },
    {
-    "title": "Stolen Moments",
-    "artist": "Oliver Nelson",
-    "dz": "39908131",
-    "am": "1571406413"
+    "title": "Time 4 Sum Aksion",
+    "artist": "Redman",
+    "dz": "3129826251"
    },
    {
-    "title": "Speedball",
-    "artist": "Lee Morgan",
-    "dz": "90379375",
-    "am": "724476537"
+    "title": "Woo Hah!! Got You All in Check",
+    "artist": "Busta Rhymes",
+    "dz": "3589948",
+    "am": "1561820901"
    },
    {
-    "title": "Moanin'",
-    "artist": "Bobby Timmons",
-    "dz": "71761285",
-    "am": "730064665"
+    "title": "Ready or Not",
+    "artist": "Fugees",
+    "dz": "15528003",
+    "am": "1054461705"
    },
    {
-    "title": "Cast Your Fate to the Wind",
-    "artist": "Vince Guaraldi Trio",
-    "dz": "2010847597",
-    "am": "891964263"
+    "title": "Doo Wop (That Thing)",
+    "artist": "Lauryn Hill",
+    "dz": "15194515",
+    "am": "160022831"
    },
    {
-    "title": "The 'In' Crowd",
-    "artist": "Ramsey Lewis Trio",
-    "dz": "925778",
-    "am": "1452684434"
+    "title": "Elevators (Me & You)",
+    "artist": "Outkast",
+    "dz": "1043992",
+    "am": "298566423"
    },
    {
-    "title": "Comin' Home Baby",
-    "artist": "Herbie Mann",
-    "dz": "669240",
-    "am": "1221380402"
+    "title": "Get Ur Freak On",
+    "artist": "Missy Elliott",
+    "dz": "671140",
+    "am": "83134409"
    },
    {
-    "title": "Afro Blue",
-    "artist": "Mongo Santamaría",
-    "dz": "135819600",
-    "am": "1442880180"
+    "title": "Killing Me Softly with His Song",
+    "artist": "Fugees",
+    "dz": "15528008",
+    "am": "1054461710"
    },
    {
-    "title": "Linus and Lucy",
-    "artist": "Vince Guaraldi Trio",
-    "dz": "134403694",
-    "am": "1650319530"
+    "title": "Dead Presidents II",
+    "artist": "Jay-Z",
+    "dz": "2122556317",
+    "am": "1878441473"
    },
    {
-    "title": "Soul Sauce (Guacha Guaro)",
-    "artist": "Cal Tjader",
-    "dz": "7430998",
-    "am": "1444045205"
+    "title": "Rosa Parks",
+    "artist": "Outkast",
+    "dz": "962886",
+    "am": "1536682703"
    },
    {
-    "title": "Take Ten",
-    "artist": "Paul Desmond",
-    "dz": "13206348",
-    "am": "304783956"
+    "title": "Ruff Ryders' Anthem",
+    "artist": "DMX",
+    "dz": "646327222",
+    "am": "1434901439"
    },
    {
-    "title": "Mannenberg",
-    "artist": "Abdullah Ibrahim",
-    "dz": "60878795",
-    "am": "308649090"
+    "title": "Put It On",
+    "artist": "Big L",
+    "dz": "1013991",
+    "am": "171028516"
    },
    {
-    "title": "Driva' Man",
-    "artist": "Max Roach",
-    "dz": "3873203461",
-    "am": "551704830"
+    "title": "Can I Get A...",
+    "artist": "Jay-Z",
+    "dz": "377242091",
+    "am": "1444018888"
    },
    {
-    "title": "Dedication",
-    "artist": "Andrew Hill",
-    "dz": "3104553",
-    "am": "1444097002"
+    "title": "Still Not a Player",
+    "artist": "Big Pun",
+    "dz": "15747885"
    },
    {
-    "title": "Little B's Poem",
-    "artist": "Bobby Hutcherson",
-    "dz": "3402052",
-    "am": "1445879070"
+    "title": "Regulate",
+    "artist": "Warren G & Nate Dogg",
+    "dz": "953902",
+    "am": "1442835383"
    },
    {
-    "title": "Love in Outer Space",
-    "artist": "Sun Ra",
-    "dz": "99058228",
-    "am": "1167479567"
+    "title": "Gangsta's Paradise",
+    "artist": "Coolio",
+    "dz": "1584416372",
+    "am": "1206676136"
    },
    {
-    "title": "Love Theme from Spartacus",
-    "artist": "Yusef Lateef",
-    "dz": "2636119182",
-    "am": "1725397777"
+    "title": "Stray Bullet",
+    "artist": "Organized Konfusion",
+    "dz": "1532009952",
+    "am": "1591903492"
    },
    {
-    "title": "But Not for Me",
-    "artist": "Ahmad Jamal",
-    "dz": "5726087",
-    "am": "6765774061"
+    "title": "Off the Books",
+    "artist": "The Beatnuts",
+    "dz": "4219256",
+    "am": "1308723704"
    }
   ]
  },
@@ -12218,7 +12212,7 @@
   "tags": [
    "pop"
   ],
-  "pal": 14,
+  "pal": 15,
   "wave": "square",
   "skin": "",
   "url": "",
@@ -12829,7 +12823,7 @@
    "fête",
    "social"
   ],
-  "pal": 3,
+  "pal": 16,
   "url": "",
   "tracks": [
    {
@@ -13445,7 +13439,7 @@
    "80s",
    "synth-pop"
   ],
-  "pal": 7,
+  "pal": 17,
   "url": "",
   "tracks": [
    {
@@ -14045,610 +14039,617 @@
   "skin": ""
  },
  {
-  "id": "hip-hop-golden",
-  "name": "Hip-hop golden age",
-  "desc": "Boom bap, samples de jazz et flows de la grande époque.",
-  "energy": 3,
-  "bpm": "85–100",
+  "id": "sous-les-draps",
+  "name": "Sous les draps",
+  "desc": "Slow jams, R&B moite et classiques sensuels, pour faire monter la température.",
+  "energy": 2,
+  "bpm": "65–110",
   "tags": [
-   "hip-hop",
-   "90s"
+   "sexy",
+   "slow jam",
+   "r&b",
+   "sensuel",
+   "sex",
+   "love making"
   ],
-  "pal": 2,
-  "wave": "square",
-  "skin": "",
+  "pal": 18,
   "url": "",
+  "wave": "lissajous",
+  "skin": "",
   "tracks": [
    {
-    "title": "Can I Kick It?",
-    "artist": "A Tribe Called Quest",
-    "dz": "873321",
-    "am": "1806751241"
+    "title": "Let's Get It On",
+    "artist": "Marvin Gaye",
+    "dz": "906616",
+    "am": "1442022255"
    },
    {
-    "title": "N.Y. State of Mind",
-    "artist": "Nas",
-    "dz": "77096688",
-    "am": "856131732"
+    "title": "Je t'aime... moi non plus",
+    "artist": "Serge Gainsbourg & Jane Birkin",
+    "dz": "119874134",
+    "am": "6776868294"
    },
    {
-    "title": "C.R.E.A.M.",
-    "artist": "Wu-Tang Clan",
-    "dz": "541322",
-    "am": "269846347"
+    "title": "Sexual Healing",
+    "artist": "Marvin Gaye",
+    "dz": "851867",
+    "am": "158539332"
    },
    {
-    "title": "Juicy",
-    "artist": "The Notorious B.I.G.",
-    "dz": "2793753",
-    "am": "204669680"
+    "title": "Love to Love You Baby",
+    "artist": "Donna Summer",
+    "dz": "4472851452",
+    "am": "1423304599"
    },
    {
-    "title": "Nuthin' but a 'G' Thang",
-    "artist": "Dr. Dre",
-    "dz": "2132919007",
-    "am": "1440836236"
+    "title": "Pony",
+    "artist": "Ginuwine",
+    "dz": "82524066",
+    "am": "1392269483"
    },
    {
-    "title": "Mass Appeal",
-    "artist": "Gang Starr",
-    "dz": "3130920",
-    "am": "720099920"
+    "title": "Red Light Special",
+    "artist": "TLC",
+    "dz": "1043890",
+    "am": "270246722"
    },
    {
-    "title": "They Reminisce Over You (T.R.O.Y.)",
-    "artist": "Pete Rock & C.L. Smooth",
-    "dz": "719754",
-    "am": "792507352"
+    "title": "I'll Make Love to You",
+    "artist": "Boyz II Men",
+    "dz": "7314701",
+    "am": "1442890567"
    },
    {
-    "title": "Me Myself and I",
-    "artist": "De La Soul",
-    "dz": "2048503687",
-    "am": "1673854199"
+    "title": "Adorn",
+    "artist": "Miguel",
+    "dz": "51867991",
+    "am": "547367822"
    },
    {
-    "title": "Paid in Full",
-    "artist": "Eric B. & Rakim",
-    "dz": "1158616",
-    "am": "1445296955"
+    "title": "Earned It",
+    "artist": "The Weeknd",
+    "dz": "92826786",
+    "am": "1550878106"
    },
    {
-    "title": "Fight the Power",
-    "artist": "Public Enemy",
-    "dz": "2120901",
-    "am": "1440838444"
+    "title": "Untitled (How Does It Feel)",
+    "artist": "D'Angelo",
+    "dz": "139102925",
+    "am": "1440841917"
    },
    {
-    "title": "Shook Ones, Pt. II",
-    "artist": "Mobb Deep",
-    "dz": "1044157",
-    "am": "1508623114"
+    "title": "Wicked Games",
+    "artist": "The Weeknd",
+    "dz": "62070468",
+    "am": "1550878110"
    },
    {
-    "title": "Passin' Me By",
-    "artist": "The Pharcyde",
-    "dz": "84107655",
-    "am": "1440914160"
+    "title": "Nice & Slow",
+    "artist": "Usher",
+    "dz": "1909711647",
+    "am": "278845479"
    },
    {
-    "title": "Rebirth of Slick (Cool Like Dat)",
-    "artist": "Digable Planets",
-    "dz": "3440374",
-    "am": "725211798"
+    "title": "Rock the Boat",
+    "artist": "Aaliyah",
+    "dz": "3380594341",
+    "am": "1816084280"
    },
    {
-    "title": "Je danse le mia",
-    "artist": "IAM",
-    "dz": "91045659",
-    "am": "945574656"
+    "title": "Turn Off the Lights",
+    "artist": "Teddy Pendergrass",
+    "dz": "350419021",
+    "am": "1227089117"
    },
    {
-    "title": "Caroline",
-    "artist": "MC Solaar",
-    "dz": "1421656882",
-    "am": "1572972309"
+    "title": "Can't Get Enough of Your Love, Babe",
+    "artist": "Barry White",
+    "dz": "575086742",
+    "am": "1422951365"
    },
    {
-    "title": "Electric Relaxation",
-    "artist": "A Tribe Called Quest",
-    "dz": "13159670",
-    "am": "265670650"
+    "title": "Close the Door",
+    "artist": "Teddy Pendergrass",
+    "dz": "16222628",
+    "am": "1549956763"
    },
    {
-    "title": "The World Is Yours",
-    "artist": "Nas",
-    "dz": "77096690",
-    "am": "856131734"
+    "title": "Practice What You Preach",
+    "artist": "Barry White",
+    "dz": "1090428",
+    "am": "1442552215"
    },
    {
-    "title": "Protect Ya Neck",
-    "artist": "Wu-Tang Clan",
-    "dz": "541327",
-    "am": "1746567085"
+    "title": "Let's Stay Together",
+    "artist": "Al Green",
+    "dz": "97095572",
+    "am": "976362823"
    },
    {
-    "title": "Bring the Pain",
-    "artist": "Method Man",
-    "dz": "129633212",
-    "am": "982131419"
+    "title": "Feel Like Makin' Love",
+    "artist": "Roberta Flack",
+    "dz": "9803858",
+    "am": "1872202837"
    },
    {
-    "title": "Check the Rhime",
-    "artist": "A Tribe Called Quest",
-    "dz": "14881320",
-    "am": "278911473"
+    "title": "Pillow Talk",
+    "artist": "Sylvia",
+    "dz": "3007461761",
+    "am": "1436627994"
    },
    {
-    "title": "It Ain't Hard to Tell",
-    "artist": "Nas",
-    "dz": "77096696",
-    "am": "856131740"
+    "title": "I Want You",
+    "artist": "Marvin Gaye",
+    "dz": "3578371",
+    "am": "1440815366"
    },
    {
-    "title": "Da Mystery of Chessboxin'",
-    "artist": "Wu-Tang Clan",
-    "dz": "541318",
-    "am": "1438653333"
+    "title": "Body Party",
+    "artist": "Ciara",
+    "dz": "65326412",
+    "am": "632895522"
    },
    {
-    "title": "Shimmy Shimmy Ya",
-    "artist": "Ol' Dirty Bastard",
-    "dz": "4288219",
-    "am": "294374281"
+    "title": "Skin",
+    "artist": "Rihanna",
+    "dz": "436510882",
+    "am": "1440896203"
    },
    {
-    "title": "Scenario",
-    "artist": "A Tribe Called Quest",
-    "dz": "14881313",
-    "am": "1585893043"
+    "title": "Partition",
+    "artist": "Beyoncé",
+    "dz": "90408879",
+    "am": "1690404251"
    },
    {
-    "title": "Halftime",
-    "artist": "Nas",
-    "dz": "77096691",
-    "am": "856131735"
+    "title": "Kiss It Better",
+    "artist": "Rihanna",
+    "dz": "118190296",
+    "am": "1440924789"
    },
    {
-    "title": "Triumph",
-    "artist": "Wu-Tang Clan",
-    "dz": "865480",
-    "am": "1568606492"
+    "title": "Drunk in Love",
+    "artist": "Beyoncé",
+    "dz": "73724283",
+    "am": "1690403354"
    },
    {
-    "title": "Daytona 500",
-    "artist": "Ghostface Killah",
-    "dz": "622449",
-    "am": "294374288"
+    "title": "Love Galore",
+    "artist": "SZA",
+    "dz": "370426001"
    },
    {
-    "title": "Ice Cream",
-    "artist": "Raekwon",
-    "dz": "13163034",
-    "am": "1017962436"
+    "title": "Rocket",
+    "artist": "Beyoncé",
+    "dz": "90408883"
    },
    {
-    "title": "Big Poppa",
-    "artist": "The Notorious B.I.G.",
-    "dz": "2793756",
-    "am": "204669732"
+    "title": "So Into You",
+    "artist": "Tamia",
+    "dz": "7043156",
+    "am": "390307611"
    },
    {
-    "title": "California Love",
-    "artist": "2Pac",
-    "dz": "65163036",
-    "am": "1440662041"
+    "title": "Pretty Wings",
+    "artist": "Maxwell",
+    "dz": "3746572",
+    "am": "611407230"
    },
    {
-    "title": "Still D.R.E.",
-    "artist": "Dr. Dre",
-    "dz": "128743581",
-    "am": "1444156738"
+    "title": "Cherish the Day",
+    "artist": "Sade",
+    "dz": "1030607582",
+    "am": "158796608"
    },
    {
-    "title": "Gin and Juice",
-    "artist": "Snoop Doggy Dogg",
-    "dz": "2182691847",
-    "am": "1809855568"
+    "title": "Fortunate",
+    "artist": "Maxwell",
+    "dz": "15754990",
+    "am": "1308743824"
    },
    {
-    "title": "Hypnotize",
-    "artist": "The Notorious B.I.G.",
-    "dz": "1256900892",
-    "am": "906586716"
+    "title": "No Ordinary Love",
+    "artist": "Sade",
+    "dz": "1030607532",
+    "am": "158796562"
    },
    {
-    "title": "Dear Mama",
-    "artist": "2Pac",
-    "dz": "12901264",
-    "am": "1440662208"
+    "title": "Ascension (Don't Ever Wonder)",
+    "artist": "Maxwell",
+    "dz": "13164793",
+    "am": "216996893"
    },
    {
-    "title": "It Was a Good Day",
-    "artist": "Ice Cube",
-    "dz": "3099876",
-    "am": "1444057383"
+    "title": "Kiss of Life",
+    "artist": "Sade",
+    "dz": "1030607572",
+    "am": "158796603"
    },
    {
-    "title": "Who Am I (What's My Name)?",
-    "artist": "Snoop Doggy Dogg",
-    "dz": "2182691897",
-    "am": "1683195631"
+    "title": "Closer",
+    "artist": "Nine Inch Nails",
+    "dz": "1173960"
    },
    {
-    "title": "Ten Crack Commandments",
-    "artist": "The Notorious B.I.G.",
-    "dz": "82492154",
-    "am": "906586724"
+    "title": "Erotica",
+    "artist": "Madonna",
+    "dz": "677574",
+    "am": "80814369"
    },
    {
-    "title": "Changes",
-    "artist": "2Pac",
-    "dz": "1045832562"
+    "title": "Fever",
+    "artist": "Peggy Lee",
+    "dz": "3156473",
+    "am": "539489592"
    },
    {
-    "title": "Straight Outta Compton",
-    "artist": "N.W.A",
-    "dz": "105364500",
-    "am": "1440835797"
+    "title": "Justify My Love",
+    "artist": "Madonna",
+    "dz": "723909",
+    "am": "80812412"
    },
    {
-    "title": "Moment of Truth",
-    "artist": "Gang Starr",
-    "dz": "3137062",
-    "am": "420790985"
+    "title": "La Décadanse",
+    "artist": "Serge Gainsbourg & Jane Birkin",
+    "dz": "508426792",
+    "am": "1391622933"
    },
    {
-    "title": "Straighten It Out",
-    "artist": "Pete Rock & C.L. Smooth",
-    "dz": "719729",
-    "am": "1550619600"
+    "title": "Need You Tonight",
+    "artist": "INXS",
+    "dz": "11282931",
+    "am": "1440855412"
    },
    {
-    "title": "Eye Know",
-    "artist": "De La Soul",
-    "dz": "2070202617",
-    "am": "1657705231"
+    "title": "I Touch Myself",
+    "artist": "Divinyls",
+    "dz": "3152715",
+    "am": "723731585"
    },
    {
-    "title": "Don't Sweat the Technique",
-    "artist": "Eric B. & Rakim",
-    "dz": "2300863",
-    "am": "420790915"
+    "title": "Kiss",
+    "artist": "Prince",
+    "dz": "664178",
+    "am": "260336471"
    },
    {
-    "title": "Full Clip",
-    "artist": "Gang Starr",
-    "dz": "3104092",
-    "am": "1636652554"
+    "title": "Sweet Thing",
+    "artist": "Rufus & Chaka Khan",
+    "dz": "63995877",
+    "am": "1443807267"
    },
    {
-    "title": "Bring the Noise",
-    "artist": "Public Enemy",
-    "dz": "69170898",
-    "am": "1440837951"
+    "title": "Adore",
+    "artist": "Prince",
+    "dz": "775455",
+    "am": "1520460225"
    },
    {
-    "title": "Ring Ring Ring (Ha Ha Hey)",
-    "artist": "De La Soul",
-    "dz": "595646932",
-    "am": "1664602606"
+    "title": "Between the Sheets",
+    "artist": "The Isley Brothers",
+    "dz": "830718",
+    "am": "193013183"
    },
    {
-    "title": "I Know You Got Soul",
-    "artist": "Eric B. & Rakim",
-    "dz": "1158614",
-    "am": "1449756132"
+    "title": "Insatiable",
+    "artist": "Prince",
+    "dz": "664156",
+    "am": "1708116411"
    },
    {
-    "title": "DWYCK",
-    "artist": "Gang Starr",
-    "dz": "3104106",
-    "am": "720099921"
+    "title": "For the Love of You",
+    "artist": "The Isley Brothers",
+    "dz": "106026646",
+    "am": "426328337"
    },
    {
-    "title": "Rebel Without a Pause",
-    "artist": "Public Enemy",
-    "dz": "89825283",
-    "am": "1443639711"
+    "title": "Do Me, Baby",
+    "artist": "Prince",
+    "dz": "690040",
+    "am": "214145294"
    },
    {
-    "title": "Survival of the Fittest",
-    "artist": "Mobb Deep",
-    "dz": "1044131",
-    "am": "200587605"
+    "title": "Love Ballad",
+    "artist": "L.T.D.",
+    "dz": "1758855947",
+    "am": "1444011373"
    },
    {
-    "title": "Drop",
-    "artist": "The Pharcyde",
-    "dz": "83972001",
-    "am": "1440953044"
+    "title": "Computer Love",
+    "artist": "Zapp & Roger",
+    "dz": "4288322",
+    "am": "1348270046"
    },
    {
-    "title": "Where I'm From",
-    "artist": "Digable Planets",
-    "dz": "3440371",
-    "am": "725211795"
+    "title": "Too Close",
+    "artist": "Next",
+    "dz": "1043576",
+    "am": "821307165"
    },
    {
-    "title": "Definition",
-    "artist": "Black Star",
-    "dz": "2439301"
+    "title": "Can We Talk",
+    "artist": "Tevin Campbell",
+    "dz": "14628788",
+    "am": "321975626"
    },
    {
-    "title": "Ms. Fat Booty",
-    "artist": "Mos Def",
-    "dz": "2112351"
+    "title": "Freak Me",
+    "artist": "Silk",
+    "dz": "3822013",
+    "am": "603463"
    },
    {
-    "title": "The Blast",
-    "artist": "Talib Kweli & Hi-Tek",
-    "am": "1452857333"
+    "title": "Any Time, Any Place",
+    "artist": "Janet Jackson",
+    "dz": "3501668",
+    "am": "1388414756"
    },
    {
-    "title": "I Used to Love H.E.R.",
-    "artist": "Common",
-    "dz": "13186889",
-    "am": "1090955633"
+    "title": "Dangerously in Love 2",
+    "artist": "Beyoncé",
+    "dz": "13138709",
+    "am": "201277862"
    },
    {
-    "title": "You Got Me",
-    "artist": "The Roots",
-    "dz": "88476275"
+    "title": "That's the Way Love Goes",
+    "artist": "Janet Jackson",
+    "dz": "3501645",
+    "am": "1388413850"
    },
    {
-    "title": "Quality Control",
-    "artist": "Jurassic 5",
-    "dz": "2157911937",
-    "am": "1673109875"
+    "title": "Often",
+    "artist": "The Weeknd",
+    "dz": "106506510",
+    "am": "1550878100"
    },
    {
-    "title": "93 'til Infinity",
-    "artist": "Souls of Mischief",
-    "dz": "13271729",
-    "am": "369570892"
+    "title": "Thinkin Bout You",
+    "artist": "Frank Ocean",
+    "dz": "17881414",
+    "am": "1440766128"
    },
    {
-    "title": "Mistadobalina",
-    "artist": "Del the Funky Homosapien",
-    "dz": "6630426",
-    "am": "298117917"
+    "title": "Come Through and Chill",
+    "artist": "Miguel",
+    "dz": "434211452"
    },
    {
-    "title": "The Next Movement",
-    "artist": "The Roots",
-    "dz": "88476251",
-    "am": "1443353828"
+    "title": "Novacane",
+    "artist": "Frank Ocean",
+    "dz": "12291519",
+    "am": "1445278502"
    },
    {
-    "title": "Insane in the Brain",
-    "artist": "Cypress Hill",
-    "dz": "1015862",
-    "am": "181585057"
+    "title": "Sure Thing",
+    "artist": "Miguel",
+    "dz": "7675649",
+    "am": "1739396745"
    },
    {
-    "title": "Jump Around",
-    "artist": "House of Pain",
-    "dz": "1584589772",
-    "am": "1604628161"
+    "title": "Pusher Love Girl",
+    "artist": "Justin Timberlake",
+    "dz": "65356216",
+    "am": "1441493468"
    },
    {
-    "title": "O.P.P.",
-    "artist": "Naughty by Nature",
-    "dz": "1584432772",
-    "am": "1604630329"
+    "title": "Dangerous Woman",
+    "artist": "Ariana Grande",
+    "dz": "1375215222",
+    "am": "1440843916"
    },
    {
-    "title": "Intergalactic",
-    "artist": "Beastie Boys",
-    "dz": "4013664",
-    "am": "721224385"
+    "title": "Rock Your Body",
+    "artist": "Justin Timberlake",
+    "dz": "970410",
+    "am": "252606598"
    },
    {
-    "title": "How I Could Just Kill a Man",
-    "artist": "Cypress Hill",
-    "dz": "85912299",
-    "am": "920156782"
+    "title": "Into You",
+    "artist": "Ariana Grande",
+    "dz": "1375215242",
+    "am": "1568020292"
    },
    {
-    "title": "Walk This Way",
-    "artist": "Run-DMC",
-    "dz": "994702",
-    "am": "254344996"
+    "title": "Love Me Harder",
+    "artist": "Ariana Grande & The Weeknd",
+    "dz": "83844556",
+    "am": "1764333987"
    },
    {
-    "title": "Hip Hop Hooray",
-    "artist": "Naughty by Nature",
-    "dz": "1584431742",
-    "am": "1604622951"
+    "title": "S&M",
+    "artist": "Rihanna",
+    "dz": "13529559",
+    "am": "1444900365"
    },
    {
-    "title": "So What'cha Want",
-    "artist": "Beastie Boys",
-    "dz": "3148262",
-    "am": "724971752"
+    "title": "Ride",
+    "artist": "Ciara",
+    "dz": "7812631",
+    "am": "404239960"
    },
    {
-    "title": "Mama Said Knock You Out",
-    "artist": "LL Cool J",
-    "dz": "920886",
-    "am": "1443811550"
+    "title": "Trip",
+    "artist": "Ella Mai",
+    "dz": "564946592",
+    "am": "1436555518"
    },
    {
-    "title": "Ain't No Half-Steppin'",
-    "artist": "Big Daddy Kane",
-    "dz": "12343614",
-    "am": "442164866"
+    "title": "Promise",
+    "artist": "Ciara",
+    "dz": "61091572",
+    "am": "250715201"
    },
    {
-    "title": "Children's Story",
-    "artist": "Slick Rick",
-    "dz": "79183283",
-    "am": "315875252"
+    "title": "Under the Influence",
+    "artist": "Chris Brown",
+    "dz": "764420732",
+    "am": "1481598829"
    },
    {
-    "title": "Sound of da Police",
-    "artist": "KRS-One",
-    "dz": "13212290",
-    "am": "267252035"
+    "title": "Climax",
+    "artist": "Usher",
+    "dz": "612067792",
+    "am": "1448420465"
    },
    {
-    "title": "South Bronx",
-    "artist": "Boogie Down Productions",
-    "dz": "122324666",
-    "am": "1514730227"
+    "title": "Make Me Feel",
+    "artist": "Janelle Monáe",
+    "dz": "464228502",
+    "am": "1448895712"
    },
    {
-    "title": "Looking at the Front Door",
-    "artist": "Main Source",
-    "dz": "4256654951",
-    "am": "1696556917"
+    "title": "U Got It Bad",
+    "artist": "Usher",
+    "dz": "969349",
+    "am": "268532564"
    },
    {
-    "title": "Hip 2 da Game",
-    "artist": "Lord Finesse",
-    "dz": "1584611462"
+    "title": "Lady",
+    "artist": "D'Angelo",
+    "dz": "139104015",
+    "am": "1440842313"
    },
    {
-    "title": "Fat Pockets",
-    "artist": "Showbiz & A.G.",
-    "dz": "3987734721",
-    "am": "1478353655"
+    "title": "Next Lifetime",
+    "artist": "Erykah Badu",
+    "dz": "2119680",
+    "am": "1490882048"
    },
    {
-    "title": "Who Got da Props?",
-    "artist": "Black Moon",
-    "dz": "884736842",
-    "am": "264143762"
+    "title": "Brown Sugar",
+    "artist": "D'Angelo",
+    "dz": "139103999",
+    "am": "1444063071"
    },
    {
-    "title": "Bucktown",
-    "artist": "Smif-N-Wessun",
-    "dz": "1190347",
-    "am": "1622118609"
+    "title": "Smooth Operator",
+    "artist": "Sade",
+    "dz": "1030591232",
+    "am": "471623834"
    },
    {
-    "title": "Supa Star",
-    "artist": "Group Home",
-    "dz": "83219850"
+    "title": "Lovin' You",
+    "artist": "Minnie Riperton",
+    "dz": "3332290",
+    "am": "1443067813"
    },
    {
-    "title": "Come Clean",
-    "artist": "Jeru the Damaja",
-    "dz": "548844602",
-    "am": "1744476342"
+    "title": "Love Hangover",
+    "artist": "Diana Ross",
+    "dz": "2602268",
+    "am": "1442975850"
    },
    {
-    "title": "They Want EFX",
-    "artist": "Das EFX",
-    "dz": "3890383",
-    "am": "305123994"
+    "title": "You Sexy Thing",
+    "artist": "Hot Chocolate",
+    "dz": "3851850",
+    "am": "693504632"
    },
    {
-    "title": "Strictly Business",
-    "artist": "EPMD",
-    "dz": "5400325",
-    "am": "721248407"
+    "title": "I Want Your Sex",
+    "artist": "George Michael",
+    "dz": "8146781",
+    "am": "1444196895"
    },
    {
-    "title": "Time 4 Sum Aksion",
-    "artist": "Redman",
-    "dz": "3129826251"
+    "title": "Slave to Love",
+    "artist": "Bryan Ferry",
+    "dz": "3135077",
+    "am": "724306487"
    },
    {
-    "title": "Woo Hah!! Got You All in Check",
-    "artist": "Busta Rhymes",
-    "dz": "3589948",
-    "am": "1561820901"
+    "title": "Father Figure",
+    "artist": "George Michael",
+    "dz": "8146780",
+    "am": "395918959"
    },
    {
-    "title": "Ready or Not",
-    "artist": "Fugees",
-    "dz": "15528003",
-    "am": "1054461705"
+    "title": "Avalon",
+    "artist": "Roxy Music",
+    "dz": "3364099",
+    "am": "723876321"
    },
    {
-    "title": "Doo Wop (That Thing)",
-    "artist": "Lauryn Hill",
-    "dz": "15194515",
-    "am": "160022831"
+    "title": "Teardrop",
+    "artist": "Massive Attack",
+    "dz": "3129748",
+    "am": "724466700"
    },
    {
-    "title": "Elevators (Me & You)",
-    "artist": "Outkast",
-    "dz": "1043992",
-    "am": "298566423"
+    "title": "Glory Box",
+    "artist": "Portishead",
+    "dz": "982678",
+    "am": "1440653206"
    },
    {
-    "title": "Get Ur Freak On",
-    "artist": "Missy Elliott",
-    "dz": "671140",
-    "am": "83134409"
+    "title": "Angel",
+    "artist": "Massive Attack",
+    "dz": "3129746",
+    "am": "724466660"
    },
    {
-    "title": "Killing Me Softly with His Song",
-    "artist": "Fugees",
-    "dz": "15528008",
-    "am": "1054461710"
+    "title": "Love Is the Drug",
+    "artist": "Roxy Music",
+    "dz": "875907562",
+    "am": "714827009"
    },
    {
-    "title": "Dead Presidents II",
-    "artist": "Jay-Z",
-    "dz": "2122556317",
-    "am": "1878441473"
+    "title": "69 année érotique",
+    "artist": "Serge Gainsbourg & Jane Birkin",
+    "dz": "508426732",
+    "am": "1443220971"
    },
    {
-    "title": "Rosa Parks",
-    "artist": "Outkast",
-    "dz": "962886",
-    "am": "1536682703"
+    "title": "Sensualité",
+    "artist": "Axelle Red",
+    "dz": "811201692",
+    "am": "1488309588"
    },
    {
-    "title": "Ruff Ryders' Anthem",
-    "artist": "DMX",
-    "dz": "646327222",
-    "am": "1434901439"
+    "title": "Le Temps de l'amour",
+    "artist": "Françoise Hardy",
+    "dz": "540006",
+    "am": "1641552290"
    },
    {
-    "title": "Put It On",
-    "artist": "Big L",
-    "dz": "1013991",
-    "am": "171028516"
+    "title": "Sex on Fire",
+    "artist": "Kings of Leon",
+    "dz": "15531170",
+    "am": "1778713865"
    },
    {
-    "title": "Can I Get A...",
-    "artist": "Jay-Z",
-    "dz": "377242091",
-    "am": "1444018888"
+    "title": "Wicked Game",
+    "artist": "Chris Isaak",
+    "dz": "4123807261",
+    "am": "6785859394"
    },
    {
-    "title": "Still Not a Player",
-    "artist": "Big Pun",
-    "dz": "15747885"
+    "title": "Lay Lady Lay",
+    "artist": "Bob Dylan",
+    "dz": "15188883",
+    "am": "177981171"
    },
    {
-    "title": "Regulate",
-    "artist": "Warren G & Nate Dogg",
-    "dz": "953902",
-    "am": "1442835383"
+    "title": "Let's Spend the Night Together",
+    "artist": "The Rolling Stones",
+    "dz": "9938450",
+    "am": "1440760118"
    },
    {
-    "title": "Gangsta's Paradise",
-    "artist": "Coolio",
-    "dz": "1584416372",
-    "am": "1206676136"
+    "title": "Love You Down",
+    "artist": "Ready for the World",
+    "dz": "549264592",
+    "am": "1434908880"
    },
    {
-    "title": "Stray Bullet",
-    "artist": "Organized Konfusion",
-    "dz": "1532009952",
-    "am": "1591903492"
+    "title": "Tell Me",
+    "artist": "Groove Theory",
+    "dz": "2464635",
+    "am": "157330334"
    },
    {
-    "title": "Off the Books",
-    "artist": "The Beatnuts",
-    "dz": "4219256",
-    "am": "1308723704"
+    "title": "Tender Love",
+    "artist": "Force MD's"
    }
   ]
  },
@@ -14661,7 +14662,7 @@
   "tags": [
    "classique"
   ],
-  "pal": 6,
+  "pal": 15,
   "wave": "sine",
   "skin": "",
   "url": "",
@@ -15104,7 +15105,7 @@
    "synthwave",
    "nuit"
   ],
-  "pal": 6,
+  "pal": 16,
   "url": "",
   "tracks": [
    {
@@ -15704,7 +15705,7 @@
    "disco",
    "été"
   ],
-  "pal": 8,
+  "pal": 17,
   "url": "",
   "tracks": [
    {
@@ -16320,7 +16321,7 @@
    "rock 60s",
    "pop"
   ],
-  "pal": 3,
+  "pal": 18,
   "wave": "tri",
   "skin": "",
   "url": "",
@@ -16934,7 +16935,7 @@
    "variété",
    "français"
   ],
-  "pal": 12,
+  "pal": 15,
   "wave": "tri",
   "skin": "",
   "url": "",
@@ -17549,7 +17550,7 @@
    "japon",
    "80s"
   ],
-  "pal": 14,
+  "pal": 16,
   "wave": "square",
   "skin": "",
   "url": "",
@@ -38043,601 +38044,616 @@
   ]
  },
  {
-  "id": "minimalistes",
-  "name": "Minimalistes",
-  "desc": "Motifs répétés qui hypnotisent doucement.",
+  "id": "jazz-club",
+  "name": "Jazz club enfumé",
+  "desc": "Contrebasse, balais sur la caisse claire, verre de whisky.",
   "energy": 2,
-  "bpm": "90–130",
+  "bpm": "60–140",
   "tags": [
-   "minimalisme",
-   "contemporain"
+   "jazz"
   ],
-  "pal": 13,
-  "wave": "square",
+  "pal": 9,
+  "wave": "jazz",
   "skin": "",
   "url": "",
   "tracks": [
    {
-    "title": "Music for 18 Musicians: Pulses",
-    "artist": "Steve Reich",
-    "dz": "3924147",
-    "am": "208038071"
+    "title": "So What",
+    "artist": "Miles Davis",
+    "dz": "2711778",
+    "am": "268443097"
    },
    {
-    "title": "Glassworks: Opening",
-    "artist": "Philip Glass",
-    "dz": "2139884",
-    "am": "457046126"
+    "title": "Naima",
+    "artist": "John Coltrane",
+    "dz": "1653260612",
+    "am": "1502751319"
    },
    {
-    "title": "In C",
-    "artist": "Terry Riley",
-    "dz": "3961052",
-    "am": "307565028"
+    "title": "Take Five",
+    "artist": "The Dave Brubeck Quartet",
+    "dz": "72203431",
+    "am": "639823191"
    },
    {
-    "title": "Short Ride in a Fast Machine",
-    "artist": "John Adams",
-    "dz": "661863572",
-    "am": "1761726202"
+    "title": "Waltz for Debby",
+    "artist": "Bill Evans Trio",
+    "dz": "2278881747",
+    "am": "1443195687"
    },
    {
-    "title": "Spiegel im Spiegel",
-    "artist": "Arvo Pärt",
-    "dz": "2430837735",
-    "am": "692572907"
+    "title": "'Round Midnight",
+    "artist": "Thelonious Monk",
+    "dz": "408575702",
+    "am": "723534390"
    },
    {
-    "title": "The Heart Asks Pleasure First",
-    "artist": "Michael Nyman",
-    "dz": "3358366",
-    "am": "724561744"
+    "title": "My Funny Valentine",
+    "artist": "Chet Baker",
+    "dz": "3363459",
+    "am": "1440865800"
    },
    {
-    "title": "Struggle for Pleasure",
-    "artist": "Wim Mertens",
-    "dz": "65434593",
-    "am": "620124670"
+    "title": "Goodbye Pork Pie Hat",
+    "artist": "Charles Mingus",
+    "dz": "831033",
+    "am": "282907093"
    },
    {
-    "title": "On the Nature of Daylight",
-    "artist": "Max Richter",
-    "dz": "11561049",
-    "am": "1368090483"
+    "title": "Moanin'",
+    "artist": "Art Blakey & The Jazz Messengers",
+    "dz": "3105360",
+    "am": "725816843"
    },
    {
-    "title": "Flight from the City",
-    "artist": "Jóhann Jóhannsson",
-    "dz": "1678579117",
-    "am": "1452631523"
+    "title": "Cantaloupe Island",
+    "artist": "Herbie Hancock",
+    "dz": "3104591",
+    "am": "1443829786"
    },
    {
-    "title": "The Sinking of the Titanic",
-    "artist": "Gavin Bryars",
-    "dz": "1698628147",
-    "am": "1616641553"
+    "title": "Autumn Leaves",
+    "artist": "Cannonball Adderley",
+    "dz": "3105353",
+    "am": "721271348"
    },
    {
-    "title": "Electric Counterpoint: III. Fast",
-    "artist": "Steve Reich",
-    "dz": "2813108",
-    "am": "1658736664"
+    "title": "In a Sentimental Mood",
+    "artist": "Duke Ellington & John Coltrane",
+    "dz": "911085",
+    "am": "1440810227"
    },
    {
-    "title": "Koyaanisqatsi",
-    "artist": "Philip Glass",
-    "dz": "2329149",
-    "am": "1828478859"
+    "title": "The Sidewinder",
+    "artist": "Lee Morgan",
+    "dz": "3105342",
+    "am": "724729390"
    },
    {
-    "title": "A Rainbow in Curved Air",
-    "artist": "Terry Riley",
-    "dz": "2845992572",
-    "am": "1755234001"
+    "title": "Song for My Father",
+    "artist": "Horace Silver",
+    "dz": "3104557",
+    "am": "724730735"
    },
    {
-    "title": "Shaker Loops: Shaking and Trembling",
-    "artist": "John Adams",
-    "dz": "72314660",
-    "am": "1203299304"
+    "title": "Summertime",
+    "artist": "Ella Fitzgerald & Louis Armstrong",
+    "dz": "540203402",
+    "am": "1579682591"
    },
    {
-    "title": "Fratres",
-    "artist": "Arvo Pärt",
-    "dz": "825759132",
-    "am": "1452669462"
+    "title": "Feeling Good",
+    "artist": "Nina Simone",
+    "dz": "62375102",
+    "am": "1469585983"
    },
    {
-    "title": "Chasing Sheep Is Best Left to Shepherds",
-    "artist": "Michael Nyman",
-    "dz": "3089104",
-    "am": "714832812"
+    "title": "Freddie Freeloader",
+    "artist": "Miles Davis",
+    "dz": "2711779",
+    "am": "300865221"
    },
    {
-    "title": "Close Cover",
-    "artist": "Wim Mertens",
-    "dz": "65434569",
-    "am": "950258264"
+    "title": "Giant Steps",
+    "artist": "John Coltrane",
+    "dz": "767693",
+    "am": "1502751242"
    },
    {
-    "title": "Recomposed: Spring 1",
-    "artist": "Max Richter"
+    "title": "Blue Rondo à la Turk",
+    "artist": "The Dave Brubeck Quartet",
+    "dz": "72203429",
+    "am": "393987639"
    },
    {
-    "title": "Symphony No. 3: II. Lento e largo",
-    "artist": "Henryk Górecki",
-    "dz": "2581327172",
-    "am": "925518830"
+    "title": "Autumn Leaves",
+    "artist": "Bill Evans Trio",
+    "dz": "932449",
+    "am": "922356709"
    },
    {
-    "title": "The Lamb",
-    "artist": "John Tavener",
-    "dz": "7741131",
-    "am": "1442937368"
+    "title": "Blue in Green",
+    "artist": "Miles Davis",
+    "dz": "2711780",
+    "am": "1017950895"
    },
    {
-    "title": "Clapping Music",
-    "artist": "Steve Reich",
-    "dz": "2813094",
-    "am": "79577198"
+    "title": "My Favorite Things",
+    "artist": "John Coltrane",
+    "dz": "1744121957",
+    "am": "962193194"
    },
    {
-    "title": "Mad Rush",
-    "artist": "Philip Glass",
-    "dz": "1071846",
-    "am": "267427612"
+    "title": "Unsquare Dance",
+    "artist": "The Dave Brubeck Quartet",
+    "dz": "582447",
+    "am": "615967571"
    },
    {
-    "title": "Poppy Nogood and the Phantom Band",
-    "artist": "Terry Riley",
-    "dz": "2845992582",
-    "am": "1755234003"
+    "title": "My Foolish Heart",
+    "artist": "Bill Evans Trio",
+    "dz": "7146251",
+    "am": "1443238702"
    },
    {
-    "title": "Harmonielehre: I.",
-    "artist": "John Adams",
-    "dz": "661863542",
-    "am": "1459098650"
+    "title": "All Blues",
+    "artist": "Miles Davis",
+    "dz": "2711781",
+    "am": "268443200"
    },
    {
-    "title": "Tabula Rasa: Silentium",
-    "artist": "Arvo Pärt",
-    "dz": "2877225272",
-    "am": "1715782946"
+    "title": "A Love Supreme, Pt. I – Acknowledgement",
+    "artist": "John Coltrane",
+    "dz": "2155111",
+    "am": "1445757555"
    },
    {
-    "title": "Memorial",
-    "artist": "Michael Nyman",
-    "dz": "3089074",
-    "am": "714857640"
+    "title": "Straight, No Chaser",
+    "artist": "Thelonious Monk",
+    "dz": "69261512",
+    "am": "723571429"
    },
    {
-    "title": "Canto Ostinato",
-    "artist": "Simeon ten Holt",
-    "dz": "60941939",
-    "am": "298108387"
+    "title": "Peace Piece",
+    "artist": "Bill Evans",
+    "dz": "1141122",
+    "am": "786511812"
    },
    {
-    "title": "The Well-Tuned Piano (excerpt)",
-    "artist": "La Monte Young",
-    "dz": "1596923082"
+    "title": "I Fall in Love Too Easily",
+    "artist": "Chet Baker",
+    "dz": "3363462",
+    "am": "1450725778"
    },
    {
-    "title": "Failing",
-    "artist": "Tom Johnson",
-    "dz": "2799455652",
-    "am": "1277237964"
+    "title": "Moanin'",
+    "artist": "Charles Mingus",
+    "dz": "679564",
+    "am": "213005327"
    },
    {
-    "title": "Bird's Lament",
-    "artist": "Moondog",
-    "dz": "704368072",
-    "am": "6778361751"
+    "title": "Ruby, My Dear",
+    "artist": "Thelonious Monk",
+    "dz": "1171128",
+    "am": "1881776322"
    },
    {
-    "title": "Workers Union",
-    "artist": "Louis Andriessen",
-    "dz": "3685635442",
-    "am": "1735003470"
+    "title": "Blues March",
+    "artist": "Art Blakey & The Jazz Messengers",
+    "dz": "3105364",
+    "am": "1459438996"
    },
    {
-    "title": "Just (After Song of Songs)",
-    "artist": "David Lang",
-    "dz": "1698744147",
-    "am": "1618010931"
+    "title": "Almost Blue",
+    "artist": "Chet Baker",
+    "dz": "684573392",
+    "am": "1468200423"
    },
    {
-    "title": "Lick",
-    "artist": "Julia Wolfe",
-    "dz": "637500602",
-    "am": "410462454"
+    "title": "Better Git It in Your Soul",
+    "artist": "Charles Mingus",
+    "dz": "831041",
+    "am": "253545335"
    },
    {
-    "title": "Stamping Ground",
-    "artist": "Moondog",
-    "dz": "478796602",
-    "am": "1440850244"
+    "title": "Blue Monk",
+    "artist": "Thelonious Monk",
+    "dz": "6904623",
+    "am": "322806849"
    },
    {
-    "title": "Weather One",
-    "artist": "Michael Gordon",
-    "dz": "3911065",
-    "am": "151626354"
+    "title": "Watermelon Man",
+    "artist": "Herbie Hancock",
+    "dz": "1012605",
+    "am": "724380056"
    },
    {
-    "title": "Aheym",
-    "artist": "Bryce Dessner",
-    "dz": "378377391",
-    "am": "1485058943"
+    "title": "Time After Time",
+    "artist": "Chet Baker",
+    "dz": "350920311",
+    "am": "1440865792"
    },
    {
-    "title": "Mothertongue",
-    "artist": "Nico Muhly",
-    "dz": "1643878",
-    "am": "1862165065"
+    "title": "Haitian Fight Song",
+    "artist": "Charles Mingus",
+    "dz": "668565",
+    "am": "298682128"
    },
    {
-    "title": "Partita for 8 Voices: Allemande",
-    "artist": "Caroline Shaw"
+    "title": "Mercy, Mercy, Mercy",
+    "artist": "Cannonball Adderley",
+    "dz": "3152183",
+    "am": "1469578540"
    },
    {
-    "title": "The Sun's Gone Dim and the Sky's Turned Black",
-    "artist": "Jóhann Jóhannsson",
-    "dz": "938181",
-    "am": "193296800"
+    "title": "Maiden Voyage",
+    "artist": "Herbie Hancock",
+    "dz": "3105348",
+    "am": "1476740045"
    },
    {
-    "title": "Near Light",
-    "artist": "Ólafur Arnalds",
-    "dz": "625571952",
-    "am": "1451058775"
+    "title": "Ceora",
+    "artist": "Lee Morgan",
+    "dz": "3529937",
+    "am": "1440954346"
    },
    {
-    "title": "Says",
-    "artist": "Nils Frahm",
-    "dz": "625675862",
-    "am": "1451166669"
+    "title": "Señor Blues",
+    "artist": "Horace Silver",
+    "dz": "391234782",
+    "am": "724835120"
    },
    {
-    "title": "Radar",
-    "artist": "Hauschka",
-    "dz": "857817842",
-    "am": "1495891839"
+    "title": "Work Song",
+    "artist": "Cannonball Adderley",
+    "dz": "2996417981",
+    "am": "1308384767"
    },
    {
-    "title": "Judges",
-    "artist": "Colin Stetson",
-    "dz": "501214052",
-    "am": "482631567"
+    "title": "Misty",
+    "artist": "Sarah Vaughan",
+    "dz": "543099772",
+    "am": "1437194539"
    },
    {
-    "title": "We Move Lightly",
-    "artist": "Dustin O'Halloran",
-    "dz": "15041167",
-    "am": "1618131033"
+    "title": "What a Wonderful World",
+    "artist": "Louis Armstrong",
+    "dz": "906625",
+    "am": "1644158128"
    },
    {
-    "title": "Requiem for the Static King Part One",
-    "artist": "A Winged Victory for the Sullen",
-    "am": "1810109251"
+    "title": "I Put a Spell on You",
+    "artist": "Nina Simone",
+    "dz": "593690882",
+    "am": "1440671259"
    },
    {
-    "title": "Requiem for Dying Mothers, Part 1",
-    "artist": "Stars of the Lid",
-    "am": "1775339918"
+    "title": "Strange Fruit",
+    "artist": "Billie Holiday",
+    "dz": "542807362",
+    "am": "1429177627"
    },
    {
-    "title": "dlp 1.1",
-    "artist": "William Basinski",
-    "dz": "2252769717",
-    "am": "908005352"
+    "title": "Misty",
+    "artist": "Ella Fitzgerald",
+    "dz": "410091552",
+    "am": "1434905419"
    },
    {
-    "title": "1/1",
-    "artist": "Brian Eno",
-    "dz": "3137841",
-    "am": "724436237"
+    "title": "West End Blues",
+    "artist": "Louis Armstrong",
+    "dz": "112719092",
+    "am": "939765769"
    },
    {
-    "title": "First Light",
-    "artist": "Harold Budd & Brian Eno",
-    "dz": "3137845",
-    "am": "724653244"
+    "title": "Sinnerman",
+    "artist": "Nina Simone",
+    "dz": "709830252",
+    "am": "250952734"
    },
    {
-    "title": "Andata",
-    "artist": "Ryuichi Sakamoto",
-    "dz": "925294392",
-    "am": "1507014130"
+    "title": "God Bless the Child",
+    "artist": "Billie Holiday",
+    "dz": "346060521",
+    "am": "1016463621"
    },
    {
-    "title": "Blink",
-    "artist": "Hiroshi Yoshimura",
-    "dz": "3047305501",
-    "am": "1790530049"
+    "title": "Cheek to Cheek",
+    "artist": "Ella Fitzgerald & Louis Armstrong",
+    "dz": "1942643",
+    "am": "1469584193"
    },
    {
-    "title": "An Ending (Ascent)",
-    "artist": "Brian Eno",
-    "dz": "674055242",
-    "am": "714861225"
+    "title": "Lullaby of Birdland",
+    "artist": "Sarah Vaughan"
    },
    {
-    "title": "Mr. Henri Rousseau's Dream",
-    "artist": "Midori Takada"
+    "title": "My Baby Just Cares for Me",
+    "artist": "Nina Simone",
+    "dz": "3786018902",
+    "am": "1716001920"
    },
    {
-    "title": "Patchwork",
-    "artist": "Laurie Spiegel",
-    "dz": "444576732",
-    "am": "1320234257"
+    "title": "All of Me",
+    "artist": "Billie Holiday",
+    "dz": "101020216",
+    "am": "1484104470"
    },
    {
-    "title": "The Fifth Wave: Water Lullaby",
-    "artist": "Suzanne Ciani"
+    "title": "What a Diff'rence a Day Makes",
+    "artist": "Dinah Washington",
+    "dz": "1246807482",
+    "am": "1526443699"
    },
    {
-    "title": "An Intention",
-    "artist": "Kaitlyn Aurelia Smith",
-    "dz": "406085082",
-    "am": "1253468196"
+    "title": "Take the \"A\" Train",
+    "artist": "Duke Ellington",
+    "dz": "560721",
+    "am": "204123464"
    },
    {
-    "title": "Different Trains: America – Before the War",
-    "artist": "Steve Reich",
-    "dz": "2813103",
-    "am": "263065408"
+    "title": "One O'Clock Jump",
+    "artist": "Count Basie",
+    "dz": "610397",
+    "am": "1443743302"
    },
    {
-    "title": "Einstein on the Beach: Knee Play 1",
-    "artist": "Philip Glass",
-    "dz": "2139864",
-    "am": "347496505"
+    "title": "Ornithology",
+    "artist": "Charlie Parker",
+    "dz": "858208",
+    "am": "1446458779"
    },
    {
-    "title": "Sun Rise of the Planetary Dream Collector",
-    "artist": "Terry Riley"
+    "title": "A Night in Tunisia",
+    "artist": "Dizzy Gillespie",
+    "dz": "285714",
+    "am": "1713853271"
    },
    {
-    "title": "The Chairman Dances",
-    "artist": "John Adams",
-    "dz": "49819401",
-    "am": "375645222"
+    "title": "Caravan",
+    "artist": "Duke Ellington",
+    "dz": "3444113",
+    "am": "1379844907"
    },
    {
-    "title": "Für Alina",
-    "artist": "Arvo Pärt",
-    "dz": "2430837725",
-    "am": "1816011487"
+    "title": "St. Thomas",
+    "artist": "Sonny Rollins",
+    "dz": "1165887",
+    "am": "1440738072"
    },
    {
-    "title": "Time Lapse",
-    "artist": "Michael Nyman",
-    "dz": "3089094",
-    "am": "714831203"
+    "title": "Donna Lee",
+    "artist": "Charlie Parker",
+    "dz": "1928598797",
+    "am": "1518880956"
    },
    {
-    "title": "Often a Bird",
-    "artist": "Wim Mertens",
-    "dz": "92069512",
-    "am": "620123574"
+    "title": "Four on Six",
+    "artist": "Wes Montgomery",
+    "dz": "942221382",
+    "am": "1443178262"
    },
    {
-    "title": "November",
-    "artist": "Max Richter",
-    "dz": "1384119192",
-    "am": "1569561432"
+    "title": "C Jam Blues",
+    "artist": "Oscar Peterson",
+    "dz": "7290401",
+    "am": "1440761383"
    },
    {
-    "title": "Jesus' Blood Never Failed Me Yet",
-    "artist": "Gavin Bryars",
-    "dz": "1698628137",
-    "am": "1616641552"
+    "title": "Tenor Madness",
+    "artist": "Sonny Rollins",
+    "dz": "1176273",
+    "am": "1443069731"
    },
    {
-    "title": "Totus Tuus",
-    "artist": "Henryk Górecki",
-    "dz": "51460141",
-    "am": "79578239"
+    "title": "Poinciana",
+    "artist": "Ahmad Jamal",
+    "dz": "5726092",
+    "am": "153449990"
    },
    {
-    "title": "It's Gonna Rain",
-    "artist": "Steve Reich",
-    "dz": "2813096",
-    "am": "79577204"
+    "title": "Bumpin' on Sunset",
+    "artist": "Wes Montgomery",
+    "dz": "2537494",
+    "am": "1434897263"
    },
    {
-    "title": "Façades",
-    "artist": "Philip Glass",
-    "dz": "868915",
-    "am": "203258707"
+    "title": "Misty",
+    "artist": "Erroll Garner",
+    "dz": "2237627",
+    "am": "1713833818"
    },
    {
-    "title": "Salome Dances for Peace: Half-Wolf Dances Mad in Moonlight",
-    "artist": "Terry Riley"
+    "title": "Desafinado",
+    "artist": "Stan Getz",
+    "dz": "602454252",
+    "am": "581177110"
    },
    {
-    "title": "Nixon in China: The Chairman Dances",
-    "artist": "John Adams"
+    "title": "Cheese Cake",
+    "artist": "Dexter Gordon",
+    "dz": "3437569",
+    "am": "566982706"
    },
    {
-    "title": "Cantus in Memory of Benjamin Britten",
-    "artist": "Arvo Pärt",
-    "dz": "3504748351",
-    "am": "1452311091"
+    "title": "Soul Station",
+    "artist": "Hank Mobley",
+    "dz": "3105340",
+    "am": "944548499"
    },
    {
-    "title": "Big My Secret",
-    "artist": "Michael Nyman",
-    "dz": "3358364",
-    "am": "724561731"
+    "title": "Chitlins con Carne",
+    "artist": "Kenny Burrell",
+    "dz": "3234526",
+    "am": "724537185"
    },
    {
-    "title": "Maximizing the Audience",
-    "artist": "Wim Mertens",
-    "dz": "92107412",
-    "am": "950414481"
+    "title": "The Cat",
+    "artist": "Jimmy Smith",
+    "dz": "2515289",
+    "am": "1442447730"
    },
    {
-    "title": "Infra 5",
-    "artist": "Max Richter",
-    "dz": "2212044287",
-    "am": "1440754518"
+    "title": "Lonely Woman",
+    "artist": "Ornette Coleman",
+    "dz": "671852",
+    "am": "896564104"
    },
    {
-    "title": "Odi et Amo",
-    "artist": "Jóhann Jóhannsson",
-    "dz": "542227642",
-    "am": "1726650249"
+    "title": "Hat and Beard",
+    "artist": "Eric Dolphy",
+    "dz": "115957088",
+    "am": "1442926276"
    },
    {
-    "title": "Perpetuum Mobile",
-    "artist": "Penguin Cafe Orchestra",
-    "dz": "3358330",
-    "am": "1450691719"
+    "title": "Passion Dance",
+    "artist": "McCoy Tyner",
+    "dz": "3808713402",
+    "am": "721274504"
    },
    {
-    "title": "A Little Lost",
-    "artist": "Arthur Russell",
-    "dz": "607851842",
-    "am": "1554111822"
+    "title": "Back at the Chicken Shack",
+    "artist": "Jimmy Smith",
+    "dz": "3127817",
+    "am": "724622746"
    },
    {
-    "title": "Strumming Music",
-    "artist": "Charlemagne Palestine",
-    "dz": "33160701",
-    "am": "281548137"
+    "title": "Footprints",
+    "artist": "Wayne Shorter",
+    "dz": "534387182",
+    "am": "1443300509"
    },
    {
-    "title": "Bye Bye Butterfly",
-    "artist": "Pauline Oliveros",
-    "dz": "1156073292",
-    "am": "401718904"
+    "title": "Red Clay",
+    "artist": "Freddie Hubbard",
+    "dz": "7245752",
+    "am": "459433110"
    },
    {
-    "title": "Music for a Found Harmonium",
-    "artist": "Penguin Cafe Orchestra",
-    "dz": "3311358",
-    "am": "714182292"
+    "title": "Fly Little Bird Fly",
+    "artist": "Donald Byrd",
+    "dz": "3443375",
+    "am": "724775004"
    },
    {
-    "title": "The Space Between",
-    "artist": "Joanna Brouk",
-    "dz": "716126532",
-    "am": "1473629304"
+    "title": "Idle Moments",
+    "artist": "Grant Green",
+    "dz": "3477262",
+    "am": "1443768988"
    },
    {
-    "title": "Pockets of Light",
-    "artist": "Lubomyr Melnyk",
-    "dz": "625676982",
-    "am": "1451152488"
+    "title": "Speak No Evil",
+    "artist": "Wayne Shorter",
+    "dz": "3104570",
+    "am": "723473852"
    },
    {
-    "title": "Ambre",
-    "artist": "Nils Frahm",
-    "dz": "625628382",
-    "am": "1451164643"
+    "title": "Recorda Me",
+    "artist": "Joe Henderson",
+    "dz": "3148706",
+    "am": "702981550"
    },
    {
-    "title": "Telephone and Rubber Band",
-    "artist": "Penguin Cafe Orchestra",
-    "dz": "3311345",
-    "am": "1450691912"
+    "title": "Stolen Moments",
+    "artist": "Oliver Nelson",
+    "dz": "39908131",
+    "am": "1571406413"
    },
    {
-    "title": "Ljósið",
-    "artist": "Ólafur Arnalds",
-    "dz": "626095592",
-    "am": "1451185639"
+    "title": "Speedball",
+    "artist": "Lee Morgan",
+    "dz": "90379375",
+    "am": "724476537"
    },
    {
-    "title": "Love on a Real Train",
-    "artist": "Tangerine Dream",
-    "dz": "3125540",
-    "am": "1530389457"
+    "title": "Moanin'",
+    "artist": "Bobby Timmons",
+    "dz": "71761285",
+    "am": "730064665"
    },
    {
-    "title": "E2-E4",
-    "artist": "Manuel Göttsching",
-    "dz": "1494802322",
-    "am": "1585987801"
+    "title": "Cast Your Fate to the Wind",
+    "artist": "Vince Guaraldi Trio",
+    "dz": "2010847597",
+    "am": "891964263"
    },
    {
-    "title": "Ocean of Tenderness",
-    "artist": "Ash Ra Tempel",
-    "dz": "3125293",
-    "am": "724261329"
+    "title": "The 'In' Crowd",
+    "artist": "Ramsey Lewis Trio",
+    "dz": "925778",
+    "am": "1452684434"
    },
    {
-    "title": "Rainbow Dome Musick",
-    "artist": "Steve Hillage",
-    "am": "1442848586"
+    "title": "Comin' Home Baby",
+    "artist": "Herbie Mann",
+    "dz": "669240",
+    "am": "1221380402"
    },
    {
-    "title": "Tubular Bells, Part One",
-    "artist": "Mike Oldfield",
-    "dz": "3650003302",
-    "am": "1443259735"
+    "title": "Afro Blue",
+    "artist": "Mongo Santamaría",
+    "dz": "135819600",
+    "am": "1442880180"
    },
    {
-    "title": "Ndeya",
-    "artist": "Jon Hassell",
-    "dz": "482656762",
-    "am": "1368041447"
+    "title": "Linus and Lucy",
+    "artist": "Vince Guaraldi Trio",
+    "dz": "134403694",
+    "am": "1650319530"
    },
    {
-    "title": "Pop 1",
-    "artist": "Gas",
-    "dz": "142706520",
-    "am": "282927701"
+    "title": "Soul Sauce (Guacha Guaro)",
+    "artist": "Cal Tjader",
+    "dz": "7430998",
+    "am": "1444045205"
    },
    {
-    "title": "Morning Side",
-    "artist": "Four Tet",
-    "dz": "408188972",
-    "am": "1283499286"
+    "title": "Take Ten",
+    "artist": "Paul Desmond",
+    "dz": "13206348",
+    "am": "304783956"
    },
    {
-    "title": "Elaenia",
-    "artist": "Floating Points",
-    "dz": "111484440",
-    "am": "1031951573"
+    "title": "Mannenberg",
+    "artist": "Abdullah Ibrahim",
+    "dz": "60878795",
+    "am": "308649090"
    },
    {
-    "title": "Dream Theory",
-    "artist": "Jon Hassell",
-    "dz": "4353725592",
-    "am": "214846630"
+    "title": "Driva' Man",
+    "artist": "Max Roach",
+    "dz": "3873203461",
+    "am": "551704830"
    },
    {
-    "title": "Emerald Rush",
-    "artist": "Jon Hopkins",
-    "dz": "463054842",
-    "am": "1349736993"
+    "title": "Dedication",
+    "artist": "Andrew Hill",
+    "dz": "3104553",
+    "am": "1444097002"
    },
    {
-    "title": "Glass",
-    "artist": "Hania Rani",
-    "dz": "1446303222",
-    "am": "1578451932"
+    "title": "Little B's Poem",
+    "artist": "Bobby Hutcherson",
+    "dz": "3402052",
+    "am": "1445879070"
    },
    {
-    "title": "Path 5 (delta)",
-    "artist": "Max Richter",
-    "dz": "1913577097",
-    "am": "406670869"
+    "title": "Love in Outer Space",
+    "artist": "Sun Ra",
+    "dz": "99058228",
+    "am": "1167479567"
    },
    {
-    "title": "Blurred",
-    "artist": "Kiasmos",
-    "dz": "625990132",
-    "am": "1451158751"
+    "title": "Love Theme from Spartacus",
+    "artist": "Yusef Lateef",
+    "dz": "2636119182",
+    "am": "1725397777"
    },
    {
-    "title": "Dance VIII",
-    "artist": "Michael Riesman",
-    "dz": "4272925",
-    "am": "398618772"
+    "title": "But Not for Me",
+    "artist": "Ahmad Jamal",
+    "dz": "5726087",
+    "am": "6765774061"
    }
   ]
  },
