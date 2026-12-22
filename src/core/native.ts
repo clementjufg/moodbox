@@ -4,7 +4,7 @@ import { Capacitor } from '@capacitor/core';
 export const isNative = (): boolean => Capacitor.isNativePlatform();
 
 /** Adresse publique du site : les liens partagés depuis l'app doivent ouvrir le site, pas capacitor://localhost. */
-export const WEB_URL = 'https://moodboxing.cjunes.workers.dev/';
+export const WEB_URL = 'https://moodboxapp.com/';
 
 /** Barre d'état : texte clair sur les univers sombres, foncé sur les clairs. */
 export async function syncStatusBar(): Promise<void> {

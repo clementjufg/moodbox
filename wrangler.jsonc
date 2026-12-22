@@ -2,6 +2,12 @@
 {
   "name": "moodboxing",
   "compatibility_date": "2026-12-01",
+  // L'ancienne adresse moodboxing.cjunes.workers.dev reste active pour les liens déjà partagés.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "moodboxapp.com", "custom_domain": true },
+    { "pattern": "www.moodboxapp.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist"
   }

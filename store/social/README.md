@@ -64,7 +64,7 @@ Nom affiché : **Mood Box**. Garder le même handle partout si possible (`moodbo
 **X (160 car.)**
 > Le jukebox à humeurs. Une humeur, une playlist : 100 moods, 10 000 titres choisis à la main, 10 univers. Sans compte, sans pub.
 
-Lien : https://moodboxing.cjunes.workers.dev/ (puis le lien App Store à la sortie).
+Lien : https://moodboxapp.com/ (puis le lien App Store à la sortie).
 Photo de profil : `png/avatar.png`. Bannière X : `png/banner-x.png`.
 
 ## Accroches

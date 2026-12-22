@@ -60,7 +60,7 @@ for (let j = 1; j <= 30; j++) {
   }
   // 13:00 · X, en alternance duel / accroche
   if (j % 2) { const d = DUELS[iXd++]; day.push(['13:00', 'X', 'Duel (sondage X)', `bank/x/xduel-${iXd}.png`, `${by(d[0]).name} ou ${by(d[1]).name} ?\nSondage : ${by(d[0]).name} / ${by(d[1]).name}`]); }
-  else { const q = QUOTES[(iXq++ + 8) % QUOTES.length]; day.push(['13:00', 'X', 'Accroche', `bank/x/xquote-${((iXq - 1 + 8) % QUOTES.length) + 1}.png`, `${plain(q)} 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/`]); }
+  else { const q = QUOTES[(iXq++ + 8) % QUOTES.length]; day.push(['13:00', 'X', 'Accroche', `bank/x/xquote-${((iXq - 1 + 8) % QUOTES.length) + 1}.png`, `${plain(q)} 100 moods, 100 titres chacun : https://moodboxapp.com/`]); }
   // 18:30 · story interactive : sondage, question, vidéo
   const k2 = ['sduel', 'sq', 'vid'][(j - 1) % 3];
   if (k2 === 'sduel') { const n = (iSd++ % DUELS.length) + 1, d = DUELS[n - 1]; day.push(['18:30', 'Instagram story', 'Sondage', `bank/stories-duel/sduel-${n}.png`, `Sticker sondage : « ${by(d[0]).name} » / « ${by(d[1]).name} ». Le lendemain, story du gagnant.`]); }

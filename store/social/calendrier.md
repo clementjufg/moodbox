@@ -18,7 +18,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-british-invasion.png` | Sticker lien vers Mood Box + sticker musique d’un titre de The Beatles. |
 | 12:30 | Instagram carrousel | Ta semaine en moods | `bank/semaine/jour-mardi-1…7.png` | Ton mardi en 5 moods. Le jour où personne n’attend rien de toi.<br>8 h Soul & Motown · 12 h Bossa nova · 16 h Hip-hop golden age · 19 h Cardio · 23 h Insomnie<br>Enregistre pour mardi prochain. Lien en bio.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-9.png` | On ne te demande pas ce que tu aimes. On te demande comment tu vas. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-9.png` | On ne te demande pas ce que tu aimes. On te demande comment tu vas. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Question | `bank/stories-question/sq-1.png` | Sticker question « Ta chanson du moment ? ». Republier les meilleures réponses en story. |
 | 21:00 | Instagram carrousel | Univers | `bank/univers/u0-1…7.png` | Univers A : Calme & acoustique. 10 moods de 100 titres et une interface à part. Glisse pour en découvrir 5.<br>#playlist #musique #moodbox |
 
@@ -38,7 +38,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-reggae-roots.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Bob Marley & The Wailers. |
 | 12:30 | Instagram carrousel | Ta semaine en moods | `bank/semaine/jour-jeudi-1…7.png` | Ton jeudi en 5 moods. Le vendredi des impatients.<br>9 h City pop · 13 h Funk qui groove · 18 h Afterwork · 21 h UK Garage & Bass · 1 h Route de nuit<br>Enregistre pour jeudi prochain. Lien en bio.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-10.png` | Moins de scroll, plus de son. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-10.png` | Moins de scroll, plus de son. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Sondage | `bank/stories-duel/sduel-2.png` | Sticker sondage : « Boom bap new-yorkais » / « G-funk West Coast ». Le lendemain, story du gagnant. |
 | 21:00 | Instagram carrousel | Univers | `bank/univers/u1-1…7.png` | Univers B : Soul, hip-hop & racines. 10 moods de 100 titres et une interface à part. Glisse pour en découvrir 5.<br>#playlist #musique #moodbox |
 
@@ -58,7 +58,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-one-hit-wonders.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Los del Río. |
 | 12:30 | Instagram carrousel | Ta semaine en moods | `bank/semaine/jour-samedi-1…7.png` | Ton samedi en 5 moods. Grasse mat’, marché, soirée.<br>10 h Summer of Love · 13 h Reggae roots · 17 h Indie & Britpop · 21 h Variété française culte · 1 h Acid à fond<br>Enregistre pour samedi prochain. Lien en bio.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-11.png` | Arrête de chercher quoi écouter. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-11.png` | Arrête de chercher quoi écouter. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Vidéo | `videos/un-mood.mp4` | Sticker lien « Essayer Mood Box ». |
 | 21:00 | Instagram carrousel | Univers | `bank/univers/u2-1…7.png` | Univers C : Love making. 10 moods de 100 titres et une interface à part. Glisse pour en découvrir 5.<br>#playlist #musique #moodbox |
 
@@ -78,7 +78,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-opera.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Wolfgang Amadeus Mozart. |
 | 12:30 | Instagram post | Pour quand… | `bank/pour-quand/pq-1.png` | Pour quand tu ranges l’appart : Funk qui groove.<br>Basse slappée, guitare chicken-scratch, impossible de rester assis.<br>Enregistre-le pour la prochaine fois. Lien en bio.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-12.png` | La musique, rangée par humeur. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-12.png` | La musique, rangée par humeur. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Question | `bank/stories-question/sq-3.png` | Sticker question « Ton son pour courir ? ». Republier les meilleures réponses en story. |
 | 21:00 | Instagram carrousel | Univers | `bank/univers/u3-1…7.png` | Univers D : Électronique. 10 moods de 100 titres et une interface à part. Glisse pour en découvrir 5.<br>#playlist #musique #moodbox |
 
@@ -98,7 +98,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-rave-90s.png` | Sticker lien vers Mood Box + sticker musique d’un titre de The Prodigy. |
 | 12:30 | Instagram post | Duel | `bank/duels/duel-1.png` | Grunge 90s ou Indie & Britpop ? Une seule réponse en commentaire.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-13.png` | Même la pluie a sa playlist. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-13.png` | Même la pluie a sa playlist. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Sondage | `bank/stories-duel/sduel-4.png` | Sticker sondage : « Baroque » / « Romantiques ». Le lendemain, story du gagnant. |
 | 21:00 | Instagram carrousel | Univers | `bank/univers/u4-1…7.png` | Univers E : Rock. 10 moods de 100 titres et une interface à part. Glisse pour en découvrir 5.<br>#playlist #musique #moodbox |
 
@@ -118,7 +118,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-cafe-focus.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Nujabes. |
 | 12:30 | Instagram post | Pour quand… | `bank/pour-quand/pq-2.png` | Pour quand tu cours ton premier 10 km : Cardio.<br>Tempo élevé pour courir ou pédaler sans réfléchir.<br>Enregistre-le pour la prochaine fois. Lien en bio.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-14.png` | Ton lundi mérite mieux que le silence. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-14.png` | Ton lundi mérite mieux que le silence. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Vidéo | `videos/un-mood.mp4` | Sticker lien « Essayer Mood Box ». |
 | 21:00 | Instagram carrousel | Univers | `bank/univers/u5-1…7.png` | Univers F : Cinéma, séries & jeux vidéo. 10 moods de 100 titres et une interface à part. Glisse pour en découvrir 5.<br>#playlist #musique #moodbox |
 
@@ -138,7 +138,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-annees-90.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Nirvana. |
 | 12:30 | Instagram post | Accroche | `bank/accroches/quote-4.png` | Ton humeur a enfin sa bande-son.<br>Mood Box, le jukebox à humeurs. Lien en bio.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-15.png` | Il y a un mood pour ça. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-15.png` | Il y a un mood pour ça. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Question | `bank/stories-question/sq-5.png` | Sticker question « Une chanson pour un lundi matin ? ». Republier les meilleures réponses en story. |
 | 21:00 | Instagram carrousel | Univers | `bank/univers/u6-1…7.png` | Univers G : Concert classique & grand jazz. 10 moods de 100 titres et une interface à part. Glisse pour en découvrir 5.<br>#playlist #musique #moodbox |
 
@@ -158,7 +158,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-comedies-musicales.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Gene Kelly. |
 | 12:30 | Instagram post | Mood du jour | `bank/mood-du-jour/mood-noel.png` | Noël. Grelots, crooners et chocolat chaud.<br>Modéré · 90–140 bpm · avec Mariah Carey, Wham!, Bing Crosby…<br>100 titres dans Mood Box. Lien en bio.<br>#playlist #musique #moodbox #noel |
-| 13:00 | X | Accroche | `bank/x/xquote-16.png` | Sans compte. Sans pub. Avec du son. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-16.png` | Sans compte. Sans pub. Avec du son. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Sondage | `bank/stories-duel/sduel-6.png` | Sticker sondage : « Années 80 » / « Années 90 ». Le lendemain, story du gagnant. |
 | 21:00 | Instagram carrousel | Univers | `bank/univers/u7-1…7.png` | Univers H : Fêtes & saisons. 10 moods de 100 titres et une interface à part. Glisse pour en découvrir 5.<br>#playlist #musique #moodbox |
 
@@ -178,7 +178,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-coup-de-boost.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Daft Punk. |
 | 12:30 | Instagram carrousel | Quiz | `bank/quiz/quiz-2-q.png + quiz-2-r.png` | Nirvana, Pearl Jam, Soundgarden : ils sont tous dans le même mood. Lequel ? Réponds en commentaire avant de glisser.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-17.png` | Très calme, posé… ou intense ? 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-17.png` | Très calme, posé… ou intense ? 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Vidéo | `videos/un-mood.mp4` | Sticker lien « Essayer Mood Box ». |
 | 21:00 | Instagram carrousel | Univers | `bank/univers/u8-1…7.png` | Univers I : Machine à remonter le temps. 10 moods de 100 titres et une interface à part. Glisse pour en découvrir 5.<br>#playlist #musique #moodbox |
 
@@ -198,7 +198,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-cosmique.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Tangerine Dream. |
 | 12:30 | Instagram post | Mood du jour | `bank/mood-du-jour/mood-sous-les-draps.png` | Sous les draps. Slow jams, R&B moite et classiques sensuels, pour faire monter la température.<br>Calme · 65–110 bpm · avec Marvin Gaye, Serge Gainsbourg & Jane Birkin, Donna Summer…<br>100 titres dans Mood Box. Lien en bio.<br>#playlist #musique #moodbox #slowjam |
-| 13:00 | X | Accroche | `bank/x/xquote-18.png` | Tu choisis l’humeur. On choisit les morceaux. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-18.png` | Tu choisis l’humeur. On choisit les morceaux. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Question | `bank/stories-question/sq-7.png` | Sticker question « Le morceau de ton été ? ». Republier les meilleures réponses en story. |
 | 21:00 | Instagram carrousel | Univers | `bank/univers/u9-1…7.png` | Univers J : Urbain. 10 moods de 100 titres et une interface à part. Glisse pour en découvrir 5.<br>#playlist #musique #moodbox |
 
@@ -218,7 +218,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-annees-50.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Elvis Presley. |
 | 12:30 | Instagram post | Pour quand… | `bank/pour-quand/pq-5.png` | Pour quand tu fais la vaisselle à deux : Chanson française.<br>Des mots qui comptent, un piano, un bistrot.<br>Enregistre-le pour la prochaine fois. Lien en bio.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-19.png` | Jamais deux fois le même artiste à la suite. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-19.png` | Jamais deux fois le même artiste à la suite. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Sondage | `bank/stories-duel/sduel-8.png` | Sticker sondage : « Reggaeton » / « Dancehall ». Le lendemain, story du gagnant. |
 | 21:00 | Instagram post | Mood du jour | `bank/mood-du-jour/mood-city-pop.png` | City pop. Tokyo, années 80 : synthés brillants, basses funky et néons.<br>Modéré · 100–125 bpm · avec Tatsuro Yamashita, Mariya Takeuchi, Anri…<br>100 titres dans Mood Box. Lien en bio.<br>#playlist #musique #moodbox #citypop |
 
@@ -238,7 +238,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-space-opera.png` | Sticker lien vers Mood Box + sticker musique d’un titre de John Williams. |
 | 12:30 | Instagram post | Duel | `bank/duels/duel-3.png` | Punk 77 ou Headbang ? Une seule réponse en commentaire.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-20.png` | Tu gardes ton appli de musique. On t’apporte la playlist. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-20.png` | Tu gardes ton appli de musique. On t’apporte la playlist. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Vidéo | `videos/un-mood.mp4` | Sticker lien « Essayer Mood Box ». |
 | 21:00 | Instagram post | Mood du jour | `bank/mood-du-jour/mood-warehouse.png` | Warehouse 4 h du mat'. Sombre, hypnotique, stroboscope et fumée.<br>Intense · 130–145 bpm · avec Jeff Mills, Ben Klock, Adam Beyer & Bart Skils…<br>100 titres dans Mood Box. Lien en bio.<br>#playlist #musique #moodbox #techno |
 
@@ -258,7 +258,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-variete.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Michel Berger. |
 | 12:30 | Instagram post | Pour quand… | `bank/pour-quand/pq-6.png` | Pour quand tu rentres de soirée à 5 h : Route de nuit.<br>Synthés analogiques et lampadaires qui défilent.<br>Enregistre-le pour la prochaine fois. Lien en bio.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-21.png` | 100 moods. Lequel es-tu ? 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-21.png` | 100 moods. Lequel es-tu ? 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Question | `bank/stories-question/sq-9.png` | Sticker question « Ton album pour les jours de pluie ? ». Republier les meilleures réponses en story. |
 | 21:00 | Instagram post | Mood du jour | `bank/mood-du-jour/mood-trip-psyche.png` | Trip psychédélique. Guitares saturées de fuzz, orgues qui fondent et formes qui ondulent.<br>Modéré · 90–130 bpm · avec Jefferson Airplane, The 13th Floor Elevators, Pink Floyd…<br>100 titres dans Mood Box. Lien en bio.<br>#playlist #musique #moodbox #psyche |
 
@@ -278,7 +278,7 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-insomnie.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Max Richter. |
 | 12:30 | Instagram post | Accroche | `bank/accroches/quote-10.png` | Moins de scroll, plus de son.<br>Mood Box, le jukebox à humeurs. Lien en bio.<br>#playlist #musique #moodbox |
-| 13:00 | X | Accroche | `bank/x/xquote-22.png` | Ce soir, c’est quel mood ? 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-22.png` | Ce soir, c’est quel mood ? 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Sondage | `bank/stories-duel/sduel-10.png` | Sticker sondage : « Soul & Motown » / « Funk qui groove ». Le lendemain, story du gagnant. |
 | 21:00 | Instagram post | Mood du jour | `bank/mood-du-jour/mood-reveil.png` | Réveil en douceur. Premières lumières, café qui coule, rien ne presse.<br>Très calme · 70–95 bpm · avec Cat Stevens, The Beatles, Nick Drake…<br>100 titres dans Mood Box. Lien en bio.<br>#playlist #musique #moodbox #matin |
 
@@ -298,6 +298,6 @@ Généré par `node tools/social/calendar.mjs`. J1 tombe un lundi. Chemins relat
 | --- | --- | --- | --- | --- |
 | 08:30 | Instagram story | Mood du jour | `bank/stories-mood/smood-carnaval.png` | Sticker lien vers Mood Box + sticker musique d’un titre de Banda Black Rio. |
 | 12:30 | Instagram post | Mood du jour | `bank/mood-du-jour/mood-thriller.png` | Thriller & suspense. Cordes qui grincent et synthés qui oppressent.<br>Modéré · 80–120 bpm · avec Bernard Herrmann, John Williams, Jerry Goldsmith…<br>100 titres dans Mood Box. Lien en bio.<br>#playlist #musique #moodbox #thriller |
-| 13:00 | X | Accroche | `bank/x/xquote-23.png` | 100 titres par mood. Pas un de moins. 100 moods, 100 titres chacun : https://moodboxing.cjunes.workers.dev/ |
+| 13:00 | X | Accroche | `bank/x/xquote-23.png` | 100 titres par mood. Pas un de moins. 100 moods, 100 titres chacun : https://moodboxapp.com/ |
 | 18:30 | Instagram story | Vidéo | `videos/un-mood.mp4` | Sticker lien « Essayer Mood Box ». |
 | 21:00 | Instagram post | Mood du jour | `bank/mood-du-jour/mood-horreur.png` | Frissons & horreur. Synthés de John Carpenter et boîtes à musique inquiétantes.<br>Calme · 60–110 bpm · avec Pino Donaggio, Mike Oldfield, Goblin…<br>100 titres dans Mood Box. Lien en bio.<br>#playlist #musique #moodbox #horreur |

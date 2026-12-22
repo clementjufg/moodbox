@@ -29,6 +29,6 @@ Mood Box propose 100 moods de 100 titres choisis à la main, rangés dans 10 uni
 - Référence complète : le design system « Mood Box · design system » sur Claude.
 
 ## Liens
-- Site : https://moodboxing.cjunes.workers.dev/
-- Aide : https://moodboxing.cjunes.workers.dev/support
-- Confidentialité : https://moodboxing.cjunes.workers.dev/confidentialite
+- Site : https://moodboxapp.com/
+- Aide : https://moodboxapp.com/support
+- Confidentialité : https://moodboxapp.com/confidentialite
