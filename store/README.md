@@ -19,7 +19,7 @@ Tout ce qui ne dépend pas du compte Apple est déjà fait : projet iOS (Capacit
 
 ## Avant le jour J (sans compte Apple)
 1. Installer **Xcode** depuis le Mac App Store (≈ 15 Go), l'ouvrir une fois pour accepter la licence et installer les composants iOS.
-2. Choisir l'**adresse de contact** à afficher sur les pages Aide et Confidentialité (actuellement « à compléter », marquée `data-contact` dans `public/support.html` et `public/confidentialite.html`).
+2. Adresse de contact : **contact@moodboxapp.com** (redirection Cloudflare Email Routing), affichée sur les pages Aide et Confidentialité.
 3. Tester l'app dans le simulateur : `npm run ios` puis Run (▶︎) dans Xcode.
 
 ## Jour J (avec le compte Apple Developer)
