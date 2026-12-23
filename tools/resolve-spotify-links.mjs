@@ -5,6 +5,8 @@
 //
 //   npm run links:spotify                 remplit le cache (ne touche pas moods.json)
 //   npm run links:spotify -- --limit 50
+//   npm run links:spotify -- --moods funk,french-touch   ces playlists seulement, l'une après l'autre
+//   npm run links:spotify -- --etat       avancement par playlist, sans appel réseau
 //   npm run links:spotify -- --retry-misses
 //   npm run links:spotify -- --apply      écrit `sp` (identifiant Spotify) dans src/data/moods.json depuis le cache
 
@@ -24,6 +26,8 @@ const limitIdx = args.indexOf('--limit');
 const LIMIT = limitIdx >= 0 ? Number(args[limitIdx + 1]) : Infinity;
 const APPLY = args.includes('--apply');
 const RETRY_MISSES = args.includes('--retry-misses');
+const moodsIdx = args.indexOf('--moods');
+const ONLY = moodsIdx >= 0 ? args[moodsIdx + 1].split(',') : null;
 
 const moods = JSON.parse(readFileSync(MOODS, 'utf8'));
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
@@ -31,6 +35,26 @@ const deezer = existsSync(DEEZER) ? JSON.parse(readFileSync(DEEZER, 'utf8')) : {
 const classicalKeys = classicalKeysOf(moods);
 
 const saveCache = () => writeFileSync(CACHE, JSON.stringify(sortKeys(cache), null, 1) + '\n');
+
+// Playlists à traiter, dans l'ordre demandé
+const unknown = (ONLY || []).filter((id) => !moods.some((m) => m.id === id));
+if (unknown.length) { console.error('Mood inconnu : ' + unknown.join(', ')); process.exit(1); }
+const scope = ONLY ? ONLY.map((id) => moods.find((m) => m.id === id)) : moods;
+
+/** Avancement d'une playlist : titres cherchés, et ceux qui ont un lien utilisable. */
+const progress = (m) => {
+  const c = m.tracks.map((t) => cache[keyOf(t)]);
+  return { done: c.filter(Boolean).length, ok: c.filter((x) => x?.u && APPLIED.has(x.s)).length, total: m.tracks.length };
+};
+const report = (list) => list.forEach((m) => {
+  const p = progress(m);
+  console.log(`${p.done === p.total ? 'complète ' : 'en cours '} ${m.name} : ${p.done}/${p.total} cherchés, ${p.ok} liens directs`);
+});
+
+if (args.includes('--etat')) {
+  report(scope.filter((m) => ONLY || progress(m).done === m.tracks.length));
+  process.exit(0);
+}
 
 if (APPLY) {
   let filled = 0, total = 0;
@@ -139,7 +163,7 @@ async function resolve(track) {
 // ---------- Main ----------
 
 const unique = new Map();
-for (const m of moods) for (const t of m.tracks) if (!unique.has(keyOf(t))) unique.set(keyOf(t), t);
+for (const m of scope) for (const t of m.tracks) if (!unique.has(keyOf(t))) unique.set(keyOf(t), t);
 const todo = [...unique].filter(([k]) => !cache[k] || (RETRY_MISSES && cache[k].miss)).slice(0, LIMIT);
 
 let stopping = false;
@@ -149,7 +173,7 @@ process.on('SIGINT', () => {
   console.log('\nArrêt demandé : sauvegarde…');
 });
 
-console.log(`${unique.size} titres uniques, ${Object.keys(cache).length} en cache, ${todo.length} à chercher.`);
+console.log(`${unique.size} titres uniques, ${[...unique.keys()].filter((k) => cache[k]).length} en cache, ${todo.length} à chercher.`);
 
 let n = 0;
 const tally = { ok: 0, check: 0, perf: 0, doubt: 0, miss: 0, isrc: 0 };
@@ -169,4 +193,5 @@ for (const [k, t] of todo) {
   }
 }
 saveCache();
+if (ONLY) report(scope);
 console.log(`Terminé : ${n} recherches. Cache : tools/spotify-links-cache.json (appliquer avec --apply).`);

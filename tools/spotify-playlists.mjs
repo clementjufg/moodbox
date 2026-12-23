@@ -2,6 +2,9 @@
 // avec les titres déjà liés (t.sp, voir resolve-spotify-links.mjs).
 //
 //   npm run playlists:spotify             crée ou complète les playlists (cache : tools/spotify-playlists-cache.json)
+//   npm run playlists:spotify -- --moods funk --prive   ces moods seulement, en playlists privées (test) ;
+//                                         les liens viennent du cache de recherche, moods.json n'est pas touché
+//                                         (constaté le 2026-12-24 : Spotify répond 200 mais laisse la playlist publique)
 //   npm run playlists:spotify -- --sync   remplace le contenu des playlists existantes par les titres actuels
 //   npm run playlists:spotify -- --apply  écrit l'id de chaque playlist dans moods.json (m.sp)
 //
@@ -12,6 +15,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { randomBytes, createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
+import { keyOf, APPLIED } from './link-match.mjs';
 
 const DATA = new URL('../src/data/moods.json', import.meta.url);
 const CACHE = new URL('./spotify-playlists-cache.json', import.meta.url);
@@ -22,7 +26,10 @@ const API = 'https://api.spotify.com/v1';
 const PREFIX = 'Mood Box · ';
 const DELAY = 300;
 
-const args = new Set(process.argv.slice(2));
+const argv = process.argv.slice(2);
+const args = new Set(argv);
+const ONLY = args.has('--moods') ? argv[argv.indexOf('--moods') + 1].split(',') : null;
+const PRIVATE = args.has('--prive');
 const CLIENT_ID = process.env.SPOTIFY_CLIENT_ID;
 if (!CLIENT_ID) throw new Error('SPOTIFY_CLIENT_ID manquant dans .env');
 
@@ -125,6 +132,17 @@ async function setItems(pid, uris, replace) {
 const raw = JSON.parse(readFileSync(DATA, 'utf8'));
 const moods = Array.isArray(raw) ? raw : raw.moods;
 const cache = readJson(CACHE, {});
+const links = readJson(new URL('./spotify-links-cache.json', import.meta.url), {});
+const unknown = (ONLY || []).filter((id) => !moods.some((m) => m.id === id));
+if (unknown.length) throw new Error('Mood inconnu : ' + unknown.join(', '));
+const scope = ONLY ? moods.filter((m) => ONLY.includes(m.id)) : moods;
+
+/** Identifiant Spotify d'un titre : moods.json, sinon (avec --moods) le cache de recherche. */
+const spotifyId = (t) => {
+  if (t.sp || !ONLY) return t.sp;
+  const c = links[keyOf(t)];
+  return c?.u && APPLIED.has(c.s) ? c.u.split('/track/')[1].split('?')[0] : undefined;
+};
 
 if (args.has('--apply')) {
   let n = 0;
@@ -132,7 +150,7 @@ if (args.has('--apply')) {
     if (cache[m.id]) (m.sp = cache[m.id].id), n++;
     else delete m.sp;
   }
-  writeFileSync(DATA, JSON.stringify(raw, null, 2) + '\n');
+  writeFileSync(DATA, JSON.stringify(raw, null, 1) + '\n');
   console.log(n + ' / ' + moods.length + ' moods reliés à leur playlist Spotify');
   process.exit(0);
 }
@@ -140,17 +158,26 @@ if (args.has('--apply')) {
 const me = (await api('GET', '/me')).id;
 console.log('Compte : ' + me);
 let done = 0;
-for (const m of moods) {
+for (const m of scope) {
   // 100 titres max par mood : une seule requête d'ajout suffit (limite Spotify : 100 par appel).
-  const uris = [...new Set((m.tracks || []).filter((t) => t.sp).map((t) => 'spotify:track:' + t.sp))].slice(0, 100);
+  const uris = [...new Set((m.tracks || []).map(spotifyId).filter(Boolean).map((id) => 'spotify:track:' + id))].slice(0, 100);
   const c = cache[m.id];
   if (!uris.length) { console.log('· ' + m.name + ' : aucun titre lié, ignoré'); continue; }
+  // Une playlist de test privée devient publique au passage complet.
+  if (c?.prive && !PRIVATE) {
+    const j = await api('PUT', '/playlists/' + c.id, { public: true });
+    if (j.status) throw new Error('Passage en public refusé : ' + j.status + ' ' + j.error);
+    delete c.prive;
+    writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
+  }
   if (c && !args.has('--sync') && c.n === uris.length) { done++; continue; }
-  const id = c ? c.id : await createPlaylist(me, { name: PREFIX + m.name, description: (m.desc || '').slice(0, 300), public: true });
+  const id = c ? c.id : await createPlaylist(me, { name: PREFIX + m.name, description: (m.desc || '').slice(0, 300), public: !PRIVATE });
+  // Noté dès la création : si l'ajout échoue, la relance complète la même playlist.
+  if (!c) cache[m.id] = { id, n: 0, ...(PRIVATE && { prive: true }) }, writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
   await setItems(id, uris, !!c);
-  cache[m.id] = { id, n: uris.length };
+  cache[m.id].n = uris.length;
   writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
   console.log('✓ ' + m.name + ' : ' + uris.length + ' titres');
   done++;
 }
-console.log(done + ' / ' + moods.length + ' playlists prêtes. Ensuite : npm run playlists:spotify -- --apply');
+console.log(done + ' / ' + scope.length + ' playlists prêtes. Ensuite : npm run playlists:spotify -- --apply');
