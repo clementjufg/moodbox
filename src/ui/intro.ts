@@ -1,3 +1,4 @@
+import { syncStatusBar } from '../core/native';
 import { items, LETTERS, ROW_NAMES, ROW_SKINS, RS, SKINS, SW, reduceMotion } from '../core/constants';
 import { esc, totalTracks, waveOf, waveY } from '../core/utils';
 
@@ -50,7 +51,7 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     (ov.querySelector('#i-mood') as HTMLElement).textContent = mood.name;
     ov.querySelectorAll('.i-rows span').forEach((s) => s.classList.toggle('on', +(s.getAttribute('data-r') ?? -1) === k));
     ov.querySelectorAll('.i-steps li').forEach((li, i) => li.classList.toggle('on', i === step));
-    requestAnimationFrame(() => { ink = getComputedStyle(document.documentElement).getPropertyValue('--lcd-ink').trim() || ink; });
+    requestAnimationFrame(() => { ink = getComputedStyle(document.documentElement).getPropertyValue('--lcd-ink').trim() || ink; void syncStatusBar(); });
   };
   const draw = (ts: number) => {
     const W = cv.clientWidth, H = cv.clientHeight, t = (ts - t0) / 1000;
@@ -111,6 +112,7 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     cancelAnimationFrame(raf);
     const card = ov.querySelector('.intro-card') as HTMLElement;
     document.documentElement.setAttribute('data-skin', 'club');
+    void syncStatusBar();
     card.classList.add('i-pick');
     card.innerHTML = '<button type="button" class="i-x" data-i-close aria-label="Fermer la présentation">×</button>' +
       '<div class="i-kicker">Mood Box · étape 2</div><h2 class="i-title" id="i-title">Choisis ton univers.</h2>' +

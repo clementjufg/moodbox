@@ -103,14 +103,14 @@ export function screenPlaylist(): string {
     '<button type="button" class="btn icon" data-filter aria-label="Filtrer les titres" aria-expanded="' + open + '" aria-controls="tq-wrap">' + SEARCH_ICON + '</button>' +
     '</div>' +
     '<p class="share-note" id="share-note" role="status"></p>' +
-    '<div class="tq-wrap' + (open ? ' open' : '') + '" id="tq-wrap"><input class="field" id="tq" type="search" placeholder="Filtrer : titre ou artiste" value="' + esc(st.tq) + '" aria-label="Filtrer la playlist"></div>' +
+    '<div class="tq-wrap' + (open ? ' open' : '') + '" id="tq-wrap"><input class="field" id="tq" type="search" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Filtrer : titre ou artiste" value="' + esc(st.tq) + '" aria-label="Filtrer la playlist"></div>' +
     '<ol class="tl" id="tl">' + tracksHtml(filteredTracks()) + '</ol>';
 }
 
 /* ---------- Recherche ---------- */
 
 export function screenSearch(): string {
-  return '<input class="field" id="sq" type="search" placeholder="Mood, artiste ou titre" value="' + esc(st.q) + '" aria-label="Rechercher"><div id="sres">' + searchHtml() + '</div>';
+  return '<input class="field" id="sq" type="search" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Mood, artiste ou titre" value="' + esc(st.q) + '" aria-label="Rechercher"><div id="sres">' + searchHtml() + '</div>';
 }
 
 export function searchHtml(): string {

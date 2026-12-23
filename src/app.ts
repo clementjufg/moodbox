@@ -109,6 +109,7 @@ function draw(scrollTo: number): void {
   if (rw && on) rw.scrollLeft = Math.max(0, on.offsetLeft - rw.offsetLeft - 14);
 
   $('tq')?.addEventListener('input', (e) => { st.tq = (e.target as HTMLInputElement).value; $('tl').innerHTML = tracksHtml(filteredTracks()); });
+  $('tq')?.addEventListener('focus', () => setTimeout(raiseFilter, 240)); // après le dépliage
   $('sq')?.addEventListener('input', (e) => { st.q = (e.target as HTMLInputElement).value; $('sres').innerHTML = searchHtml(); requestAnimationFrame(drawCovers); });
   // Synchrone : la capture de la transition doit voir les pochettes déjà dessinées.
   drawCovers();
@@ -228,7 +229,8 @@ function onClick(e: MouseEvent): void {
     const mb = target.closest(MX_SEL);
     if (mb) { onMixClick(mb); return; }
   }
-  const t = target.closest('[data-back],[data-tab],[data-row],[data-open],[data-again],[data-skin],[data-anim],[data-platform]');
+  // « button[data-skin] » : <html> porte aussi data-skin, un toucher dans le vide ne doit pas compter comme un choix.
+  const t = target.closest('[data-back],[data-tab],[data-row],[data-open],[data-again],button[data-skin],[data-anim],[data-platform]');
   if (!t) return;
   if (t.hasAttribute('data-back')) { goBack(); return; }
   if (t.hasAttribute('data-again')) { st.sp = null; render(); return; }
@@ -269,6 +271,14 @@ function toggleFilter(): void {
   document.querySelector('[data-filter]')?.setAttribute('aria-expanded', String(st.tqOpen));
   if (st.tqOpen) input?.focus();
   else if (st.tq) { st.tq = ''; if (input) input.value = ''; $('tl').innerHTML = tracksHtml(filteredTracks()); }
+}
+
+/** Remonte le filtre sous la barre de retour : sinon le clavier d'iOS le recouvre. */
+function raiseFilter(): void {
+  const wrap = document.getElementById('tq-wrap'), sc = $('screen');
+  if (!wrap || document.activeElement?.id !== 'tq') return;
+  const bar = 60;
+  sc.scrollTo({ top: sc.scrollTop + wrap.getBoundingClientRect().top - sc.getBoundingClientRect().top - bar, behavior: reduceMotion() ? 'auto' : 'smooth' });
 }
 
 /** Afficheur réduit quand on fait défiler l'écran. */
