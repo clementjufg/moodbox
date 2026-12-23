@@ -3,7 +3,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 // Identifiant de l'app : à reporter tel quel dans le portail Apple Developer (App ID)
 // et dans App Store Connect. Modifiable tant que l'app n'est pas créée chez Apple.
 const config: CapacitorConfig = {
-  appId: 'com.clementjunes.moodbox',
+  appId: 'com.moodboxapp.app',
   appName: 'Mood Box',
   webDir: 'dist',
   backgroundColor: '#131116',
