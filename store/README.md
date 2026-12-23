@@ -77,5 +77,4 @@ cd store && fastlane deliver --skip_binary_upload --skip_screenshots --app_ident
 Le projet `android/` est généré avec les mêmes icônes. Il faudra Android Studio et un compte Google Play Console (25 $ une fois). La fiche peut reprendre les textes fr-FR.
 
 ## Améliorations possibles avant envoi
-- Embarquer les polices (aujourd'hui chargées depuis Google Fonts) : l'app marcherait hors ligne et plus rien ne sort de l'appareil.
 - Remplacer les captures par celles du simulateur (barre d'état réelle) une fois Xcode installé : simulateur iPhone 16 Pro Max, ⌘S.
