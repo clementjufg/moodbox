@@ -44,8 +44,12 @@ const V: Record<string, () => string> = {};
 
 // ---------- Ta semaine en moods ----------
 DAYS.forEach(([d, title, sub, slots]: [string, string, string, [string, string][]]) => {
-  const cover = (k: string, t: string, s: string) => `<div class="in">${wm()}<div style="margin-top:auto">${k ? `<div class="m" style="color:var(--signal);margin-bottom:14px">${k}</div>` : ''}<h1 class="g" style="font-size:44px">${t}</h1><p class="p" style="margin-top:16px;max-width:270px">${s}</p></div></div>`;
-  V[`jour-${d}-1`] = () => cover('Carrousel · ' + d, title, sub) + pg(1, 7);
+  // Les 5 moods du jour en égaliseur : une colonne par mood, haute selon son énergie
+  const eq = `<div class="eq" style="display:flex;align-items:flex-end;gap:8px;height:190px;margin-top:20px">${slots.map(([, id]) => { const m = byId(id); return cv(m, 54, 50 + 35 * (m.energy - 1)); }).join('')}</div>`;
+  const cover = (k: string, t: string, s: string) => `<div class="in">${wm()}${k ? eq : ''}<div style="margin-top:auto">${k ? `<div class="m" style="color:var(--signal);margin-bottom:14px">${k}</div>` : ''}<h1 class="g" style="font-size:44px">${t}</h1><p class="p" style="margin-top:16px;max-width:270px">${s}</p></div></div>`;
+  V[`jour-${d}-1`] = () => cover('Ta semaine en moods · ' + d, title, sub) + pg(1, 7);
+  // Variante pour un vendredi 1er janvier (2027)
+  if (d === 'vendredi') V['jour-vendredi-1-jour-de-l-an'] = () => cover('Ta semaine en moods · ' + d, title, 'Premier jour de l\u2019année, zéro réunion.') + pg(1, 7);
   slots.forEach(([h, id], i) => {
     V[`jour-${d}-${i + 2}`] = () => {
       const m = byId(id);
@@ -79,7 +83,7 @@ items.forEach((m) => {
 for (let r = 0; r < 10; r++) {
   const c = skinColors(r), picks = [0, 2, 4, 6, 8].map((k) => items[r * RS + k]);
   const shell = (inner: string, n: number) => `<div class="in" style="background:${c.bg};color:${c.text}">${inner}</div>` + pg(n, 7, c.soft);
-  V[`u${r}-1`] = () => shell(`${wm(c.text)}<div style="margin-top:auto"><div class="m" style="color:${c.kick};margin-bottom:14px">Univers ${LETTERS[r]} · carrousel</div>
+  V[`u${r}-1`] = () => shell(`${wm(c.text)}<div style="margin-top:auto"><div class="m" style="color:${c.kick};margin-bottom:14px">Univers ${LETTERS[r]}</div>
     <h1 class="g" style="font-size:${ROW_NAMES[r].length > 20 ? 34 : 44}px">${ROW_NAMES[r]}</h1><p class="p" style="margin-top:16px;color:${c.soft}">10 moods de 100 titres, une interface à part. Voici 5 moods de l\u2019univers.</p></div>`, 1);
   picks.forEach((m, i) => {
     V[`u${r}-${i + 2}`] = () => shell(`<div class="m" style="color:${c.kick}">${LETTERS[r]}${(idx(m) % RS) + 1} · ${ROW_NAMES[r]}</div>
