@@ -1,6 +1,7 @@
 import { accountEmail, askCode, deleteAccount, exportAccount, messageOf, signIn, signOut } from '../core/account';
 import { isNative, WEB_URL } from '../core/native';
 import { esc } from '../core/utils';
+import { leaveSheet } from './sheet';
 
 /** Feuille du bas : renvoie l'élément et sa fermeture. Suit le clavier d'iOS pour rester visible. */
 function sheet(host: HTMLElement, html: string, onClose?: () => void): { el: HTMLElement; close: () => void } {
@@ -24,7 +25,7 @@ function sheet(host: HTMLElement, html: string, onClose?: () => void): { el: HTM
     document.removeEventListener('keydown', kd);
     vv?.removeEventListener('resize', fit);
     vv?.removeEventListener('scroll', fit);
-    ov.remove();
+    leaveSheet(ov);
     prev?.isConnected && prev.focus();
     onClose?.();
   };
@@ -63,7 +64,7 @@ export function openSignIn(host: HTMLElement, onDone: () => void): void {
         input.select();
       } finally { btn.disabled = false; btn.textContent = label; }
     });
-    input.focus();
+    input.focus({ preventScroll: true });
     return { form, input };
   };
 
@@ -98,11 +99,11 @@ function confirmSheet(host: HTMLElement, title: string, text: string, label: str
     go.disabled = true; go.textContent = busy; err.textContent = '';
     try { await run(); s.close(); onDone(); } catch (e) { err.textContent = messageOf(e); go.disabled = false; go.textContent = label; }
   });
-  s.el.querySelector<HTMLElement>('[data-x]')!.focus();
+  s.el.querySelector<HTMLElement>('[data-x]')!.focus({ preventScroll: true });
 }
 
 export const openSignOut = (host: HTMLElement, onDone: () => void): void => confirmSheet(host, 'Se déconnecter ?',
-  'Tes favoris et tes mixes restent dans ton compte. Ils sont retirés de cet appareil.', 'Se déconnecter', 'Déconnexion…', signOut, onDone);
+  'Tes favoris, tes mixes et tes réglages restent dans ton compte. Ils sont retirés de cet appareil.', 'Se déconnecter', 'Déconnexion…', signOut, onDone);
 
 export const openDelete = (host: HTMLElement, onDone: () => void): void => confirmSheet(host, 'Supprimer ton compte ?',
   'Le compte ' + esc(accountEmail()) + ', tes favoris, tes écoutes et tes mixes sont effacés de nos serveurs et de cet appareil. Tes autres appareils seront déconnectés. C’est définitif.', 'Supprimer mon compte', 'Suppression…', deleteAccount, onDone);

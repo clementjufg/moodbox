@@ -18,9 +18,13 @@
 .st-title{margin:4px 0 6px}
 .st-lead{margin:-4px 0 10px}
 
-/* Lecture : zone tactile de 44px autour d'un bouton de 32px */
-.tl a{position:relative}
-.tl a::after{content:"";position:absolute;inset:calc((var(--mb-play) - var(--mb-hit)) / 2)}
+/* Lecture : toute la ligne lance le titre, le lien est étiré dessus. Le cœur reste au-dessus, avec sa zone de 44px. */
+.tl li,.mx-list li{position:relative;transition:background-color .12s ease}
+.tl a::after,.mx-list a::after{content:"";position:absolute;inset:0}
+.tl a,.mx-list a{-webkit-touch-callout:none}
+.tl .fav,.mx-list .fav{position:relative;z-index:1}
+.tl .fav::after,.mx-list .fav::after{content:"";position:absolute;inset:-4px}
+.tl li:has(a:active),.mx-list li:has(a:active){background-color:color-mix(in srgb,var(--ink) 8%,transparent)}
 
 /* Afficheur réduit au défilement */
 .top{transition:height .24s ease}
@@ -39,7 +43,8 @@
 /* En-tête et onglets fixes ; le nouvel écran couvre l'ancien, qui recule et s'assombrit. Onglets en fondu court. */
 .top{view-transition-name:top}
 .tabbar{view-transition-name:tabbar}
-::view-transition-old(top),::view-transition-new(top),::view-transition-old(tabbar),::view-transition-new(tabbar){animation-duration:.15s}
+.player{view-transition-name:player}
+::view-transition-old(top),::view-transition-new(top),::view-transition-old(tabbar),::view-transition-new(tabbar),::view-transition-old(player),::view-transition-new(player){animation-duration:.15s}
 html[data-vt="in"]::view-transition-old(root){animation:var(--mb-push) var(--mb-ease) both ios-old-in}
 html[data-vt="in"]::view-transition-new(root){animation:var(--mb-push) var(--mb-ease) both ios-new-in;box-shadow:-8px 0 24px rgba(0,0,0,.25)}
 html[data-vt="back"]::view-transition-old(root){animation:.3s cubic-bezier(.2,.8,.2,1) both ios-old-back;z-index:1;box-shadow:-8px 0 24px rgba(0,0,0,.25)}

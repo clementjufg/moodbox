@@ -1,1 +1,5 @@
-Première version de Mood Box sur iPhone.
+• Touche un titre, n'importe où sur sa ligne : il se lance aussitôt.
+• Nouveau lecteur Apple Music : barre de progression, titres à suivre et accès direct au mood en cours.
+• La musique se joue dans Mood Box, y compris depuis l'écran verrouillé.
+• Widget « Mood du jour » pour l'écran d'accueil et l'écran verrouillé.
+• Nouvelle animation au lancement et transitions plus fluides.

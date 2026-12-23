@@ -29,7 +29,7 @@ Tout ce qui ne dépend pas du compte Apple est déjà fait : projet iOS (Capacit
 4. Xcode : appareil « Any iOS Device (arm64) » → Product → **Archive** → Distribute App → App Store Connect → Upload.
 5. App Store Connect, onglet de la version 1.0 :
    - textes : copier `fastlane/metadata/fr-FR/` (ou `fastlane deliver`, voir plus bas) ;
-   - captures 6,9" : `screenshots/fr-FR/01…06.png` ;
+   - captures : menu bleu « En-tête et résultats de recherche » → **Aperçus d'app et captures d'écran**, puis `screenshots/fr-FR-6.3/01…06.png` (1206 × 2622, seule taille obligatoire, reprise pour tous les iPhone) ;
    - **Confidentialité de l'app** : adresse e-mail et contenu utilisateur (détail ci-dessous) ;
    - **Classification par âge** : voir ci-dessous ;
    - **Informations pour la vérification** : coller `review-notes.md` ; le compte est facultatif et se crée avec n'importe quel e-mail, à préciser au vérificateur ;
@@ -56,7 +56,7 @@ Tout ce qui ne dépend pas du compte Apple est déjà fait : projet iOS (Capacit
 - Thèmes matures ou suggestifs : **Peu fréquent / léger** (univers « Love making », titres de chansons sensuels)
 - Grossièretés ou humour cru : **Peu fréquent / léger** (certains titres de chansons)
 - Tout le reste : **Aucun**. Accès web non restreint : **Non** (l'app ouvre seulement les services de streaming).
-- Résultat attendu : **13+** (Apple a remplacé 12+ par 13+ ; le questionnaire donne la valeur finale).
+- Résultat obtenu le 2026-12-23 : **16+**, gardé par choix (plus prudent).
 
 ## Risque principal à la vérification : règle 4.2 (app trop proche d'un site)
 Déjà fait pour le limiter : retour haptique, barre d'état native qui suit l'univers, feuille de partage native, icône et écran de lancement natifs, iPhone seul, portrait. Arguments dans `review-notes.md`.

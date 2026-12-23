@@ -17,7 +17,8 @@ const config: CapacitorConfig = {
   },
   plugins: {
     SplashScreen: {
-      launchShowDuration: 600,
+      // La page le retire dès que l'animation de lancement est prête (src/ui/launch.ts) ; 3 s au pire.
+      launchShowDuration: 3000,
       launchAutoHide: true,
       backgroundColor: '#131116',
       showSpinner: false,

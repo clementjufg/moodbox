@@ -1,5 +1,5 @@
 import { isNative } from './native';
-import { applySettings } from './state';
+import { applySettings, resetPrefs } from './state';
 import { onVaultEdit, resetVault, saveVault, vault, type Item } from './vault';
 
 // Compte facultatif : connexion par code reçu par e-mail, puis synchronisation du coffre (core/vault).
@@ -122,7 +122,7 @@ export const askCode = (email: string): Promise<unknown> => call('POST', '/auth/
 export async function signIn(email: string, code: string): Promise<void> {
   const r = await call<{ id: string; email: string; token?: string }>('POST', '/auth/verify', { email, code });
   const owner = localStorage.getItem('moodbox-owner');
-  if (owner && owner !== r.id) resetVault();
+  if (owner && owner !== r.id) { resetVault(); resetPrefs(); }
   localStorage.removeItem('moodbox-owner');
   Object.assign(vault, { uid: r.id, email: r.email, rev: 0, at: 0 });
   if (r.token) vault.token = r.token;
@@ -136,11 +136,13 @@ export async function signOut(): Promise<void> {
   await syncNow().catch((e) => { if ((e as ApiError).code !== 'signed_out') throw e; });
   await call('POST', '/auth/logout', {}).catch(() => {});
   resetVault();
+  resetPrefs();
 }
 
 export async function deleteAccount(): Promise<void> {
   await call('DELETE', '/account');
   resetVault();
+  resetPrefs();
 }
 
 export const exportAccount = (): Promise<unknown> => call('GET', '/account/export');

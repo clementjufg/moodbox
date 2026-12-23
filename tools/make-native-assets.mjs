@@ -1,7 +1,7 @@
 // Sources des icônes et écrans de lancement natifs, à partir du logo (public/logo.svg).
 // Puis : npx capacitor-assets generate  → toutes les tailles iOS et Android.
 import sharp from 'sharp';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const mark = readFileSync('public/logo.svg', 'utf8').replace(/<\/?svg[^>]*>/g, '');
 const NUIT = '#131116';
@@ -25,3 +25,13 @@ await Promise.all([
   // Icône App Store / kit média.
   out(svg(1024, 0.8), 'store/media-kit/app-icon-1024.png'),
 ]);
+
+// iOS : logo seul pour LaunchScreen.storyboard. Une image plein écran (2732 px) dépasse la mémoire
+// permise à l'écran de lancement : iOS l'ignore et affiche du noir.
+const set = 'ios/App/App/Assets.xcassets/LaunchLogo.imageset';
+mkdirSync(set, { recursive: true });
+await Promise.all([1, 2, 3].map((k) => sharp(svg(160 * k, 1, null)).png().toFile(set + '/logo@' + k + 'x.png')));
+writeFileSync(set + '/Contents.json', JSON.stringify({
+  images: [1, 2, 3].map((k) => ({ idiom: 'universal', filename: 'logo@' + k + 'x.png', scale: k + 'x' })), info: { version: 1, author: 'xcode' },
+}, null, 2) + '\n');
+console.log('ok', set);

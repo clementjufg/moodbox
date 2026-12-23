@@ -18,7 +18,7 @@
     "links:deezer": "node tools/resolve-deezer-links.mjs",
     "links:spotify": "node --env-file=.env tools/resolve-spotify-links.mjs",
     "playlists:spotify": "node --env-file=.env tools/spotify-playlists.mjs",
-    "ios": "npm run build && npx cap sync ios && npx cap open ios",
+    "ios": "node tools/widget-data.mjs && npm run build && npx cap sync ios && npx cap open ios",
     "android": "npm run build && npx cap sync android && npx cap open android",
     "native:assets": "node tools/make-native-assets.mjs && npx capacitor-assets generate --iconBackgroundColor '#131116' --iconBackgroundColorDark '#131116' --splashBackgroundColor '#131116' --splashBackgroundColorDark '#131116' && git checkout -- public && rm -rf icons"
   },

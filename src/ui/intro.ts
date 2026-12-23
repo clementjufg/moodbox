@@ -1,5 +1,8 @@
 import { syncStatusBar } from '../core/native';
 import { items, LETTERS, ROW_NAMES, ROW_SKINS, RS, SKINS, SW, reduceMotion } from '../core/constants';
+import { PLATFORMS } from '../core/platform';
+import { prefs, setPref } from '../core/state';
+import type { Platform } from '../core/types';
 import { esc, totalTracks, waveOf, waveY } from '../core/utils';
 
 /** false : fermée ; true : Surprise ; 'mix' : MoodMix ; nombre : univers choisi. */
@@ -7,9 +10,10 @@ export type IntroExit = false | true | 'mix' | number;
 
 /**
  * Page d'accueil animée : les interfaces défilent, l'oscilloscope joue un mood
- * au hasard et les compteurs montent. Se ferme sur « Entrer », « MoodMix » ou « Surprise ».
+ * au hasard et les compteurs montent. « Entrer » mène au choix de l'univers, puis de l'appli de musique
+ * (étape sautée si elle est déjà choisie, sauf avec askPlatform). « MoodMix » et « Surprise » y vont directement.
  */
-export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void, opts: { surprise?: boolean; mix?: boolean } = {}): void {
+export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void, opts: { surprise?: boolean; mix?: boolean; askPlatform?: boolean } = {}): void {
   const red = reduceMotion();
   const tot = totalTracks(items);
   const tick = items.map((m) => esc(m.name)).join('<i>✦</i>');
@@ -26,9 +30,9 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     '<div class="i-scope" aria-hidden="true"><div class="i-lab"><span id="i-code"></span><span id="i-mood"></span></div><canvas id="i-cv"></canvas></div>' +
     '<div class="i-rows" aria-hidden="true">' + ROW_SKINS.map((_, r) => '<span data-r="' + r + '">' + LETTERS[r] + '</span>').join('') + '</div>' +
     '<ol class="i-steps">' +
-    '<li data-s="0"><span class="num">1</span><span><b>Choisis un univers</b><small>10 univers, chacun avec son look.</small></span></li>' +
-    '<li data-s="1"><span class="num">2</span><span><b>Choisis ton mood</b><small>Des moods de 100 titres triés à la main.</small></span></li>' +
-    '<li data-s="3"><span class="num">3</span><span><b>Lance la musique</b><small>Dans Apple Music, Spotify ou Deezer.</small></span></li>' +
+    '<li data-s="0"><span class="num">1</span><span><b>Entre dans la Mood Box</b><small>100 moods de 100 titres triés à la main.</small></span></li>' +
+    '<li data-s="1"><span class="num">2</span><span><b>Choisis ton univers</b><small>10 univers, chacun avec son look.</small></span></li>' +
+    '<li data-s="3"><span class="num">3</span><span><b>Choisis ton appli de musique</b><small>Apple Music, Spotify ou Deezer.</small></span></li>' +
     '</ol>' +
     '<div class="i-ticker" aria-hidden="true"><div>' + tick + '<i>✦</i>' + tick + '<i>✦</i></div></div>' +
     '<div class="i-cta"><button type="button" class="btn play" data-i-enter>Entrer dans la Mood Box</button>' +
@@ -98,22 +102,43 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     timer = window.setInterval(() => { k = (k + 1) % ROW_SKINS.length; step = (step + 1) % 3; setSkin(); }, 2600);
   }
 
+  /** Univers choisi à l'étape 2 : fermer à l'étape 3 le garde. */
+  let row: number | null = null;
   const kd = (e: KeyboardEvent) => { if (e.key === 'Escape') close(false); };
   function close(exit: IntroExit) {
     clearInterval(timer);
     cancelAnimationFrame(raf);
     ov.remove();
     document.removeEventListener('keydown', kd);
-    onClose(exit);
+    onClose(exit === false && row !== null ? row : exit);
+  }
+  /** Troisième écran, aux couleurs de l'univers choisi : dans quelle appli écouter. */
+  function pickPlatform(r: number) {
+    row = r;
+    const card = ov.querySelector('.intro-card') as HTMLElement;
+    document.documentElement.setAttribute('data-skin', prefs.skin === 'auto' ? ROW_SKINS[r] : prefs.skin);
+    void syncStatusBar();
+    card.classList.add('i-app');
+    card.innerHTML = '<button type="button" class="i-x" data-i-close aria-label="Fermer la présentation">×</button>' +
+      '<div class="i-kicker">' + esc(ROW_NAMES[r]) + ' · étape 3</div><h2 class="i-title" id="i-title">Tu écoutes sur…</h2>' +
+      '<p class="i-psub">C’est ton abonnement qui lance les titres. Modifiable à tout moment dans Settings.</p>' +
+      '<div class="pf-list" role="group" aria-labelledby="i-title">' + (Object.keys(PLATFORMS) as Platform[]).map((p) =>
+        '<button type="button" class="btn pf-btn" data-i-pf="' + p + '"' + (prefs.platform === p ? ' aria-current="true"' : '') + '>' + PLATFORMS[p] + '</button>').join('') + '</div>' +
+      '<div class="i-cta i-next"><button type="button" class="btn ghost" data-i-back>Changer d’univers</button>' +
+      '<button type="button" class="btn ghost" data-i-close>Plus tard</button></div>';
+    ov.scrollTop = 0;
+    (card.querySelector('[aria-current],.pf-btn') as HTMLElement | null)?.focus();
   }
   /** Deuxième écran : on choisit son univers. L'écran garde un style fixe ; chaque univers montre ses couleurs. */
   function pickUniverse() {
+    row = null;
     clearInterval(timer);
     cancelAnimationFrame(raf);
     const card = ov.querySelector('.intro-card') as HTMLElement;
     document.documentElement.setAttribute('data-skin', 'club');
     void syncStatusBar();
     card.classList.add('i-pick');
+    card.classList.remove('i-app');
     card.innerHTML = '<button type="button" class="i-x" data-i-close aria-label="Fermer la présentation">×</button>' +
       '<div class="i-kicker">Mood Box · étape 2</div><h2 class="i-title" id="i-title">Choisis ton univers.</h2>' +
       '<p class="i-psub">Chacun a son look. Tu pourras en changer à tout moment.</p>' +
@@ -127,7 +152,15 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
   ov.addEventListener('click', (e) => {
     const t = e.target as Element;
     const u = t.closest('[data-i-row]');
-    if (u) close(+(u.getAttribute('data-i-row') ?? 0));
+    const pf = t.closest('[data-i-pf]');
+    if (u) {
+      const r = +(u.getAttribute('data-i-row') ?? 0);
+      if (opts.askPlatform || !prefs.platform) pickPlatform(r);
+      else close(r);
+    } else if (pf) {
+      setPref('platform', pf.getAttribute('data-i-pf') as Platform);
+      close(false);
+    } else if (t.closest('[data-i-back]')) pickUniverse();
     else if (t.closest('[data-i-enter]')) pickUniverse();
     else if (t.closest('[data-i-close]')) close(false);
     else if (t.closest('[data-i-surprise]')) close(true);

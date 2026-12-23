@@ -1,0 +1,15 @@
+/* ---------- Animation de lancement (app iPhone et Android) ---------- */
+.launch{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--mb-nuit)}
+.launch svg{width:16vh;height:16vh;overflow:visible}
+.launch circle{transform-box:fill-box;transform-origin:center}
+/* Vumètre : chaque point retombe sur la base de sa colonne puis remonte, colonne après colonne. */
+.launch.beat circle{animation:lc-beat .46s cubic-bezier(.3,0,.3,1) calc(150ms + var(--c)*45ms) 2 both}
+@keyframes lc-beat{
+  0%,100%{transform:none}
+  38%{transform:translateY(calc(var(--k)*16px))}
+  76%{transform:translateY(calc(var(--k)*-5px - 2px))}
+}
+.launch.out{pointer-events:none;animation:lc-fade .4s ease-in .12s both}
+.launch.out circle{animation:lc-fly .5s cubic-bezier(.5,0,.8,.4) both}
+@keyframes lc-fly{to{transform:translate(var(--dx),var(--dy)) scale(2.4)}}
+@keyframes lc-fade{to{opacity:0}}

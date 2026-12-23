@@ -12,12 +12,13 @@ import {
   favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenSearch, screenStyle, screenSurprise, searchHtml, tracksHtml,
 } from './ui/screens';
 import { clearPlayed, favLabel, pushPlayed, refOf, toggleFav } from './core/library';
-import { closePlayer, control, now, onPlayer, openNow, playHere, playsHere } from './core/player';
-import { markPlaying, renderPlayer } from './ui/player';
+import { closePlayer, control, now, onPlayer, openNow, playHere, playsHere, refresh } from './core/player';
+import { markPlaying, openPlayerSheet, renderPlayer } from './ui/player';
+import { openLaunch } from './ui/launch';
 import { onRemoteChange, startSync } from './core/account';
 import { exportData, openDelete, openSignIn, openSignOut } from './ui/account';
 import { mixUrl, moodUrl, parseHash, shareLink, shareNote } from './core/share';
-import { syncStatusBar, tap } from './core/native';
+import { onWidgetMood, syncStatusBar, tap } from './core/native';
 import { drop } from './core/vault';
 import { mxAfter, mxClick, mxGenerate, mxRestore, mxs, mxSave, mxText } from './moodmix/ui';
 
@@ -205,7 +206,7 @@ function queueFor(a: Element, t: Listenable): Listenable[] {
 function onClick(e: MouseEvent): void {
   const target = e.target as Element;
   if (target.closest('button,a,[role="button"]')) tap();
-  if (target.closest('[data-intro]')) { openIntro($('app'), introClose, { surprise: true, mix: true }); return; }
+  if (target.closest('[data-intro]')) { openIntro($('app'), introClose, { surprise: true, mix: true, askPlatform: true }); return; }
   const listen = target.closest('a[data-listen]');
   if (listen) {
     const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
@@ -221,6 +222,7 @@ function onClick(e: MouseEvent): void {
   if (pb) {
     const a = pb.getAttribute('data-pl');
     if (a === 'open') openNow();
+    else if (a === 'sheet') openPlayerSheet($('app'), openMood);
     else if (a === 'close') closePlayer();
     else control(a as 'toggle' | 'next' | 'previous');
     return;
@@ -440,7 +442,17 @@ export function start(): void {
   render();
   readScope();
   // Lien partagé : on ouvre directement le mood ou le mix, sans la présentation.
-  if (!openShared()) openIntro($('app'), introClose, { surprise: true, mix: true });
+  let direct = openShared();
+  openLaunch(() => { if (!direct) openIntro($('app'), introClose, { surprise: true, mix: true }); });
+  onWidgetMood((id) => {
+    const i = items.findIndex((m) => m.id === id);
+    if (i < 0) return;
+    // Widget touché : on va droit au mood, sans présentation ni feuille ouverte.
+    direct = true;
+    document.querySelectorAll('.intro-ov [data-i-close],.ps-ov [data-ps-x],.pf-ov [data-pf-x]').forEach((b) => (b as HTMLElement).click());
+    openMood(i);
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   addEventListener('hashchange', openShared);
   addEventListener('resize', () => { resizeScope(); drawCovers(); });
   document.fonts?.ready.then(drawCovers);

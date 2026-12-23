@@ -1,5 +1,6 @@
 import type { Platform } from '../core/types';
 import { PLATFORMS } from '../core/platform';
+import { dragSheet, leaveSheet } from './sheet';
 
 /** Feuille « Tu écoutes sur… » : appelle onPick avec la plateforme, ou rien si on ferme. */
 export function openPlatformSheet(host: HTMLElement, onPick: (p: Platform) => void): void {
@@ -18,7 +19,7 @@ export function openPlatformSheet(host: HTMLElement, onPick: (p: Platform) => vo
 
   const close = (p?: Platform) => {
     document.removeEventListener('keydown', kd);
-    ov.remove();
+    leaveSheet(ov);
     prev?.focus();
     if (p) onPick(p);
   };
@@ -30,5 +31,6 @@ export function openPlatformSheet(host: HTMLElement, onPick: (p: Platform) => vo
     if (b) close(b.getAttribute('data-pf') as Platform);
     else if (t.closest('[data-pf-x]') || t === ov) close();
   });
-  (ov.querySelector('[data-pf]') as HTMLElement).focus();
+  dragSheet(ov, () => close());
+  (ov.querySelector('[data-pf]') as HTMLElement).focus({ preventScroll: true });
 }

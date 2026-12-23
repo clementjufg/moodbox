@@ -35,7 +35,8 @@ export interface Prefs {
 const PK = 'moodbox-mobile-prefs';
 
 const store: Storage | null = (() => { try { return localStorage; } catch { return null; } })();
-export const prefs: Prefs = { skin: 'auto', anim: true, recent: [], last: null, platform: null };
+const fresh = (): Prefs => ({ skin: 'auto', anim: true, recent: [], last: null, platform: null });
+export const prefs: Prefs = fresh();
 
 const isPlatform = (p: unknown): p is Platform => p === 'apple' || p === 'spotify' || p === 'deezer';
 const isSkin = (p: unknown): p is Prefs['skin'] => p === 'auto' || (typeof p === 'string' && p in SKINS);
@@ -54,6 +55,12 @@ export function loadPrefs(): void {
 
 export function savePrefs(): void {
   try { store?.setItem(PK, JSON.stringify(prefs)); } catch { /* stockage indisponible */ }
+}
+
+/** Remet les réglages de départ (déconnexion, suppression du compte) : l'appli de musique sera redemandée. */
+export function resetPrefs(): void {
+  Object.assign(prefs, fresh());
+  savePrefs();
 }
 
 /** Change un réglage qui suit le compte. */
