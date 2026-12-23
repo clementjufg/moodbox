@@ -2,6 +2,8 @@ Mood Box is a French music-discovery app: 100 hand-curated "moods" (100 tracks e
 
 Native features: haptic feedback on actions, status bar that adapts to each universe's theme, native share sheet to send a mood or a custom mix, MoodMix generator (questionnaire → personalised 100-track mix), random track picker.
 
-No account, no login, no ads, no analytics, no data collected. No demo account needed: every feature is available from launch.
+No ads, no analytics, no tracking. The account is optional: every feature works without it. It only syncs favourites, saved mixes, recently opened tracks and settings across devices.
+
+To test the account: Settings > "Se connecter par e-mail", enter any e-mail address you can read, then the 6-digit code received (no password). In-app account deletion: Settings > Compte > "Supprimer mon compte" (immediate).
 
 Tip: tap "Entrer dans la Mood Box", choose a universe, open any mood, then "Titre au hasard". Try the MoodMix tab for the mix generator.

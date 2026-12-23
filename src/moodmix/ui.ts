@@ -1,10 +1,10 @@
 import type { Mood } from '../core/types';
-import { ROW_NAMES, reduceMotion } from '../core/constants';
-import { esc as E } from '../core/utils';
+import { items, ROW_NAMES, reduceMotion } from '../core/constants';
+import { esc as E, hash } from '../core/utils';
 import { listenAttrs, onName } from '../core/platform';
-import { favTrackBtn, findTrack } from '../core/library';
-import { store } from '../core/state';
-import { MX_Q, mxBuild, mxEvent, type MixAnswers, type MixResult } from './engine';
+import { favTrackBtn, tid, trackById } from '../core/library';
+import { get, has, put, refs } from '../core/vault';
+import { MX_Q, mxBuild, mxEvent, mxResult, type MixAnswers, type MixResult, type MixTrack } from './engine';
 
 /** Catégories d'évènements affichées à l'étape 1. */
 const MX_CATS: [string, string, string[]][] = [
@@ -30,44 +30,55 @@ export interface MixState {
 
 export const mxs: MixState = { step: 'event', ev: null, qi: 0, ans: { int: '', univ: [], disc: '' }, res: null };
 
-/* ---------- Mix gardés sur l'appareil ---------- */
+/* ---------- Mix gardés ---------- */
 
-const MXK = 'moodbox-mobile-mixes';
+const MAX_MIXES = 30;
 
-export interface SavedMix {
-  label: string; ev: string; ans: MixAnswers; target: number; dom: number;
-  comp: { i: number; n: number }[];
-  tracks: { i: number; e: number; title: string; artist: string }[];
-}
+/** Mix enregistré : les titres par identifiant stable, chacun avec le rang de son mood dans m. */
+interface MixData { l: string; e: string; a: MixAnswers; m: string[]; k: string[] }
 
-export function mxRecent(): SavedMix[] {
-  try { return JSON.parse(store?.getItem(MXK) || '[]') || []; } catch { return []; }
-}
+export interface SavedMix { ref: string; label: string }
 
-/** Garde le mix courant (6 derniers). Renvoie false si le stockage est indisponible. */
-export function mxSave(st: MixState): boolean {
-  if (!st.res) return false;
-  const r = st.res;
-  const L = mxRecent();
-  L.unshift({
-    label: r.label, ev: r.ev.id, ans: JSON.parse(JSON.stringify(st.ans)), target: r.target, dom: r.dom, comp: r.comp,
-    tracks: r.tracks.map((x) => ({ i: x.i, e: x.e, title: x.t.title, artist: x.t.artist })),
+const parse = (ref: string): MixData | null => {
+  try {
+    const d = JSON.parse(get('x', ref) || 'null');
+    return d && typeof d.l === 'string' && typeof d.e === 'string' && d.a && Array.isArray(d.m) && Array.isArray(d.k) ? d : null;
+  } catch { return null; }
+};
+
+export const mxSaved = (): SavedMix[] => refs('x').map((ref) => ({ ref, label: parse(ref)?.l || '' })).filter((x) => x.label);
+
+/** Garde le mix courant. Le même mix gardé deux fois n'est enregistré qu'une fois. */
+export function mxSave(st: MixState): 'ok' | 'full' | 'fail' {
+  if (!st.res) return 'fail';
+  const m: string[] = [], k = st.res.tracks.map((x) => {
+    const id = items[x.i].id;
+    let n = m.indexOf(id);
+    if (n < 0) n = m.push(id) - 1;
+    return n + '.' + tid(x.t);
   });
-  try { if (!store) return false; store.setItem(MXK, JSON.stringify(L.slice(0, 6))); return true; } catch { return false; }
+  const ref = hash(k.join()).toString(36);
+  if (!has('x', ref) && refs('x').length >= MAX_MIXES) return 'full';
+  const d: MixData = { l: st.res.label, e: st.res.ev.id, a: { int: st.ans.int, univ: [...(st.ans.univ || [])], disc: st.ans.disc }, m, k };
+  return put('x', ref, JSON.stringify(d)) ? 'ok' : 'fail';
 }
 
-/** Recharge un mix gardé comme résultat courant. */
-export function mxRestore(st: MixState, n: number): boolean {
-  const R = mxRecent()[n];
-  if (!R) return false;
-  st.ev = R.ev;
-  st.ans = R.ans;
-  st.res = {
-    ev: mxEvent(R.ev), target: R.target, dom: R.dom, comp: R.comp, label: R.label,
-    // Retrouve les titres d'origine : liens directs et favoris restent disponibles.
-    tracks: R.tracks.map((x) => ({ i: x.i, e: x.e || 3, t: findTrack(x.i, x) || { title: x.title, artist: x.artist } })),
-  };
+/** Recharge un mix gardé comme résultat courant (les titres sortis du catalogue sont sautés). */
+export function mxRestore(st: MixState, ref: string): boolean {
+  const d = parse(ref);
+  if (!d) return false;
+  const tracks: MixTrack[] = [];
+  d.k.forEach((s) => {
+    const [n, id] = String(s).split('.'), i = items.findIndex((x) => x.id === d.m[+n]);
+    const f = trackById(id, i >= 0 ? i : undefined);
+    if (f) tracks.push({ t: f.t, i: f.i, e: items[f.i].energy || 3 });
+  });
+  if (!tracks.length) return false;
+  st.ev = d.e;
+  st.ans = { int: String(d.a.int ?? ''), univ: (d.a.univ || []).map(String), disc: String(d.a.disc ?? '') };
+  st.res = mxResult(d.e, st.ans, tracks);
   st.step = 'result';
+  st.qi = 2;
   return true;
 }
 
@@ -93,8 +104,8 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
   if (st.step === 'event') {
     h += '<h2 class="mx-title">Pour quelle occasion ?</h2><p class="mx-sub">Choisis un moment : la Mood Box te compose un mix de 100 titres à partir de ses playlists.</p>';
     if (o.recent && o.recent.length) {
-      h += '<div class="mx-cat">Tes derniers mix</div><div class="mx-recent">' +
-        o.recent.map((r, n) => '<button type="button" class="chip" data-mx-recent="' + n + '">' + E(r.label) + '</button>').join('') + '</div>';
+      h += '<div class="mx-cat">Tes mix</div><div class="mx-recent">' +
+        o.recent.map((r) => '<button type="button" class="chip" data-mx-recent="' + r.ref + '">' + E(r.label) + '</button>').join('') + '</div>';
     }
     MX_CATS.forEach((c) => {
       h += '<div class="mx-cat">' + E(c[1]) + '</div><div class="mx-grid">' + c[2].map((id) => {
@@ -140,7 +151,7 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
       '<div class="mx-legend">' + us.map((u) => '<span><i style="background:' + MX_UCOL[u] + '"></i>' + ROW_NAMES[u] + ' ' + tot[u] + '</span>').join('') + '</div>' +
       '<div class="mx-comp">' + r.comp.slice(0, 6).map((c) => '<button type="button" class="mx-pill" data-open="' + c.i + '">' + E(its[c.i].name) + ' <i>' + c.n + '</i></button>').join('') +
       (r.comp.length > 6 ? '<span class="mx-pill">+' + (r.comp.length - 6) + ' moods</span>' : '') + '</div>' +
-      '<div class="mx-actions top"><button type="button" class="btn play" data-mx-share>Partager ce mix</button><button type="button" class="btn" data-mx-regen>Autre tirage</button><button type="button" class="btn ghost" data-mx-edit>Modifier</button></div>' +
+      '<div class="mx-actions top"><button type="button" class="btn play" data-mx-share>Partager ce mix</button><button type="button" class="btn" data-mx-save>' + o.saveLabel + '</button><button type="button" class="btn" data-mx-regen>Autre tirage</button><button type="button" class="btn ghost" data-mx-edit>Modifier</button></div>' +
       '<p class="mx-note" id="mx-note" role="status"></p>' +
       '<ol class="mx-list">' + r.tracks.map((x, n) => '<li><span class="mx-num">' + (n + 1) + '</span><span class="mx-dot" style="background:' + MX_UCOL[uOf(x.i)] + '"></span><span class="mx-x"><b>' + E(x.t.title) +
         '</b><span>' + E(x.t.artist) + ' · ' + E(its[x.i].name) + '</span></span>' + favTrackBtn(x.t) + '<a ' + listenAttrs(x.t) + ' aria-label="Écouter ' + E(x.t.title) +

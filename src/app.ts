@@ -1,6 +1,6 @@
 import type { Tab } from './core/types';
 import { ENERGY, items, ROW_NAMES, ROW_SKINS, RS, reduceMotion, type Skin } from './core/constants';
-import { loadPrefs, prefs, savePrefs, st, type Snapshot } from './core/state';
+import { loadPrefs, prefs, savePrefs, setPref, st, type Snapshot } from './core/state';
 import { $, bpmRange } from './core/utils';
 import { drawCovers } from './ui/covers';
 import { openIntro, type IntroExit } from './ui/intro';
@@ -11,9 +11,12 @@ import { frame, initScope, readScope, resizeScope, scopeTarget } from './ui/scop
 import {
   favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenSearch, screenStyle, screenSurprise, searchHtml, tracksHtml,
 } from './ui/screens';
-import { favLabel, pushPlayed, toggleFav } from './core/library';
+import { clearPlayed, favLabel, pushPlayed, toggleFav } from './core/library';
+import { onRemoteChange, startSync } from './core/account';
+import { exportData, openDelete, openSignIn, openSignOut } from './ui/account';
 import { mixUrl, moodUrl, parseHash, shareLink, shareNote } from './core/share';
 import { syncStatusBar, tap } from './core/native';
+import { drop } from './core/vault';
 import { mxAfter, mxClick, mxGenerate, mxRestore, mxs, mxSave, mxText } from './moodmix/ui';
 
 /* ---------- Interface ---------- */
@@ -170,7 +173,7 @@ function startMixGeneration(): void {
   }, reduceMotion() ? 150 : 1200);
 }
 
-const MX_SEL = '[data-mx-ev],[data-mx-ans],[data-mx-back],[data-mx-edit],[data-mx-next],[data-mx-prev],[data-mx-go],[data-mx-regen],[data-mx-copy],[data-mx-save],[data-mx-recent]';
+const MX_SEL = '[data-mx-ev],[data-mx-ans],[data-mx-back],[data-mx-edit],[data-mx-next],[data-mx-prev],[data-mx-go],[data-mx-regen],[data-mx-copy],[data-mx-save],[data-mx-share],[data-mx-recent]';
 
 function onMixClick(mb: Element): void {
   const a = mxClick(mxs, mb), note = document.getElementById('mx-note');
@@ -179,10 +182,10 @@ function onMixClick(mb: Element): void {
   else if (a === 'gen') startMixGeneration();
   else if (a === 'copy') {
     navigator.clipboard?.writeText(mxText(mxs)).then(() => say('Liste copiée.'), () => say('Copie impossible ici.')) ?? say('Copie impossible ici.');
-  } else if (a === 'save') say(mxSave(mxs) ? 'Mix gardé pour cette visite.' : 'Impossible de garder le mix ici.');
+  } else if (a === 'save') say({ ok: 'Mix gardé dans Ma sélection.', full: 'Tu as déjà 30 mixes : supprimes-en un dans Ma sélection.', fail: 'Impossible de garder le mix ici.' }[mxSave(mxs)]);
   else if (a === 'share' && mxs.res && mxs.ev) {
     shareLink('MoodMix · ' + mxs.res.label, mixUrl(mxs.ev, mxs.ans, mxs.res)).then((r) => say(shareNote(r)));
-  } else if (a === 'recent' && mxRestore(mxs, +(mb.getAttribute('data-mx-recent') ?? -1))) render();
+  } else if (a === 'recent' && mxRestore(mxs, mb.getAttribute('data-mx-recent') || '')) render();
 }
 
 function onClick(e: MouseEvent): void {
@@ -203,7 +206,18 @@ function onClick(e: MouseEvent): void {
     return;
   }
   if (target.closest('[data-filter]')) { toggleFilter(); return; }
-  if (target.closest('[data-clear-played]')) { prefs.played = []; savePrefs(); render($('screen').scrollTop); return; }
+  if (target.closest('[data-clear-played]')) { clearPlayed(); render($('screen').scrollTop); return; }
+  const acc = target.closest('[data-acc]');
+  if (acc) { onAccount(acc.getAttribute('data-acc') || ''); return; }
+  const mix = target.closest('[data-mix]');
+  if (mix) {
+    if (!mxRestore(mxs, mix.getAttribute('data-mix') || '')) return;
+    st.tab = 'mix';
+    render(0, 'in');
+    return;
+  }
+  const md = target.closest('[data-mix-drop]');
+  if (md) { drop('x', md.getAttribute('data-mix-drop') || ''); render($('screen').scrollTop); return; }
   if (listen && !prefs.platform) {
     // Premier titre : on demande la plateforme, puis on ouvre le morceau dessus.
     e.preventDefault();
@@ -234,9 +248,9 @@ function onClick(e: MouseEvent): void {
   if (!t) return;
   if (t.hasAttribute('data-back')) { goBack(); return; }
   if (t.hasAttribute('data-again')) { st.sp = null; render(); return; }
-  if (t.hasAttribute('data-skin')) { prefs.skin = t.getAttribute('data-skin') as Skin | 'auto'; savePrefs(); render(); return; }
+  if (t.hasAttribute('data-skin')) { setPref('skin', t.getAttribute('data-skin') as Skin | 'auto'); render($('screen').scrollTop); return; }
   if (t.hasAttribute('data-platform')) { setPlatform(t.getAttribute('data-platform') as Platform); return; }
-  if (t.hasAttribute('data-anim')) { prefs.anim = !prefs.anim; savePrefs(); if (!prefs.anim) frame(1.5, true); render(); return; }
+  if (t.hasAttribute('data-anim')) { setPref('anim', !prefs.anim); if (!prefs.anim) frame(1.5, true); render($('screen').scrollTop); return; }
   if (t.hasAttribute('data-row')) {
     st.row = +(t.getAttribute('data-row') ?? 0);
     st.sel = st.row * RS;
@@ -291,10 +305,25 @@ function onFav(id: string): void {
   const on = toggleFav(id);
   if (st.tab === 'library') { render($('screen').scrollTop); return; }
   document.querySelectorAll('[data-fav="' + id + '"]').forEach((b) => {
-    if (b.classList.contains('fav-m')) { b.outerHTML = favMoodBtn(+id.slice(2)); return; }
+    if (b.classList.contains('fav-m')) { b.outerHTML = favMoodBtn(items.findIndex((m) => m.id === id.slice(2))); return; }
     b.setAttribute('aria-pressed', String(on));
     b.setAttribute('aria-label', favLabel(on, b.getAttribute('data-fav-name') || ''));
   });
+}
+
+/** Actions du compte (Settings et Ma sélection). */
+function onAccount(a: string): void {
+  const app = $('app'), done = () => render($('screen').scrollTop);
+  if (a === 'in') openSignIn(app, done);
+  else if (a === 'out') openSignOut(app, done);
+  else if (a === 'delete') openDelete(app, done);
+  else if (a === 'export') void exportData().then((s) => { const n = document.getElementById('ac-note'); if (n) n.textContent = s; });
+}
+
+/** Des modifications arrivent d'un autre appareil : redessine, sauf pendant une saisie ou un mix en cours. */
+function onRemote(): void {
+  if (st.tab === 'mix' || document.activeElement instanceof HTMLInputElement || document.querySelector('.pf-ov')) return;
+  render($('screen').scrollTop);
 }
 
 /** Ouvre un lien partagé (#m/… ou #x/…) ; renvoie false si l'adresse n'en contient pas. */
@@ -323,8 +352,7 @@ function openShared(): boolean {
 
 /** Change la plateforme d'écoute et réaffiche les liens sans perdre le défilement. */
 function setPlatform(p: Platform): void {
-  prefs.platform = p;
-  savePrefs();
+  setPref('platform', p);
   render($('screen').scrollTop);
 }
 
@@ -374,6 +402,8 @@ export function start(): void {
     else if (c && y < 8) compactTop(false);
   }, { passive: true });
   bindSwipeBack($('app'));
+  onRemoteChange(onRemote);
+  startSync();
   initScope(items[st.sel]);
   render();
   readScope();

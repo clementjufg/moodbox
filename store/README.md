@@ -6,7 +6,7 @@ Tout ce qui ne dépend pas du compte Apple est déjà fait : projet iOS (Capacit
 
 | Champ | Valeur |
 | --- | --- |
-| Bundle ID | `com.clementjunes.moodbox` (dans `capacitor.config.ts`, modifiable tant que l'App ID n'est pas créé) |
+| Bundle ID | `com.moodboxapp.app` (dans `capacitor.config.ts`, modifiable tant que l'App ID n'est pas créé) |
 | Nom | Mood Box (si pris : « Mood Box – jukebox à humeurs », 28 caractères) |
 | SKU | `moodbox-ios-1` |
 | Langue principale | Français |
@@ -30,17 +30,26 @@ Tout ce qui ne dépend pas du compte Apple est déjà fait : projet iOS (Capacit
 5. App Store Connect, onglet de la version 1.0 :
    - textes : copier `fastlane/metadata/fr-FR/` (ou `fastlane deliver`, voir plus bas) ;
    - captures 6,9" : `screenshots/fr-FR/01…06.png` ;
-   - **Confidentialité de l'app** : « Aucune donnée collectée » (détail ci-dessous) ;
+   - **Confidentialité de l'app** : adresse e-mail et contenu utilisateur (détail ci-dessous) ;
    - **Classification par âge** : voir ci-dessous ;
-   - **Informations pour la vérification** : coller `review-notes.md`, pas de compte de démo nécessaire ;
+   - **Informations pour la vérification** : coller `review-notes.md` ; le compte est facultatif et se crée avec n'importe quel e-mail, à préciser au vérificateur ;
    - choisir le build envoyé à l'étape 4.
 6. Optionnel mais conseillé : TestFlight d'abord sur ton iPhone (onglet TestFlight, ajout de toi comme testeur interne).
 7. **Soumettre pour vérification.** Compter 24–48 h.
 
 ## Questionnaire « Confidentialité de l'app »
-- Collectez-vous des données ? **Non.**
-  Justification : pas de compte, pas d'analytics, pas de pub ; les réglages restent en `sessionStorage` sur l'appareil et ne sont jamais envoyés. Google Fonts reçoit l'adresse IP pour servir les polices (pas de collecte au sens d'Apple, mais voir « Améliorations possibles »).
-- À refaire si la connexion Spotify arrive (identifiant utilisateur, lié à l'utilisateur, non utilisé pour le pistage).
+- Collectez-vous des données ? **Oui**, seulement si la personne crée un compte (facultatif).
+
+| Type Apple | Donnée | Usage | Liée à l'utilisateur | Pistage |
+| --- | --- | --- | --- | --- |
+| Coordonnées › Adresse e-mail | e-mail du compte | Fonctionnalité de l'app | Oui | Non |
+| Contenu utilisateur › Autre | favoris, mixes | Fonctionnalité de l'app | Oui | Non |
+| Données d'utilisation › Interaction avec le produit | 30 derniers titres lancés | Fonctionnalité de l'app | Oui | Non |
+| Identifiants › Identifiant utilisateur | id du compte | Fonctionnalité de l'app | Oui | Non |
+
+- Suppression du compte (règle 5.1.1 v) : Settings › Compte › Supprimer mon compte.
+- « Se connecter avec Apple » (règle 4.8) : non exigé, la connexion est notre propre système par e-mail.
+- À refaire si la connexion Spotify arrive.
 
 ## Classification par âge (réponses conseillées)
 - Thèmes matures ou suggestifs : **Peu fréquent / léger** (univers « Love making », titres de chansons sensuels)
@@ -55,7 +64,7 @@ Si Apple refuse quand même, pistes rapides : polices et données embarquées po
 ## Envoi automatique des textes (optionnel)
 Le dossier `fastlane/metadata` suit le format de `fastlane deliver` :
 ```
-cd store && fastlane deliver --skip_binary_upload --skip_screenshots --app_identifier com.clementjunes.moodbox
+cd store && fastlane deliver --skip_binary_upload --skip_screenshots --app_identifier com.moodboxapp.app
 ```
 (nécessite `brew install fastlane` et une clé API App Store Connect.)
 

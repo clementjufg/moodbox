@@ -4,13 +4,13 @@
 Mood Box, le jukebox à humeurs : tu choisis comment tu te sens, Mood Box te sert la bonne musique dans Apple Music, Spotify ou Deezer.
 
 ## Court (≈ 50 mots)
-Mood Box propose 100 moods de 100 titres choisis à la main, rangés dans 10 univers qui ont chacun leur propre interface. Choisis une humeur, lance la playlist ou un titre au hasard, compose un MoodMix sur mesure et partage-le. Gratuit, sans compte, sans pub, sans pistage.
+Mood Box propose 100 moods de 100 titres choisis à la main, rangés dans 10 univers qui ont chacun leur propre interface. Choisis une humeur, lance la playlist ou un titre au hasard, compose un MoodMix sur mesure et partage-le. Gratuit, sans inscription obligatoire, sans pub, sans pistage.
 
 ## Chiffres
 - 100 moods · 10 000 titres · 10 univers, chacun avec son look
 - Énergie (1 à 5) et tempo (BPM) affichés pour chaque mood
 - Apple Music, Spotify, Deezer
-- Aucune donnée collectée
+- Compte facultatif par e-mail, aucune revente de données
 
 ## Fichiers
 | Fichier | Usage |

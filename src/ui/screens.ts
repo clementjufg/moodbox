@@ -5,8 +5,9 @@ import { prefs, st } from '../core/state';
 import { esc, meter, totalTracks, trackCount } from '../core/utils';
 import { listenAttrs, onName, PLATFORMS, playlistOn } from '../core/platform';
 import type { Platform } from '../core/types';
-import { mxHtml, mxRecent, mxs } from '../moodmix/ui';
-import { FAVS, favLabel, favTrackBtn, HEART_ICON, isFavMood, parseKey } from '../core/library';
+import { mxHtml, mxs, mxSaved } from '../moodmix/ui';
+import { accountEmail, signedIn } from '../core/account';
+import { favLabel, favMoods, favTrackBtn, favTracks, HEART_ICON, isFavMood, played } from '../core/library';
 
 const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
 const SHUFFLE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.3 0 2.2-.4 3-1.2M14.2 8.2c.8-.8 1.7-1.2 3-1.2H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>';
@@ -20,7 +21,8 @@ function trackRow(t: Track, lead: string, sub: string): string {
 
 const SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
 const MIX_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 17V7l8 5 8-5v10"/></svg>';
-const CLOCK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const USER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+const CLOSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
 const BACK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>';
 
@@ -43,9 +45,7 @@ export function screenMoods(): string {
       (n ? (m.bpm ? esc(m.bpm) + ' bpm' : n + ' titres') : 'à venir') + '</span></div></button>';
   }
   h += '</div><div class="home-more">' + homeLink('mix', MIX_ICON, 'Créer un MoodMix', '100 titres pour ton évènement, en 3 questions');
-  const np = prefs.played.length;
-  h += FAVS ? homeLink('library', HEART_ICON, 'Ma sélection', 'Tes favoris et tes dernières écoutes')
-    : homeLink('library', CLOCK_ICON, 'Écoutés récemment', np ? np + ' titre' + (np > 1 ? 's' : '') : 'Les titres que tu lances');
+  h += homeLink('library', HEART_ICON, 'Ma sélection', 'Tes favoris, tes mixes et tes écoutes');
   return h + '</div>';
 }
 
@@ -55,7 +55,7 @@ export function backLabel(): string {
   const p = st.hist[st.hist.length - 1];
   if (!p) return 'Moods';
   return p.tab === 'moods' ? 'Moods' : p.tab === 'search' ? 'Recherche' : p.tab === 'surprise' ? 'Surprise'
-    : p.tab === 'mix' ? 'MoodMix' : p.tab === 'library' ? (FAVS ? 'Ma sélection' : 'Récents') : p.tab === 'playlist' ? items[p.sel].name : 'Retour';
+    : p.tab === 'mix' ? 'MoodMix' : p.tab === 'library' ? 'Ma sélection' : p.tab === 'playlist' ? items[p.sel].name : 'Retour';
 }
 
 interface Row { t: Track; n: number }
@@ -76,8 +76,8 @@ export function tracksHtml(list: Row[]): string {
 
 export function favMoodBtn(i: number): string {
   const on = isFavMood(i);
-  return '<button type="button" class="btn ghost fav-m" data-fav="m:' + i + '" data-fav-name="' + esc(items[i].name) + '" aria-pressed="' + on + '" aria-label="' +
-    esc(favLabel(on, items[i].name)) + '">' + HEART_ICON + '<span>' + (on ? 'Dans tes favoris' : 'Favori') + '</span></button>';
+  return '<button type="button" class="btn icon fav-m" data-fav="m:' + items[i].id + '" data-fav-name="' + esc(items[i].name) + '" aria-pressed="' + on + '" aria-label="' +
+    esc(favLabel(on, items[i].name)) + '">' + HEART_ICON + '</button>';
 }
 
 /** Bouton Playlist, seulement si la playlist existe sur la plateforme choisie (ou sur une, si aucune n'est choisie). */
@@ -98,7 +98,7 @@ export function screenPlaylist(): string {
     '<div class="pmeta">' + meter(m.energy) + ENERGY[m.energy] + (m.bpm ? ' · ' + esc(m.bpm) + ' bpm' : '') + '</div>' +
     '<div class="pact">' + pl +
     (rnd ? '<a class="btn' + (pl ? '' : ' play') + '" ' + listenAttrs(rnd) + '>' + SHUFFLE_ICON + 'Titre au hasard</a>' : '') +
-    (FAVS ? favMoodBtn(st.sel) : '') +
+    favMoodBtn(st.sel) +
     '<button type="button" class="btn icon" data-share="m:' + st.sel + '" aria-label="Partager ce mood">' + SHARE_ICON + '</button>' +
     '<button type="button" class="btn icon" data-filter aria-label="Filtrer les titres" aria-expanded="' + open + '" aria-controls="tq-wrap">' + SEARCH_ICON + '</button>' +
     '</div>' +
@@ -156,8 +156,17 @@ export function screenSurprise(): string {
 
 /* ---------- Settings ---------- */
 
+const accountLink = (): string => '<button type="button" class="lib-link" data-acc="in">' + USER_ICON + '<span><b>Se connecter par e-mail</b><span>Pour retrouver tes favoris partout</span></span><i aria-hidden="true">›</i></button>';
+
+function accountBlock(): string {
+  const h = '<div class="st-h">Compte</div>';
+  if (!signedIn()) return h + accountLink();
+  return h + '<p class="ac-mail">' + USER_ICON + '<span>' + esc(accountEmail()) + '</span></p><div class="pf-seg ac-seg"><button type="button" class="btn" data-acc="out">Se déconnecter</button></div>' +
+    '<p class="st-note ac-links"><button type="button" class="mx-link" data-acc="export">Exporter mes données</button> · <button type="button" class="mx-link" data-acc="delete">Supprimer mon compte</button></p><p class="ac-err" id="ac-note" role="status"></p>';
+}
+
 export function screenStyle(): string {
-  let h = '<h2 class="pname st-title">Settings</h2><div class="st-h">Écouter sur</div><div class="pf-seg" role="group" aria-label="Plateforme d’écoute">' +
+  let h = '<h2 class="pname st-title">Settings</h2>' + accountBlock() + '<div class="st-h">Écouter sur</div><div class="pf-seg" role="group" aria-label="Plateforme d’écoute">' +
     (Object.keys(PLATFORMS) as Platform[]).map((p) => '<button type="button" class="btn" data-platform="' + p + '" aria-pressed="' + (prefs.platform === p) + '">' + PLATFORMS[p] + '</button>').join('') + '</div>';
   h += '<div class="st-h">Interface</div><p class="st-note st-lead">Par défaut, l’interface suit l’univers que tu explores.</p><div class="skins" role="group" aria-label="Interface">';
   h += '<button type="button" class="skin" data-skin="auto" aria-pressed="' + (prefs.skin === 'auto') + '"><span class="sw"><i style="background:' + SW.veille[0] + '"></i><i style="background:' +
@@ -168,7 +177,7 @@ export function screenStyle(): string {
   });
   h += '</div>';
   h += '<div class="st-h">Affichage</div><div class="toggle"><span id="anim-l">Oscilloscope animé</span><button type="button" class="sw-btn" role="switch" aria-labelledby="anim-l" aria-checked="' +
-    prefs.anim + '" data-anim="1"></button></div><p class="st-note">Tes choix sont gardés le temps de ta visite.</p>' +
+    prefs.anim + '" data-anim="1"></button></div><p class="st-note">' + (signedIn() ? 'Tes réglages suivent ton compte.' : 'Tes réglages sont gardés sur cet appareil.') + '</p>' +
     '<p class="st-note st-links"><a href="' + WEB_URL + 'support" target="_blank" rel="noopener">Aide</a> · <a href="' + WEB_URL + 'confidentialite" target="_blank" rel="noopener">Confidentialité</a></p>';
   return h;
 }
@@ -176,7 +185,7 @@ export function screenStyle(): string {
 /* ---------- MoodMix ---------- */
 
 export function screenMix(): string {
-  return '<div class="mx-wrap">' + mxHtml(mxs, { items, RS, saveLabel: 'Garder ce mix', recent: mxs.step === 'event' ? mxRecent() : null }) + '</div>';
+  return '<div class="mx-wrap">' + mxHtml(mxs, { items, RS, saveLabel: 'Garder', recent: mxs.step === 'event' ? mxSaved().slice(0, 6) : null }) + '</div>';
 }
 
 /* ---------- Ma sélection ---------- */
@@ -186,22 +195,24 @@ function moodRows(list: number[]): string {
     esc(items[i].name) + '</b><span>' + ROW_NAMES[Math.floor(i / RS)] + '</span></span></button>').join('');
 }
 
-function trackList(keys: string[]): string {
-  const rows = keys.map(parseKey).filter((r) => r).map((r) => trackRow(r!.t, '', r!.t.artist + ' · ' + items[r!.i].name));
-  return '<ol class="tl">' + rows.join('') + '</ol>';
+function trackList(list: { i: number; t: Track }[]): string {
+  return '<ol class="tl">' + list.map((r) => trackRow(r.t, '', r.t.artist + ' · ' + items[r.i].name)).join('') + '</ol>';
+}
+
+function mixRows(): string {
+  return mxSaved().map((x) => '<div class="mix-row"><button type="button" class="mrow" data-mix="' + esc(x.ref) + '"><span class="mix-ic">' + MIX_ICON + '</span><span><b>' + esc(x.label) +
+    '</b><span>MoodMix</span></span></button><button type="button" class="fav" data-mix-drop="' + esc(x.ref) + '" aria-label="Supprimer le mix ' + esc(x.label) + '">' + CLOSE_ICON + '</button></div>').join('');
 }
 
 export function screenLibrary(): string {
-  const title = FAVS ? 'Ma sélection' : 'Écoutés récemment';
-  let h = '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + esc(backLabel()) + '</button><span class="nav-title">' + title + '</span></div>';
-  h += '<h2 class="pname">' + title + '</h2><p class="pdesc">Gardé le temps de ta visite, sans compte.</p>';
-  if (FAVS) {
-    h += '<div class="res-h">Moods favoris</div>' + (prefs.favMoods.length ? moodRows(prefs.favMoods)
-      : '<p class="empty">Touche le cœur sur la page d’un mood pour le retrouver ici.</p>');
-    h += '<div class="res-h">Titres favoris</div>' + (prefs.favTracks.length ? trackList(prefs.favTracks)
-      : '<p class="empty">Touche le cœur à côté d’un titre.</p>');
-  }
-  h += '<div class="res-h lib-h">' + (FAVS ? 'Écoutés récemment' : 'Titres') + (prefs.played.length ? '<button type="button" class="mx-link" data-clear-played>Effacer</button>' : '') + '</div>' +
-    (prefs.played.length ? trackList(prefs.played) : '<p class="empty">Les titres que tu lances apparaîtront ici.</p>');
+  const fm = favMoods(), ft = favTracks(), pl = played(), mx = mixRows();
+  let h = '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + esc(backLabel()) + '</button><span class="nav-title">Ma sélection</span></div>';
+  h += '<h2 class="pname">Ma sélection</h2>' + (signedIn() ? '<p class="pdesc">Enregistrée dans ton compte, sur tous tes appareils.</p>'
+    : '<p class="pdesc">Gardée sur cet appareil seulement.</p>' + accountLink());
+  h += '<div class="res-h">Moods favoris</div>' + (fm.length ? moodRows(fm) : '<p class="empty">Touche le cœur sur la page d’un mood pour le retrouver ici.</p>');
+  h += '<div class="res-h">Titres favoris</div>' + (ft.length ? trackList(ft) : '<p class="empty">Touche le cœur à côté d’un titre.</p>');
+  h += '<div class="res-h">Mixes</div>' + (mx || '<p class="empty">Garde un MoodMix pour le retrouver ici.</p>');
+  h += '<div class="res-h lib-h">Écoutés récemment' + (pl.length ? '<button type="button" class="mx-link" data-clear-played>Effacer</button>' : '') + '</div>' +
+    (pl.length ? trackList(pl) : '<p class="empty">Les titres que tu lances apparaîtront ici.</p>');
   return h;
 }

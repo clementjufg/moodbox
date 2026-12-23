@@ -1,5 +1,6 @@
 import type { Platform, Tab } from './types';
 import { items, SKINS, type Skin } from './constants';
+import { get, put } from './vault';
 
 export interface SurprisePick { i: number; n: number }
 
@@ -29,39 +30,44 @@ export interface Prefs {
   last: { tab: Tab; row: number; sel: number } | null;
   /** Plateforme d'écoute ; null = pas encore choisie (demandée au premier titre). */
   platform: Platform | null;
-  /** Moods favoris (index). */
-  favMoods: number[];
-  /** Titres favoris et derniers écoutés (« mood.rang », voir core/library). */
-  favTracks: string[];
-  played: string[];
 }
 
 const PK = 'moodbox-mobile-prefs';
 
-// Phase de test : chaque nouvelle ouverture (lien, nouvel onglet, app relancée) repart comme un
-// nouvel utilisateur. Un rafraîchissement garde tout : l'état vit dans sessionStorage.
-// Pour revenir à une mémoire durable, remplacer `store` par localStorage.
-export const store: Storage | null = (() => { try { return sessionStorage; } catch { return null; } })();
-try { localStorage.removeItem(PK); localStorage.removeItem('moodbox-mobile-mixes'); } catch { /* ancien stockage durable */ }
-export const prefs: Prefs = { skin: 'auto', anim: true, recent: [], last: null, platform: null, favMoods: [], favTracks: [], played: [] };
+const store: Storage | null = (() => { try { return localStorage; } catch { return null; } })();
+export const prefs: Prefs = { skin: 'auto', anim: true, recent: [], last: null, platform: null };
+
+const isPlatform = (p: unknown): p is Platform => p === 'apple' || p === 'spotify' || p === 'deezer';
+const isSkin = (p: unknown): p is Prefs['skin'] => p === 'auto' || (typeof p === 'string' && p in SKINS);
 
 export function loadPrefs(): void {
   try {
     const p = JSON.parse(store?.getItem(PK) || 'null');
     if (!p) return;
-    if (p.skin === 'auto' || p.skin in SKINS) prefs.skin = p.skin;
+    if (isSkin(p.skin)) prefs.skin = p.skin;
     prefs.anim = p.anim !== false;
     if (Array.isArray(p.recent)) prefs.recent = p.recent.filter((i: number) => i >= 0 && i < items.length).slice(0, 8);
-    if (p.platform === 'apple' || p.platform === 'spotify' || p.platform === 'deezer') prefs.platform = p.platform;
-    const okMood = (i: unknown) => typeof i === 'number' && i >= 0 && i < items.length;
-    const okTrack = (k: unknown) => typeof k === 'string' && /^\d+\.\d+$/.test(k) && !!items[+k.split('.')[0]]?.tracks?.[+k.split('.')[1]];
-    if (Array.isArray(p.favMoods)) prefs.favMoods = p.favMoods.filter(okMood);
-    if (Array.isArray(p.favTracks)) prefs.favTracks = p.favTracks.filter(okTrack).slice(0, 500);
-    if (Array.isArray(p.played)) prefs.played = p.played.filter(okTrack).slice(0, 30);
+    if (isPlatform(p.platform)) prefs.platform = p.platform;
     if (p.last && p.last.sel >= 0 && p.last.sel < items.length) prefs.last = p.last;
   } catch { /* stockage indisponible */ }
 }
 
 export function savePrefs(): void {
   try { store?.setItem(PK, JSON.stringify(prefs)); } catch { /* stockage indisponible */ }
+}
+
+/** Change un réglage qui suit le compte. */
+export function setPref<K extends 'skin' | 'anim' | 'platform'>(k: K, v: Prefs[K]): void {
+  prefs[k] = v;
+  savePrefs();
+  put('s', k, String(v));
+}
+
+/** Reprend les réglages reçus du compte. */
+export function applySettings(): void {
+  const skin = get('s', 'skin'), platform = get('s', 'platform'), anim = get('s', 'anim');
+  if (isSkin(skin)) prefs.skin = skin;
+  if (isPlatform(platform)) prefs.platform = platform;
+  if (anim) prefs.anim = anim !== 'false';
+  savePrefs();
 }

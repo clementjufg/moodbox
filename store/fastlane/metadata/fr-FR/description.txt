@@ -18,5 +18,5 @@ La musique s'ouvre dans Apple Music, Spotify ou Deezer, selon ton choix. Mood Bo
 PARTAGE
 Envoie un mood ou ton MoodMix à tes amis : le lien s'ouvre chez eux avec les mêmes titres.
 
-SANS COMPTE, SANS PUB, SANS PISTAGE
-Pas d'inscription, pas de publicité, aucune donnée collectée.
+COMPTE FACULTATIF, SANS PUB, SANS PISTAGE
+Tout fonctionne sans inscription. Avec un compte par e-mail, tu retrouves tes favoris, tes mixes et tes réglages sur tous tes appareils.

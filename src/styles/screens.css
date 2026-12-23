@@ -112,3 +112,23 @@
 
 .btn svg{width:14px;height:14px;flex:none}
 .rowtitle{margin-bottom:10px}
+
+/* Compte et Ma sélection */
+.ac-mail{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px}
+.ac-mail svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.ac-mail span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-seg{margin-bottom:0}
+.ac-links{margin-bottom:4px}
+.ac-links .mx-link{min-height:32px}
+.ac-err{min-height:16px;margin:0 0 8px;font-size:12px;line-height:16px}
+.ac-go{width:100%}
+.ac-go:disabled{opacity:.6}
+.ac-code{font-size:24px;letter-spacing:.3em;text-align:center;height:52px}
+.pf-sheet .field{margin-bottom:6px}
+.pf-sheet .field[aria-invalid="true"]{border-color:var(--accent)}
+.pf-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pact .fav-m[aria-pressed="true"] svg{fill:currentColor}
+.mix-row{display:flex;align-items:center;gap:4px}
+.mix-row .mrow{flex:1;min-width:0}
+.mix-ic{display:grid;place-items:center;width:40px;flex:none;color:var(--accent)}
+.mix-ic svg{width:20px;height:20px}
