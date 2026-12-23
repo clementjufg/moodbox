@@ -97,7 +97,7 @@ export function screenPlaylist(): string {
     '<h2 class="pname">' + esc(m.name) + '</h2><p class="pdesc">' + esc(m.desc) + '</p>' +
     '<div class="pmeta">' + meter(m.energy) + ENERGY[m.energy] + (m.bpm ? ' · ' + esc(m.bpm) + ' bpm' : '') + '</div>' +
     '<div class="pact">' + pl +
-    (rnd ? '<a class="btn' + (pl ? '' : ' play') + '" ' + listenAttrs(rnd) + '>' + SHUFFLE_ICON + 'Titre au hasard</a>' : '') +
+    (rnd ? '<a class="btn' + (pl ? '' : ' play') + '" ' + listenAttrs(rnd) + '>' + SHUFFLE_ICON + (pl ? 'Au hasard' : 'Titre au hasard') + '</a>' : '') +
     favMoodBtn(st.sel) +
     '<button type="button" class="btn icon" data-share="m:' + st.sel + '" aria-label="Partager ce mood">' + SHARE_ICON + '</button>' +
     '<button type="button" class="btn icon" data-filter aria-label="Filtrer les titres" aria-expanded="' + open + '" aria-controls="tq-wrap">' + SEARCH_ICON + '</button>' +
