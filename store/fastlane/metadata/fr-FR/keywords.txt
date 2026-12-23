@@ -1,1 +1,1 @@
-playlist,humeur,musique,jukebox,ambiance,mood,soirée,chill,mix,deezer,spotify,apple music,energie
+musique,jukebox,ambiance,soirée,chill,mix,détente,focus,sport,fête,rock,jazz,électro,rap,soul,titres

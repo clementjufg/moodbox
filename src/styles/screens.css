@@ -132,3 +132,16 @@
 .mix-row .mrow{flex:1;min-width:0}
 .mix-ic{display:grid;place-items:center;width:40px;flex:none;color:var(--accent)}
 .mix-ic svg{width:20px;height:20px}
+
+/* ---------- Lecteur Apple Music (app iPhone) ---------- */
+.player{flex:none;display:flex;align-items:center;gap:2px;height:56px;padding:0 8px 0 16px;background:var(--panel-bg);border-top:var(--panel-border);color:var(--ink);position:relative;z-index:3}
+.player[hidden]{display:none}
+.pl-t{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.pl-t b,.pl-t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-t b{font-size:14px;line-height:19px}
+.pl-t span{font-size:12px;line-height:16px;color:var(--ink-soft)}
+.pl-btn{flex:none;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.pl-btn svg{width:20px;height:20px}
+.pl-btn[data-pl="toggle"] svg{width:24px;height:24px}
+.pl-x{color:var(--ink-soft)}
+.pl-x svg{width:16px;height:16px}

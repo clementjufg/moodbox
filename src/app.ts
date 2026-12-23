@@ -6,12 +6,14 @@ import { drawCovers } from './ui/covers';
 import { openIntro, type IntroExit } from './ui/intro';
 import { openPlatformSheet } from './ui/platform';
 import { linkOn, playlistOn, trackOf } from './core/platform';
-import type { Platform } from './core/types';
+import type { Platform, Track } from './core/types';
 import { frame, initScope, readScope, resizeScope, scopeTarget } from './ui/scope';
 import {
   favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenSearch, screenStyle, screenSurprise, searchHtml, tracksHtml,
 } from './ui/screens';
-import { clearPlayed, favLabel, pushPlayed, toggleFav } from './core/library';
+import { clearPlayed, favLabel, pushPlayed, refOf, toggleFav } from './core/library';
+import { closePlayer, control, now, onPlayer, openNow, playHere, playsHere } from './core/player';
+import { markPlaying, renderPlayer } from './ui/player';
 import { onRemoteChange, startSync } from './core/account';
 import { exportData, openDelete, openSignIn, openSignOut } from './ui/account';
 import { mixUrl, moodUrl, parseHash, shareLink, shareNote } from './core/share';
@@ -111,11 +113,12 @@ function draw(scrollTo: number): void {
   const rw = sc.querySelector<HTMLElement>('.rows'), on = rw?.querySelector<HTMLElement>('[aria-pressed="true"]');
   if (rw && on) rw.scrollLeft = Math.max(0, on.offsetLeft - rw.offsetLeft - 14);
 
-  $('tq')?.addEventListener('input', (e) => { st.tq = (e.target as HTMLInputElement).value; $('tl').innerHTML = tracksHtml(filteredTracks()); });
+  $('tq')?.addEventListener('input', (e) => { st.tq = (e.target as HTMLInputElement).value; $('tl').innerHTML = tracksHtml(filteredTracks()); markPlaying(); });
   $('tq')?.addEventListener('focus', () => setTimeout(raiseFilter, 240)); // après le dépliage
-  $('sq')?.addEventListener('input', (e) => { st.q = (e.target as HTMLInputElement).value; $('sres').innerHTML = searchHtml(); requestAnimationFrame(drawCovers); });
+  $('sq')?.addEventListener('input', (e) => { st.q = (e.target as HTMLInputElement).value; $('sres').innerHTML = searchHtml(); markPlaying(); requestAnimationFrame(drawCovers); });
   // Synchrone : la capture de la transition doit voir les pochettes déjà dessinées.
   drawCovers();
+  markPlaying();
   if (st.tab === 'mix') requestAnimationFrame(() => mxAfter(sc, mxs, '--accent'));
 }
 
@@ -188,6 +191,17 @@ function onMixClick(mb: Element): void {
   } else if (a === 'recent' && mxRestore(mxs, mb.getAttribute('data-mx-recent') || '')) render();
 }
 
+type Listenable = NonNullable<ReturnType<typeof trackOf>>;
+
+/** Suite de la lecture : la liste touchée, sinon (hasard, surprise) le mood du titre dans le désordre. */
+function queueFor(a: Element, t: Listenable): Listenable[] {
+  const list = a.closest('ol');
+  if (list) return [...list.querySelectorAll('a[data-listen]')].map((x) => trackOf(+(x.getAttribute('data-listen') ?? -1))).filter((x): x is Listenable => !!x);
+  const ref = refOf(t), rest: Track[] = ref ? items[ref.i].tracks.filter((x) => x !== t) : [];
+  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+  return [t, ...rest];
+}
+
 function onClick(e: MouseEvent): void {
   const target = e.target as Element;
   if (target.closest('button,a,[role="button"]')) tap();
@@ -196,6 +210,20 @@ function onClick(e: MouseEvent): void {
   if (listen) {
     const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
     if (tr && prefs.platform) pushPlayed(tr);
+    if (tr && playsHere(tr)) {
+      e.preventDefault();
+      if (now && !now.note && now.id === tr.am) control('toggle');
+      else void playHere(tr, queueFor(listen, tr));
+      return;
+    }
+  }
+  const pb = target.closest('[data-pl]');
+  if (pb) {
+    const a = pb.getAttribute('data-pl');
+    if (a === 'open') openNow();
+    else if (a === 'close') closePlayer();
+    else control(a as 'toggle' | 'next' | 'previous');
+    return;
   }
   const fav = target.closest('[data-fav]');
   if (fav) { onFav(fav.getAttribute('data-fav') || ''); return; }
@@ -221,10 +249,13 @@ function onClick(e: MouseEvent): void {
   if (listen && !prefs.platform) {
     // Premier titre : on demande la plateforme, puis on ouvre le morceau dessus.
     e.preventDefault();
-    const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
+    const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1)), queue = tr ? queueFor(listen, tr) : [];
     openPlatformSheet($('app'), (p) => {
       setPlatform(p);
-      if (tr) { pushPlayed(tr); window.open(linkOn(p, tr), '_blank', 'noopener'); }
+      if (!tr) return;
+      pushPlayed(tr);
+      if (playsHere(tr)) void playHere(tr, queue);
+      else window.open(linkOn(p, tr), '_blank', 'noopener');
     });
     return;
   }
@@ -284,7 +315,7 @@ function toggleFilter(): void {
   wrap?.classList.toggle('open', st.tqOpen);
   document.querySelector('[data-filter]')?.setAttribute('aria-expanded', String(st.tqOpen));
   if (st.tqOpen) input?.focus();
-  else if (st.tq) { st.tq = ''; if (input) input.value = ''; $('tl').innerHTML = tracksHtml(filteredTracks()); }
+  else if (st.tq) { st.tq = ''; if (input) input.value = ''; $('tl').innerHTML = tracksHtml(filteredTracks()); markPlaying(); }
 }
 
 /** Remonte le filtre sous la barre de retour : sinon le clavier d'iOS le recouvre. */
@@ -403,6 +434,7 @@ export function start(): void {
   }, { passive: true });
   bindSwipeBack($('app'));
   onRemoteChange(onRemote);
+  onPlayer(renderPlayer);
   startSync();
   initScope(items[st.sel]);
   render();

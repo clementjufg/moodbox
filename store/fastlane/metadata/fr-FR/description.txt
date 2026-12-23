@@ -13,7 +13,7 @@ SURPRISE
 Un titre tiré au hasard parmi les 10 000, pour sortir de tes habitudes.
 
 ÉCOUTE OÙ TU VEUX
-La musique s'ouvre dans Apple Music, Spotify ou Deezer, selon ton choix. Mood Box ne joue pas la musique lui-même : il te guide vers le bon titre sur ton service.
+Avec un abonnement Apple Music, les titres se lisent directement dans Mood Box et s'enchaînent, même écran verrouillé. Sinon, la musique s'ouvre dans Apple Music, Spotify ou Deezer, selon ton choix.
 
 PARTAGE
 Envoie un mood ou ton MoodMix à tes amis : le lien s'ouvre chez eux avec les mêmes titres.

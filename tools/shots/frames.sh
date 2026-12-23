@@ -13,6 +13,6 @@ f() { "$C" "$U?img=raw/$1.png&t=$(python3 -c 'import sys,urllib.parse;print(urll
 f 01-accueil "Choisis ton humeur." "100 moods, 10 000 titres choisis à la main."
 f 02-electronique "10 univers, 10 looks." "Chaque univers a sa propre interface."
 f 03-mood-club "Le bon tempo, direct." "Énergie et BPM pour chaque mood."
-f 04-mood-velours "Love making." "Chic, jamais cliché."
+f 04-mood-velours "100 titres par mood." "Lance-les dans ton service de musique."
 f 05-calme "Du plus calme…" "…au plus intense, en un geste."
 f 06-moodmix "MoodMix." "Quelques questions, un mix sur mesure à partager."

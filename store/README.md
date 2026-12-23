@@ -7,8 +7,8 @@ Tout ce qui ne dépend pas du compte Apple est déjà fait : projet iOS (Capacit
 | Champ | Valeur |
 | --- | --- |
 | Bundle ID | `com.moodboxapp.app` (dans `capacitor.config.ts`, modifiable tant que l'App ID n'est pas créé) |
-| Nom | Mood Box (si pris : « Mood Box – jukebox à humeurs », 28 caractères) |
-| SKU | `moodbox-ios-1` |
+| Nom | Mood Box Music (« Mood Box » était déjà pris ; le nom sous l'icône reste « Mood Box ») |
+| SKU | `moodbox-ios` |
 | Langue principale | Français |
 | Catégories | Musique, puis Divertissement |
 | Appareils | iPhone uniquement, portrait (pas de captures iPad à fournir) |
@@ -35,7 +35,8 @@ Tout ce qui ne dépend pas du compte Apple est déjà fait : projet iOS (Capacit
    - **Informations pour la vérification** : coller `review-notes.md` ; le compte est facultatif et se crée avec n'importe quel e-mail, à préciser au vérificateur ;
    - choisir le build envoyé à l'étape 4.
 6. Optionnel mais conseillé : TestFlight d'abord sur ton iPhone (onglet TestFlight, ajout de toi comme testeur interne).
-7. **Soumettre pour vérification.** Compter 24–48 h.
+7. **Statut de commerçant (règlement européen DSA)** : à déclarer dans App Store Connect, sinon l'app n'est pas distribuée dans l'UE. Un commerçant voit son adresse, son téléphone et son e-mail affichés sur la fiche.
+8. **Soumettre pour vérification.** Compter 24–48 h.
 
 ## Questionnaire « Confidentialité de l'app »
 - Collectez-vous des données ? **Oui**, seulement si la personne crée un compte (facultatif).
@@ -55,11 +56,11 @@ Tout ce qui ne dépend pas du compte Apple est déjà fait : projet iOS (Capacit
 - Thèmes matures ou suggestifs : **Peu fréquent / léger** (univers « Love making », titres de chansons sensuels)
 - Grossièretés ou humour cru : **Peu fréquent / léger** (certains titres de chansons)
 - Tout le reste : **Aucun**. Accès web non restreint : **Non** (l'app ouvre seulement les services de streaming).
-- Résultat attendu : **12+**.
+- Résultat attendu : **13+** (Apple a remplacé 12+ par 13+ ; le questionnaire donne la valeur finale).
 
 ## Risque principal à la vérification : règle 4.2 (app trop proche d'un site)
 Déjà fait pour le limiter : retour haptique, barre d'état native qui suit l'univers, feuille de partage native, icône et écran de lancement natifs, iPhone seul, portrait. Arguments dans `review-notes.md`.
-Si Apple refuse quand même, pistes rapides : polices et données embarquées pour un fonctionnement 100 % hors ligne, widget « mood du jour », raccourcis Siri.
+Si Apple refuse quand même, pistes rapides : widget « mood du jour », raccourcis Siri.
 
 ## Envoi automatique des textes (optionnel)
 Le dossier `fastlane/metadata` suit le format de `fastlane deliver` :
@@ -70,11 +71,8 @@ cd store && fastlane deliver --skip_binary_upload --skip_screenshots --app_ident
 
 ## Régénérer
 - Icônes et écran de lancement : `npm run native:assets`.
-- Captures : `npm run dev`, puis `sh tools/shots/shots.sh` (brutes) et `sh tools/shots/frames.sh` (avec légende).
+- Captures : simulateur iPhone 6,9" (heure figée avec `xcrun simctl status_bar <id> override --time 9:41`), `xcrun simctl io <id> screenshot store/screenshots/raw/NN-nom.png`, puis `sh tools/shots/frames.sh` (légende). `tools/shots/shots.sh` donne une version navigateur, sans barre d'état : pas pour l'App Store.
 - Après toute modif du site : `npm run ios` (build + copie dans le projet iOS).
 
 ## Android (plus tard)
 Le projet `android/` est généré avec les mêmes icônes. Il faudra Android Studio et un compte Google Play Console (25 $ une fois). La fiche peut reprendre les textes fr-FR.
-
-## Améliorations possibles avant envoi
-- Remplacer les captures par celles du simulateur (barre d'état réelle) une fois Xcode installé : simulateur iPhone 16 Pro Max, ⌘S.

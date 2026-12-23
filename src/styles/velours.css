@@ -23,7 +23,7 @@
 [data-skin="velours"] .card{background:none;box-shadow:none;border-radius:0;overflow:visible}
 [data-skin="velours"] .card .cv{border-radius:1px;overflow:hidden;outline:1px solid var(--hair);outline-offset:3px}
 [data-skin="velours"] .card .t{padding:10px 1px 0}
-[data-skin="velours"] .card b{font-family:var(--display);font-style:italic;font-weight:600;font-size:19px;letter-spacing:0;text-transform:none}
+[data-skin="velours"] .card b{font-family:var(--display);font-style:italic;font-weight:600;font-size:19px;letter-spacing:0;text-transform:none;height:22px;margin-bottom:-6px}
 [data-skin="velours"] .hero{border-radius:1px;outline:1px solid var(--hair);outline-offset:4px;margin-bottom:18px}
 [data-skin="velours"] .mrow canvas{border-radius:1px}
 
