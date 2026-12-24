@@ -9,7 +9,7 @@ Object.defineProperty(window, 'devicePixelRatio', { get: () => 3 });
 
 const E = ['var(--e1)', 'var(--e2)', 'var(--e3)', 'var(--e4)', 'var(--e5)'];
 const meter = (s: number, h = [2, 4, 5, 3, 2]) =>
-  `<svg width="${s}" height="${s}" viewBox="18 18 84 84" aria-hidden="true">${h.map((n, i) => Array.from({ length: n }, (_, j) => `<circle cx="${24 + 18 * i}" cy="${92 - 16 * j}" r="6" fill="${E[i]}"/>`).join('')).join('')}</svg>`;
+  `<svg width="${s}" height="${s}" viewBox="18 18 84 84" style="overflow:visible" aria-hidden="true">${h.map((n, i) => Array.from({ length: n }, (_, j) => `<circle cx="${24 + 18 * i}" cy="${92 - 16 * j}" r="6" fill="${E[i]}"/>`).join('')).join('')}</svg>`;
 const dots = (e: number, s = 9, off = '#2e2a33') =>
   `<span style="display:inline-flex;gap:${s / 3}px">${[0, 1, 2, 3, 4].map((i) => `<i style="width:${s}px;height:${s}px;border-radius:50%;background:${i < e ? E[e - 1] : off}"></i>`).join('')}</span>`;
 const wm = (c = 'var(--papier)', s = 14) => `<div class="wm" style="color:${c};font-size:${s}px">${meter(s * 1.15)}mood box</div>`;
