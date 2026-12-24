@@ -4,7 +4,7 @@ import { esc } from '../core/utils';
 import { leaveSheet } from './sheet';
 
 /** Feuille du bas : renvoie l'élément et sa fermeture. Suit le clavier d'iOS pour rester visible. */
-function sheet(host: HTMLElement, html: string, onClose?: () => void): { el: HTMLElement; close: () => void } {
+export function sheet(host: HTMLElement, html: string, onClose?: () => void): { el: HTMLElement; close: () => void } {
   const prev = document.activeElement as HTMLElement | null, vv = window.visualViewport;
   const ov = document.createElement('div');
   ov.className = 'pf-ov';
@@ -103,10 +103,10 @@ function confirmSheet(host: HTMLElement, title: string, text: string, label: str
 }
 
 export const openSignOut = (host: HTMLElement, onDone: () => void): void => confirmSheet(host, 'Se déconnecter ?',
-  'Tes favoris, tes mixes et tes réglages restent dans ton compte. Ils sont retirés de cet appareil.', 'Se déconnecter', 'Déconnexion…', signOut, onDone);
+  'Tes favoris, tes mixes et tes réglages restent dans ton compte. Ils sont retirés de cet appareil, ton profil aussi.', 'Se déconnecter', 'Déconnexion…', signOut, onDone);
 
 export const openDelete = (host: HTMLElement, onDone: () => void): void => confirmSheet(host, 'Supprimer ton compte ?',
-  'Le compte ' + esc(accountEmail()) + ', tes favoris, tes écoutes et tes mixes sont effacés de nos serveurs et de cet appareil. Tes autres appareils seront déconnectés. C’est définitif.', 'Supprimer mon compte', 'Suppression…', deleteAccount, onDone);
+  'Le compte ' + esc(accountEmail()) + ', tes favoris, tes écoutes et tes mixes sont effacés de nos serveurs et de cet appareil, comme ton profil. Tes autres appareils seront déconnectés. C’est définitif.', 'Supprimer mon compte', 'Suppression…', deleteAccount, onDone);
 
 /** Remet à l'utilisateur une copie de ses données (fichier sur le site, partage dans l'app). */
 export async function exportData(): Promise<string> {

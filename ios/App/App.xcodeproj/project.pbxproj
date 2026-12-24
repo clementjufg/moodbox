@@ -23,6 +23,7 @@
 		A1B2C3D42F20000100000006 /* MoodWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F20000100000005 /* MoodWidget.swift */; };
 		A1B2C3D42F20000100000008 /* moods.json in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F20000100000007 /* moods.json */; };
 		A1B2C3D42F20000100000012 /* WidgetLinkPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F20000100000011 /* WidgetLinkPlugin.swift */; };
+		A1B2C3D42F30000100000012 /* InstagramStoryPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F30000100000011 /* InstagramStoryPlugin.swift */; };
 		A1B2C3D42F20000100000014 /* MoodWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F20000100000013 /* MoodWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -67,6 +68,7 @@
 		A1B2C3D42F20000100000003 /* Cover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cover.swift; sourceTree = "<group>"; };
 		A1B2C3D42F20000100000005 /* MoodWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodWidget.swift; sourceTree = "<group>"; };
 		A1B2C3D42F20000100000011 /* WidgetLinkPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetLinkPlugin.swift; sourceTree = "<group>"; };
+		A1B2C3D42F30000100000011 /* InstagramStoryPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramStoryPlugin.swift; sourceTree = "<group>"; };
 		A1B2C3D42F20000100000007 /* moods.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = moods.json; sourceTree = "<group>"; };
 		A1B2C3D42F20000100000009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A1B2C3D42F20000100000013 /* MoodWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MoodWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -118,6 +120,7 @@
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				A1B2C3D42F10000100000001 /* AppleMusicPlugin.swift */,
 				A1B2C3D42F20000100000011 /* WidgetLinkPlugin.swift */,
+				A1B2C3D42F30000100000011 /* InstagramStoryPlugin.swift */,
 				9575E848302683D5004C1ED7 /* SceneDelegate.swift */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -252,6 +255,7 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				A1B2C3D42F10000100000002 /* AppleMusicPlugin.swift in Sources */,
 				A1B2C3D42F20000100000012 /* WidgetLinkPlugin.swift in Sources */,
+				A1B2C3D42F30000100000012 /* InstagramStoryPlugin.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
 			);

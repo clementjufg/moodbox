@@ -2,7 +2,7 @@ import type { Mood } from '../core/types';
 import { items, PALS } from '../core/constants';
 import { hash, liss, rng, waveOf, waveY } from '../core/utils';
 
-/** Pochette générative d'un mood : onde, barres de niveau, palette stable. */
+/** Pochette d'un mood dans son canvas, à la taille affichée. */
 export function drawCover(cv: HTMLCanvasElement, m: Mood): void {
   const w = cv.clientWidth || 100, h = cv.clientHeight || 100, d = devicePixelRatio || 1;
   cv.width = w * d;
@@ -10,6 +10,11 @@ export function drawCover(cv: HTMLCanvasElement, m: Mood): void {
   const g = cv.getContext('2d');
   if (!g) return;
   g.setTransform(d, 0, 0, d, 0, 0);
+  paintCover(g, w, h, m);
+}
+
+/** Pochette générative d'un mood : onde, barres de niveau, palette stable. Dessinée depuis l'origine de g. */
+export function paintCover(g: CanvasRenderingContext2D, w: number, h: number, m: Mood): void {
   const r = rng(hash(m.id)), p = PALS[(m.pal | 0) % PALS.length], e = m.energy, wv = waveOf(m);
   g.fillStyle = p[0];
   g.fillRect(0, 0, w, h);

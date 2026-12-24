@@ -6,6 +6,8 @@ import { esc, meter, totalTracks, trackCount } from '../core/utils';
 import { listenAttrs, onName, PLATFORMS, playlistOn } from '../core/platform';
 import type { Platform } from '../core/types';
 import { mxHtml, mxs, mxSaved } from '../moodmix/ui';
+import { LIMITS, netUrl, NETS, profile, type Net, type TextField } from '../core/profile';
+import { ROW_SKINS } from '../core/constants';
 import { accountEmail, signedIn } from '../core/account';
 import { favLabel, favMoods, favTrackBtn, favTracks, HEART_ICON, isFavMood, played } from '../core/library';
 
@@ -55,7 +57,7 @@ export function backLabel(): string {
   const p = st.hist[st.hist.length - 1];
   if (!p) return 'Moods';
   return p.tab === 'moods' ? 'Moods' : p.tab === 'search' ? 'Recherche' : p.tab === 'surprise' ? 'Surprise'
-    : p.tab === 'mix' ? 'MoodMix' : p.tab === 'library' ? 'Ma sélection' : p.tab === 'playlist' ? items[p.sel].name : 'Retour';
+    : p.tab === 'mix' ? 'MoodMix' : p.tab === 'library' ? 'Ma sélection' : p.tab === 'profile' ? 'Profil' : p.tab === 'playlist' ? items[p.sel].name : 'Retour';
 }
 
 interface Row { t: Track; n: number }
@@ -102,7 +104,6 @@ export function screenPlaylist(): string {
     '<button type="button" class="btn icon" data-share="m:' + st.sel + '" aria-label="Partager ce mood">' + SHARE_ICON + '</button>' +
     '<button type="button" class="btn icon" data-filter aria-label="Filtrer les titres" aria-expanded="' + open + '" aria-controls="tq-wrap">' + SEARCH_ICON + '</button>' +
     '</div>' +
-    '<p class="share-note" id="share-note" role="status"></p>' +
     '<div class="tq-wrap' + (open ? ' open' : '') + '" id="tq-wrap"><input class="field" id="tq" type="search" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Filtrer : titre ou artiste" value="' + esc(st.tq) + '" aria-label="Filtrer la playlist"></div>' +
     '<ol class="tl" id="tl">' + tracksHtml(filteredTracks()) + '</ol>';
 }
@@ -154,7 +155,7 @@ export function screenSurprise(): string {
     '<p class="sp-hint">Un morceau tiré au hasard parmi les ' + totalTracks(items).toLocaleString('fr-FR') + '.</p></div>';
 }
 
-/* ---------- Settings ---------- */
+/* ---------- Profil ---------- */
 
 const accountLink = (): string => '<button type="button" class="lib-link" data-acc="in">' + USER_ICON + '<span><b>Se connecter par e-mail</b><span>Pour retrouver tes favoris partout</span></span><i aria-hidden="true">›</i></button>';
 
@@ -165,8 +166,41 @@ function accountBlock(): string {
     '<p class="st-note ac-links"><button type="button" class="mx-link" data-acc="export">Exporter mes données</button> · <button type="button" class="mx-link" data-acc="delete">Supprimer mon compte</button></p><p class="ac-err" id="ac-note" role="status"></p>';
 }
 
+const GEAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>';
+
+/** E-mail prérempli à l'équipe : la personne le relit et l'envoie elle-même. */
+export function wishMail(): string {
+  const names = profile.tastes.map((t) => ROW_NAMES[ROW_SKINS.indexOf(t as (typeof ROW_SKINS)[number])]).filter(Boolean);
+  const body = profile.wish.trim() + (names.length ? '\n\nMes univers : ' + names.join(', ') : '') + (profile.artists.trim() ? '\nMes artistes : ' + profile.artists.trim() : '');
+  return 'mailto:contact@moodboxapp.com?subject=' + encodeURIComponent('Une idée pour Mood Box') + '&body=' + encodeURIComponent(body);
+}
+
+const field = (f: TextField, label: string, ph: string, attrs = ''): string =>
+  '<label class="st-h" for="pr-' + f + '">' + label + '</label><input class="field" id="pr-' + f + '" data-pr="' + f + '" maxlength="' + LIMITS[f] + '" placeholder="' + ph + '" value="' + esc(profile[f]) + '" ' + attrs + '>';
+
+export function screenProfile(): string {
+  let h = '<h2 class="pname st-title">Profil</h2>' + accountBlock() +
+    homeLink('library', HEART_ICON, 'Ma sélection', 'Tes favoris, tes mixes et tes écoutes') +
+    homeLink('style', GEAR_ICON, 'Settings', 'Appli de musique, interface, affichage');
+  h += '<div class="pr-sec"><h3>Tes goûts</h3>' + field('name', 'Pseudo', 'Comme tu veux', 'autocomplete="nickname"') +
+    '<div class="st-h" id="pr-t">Tes univers</div><div class="tastes" role="group" aria-labelledby="pr-t">' +
+    ROW_SKINS.map((s, i) => '<button type="button" class="rowtab" data-taste="' + s + '" aria-pressed="' + profile.tastes.includes(s) + '">' + ROW_NAMES[i] + '</button>').join('') + '</div>' +
+    field('artists', 'Tes artistes du moment', 'Sade, Daft Punk…') + '</div>';
+  h += '<div class="pr-sec"><h3>Tes réseaux</h3><p class="st-note st-lead">De simples liens. Mood Box ne se connecte pas à ces comptes.</p>' + (Object.keys(NETS) as Net[]).map((n) => {
+    const url = netUrl(n);
+    return '<div class="net"><label for="pr-' + n + '">' + NETS[n].name + '</label><input class="field" id="pr-' + n + '" data-pr="' + n + '" maxlength="' + LIMITS[n] + '" placeholder="@pseudo" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" aria-invalid="' + (!!profile[n].trim() && !url) + '" value="' + esc(profile[n]) + '">' +
+      '<a class="mx-link" data-net="' + n + '" target="_blank" rel="noopener" href="' + esc(url || '#') + '" aria-label="Voir sur ' + NETS[n].name + '"' + (url ? '' : ' hidden') + '>Voir</a></div>';
+  }).join('') + '</div>';
+  const w = profile.wish.trim();
+  h += '<div class="pr-sec"><h3>Tes attentes, tes idées</h3><p class="st-note st-lead">Ce qui te manque, ce que tu changerais : on lit tout.</p>' +
+    '<textarea class="field" data-pr="wish" rows="4" maxlength="' + LIMITS.wish + '" aria-label="Ton idée" placeholder="J’aimerais que Mood Box…">' + esc(profile.wish) + '</textarea>' +
+    '<a class="btn play pr-send' + (w ? '' : ' off') + '" data-wish href="' + esc(wishMail()) + '" aria-disabled="' + !w + '">Envoyer par e-mail</a>' +
+    '<p class="st-note">Ton message s’ouvre dans ton appli e-mail, avec tes goûts. Tu le relis et tu l’envoies.</p></div>';
+  return h + '<p class="st-note">Ton profil reste sur cet appareil. Il n’est pas envoyé à Mood Box et disparaît si tu te déconnectes.</p>';
+}
+
 export function screenStyle(): string {
-  let h = '<h2 class="pname st-title">Settings</h2>' + accountBlock() + '<div class="st-h">Écouter sur</div><div class="pf-seg" role="group" aria-label="Plateforme d’écoute">' +
+  let h = '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + 'Profil</button><span class="nav-title">Settings</span></div><h2 class="pname st-title">Settings</h2><div class="st-h">Écouter sur</div><div class="pf-seg" role="group" aria-label="Plateforme d’écoute">' +
     (Object.keys(PLATFORMS) as Platform[]).map((p) => '<button type="button" class="btn" data-platform="' + p + '" aria-pressed="' + (prefs.platform === p) + '">' + PLATFORMS[p] + '</button>').join('') + '</div>';
   h += '<div class="st-h">Interface</div><p class="st-note st-lead">Par défaut, l’interface suit l’univers que tu explores.</p><div class="skins" role="group" aria-label="Interface">';
   h += '<button type="button" class="skin" data-skin="auto" aria-pressed="' + (prefs.skin === 'auto') + '"><span class="sw"><i style="background:' + SW.veille[0] + '"></i><i style="background:' +

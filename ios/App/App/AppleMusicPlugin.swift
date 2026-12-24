@@ -166,5 +166,6 @@ class MoodBoxViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(AppleMusicPlugin())
         bridge?.registerPluginInstance(WidgetLinkPlugin.shared)
+        bridge?.registerPluginInstance(InstagramStoryPlugin())
     }
 }

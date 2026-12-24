@@ -100,7 +100,6 @@
 .pact2 svg{width:15px;height:15px;flex:none}
 .pact2 .fav-m[aria-pressed="true"]{color:var(--accent);border-color:currentColor}
 .pact2 .fav-m[aria-pressed="true"] svg{fill:currentColor}
-.share-note{min-height:16px;margin:0 0 6px;font-size:12px;color:var(--ink-soft)}
 .lib-link{display:flex;align-items:center;gap:10px;width:100%;height:56px;margin:0 0 12px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:calc(var(--radius)*.5 + 4px);background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
 .lib-link>svg{width:20px;height:20px;flex:none;color:var(--accent)}
 .lib-link>span{flex:1;min-width:0}
@@ -176,3 +175,32 @@
 .ps-next b,.ps-next span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ps-next b{font-size:14px;line-height:19px}
 .ps-next span{font-size:12px;line-height:16px;color:var(--ink-soft)}
+
+/* Feuille « Partager » */
+.sh{display:flex;gap:16px;align-items:center}
+.sh-img{flex:none;width:104px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--mb-nuit);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent)}
+.sh-img img{display:block;width:100%;height:100%}
+.sh-img img[hidden]{display:none}
+.sh-acts{flex:1;min-width:0;display:grid;gap:12px}
+.sh-acts .btn{width:100%}
+.sh-acts .btn:disabled{opacity:.6}
+.sh-note{min-height:34px;margin:14px 0 0;font-size:12px;line-height:17px;color:var(--ink-soft)}
+.sh-nets{margin:14px 0 0}
+.sh-nets .btn{flex:1;min-width:0;padding:0 4px}
+
+/* Profil */
+.pr-sec{margin:20px 0 0}
+.pr-sec h3{margin:0 0 12px;font-size:17px;line-height:22px;font-weight:700}
+.pr-sec label.st-h{display:block}
+.pr-sec .field{margin-bottom:14px}
+.pr-sec textarea.field{height:auto;min-height:112px;padding:10px 12px;resize:none;line-height:1.4}
+.pr-sec .st-lead{margin:-6px 0 12px}
+.tastes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.net{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.net label{flex:none;width:76px;font-size:14px}
+.net .field{flex:1;min-width:0;margin:0}
+.net .mx-link{flex:none;min-width:30px;line-height:40px}
+.net .mx-link[hidden]{display:block;visibility:hidden}
+.net .field[aria-invalid="true"]{border-color:var(--accent)}
+.pr-send{width:100%;height:48px;font-size:13px}
+.pr-send.off{opacity:.55}

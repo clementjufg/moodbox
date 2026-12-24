@@ -1,6 +1,7 @@
 import type { Platform, Tab } from './types';
 import { items, SKINS, type Skin } from './constants';
 import { get, put } from './vault';
+import { resetProfile } from './profile';
 
 export interface SurprisePick { i: number; n: number }
 
@@ -57,10 +58,11 @@ export function savePrefs(): void {
   try { store?.setItem(PK, JSON.stringify(prefs)); } catch { /* stockage indisponible */ }
 }
 
-/** Remet les réglages de départ (déconnexion, suppression du compte) : l'appli de musique sera redemandée. */
+/** Remet les réglages de départ et efface le profil (déconnexion, suppression du compte) : l'appli de musique sera redemandée. */
 export function resetPrefs(): void {
   Object.assign(prefs, fresh());
   savePrefs();
+  resetProfile();
 }
 
 /** Change un réglage qui suit le compte. */

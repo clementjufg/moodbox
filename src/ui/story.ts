@@ -1,0 +1,91 @@
+import type { Mood } from '../core/types';
+import { ENERGY } from '../core/constants';
+import { paintCover } from './covers';
+
+// Image de partage 9:16 (1080 × 1920), dessinée sur l'appareil : rien n'est envoyé.
+// Toujours aux couleurs de la marque, quel que soit l'univers affiché.
+
+const W = 360, H = 640, SCALE = 3, X = 28, INNER = W - X * 2;
+const NUIT = '#131116', PAPIER = '#F3EEE6', SOFT = '#A49DAB', OFF = '#2E2A33';
+const LEVELS = ['#7C8CFF', '#4FB8B0', '#E8C547', '#FF8A3D', '#E8413C'];
+/** Hauteurs du vumètre du logo (public/logo.svg). */
+const LOGO = [2, 4, 5, 3, 2];
+const BRAND = '"Space Grotesk"', MONO = '"IBM Plex Mono"';
+
+/** meta : ligne sous la pochette, sinon l'énergie et le tempo du mood. */
+export interface Story { kicker: string; title: string; mood: Mood; meta?: string }
+
+function dot(g: CanvasRenderingContext2D, x: number, y: number, r: number, fill: string): void {
+  g.fillStyle = fill;
+  g.beginPath();
+  g.arc(x, y, r, 0, Math.PI * 2);
+  g.fill();
+}
+
+function wrap(g: CanvasRenderingContext2D, text: string, max: number): string[] {
+  const out: string[] = [];
+  let line = '';
+  for (const w of text.split(' ')) {
+    const next = line ? line + ' ' + w : w;
+    if (line && g.measureText(next).width > max) { out.push(line); line = w; } else line = next;
+  }
+  return line ? [...out, line] : out;
+}
+
+/** Interlettrage : ignoré par les navigateurs qui ne le connaissent pas. */
+const spacing = (g: CanvasRenderingContext2D, v: string): void => { g.letterSpacing = v; };
+
+export async function storyImage(s: Story): Promise<Blob> {
+  await Promise.all([document.fonts.load('700 40px ' + BRAND, s.title), document.fonts.load('600 10px ' + MONO, s.kicker)]).catch(() => {});
+  const cv = document.createElement('canvas');
+  cv.width = W * SCALE;
+  cv.height = H * SCALE;
+  const g = cv.getContext('2d');
+  if (!g) throw new Error('canvas indisponible');
+  g.scale(SCALE, SCALE);
+  g.fillStyle = NUIT;
+  g.fillRect(0, 0, W, H);
+
+  // Le haut et le bas restent vides : Instagram y pose son interface et la personne son sticker Lien.
+  LOGO.forEach((n, i) => { for (let j = 0; j < n; j++) dot(g, X + 1.6 + i * 4.6, 97.5 - j * 4.1, 1.6, LEVELS[i]); });
+  g.textBaseline = 'alphabetic';
+  g.fillStyle = PAPIER;
+  g.font = '700 17px ' + BRAND;
+  spacing(g, '-.5px');
+  g.fillText('mood box', X + 30, 98);
+
+  const e = s.mood.energy, tint = LEVELS[e - 1];
+  g.fillStyle = tint;
+  g.font = '600 10px ' + MONO;
+  spacing(g, '1.4px');
+  g.fillText(s.kicker.toLocaleUpperCase('fr'), X, 138);
+
+  // Titre : 40 px, réduit tant qu'il déborde ou dépasse deux lignes.
+  let size = 40, lines: string[] = [];
+  for (; size >= 22; size -= 2) {
+    g.font = '700 ' + size + 'px ' + BRAND;
+    spacing(g, (-size * 0.03).toFixed(2) + 'px');
+    lines = wrap(g, s.title, INNER);
+    if (lines.length <= 2 && lines.every((l) => g.measureText(l).width <= INNER)) break;
+  }
+  g.fillStyle = PAPIER;
+  let y = 146;
+  for (const l of lines) { y += size; g.fillText(l, X, y); }
+
+  const top = y + 24, h = 462 - top;
+  g.save();
+  g.beginPath();
+  g.roundRect(X, top, INNER, h, 14);
+  g.clip();
+  g.translate(X, top);
+  paintCover(g, INNER, h, s.mood);
+  g.restore();
+
+  for (let i = 0; i < 5; i++) dot(g, X + 5 + i * 14, 484, 5, i < e ? tint : OFF);
+  g.fillStyle = SOFT;
+  g.font = '600 9px ' + MONO;
+  spacing(g, '1.1px');
+  g.fillText((s.meta ?? (ENERGY[e] || '') + (s.mood.bpm ? ' · ' + s.mood.bpm + ' bpm' : '')).toLocaleUpperCase('fr'), X + 76, 487);
+
+  return new Promise((ok, ko) => cv.toBlob((b) => (b ? ok(b) : ko(new Error('image vide'))), 'image/png'));
+}

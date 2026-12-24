@@ -14,7 +14,7 @@ export function openPlatformSheet(host: HTMLElement, onPick: (p: Platform) => vo
     '<div class="pf-list">' +
     (Object.keys(PLATFORMS) as Platform[]).map((p) => '<button type="button" class="btn pf-btn" data-pf="' + p + '">' + PLATFORMS[p] + '</button>').join('') +
     '</div><button type="button" class="btn ghost pf-cancel" data-pf-x>Annuler</button>' +
-    '<p class="pf-note">Modifiable à tout moment dans Settings.</p></div>';
+    '<p class="pf-note">Modifiable à tout moment dans Profil.</p></div>';
   host.appendChild(ov);
 
   const close = (p?: Platform) => {

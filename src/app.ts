@@ -9,7 +9,7 @@ import { linkOn, playlistOn, trackOf } from './core/platform';
 import type { Platform, Track } from './core/types';
 import { frame, initScope, readScope, resizeScope, scopeTarget } from './ui/scope';
 import {
-  favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenSearch, screenStyle, screenSurprise, searchHtml, tracksHtml,
+  favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenProfile, screenSearch, screenStyle, screenSurprise, searchHtml, wishMail, tracksHtml,
 } from './ui/screens';
 import { clearPlayed, favLabel, pushPlayed, refOf, toggleFav } from './core/library';
 import { closePlayer, control, now, onPlayer, openNow, playHere, playsHere, refresh } from './core/player';
@@ -17,9 +17,11 @@ import { markPlaying, openPlayerSheet, renderPlayer } from './ui/player';
 import { openLaunch } from './ui/launch';
 import { onRemoteChange, startSync } from './core/account';
 import { exportData, openDelete, openSignIn, openSignOut } from './ui/account';
-import { mixUrl, moodUrl, parseHash, shareLink, shareNote } from './core/share';
+import { mixUrl, moodUrl, parseHash } from './core/share';
+import { openShareSheet } from './ui/share';
 import { onWidgetMood, syncStatusBar, tap } from './core/native';
 import { drop } from './core/vault';
+import { isField, loadProfile, netUrl, NETS, profile, setField, toggleTaste, type Net } from './core/profile';
 import { mxAfter, mxClick, mxGenerate, mxRestore, mxs, mxSave, mxText } from './moodmix/ui';
 
 /* ---------- Interface ---------- */
@@ -66,8 +68,9 @@ function renderTop(): void {
 }
 
 function renderTabs(): void {
-  // Une page de mood ou Ma sélection s'ouvrent depuis Moods : l'onglet Moods reste allumé.
-  const cur = st.tab === 'playlist' || st.tab === 'library' ? 'moods' : st.tab;
+  // Une page de mood ou Ma sélection s'ouvrent depuis Moods ou Profil : l'onglet de départ reste allumé.
+  const own = st.tab === 'style' || st.hist[0]?.tab === 'profile';
+  const cur = own ? 'profile' : st.tab === 'playlist' || st.tab === 'library' ? 'moods' : st.tab;
   document.querySelectorAll('.tabbar [data-tab]').forEach((b) => {
     if (b.getAttribute('data-tab') === cur) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
@@ -75,7 +78,7 @@ function renderTabs(): void {
 }
 
 const SCREENS: Record<Tab, () => string> = {
-  moods: screenMoods, playlist: screenPlaylist, mix: screenMix, search: screenSearch, surprise: screenSurprise, style: screenStyle, library: screenLibrary,
+  moods: screenMoods, playlist: screenPlaylist, mix: screenMix, search: screenSearch, surprise: screenSurprise, profile: screenProfile, style: screenStyle, library: screenLibrary,
 };
 
 export type Anim = 'in' | 'back' | 'fade';
@@ -131,7 +134,7 @@ function snap(): Snapshot {
 
 /** Mémorise le dernier écran pour le retrouver à la prochaine ouverture. */
 function remember(): void {
-  prefs.last = { tab: st.tab === 'mix' || st.tab === 'surprise' ? 'moods' : st.tab, row: st.row, sel: st.sel };
+  prefs.last = { tab: st.tab === 'mix' || st.tab === 'surprise' ? 'moods' : st.tab === 'style' ? 'profile' : st.tab, row: st.row, sel: st.sel };
   savePrefs();
 }
 
@@ -150,7 +153,7 @@ function openMood(i: number): void {
 
 function goBack(): void {
   const p = st.hist.pop();
-  if (!p) { st.tab = 'moods'; st.row = Math.floor(st.sel / RS); render(0, 'back'); return; }
+  if (!p) { st.tab = st.tab === 'style' ? 'profile' : 'moods'; st.row = Math.floor(st.sel / RS); render(0, 'back'); return; }
   Object.assign(st, { tab: p.tab, row: p.row, sel: p.sel, q: p.q, tq: p.tq, sp: p.sp });
   render(p.scroll, 'back');
 }
@@ -188,7 +191,12 @@ function onMixClick(mb: Element): void {
     navigator.clipboard?.writeText(mxText(mxs)).then(() => say('Liste copiée.'), () => say('Copie impossible ici.')) ?? say('Copie impossible ici.');
   } else if (a === 'save') say({ ok: 'Mix gardé dans Ma sélection.', full: 'Tu as déjà 30 mixes : supprimes-en un dans Ma sélection.', fail: 'Impossible de garder le mix ici.' }[mxSave(mxs)]);
   else if (a === 'share' && mxs.res && mxs.ev) {
-    shareLink('MoodMix · ' + mxs.res.label, mixUrl(mxs.ev, mxs.ans, mxs.res)).then((r) => say(shareNote(r)));
+    const r = mxs.res, sub = r.tracks.length + ' titres · ' + r.comp.length + (r.comp.length > 1 ? ' moods' : ' mood');
+    openShareSheet($('app'), {
+      heading: 'Partager ce mix', sub: r.label + ' · ' + r.tracks.length + ' titres', linkTitle: 'MoodMix · ' + r.label, url: mixUrl(mxs.ev, mxs.ans, r),
+      file: 'mood-box-moodmix.png', kicker: 'Mon MoodMix', title: r.label.replace(' · ', '\u00a0· '), // le point ne commence jamais une ligne
+      mood: items[r.dom], meta: sub,
+    });
   } else if (a === 'recent' && mxRestore(mxs, mb.getAttribute('data-mx-recent') || '')) render();
 }
 
@@ -231,8 +239,11 @@ function onClick(e: MouseEvent): void {
   if (fav) { onFav(fav.getAttribute('data-fav') || ''); return; }
   const sh = target.closest('[data-share]');
   if (sh) {
-    const i = +(sh.getAttribute('data-share') || '').slice(2), note = document.getElementById('share-note');
-    shareLink(items[i].name + ' · Mood Box', moodUrl(i)).then((r) => { if (note) note.textContent = shareNote(r); });
+    const i = +(sh.getAttribute('data-share') || '').slice(2), m = items[i];
+    openShareSheet($('app'), {
+      heading: 'Partager ce mood', sub: m.name + ' · ' + m.tracks.length + ' titres', linkTitle: m.name + ' · Mood Box', url: moodUrl(i),
+      file: 'mood-box-' + m.id + '.png', kicker: 'En ce moment, j’écoute', title: m.name, mood: m,
+    });
     return;
   }
   if (target.closest('[data-filter]')) { toggleFilter(); return; }
@@ -277,6 +288,9 @@ function onClick(e: MouseEvent): void {
     if (mb) { onMixClick(mb); return; }
   }
   // « button[data-skin] » : <html> porte aussi data-skin, un toucher dans le vide ne doit pas compter comme un choix.
+  if (target.closest('[data-wish][aria-disabled="true"]')) { e.preventDefault(); document.querySelector<HTMLElement>('[data-pr="wish"]')?.focus(); return; }
+  const taste = target.closest('[data-taste]');
+  if (taste) { taste.setAttribute('aria-pressed', String(toggleTaste(taste.getAttribute('data-taste') || ''))); refreshWish(); return; }
   const t = target.closest('[data-back],[data-tab],[data-row],[data-open],[data-again],button[data-skin],[data-anim],[data-platform]');
   if (!t) return;
   if (t.hasAttribute('data-back')) { goBack(); return; }
@@ -303,6 +317,8 @@ function onClick(e: MouseEvent): void {
     $('screen').scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
+  // Depuis Profil, Settings et Ma sélection s'empilent : « retour » y ramène.
+  if (!inTabBar && st.tab === 'profile') { st.hist.push(snap()); st.tab = tab; remember(); render(0, 'in'); return; }
   st.hist = [];
   if (tab === 'surprise') { st.sp = null; st.tab = 'surprise'; render(0, 'fade'); return; }
   st.tab = tab;
@@ -344,7 +360,29 @@ function onFav(id: string): void {
   });
 }
 
-/** Actions du compte (Settings et Ma sélection). */
+/** Profil : chaque saisie est gardée aussitôt ; les liens des réseaux et le mot à l'équipe suivent. */
+function onProfileInput(e: Event): void {
+  const el = e.target as HTMLInputElement | HTMLTextAreaElement, f = el.dataset?.pr;
+  if (!isField(f)) return;
+  setField(f, el.value);
+  if (f in NETS) {
+    const a = document.querySelector<HTMLAnchorElement>('[data-net="' + f + '"]'), url = netUrl(f as Net);
+    if (a) { a.hidden = !url; if (url) a.href = url; }
+    el.setAttribute('aria-invalid', String(!!el.value.trim() && !url));
+  }
+  refreshWish();
+}
+
+/** Le mot à l'équipe reprend le texte et les goûts du moment ; inactif tant qu'il est vide. */
+function refreshWish(): void {
+  const a = document.querySelector<HTMLAnchorElement>('[data-wish]'), empty = !profile.wish.trim();
+  if (!a) return;
+  a.href = wishMail();
+  a.classList.toggle('off', empty);
+  a.setAttribute('aria-disabled', String(empty));
+}
+
+/** Actions du compte (Profil et Ma sélection). */
 function onAccount(a: string): void {
   const app = $('app'), done = () => render($('screen').scrollTop);
   if (a === 'in') openSignIn(app, done);
@@ -355,7 +393,7 @@ function onAccount(a: string): void {
 
 /** Des modifications arrivent d'un autre appareil : redessine, sauf pendant une saisie ou un mix en cours. */
 function onRemote(): void {
-  if (st.tab === 'mix' || document.activeElement instanceof HTMLInputElement || document.querySelector('.pf-ov')) return;
+  if (st.tab === 'mix' || document.activeElement?.matches('input,textarea') || document.querySelector('.pf-ov')) return;
   render($('screen').scrollTop);
 }
 
@@ -394,7 +432,7 @@ function bindSwipeBack(app: HTMLElement): void {
   let sx: number | null = null, sy = 0;
   app.addEventListener('touchstart', (e) => {
     const r = app.getBoundingClientRect(), t = e.touches[0];
-    const can = st.tab === 'playlist' || st.tab === 'library' || (st.tab === 'mix' && mxs.step !== 'event' && mxs.step !== 'gen');
+    const can = st.tab === 'playlist' || st.tab === 'library' || st.tab === 'style' || (st.tab === 'mix' && mxs.step !== 'event' && mxs.step !== 'gen');
     sx = t.clientX - r.left < 28 && can ? t.clientX : null;
     sy = t.clientY;
   }, { passive: true });
@@ -418,14 +456,16 @@ function clock(): void {
 
 export function start(): void {
   loadPrefs();
+  loadProfile();
   clock();
   setInterval(clock, 30000);
   if (prefs.last) {
     st.row = prefs.last.row;
     st.sel = prefs.last.sel;
-    st.tab = prefs.last.tab === 'playlist' ? 'moods' : prefs.last.tab;
+    st.tab = prefs.last.tab === 'playlist' ? 'moods' : prefs.last.tab === 'style' ? 'profile' : prefs.last.tab;
   }
   document.addEventListener('click', onClick);
+  document.addEventListener('input', onProfileInput);
   void syncStatusBar();
   // Afficheur réduit au défilement, avec une marge pour éviter le va-et-vient.
   const scr = $('screen'), top = document.querySelector('.top');

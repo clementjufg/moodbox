@@ -121,7 +121,7 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     card.classList.add('i-app');
     card.innerHTML = '<button type="button" class="i-x" data-i-close aria-label="Fermer la présentation">×</button>' +
       '<div class="i-kicker">' + esc(ROW_NAMES[r]) + ' · étape 3</div><h2 class="i-title" id="i-title">Tu écoutes sur…</h2>' +
-      '<p class="i-psub">C’est ton abonnement qui lance les titres. Modifiable à tout moment dans Settings.</p>' +
+      '<p class="i-psub">C’est ton abonnement qui lance les titres. Modifiable à tout moment dans Profil.</p>' +
       '<div class="pf-list" role="group" aria-labelledby="i-title">' + (Object.keys(PLATFORMS) as Platform[]).map((p) =>
         '<button type="button" class="btn pf-btn" data-i-pf="' + p + '"' + (prefs.platform === p ? ' aria-current="true"' : '') + '>' + PLATFORMS[p] + '</button>').join('') + '</div>' +
       '<div class="i-cta i-next"><button type="button" class="btn ghost" data-i-back>Changer d’univers</button>' +

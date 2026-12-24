@@ -22,6 +22,19 @@ export function onWidgetMood(f: (id: string) => void): void {
   registerPlugin<WidgetLink>('WidgetLink').addListener('open', (d) => f(d.mood)).catch(() => {});
 }
 
+interface InstagramStory { available(): Promise<{ value: boolean }>; share(o: { image: string; link: string }): Promise<void>; addListener(e: 'linkCopied', f: () => void): Promise<PluginListenerHandle> }
+const instagram = registerPlugin<InstagramStory>('InstagramStory');
+
+/** Vrai si l'app iPhone peut ouvrir directement une story Instagram. */
+export const canStory = (): Promise<boolean> =>
+  Capacitor.getPlatform() === 'ios' && Capacitor.isPluginAvailable('InstagramStory') ? instagram.available().then((r) => r.value, () => false) : Promise.resolve(false);
+
+/** Ouvre l'éditeur de story avec l'image (PNG en base64). onBack : retour dans l'app, le lien est copié. */
+export async function openStory(image: string, link: string, onBack: () => void): Promise<void> {
+  const l = await instagram.addListener('linkCopied', () => { void l.remove(); onBack(); });
+  await instagram.share({ image, link }).catch((e) => { void l.remove(); throw e; });
+}
+
 /** Retire l'écran de lancement natif, une fois la page dessinée dessous. */
 export async function hideSplash(): Promise<void> {
   if (!isNative()) return;
