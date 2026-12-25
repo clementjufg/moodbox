@@ -1,6 +1,7 @@
 import type { Platform, Tab } from './types';
 import { items, SKINS, type Skin } from './constants';
 import { get, put } from './vault';
+import { resetHistoires } from './histoires';
 import { resetProfile } from './profile';
 
 export interface SurprisePick { i: number; n: number }
@@ -63,6 +64,7 @@ export function resetPrefs(): void {
   Object.assign(prefs, fresh());
   savePrefs();
   resetProfile();
+  resetHistoires();
 }
 
 /** Change un réglage qui suit le compte. */

@@ -1,0 +1,71 @@
+/* ---------- L'histoire du jour : carte d'accueil et lecture plein écran ---------- */
+/* Couleurs propres à l'histoire, identiques dans tous les univers. */
+.hj-card{display:flex;gap:12px;align-items:center;width:100%;margin:0 0 14px;padding:10px;border:0;border-radius:var(--mb-btn-radius);text-align:left;font-family:var(--body);cursor:pointer;transition:transform .12s ease}
+.hj-card:active{transform:scale(.98)}
+.hj-card canvas{flex:none;width:72px;height:72px;border-radius:4px}
+.hj-card small{display:block;font-size:13px;line-height:16px;font-weight:600}
+.hj-card b{display:block;margin-top:3px;font-size:17px;line-height:21px;text-wrap:balance}
+
+.hj-ov{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(12px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));font-family:'IBM Plex Sans',sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.hj-seg{display:flex;gap:5px;flex:none}
+.hj-seg i{flex:1;height:3px;border-radius:2px;background:currentColor;opacity:.28}
+.hj-seg i.on{opacity:1}
+.hj-top{position:relative;z-index:2;flex:none;display:flex;align-items:center;justify-content:space-between;height:44px;margin-top:6px;font-size:14px;pointer-events:none}
+.hj-top button{width:44px;height:44px;margin-right:-11px;padding:11px;border:0;background:none;color:inherit;cursor:pointer;pointer-events:auto}
+.hj-top svg{display:block;width:22px;height:22px}
+/* Toucher à gauche recule, ailleurs avance. */
+.hj-nav{position:absolute;top:0;bottom:0;z-index:1;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hj-nav.prev{left:0;width:32%}
+.hj-nav.next{right:0;width:68%}
+.hj-nav.next:first-of-type{width:100%}
+.hj-nav:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+.hj-art{flex:1;min-height:0;display:grid;place-items:center;margin:8px 0 22px}
+.hj-art svg{display:block;width:100%;height:100%;min-height:0;overflow:visible}
+.hj-art.cover{margin:8px -22px 26px}
+.hj-art.cover canvas{display:block;width:100%;height:100%;min-height:0}
+/* Dessins plus grands que l'écran : ils débordent, chacun de son côté. */
+.hj-art.tb303{margin:10px -34px 0 6px}
+.hj-art.tb303 svg{transform:rotate(-7deg) scale(1.12);transform-origin:40% 50%;animation:hj-up .7s cubic-bezier(.2,.9,.2,1) both}
+.hj-art.knob{margin:0 -110px 18px 10px}
+.hj-art.knob svg{animation:hj-side .7s cubic-bezier(.2,.9,.2,1) both}
+.hj-art.floor{margin:20px 0}
+.hj-art.voiture,.hj-art.jet,.hj-art.micro,.hj-art.hitparade,.hj-art.clavier{margin-left:-12px;margin-right:-12px}
+/* Paysages : bord à bord. */
+.hj-art.pluie,.hj-art.piscine,.hj-art.nuit,.hj-art.mars{margin-left:-22px;margin-right:-22px;overflow:hidden}
+.haut .hj-art.piscine{margin-bottom:calc(-18px - env(safe-area-inset-bottom))}
+.hj-ov h2{margin:0;font-family:var(--mb-brand-font);font-weight:700;outline:none}
+.hj-title{font-size:39px;line-height:41px;letter-spacing:-.025em;text-wrap:balance}
+.hj-h{margin-bottom:8px!important;font-size:30px;line-height:34px;letter-spacing:-.02em}
+.hj-p{margin:0;font-size:20px;line-height:29px;text-wrap:pretty}
+.hj-small{margin:14px 0 0;font-size:14px;line-height:20px}
+.hj-end{flex:none;margin-top:14px}
+.hj-end~.hj-art.cover{margin:18px -22px}
+.hj-ov h2.year{font-size:112px;line-height:100px;letter-spacing:-.05em;margin-left:-6px;margin-bottom:16px!important}
+.hj-ov.partage h2{margin-top:14px;font-size:56px;line-height:56px;letter-spacing:-.04em}
+@keyframes hj-up{from{transform:rotate(6deg) translateY(70%)}}
+@keyframes hj-side{from{transform:translateX(70%) rotate(90deg)}}
+.hj-ov.still .hj-art svg{animation:none}
+.hj-row{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;background:#1b1d1f;color:#f3eee6}
+.hj-row>span{flex:1;min-width:0}
+.hj-row b{display:block;font-size:17px;line-height:22px}
+.hj-row span span{display:block;font-size:14px;line-height:18px;opacity:.85}
+.hj-row a{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#f28c28;color:#1b1d1f;-webkit-touch-callout:none}
+.hj-row a::after{content:"";position:absolute;inset:0}
+.hj-row svg{width:20px;height:20px}
+.hj-act{position:relative;z-index:2;flex:none;display:flex;gap:8px;margin-top:12px}
+.hj-act .btn{flex:1;min-width:0;height:46px;background:#1b1d1f;color:#f3eee6;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hj-more{position:relative;z-index:2;flex:none;align-self:center;height:44px;margin:4px 0 -8px;padding:0 16px;border:0;background:none;color:inherit;font:600 15px/20px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.hj-more+.hj-small{margin-top:6px;text-align:center}
+/* Page sombre : morceau et boutons passent en clair. */
+.hj-ov.sombre :is(.hj-row,.hj-act .btn){background:#f3eee6;color:#1b1d1f}
+/* Réglages (Settings) */
+.hj-set .toggle+.toggle{border-top:0}
+.screen .hj-set~.st-h{margin-top:18px}
+#hj-note:empty{display:none}
+.hj-set+.st-lead{margin:10px 0 0}
+.hj-lab{margin:12px 0 8px;font-size:14px;line-height:20px}
+.hj-time{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:14px}
+.hj-time .field{flex:none;width:112px;margin:0;text-align:center}
+/* Petits iPhone */
+@media (max-height:740px){.hj-title{font-size:33px;line-height:35px}.hj-h{font-size:26px;line-height:30px}.hj-p{font-size:18px;line-height:25px}.hj-ov h2.year{font-size:88px;line-height:80px;margin-bottom:10px!important}.hj-ov.partage h2{font-size:46px;line-height:46px}}
+@media (prefers-reduced-motion:reduce){.hj-card{transition:none}}

@@ -61,12 +61,15 @@ function hideBar(el: HTMLElement): void {
 
 /** Repère dans les listes le titre en cours : son bouton devient pause. */
 export function markPlaying(): void {
-  document.querySelectorAll<HTMLElement>('.tl a[data-am],.mx-list a[data-am]').forEach((a) => {
+  document.querySelectorAll<HTMLElement>('.tl a[data-am],.mx-list a[data-am],.hj-row a[data-am]').forEach((a) => {
     const on = !!now && a.dataset.am === now.id;
     if (on === a.hasAttribute('aria-current') && !on) return;
     a.toggleAttribute('aria-current', on);
     if (on) a.setAttribute('aria-current', 'true');
     a.querySelector('path')?.setAttribute('d', on && now!.playing ? PAUSE : PLAY);
+    // L'histoire du jour couvre la barre du lecteur : son état s'affiche sous le titre.
+    const sub = a.closest('.hj-row')?.querySelector<HTMLElement>('[data-hj-sub]');
+    if (sub) sub.textContent = on && now!.loading ? 'Chargement…' : on && now!.note ? 'Lecture impossible, réessaie' : sub.dataset.artist || '';
   });
 }
 

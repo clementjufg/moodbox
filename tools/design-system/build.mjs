@@ -1,0 +1,89 @@
+// Régénère depuis le code la bibliothèque par univers du design system « Mood Box · design system ».
+//   node tools/design-system/build.mjs <dossier project/ du design system>
+// Lit tokens.json dans ce dossier (à relire d'abord dans l'artefact) et n'y remplace que les entrées des univers.
+// La publication dans l'artefact reste une étape à part (Claude, sur demande).
+import { build } from 'esbuild';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, '../..'), OUT = resolve(process.argv[2] || '');
+if (!process.argv[2]) { console.error('usage : node tools/design-system/build.mjs <dossier project/>'); process.exit(1); }
+const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+const put = (p, s) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); writeFileSync(join(OUT, p), s); };
+
+const UNI = {
+  veille: 'Nuit bleutée, lueurs douces, titres en italique.',
+  lounge: 'Hi-fi des années 70 : façade crème, noyer et ambre.',
+  velours: 'Coffret de parfum : satin prune, filets champagne, serif italique.',
+  club: 'Machine acid façon TB-03 : panneau alu sérigraphié, afficheur rouge.',
+  overdrive: 'Tête d’ampli : tolex noir, passepoil doré, titrage gothique.',
+  projection: 'Salle de cinéma : velours noir et or des fauteuils.',
+  concert: 'Salle de concert : velours rouge, dorures, ivoire des partitions.',
+  calendrier: 'Papier blanc et confettis, rouge et vert de fête, écriture ronde.',
+  chrome: 'Diner des années 50 : menthe, crème et néons.',
+  block: 'Béton, stickers et bombe de peinture.',
+};
+const USE = { bg: 'Fond de l’écran', card: 'Fond des cartes', ink: 'Texte principal', 'ink-soft': 'Texte secondaire', accent: 'Bouton principal, onglet actif, lecture', 'accent-ink': 'Texte posé sur accent', btn: 'Bouton secondaire', 'btn-ink': 'Texte de bouton secondaire', lcd: 'Fond de l’afficheur', 'lcd-ink': 'Texte de l’afficheur' };
+
+/* ---------- Variables de chaque univers, lues dans les feuilles de style ---------- */
+const css = ['skins', 'club', 'velours'].map((f) => read('src/styles/' + f + '.css')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+const vars = (body) => Object.fromEntries([...body.matchAll(/--([\w-]+):((?:url\("[^"]*"\)|"[^"]*"|[^;"])+)/g)].map((x) => [x[1], x[2].trim()]));
+const base = vars(css.match(/:root\{([^}]*)\}/)[1]);
+const SK = {};
+for (const id of Object.keys(UNI)) {
+  SK[id] = { ...base };
+  for (const x of css.matchAll(new RegExp(':root\\[data-skin="' + id + '"\\]\\{([^}]*)\\}', 'g'))) Object.assign(SK[id], vars(x[1]));
+}
+const consts = read('src/core/constants.ts');
+const NAMES = [...consts.match(/ROW_NAMES = \[([\s\S]*?)\];/)[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((x) => x[1]);
+const PALS = [...consts.match(/PALS[^=]*= \[([\s\S]*?)\n\];/)[1].matchAll(/\['(#\w+)', '(#\w+)'\]/g)].map((x) => [x[1], x[2]]);
+const ENERGY = ['', 'Très calme', 'Calme', 'Modéré', 'Énergique', 'Intense'];
+const moods = JSON.parse(read('src/data/moods.json'));
+const fam = (s) => s.split(',')[0].replace(/["']/g, '').trim();
+const Cap = (s) => s[0].toUpperCase() + s.slice(1);
+const lum = (h) => { const x = h.replace('#', ''), f = x.length === 3 ? [...x].map((c) => c + c).join('') : x; const [r, g, b] = [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const hex = (s) => /^#([\da-f]{3}|[\da-f]{6})$/i.test(s || '');
+
+/* ---------- Feuille de style et script partagés ---------- */
+const order = [...read('src/main.ts').matchAll(/import '\.\/styles\/(\w+\.css)'/g)].map((x) => x[1]).filter((f) => f !== 'launch.css');
+put('univers/app.css', '/* Généré par tools/design-system/build.mjs : ' + order.join(', ') + ' */\n' + order.map((f) => read('src/styles/' + f)).join('\n').replace(/url\("\.\.\/assets\/([\w/-]+\.svg)"\)/g, (_, f) => 'url("data:image/svg+xml,' + encodeURIComponent(read('src/assets/' + f).trim()) + '")') + '\n' + readFileSync(join(HERE, 'univers.css'), 'utf8'));
+await build({
+  entryPoints: [join(HERE, 'univers.ts')], bundle: true, minify: true, format: 'iife', charset: 'utf8', target: 'safari15', outfile: join(OUT, 'univers/univers.js'),
+  plugins: [{ name: 'moods', setup: (b) => b.onLoad({ filter: /moods\.json$/ }, () => ({ loader: 'json', contents: JSON.stringify(moods.map(({ url, tags, sp, tracks, ...m }) => ({ ...m, tracks: tracks.slice(0, 2).map(({ title, artist }) => ({ title, artist })) }))) })) }],
+});
+
+/* ---------- Logos des univers ---------- */
+const LOGO = { veille: 'tasse fumante', lounge: 'vinyle', velours: 'lèvres', club: 'potard', overdrive: 'guitare en V', projection: 'clap', concert: 'piano', calendrier: 'confettis', chrome: 'cassette', block: 'boombox' };
+const GL = 'assets/Logos des univers/';
+for (const id of Object.keys(UNI)) put(GL + id + '.svg', read('src/assets/univers/' + id + '.svg'));
+put(GL + 'README.md', '# Logos des univers\n\nUn petit dessin par univers, à droite de « mood box » dans l’en-tête : 20 px, jamais seul ni à la place du vumètre.\n\n' + Object.keys(UNI).map((id, r) => '- `' + id + '.svg` : ' + LOGO[id] + ', ' + NAMES[r] + '.').join('\n') + '\n\nCopiés depuis `src/assets/univers/` du code. Grille de 64, aplats, trois ou quatre couleurs.\n');
+
+/* ---------- Une fiche par univers ---------- */
+const low = [];
+Object.keys(UNI).forEach((id, r) => {
+  const s = SK[id], C = 'Univers' + Cap(id), ms = moods.slice(r * 10, r * 10 + 10);
+  put('components/' + C + '/preview.html', '<!-- @dsCard group="Univers" width=1200 height=1340 subtitle="' + NAMES[r].replace(/&/g, 'et') + '" -->\n<link rel="stylesheet" href="../../univers/app.css">\n<div id="u"></div>\n<script src="../../univers/univers.js"></script>\n<script>MoodUnivers(' + JSON.stringify(id) + ')</script>\n');
+  const pairs = [['ink', 'card'], ['ink-soft', 'card'], ['accent-ink', 'accent'], ['btn-ink', 'btn'], ['lcd-ink', 'lcd']].filter(([a, b]) => hex(s[a]) && hex(s[b])).map(([a, b]) => [a, b, ratio(s[a], s[b])]);
+  pairs.filter((p) => p[2] < 4.5).forEach((p) => low.push(id + ' ' + p[0] + '/' + p[1] + ' ' + p[2].toFixed(1)));
+  put('components/' + C + '/README.md', `# ${C}\n\n${NAMES[r]} : interface « ${Cap(id)} ». ${UNI[id]}\n\nGénéré depuis le code (\`src/styles/skins.css\`) : la fiche affiche les vrais composants de l’appli.\n\n## Logo\n\n${Cap(LOGO[id])}, 20 px à droite de « mood box » : \`${GL}${id}.svg\`.\n\n## Typographies\n\n| Rôle | Police |\n| --- | --- |\n| Titres | ${fam(s.display)}${s['display-tt'] === 'uppercase' ? ', en capitales' : ''}${s['display-style'] === 'italic' ? ', en italique' : ''} |\n| Texte | ${fam(s.body)} |\n| Afficheur | ${fam(s.lcdfont)} |\n| Boutons | IBM Plex Mono, comme partout |\n\n## Couleurs\n\n| Token | Valeur | Rôle |\n| --- | --- | --- |\n${Object.keys(USE).map((k) => `| \`${id}-${k}\` | ${s[k]} | ${USE[k]} |`).join('\n')}\n\n## Contrastes\n\n| Couple | Rapport |\n| --- | --- |\n${pairs.map(([a, b, n]) => `| ${a} sur ${b} | ${n.toFixed(1)}:1${n < 4.5 ? ', trop faible pour du petit texte' : ''} |`).join('\n')}\n\n## Les 10 moods\n\n| Mood | Énergie | bpm | Fond | Trait |\n| --- | --- | --- | --- | --- |\n${ms.map((m) => { const p = PALS[(m.pal | 0) % PALS.length]; return `| ${m.name} | ${ENERGY[m.energy]} | ${m.bpm} | ${p[0]} | ${p[1]} |`; }).join('\n')}\n\nL’univers change les couleurs, les titres et l’afficheur. Il ne change jamais la forme, la taille ni la police des boutons.\n`);
+});
+
+/* ---------- Tokens : couleurs et titres des univers, polices hébergées ---------- */
+const T = JSON.parse(readFileSync(join(OUT, 'tokens.json'), 'utf8')), ids = Object.keys(UNI), isU = (n) => ids.some((i) => n.startsWith(i + '-'));
+T.color.tokens = T.color.tokens.filter((t) => !isU(t.name)).concat(ids.flatMap((id, r) => Object.keys(USE).filter((k) => /^(#|rgba?\()/.test(SK[id][k] || '')).map((k) => ({ name: id + '-' + k, value: SK[id][k], usage: NAMES[r] + ' : ' + USE[k].toLowerCase() + '.' }))));
+T.type.families = Object.fromEntries(Object.entries(T.type.families).filter(([k]) => !k.startsWith('titre-')).concat(ids.map((id) => ['titre-' + id, SK[id].display.replace(/'/g, '"')])));
+T.type.groups = T.type.groups.filter((g) => g.name !== 'Titres des univers').concat({ name: 'Titres des univers', family: 'titre-club', styles: ids.map((id, r) => ({ name: 'titre-' + id, family: 'titre-' + id, fontSize: '24px', lineHeight: '28px', fontWeight: +SK[id]['display-weight'] || 400, ...(SK[id]['display-style'] === 'italic' && { fontStyle: 'italic' }), ...(/em$/.test(SK[id]['display-ls']) && { letterSpacing: SK[id]['display-ls'].replace(/^\./, '0.') }), sample: SK[id]['display-tt'] === 'uppercase' ? NAMES[r].toUpperCase() : NAMES[r] })) });
+// Polices de l'appli : sous-ensemble latin, qui couvre le français.
+const seen = new Set();
+T.type.fonts = [...(read('public/fonts/app.css') + read('public/fonts/pages.css')).matchAll(/@font-face\s*\{([^}]*)\}/g)].map((x) => x[1]).filter((b) => /-latin\.woff2/.test(b)).map((b) => {
+  const g = (k) => (b.match(new RegExp(k + ':\\s*([^;]+)')) || [])[1]?.trim().replace(/['"]/g, ''), file = b.match(/fonts\/([\w-]+-latin\.woff2)/)[1];
+  if (!seen.has(file)) { seen.add(file); mkdirSync(join(OUT, 'fonts'), { recursive: true }); copyFileSync(join(ROOT, 'public/fonts', file), join(OUT, 'fonts', file)); }
+  return { family: g('font-family'), file: 'fonts/' + file, weight: g('font-weight'), style: g('font-style') || 'normal' };
+}).filter((f, i, all) => all.findIndex((x) => x.family + x.weight + x.style === f.family + f.weight + f.style) === i);
+put('tokens.json', JSON.stringify(T, null, 1) + '\n');
+execFileSync(process.execPath, [join(HERE, 'layouts.mjs'), OUT + '/'], { stdio: 'inherit' });
+console.log(ids.length + ' univers, ' + T.color.tokens.length + ' couleurs, ' + seen.size + ' polices');
+console.log('Contrastes sous 4.5 : ' + (low.join(' ; ') || 'aucun'));

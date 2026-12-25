@@ -77,4 +77,3 @@ a,button{-webkit-tap-highlight-color:transparent}
 .mrow b{font-size:14px}
 .mrow span{display:block;font-size:12px;color:var(--ink-soft)}
 .empty{color:var(--ink-soft);font-size:14px;padding:20px 0}
-:root[data-skin="overdrive"] .brandline b::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.2em;vertical-align:-.05em;background:var(--rose) no-repeat center/contain}

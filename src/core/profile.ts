@@ -2,6 +2,8 @@
  * Profil facultatif : goûts, réseaux et mot à l'équipe.
  * Purement déclaratif, gardé sur l'appareil : il n'est ni envoyé ni synchronisé avec le compte.
  */
+import { STYLES, type Style } from '../data/styles';
+
 export type Net = 'instagram' | 'facebook' | 'x' | 'tiktok';
 export const NETS: Record<Net, { name: string; url: string }> = {
   instagram: { name: 'Instagram', url: 'https://www.instagram.com/' },
@@ -24,7 +26,7 @@ export function loadProfile(): void {
     const p = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!p) return;
     for (const f of FIELDS) if (typeof p[f] === 'string') profile[f] = p[f].slice(0, LIMITS[f]);
-    if (Array.isArray(p.tastes)) profile.tastes = p.tastes.filter((t: unknown): t is string => typeof t === 'string');
+    if (Array.isArray(p.tastes)) profile.tastes = p.tastes.filter((t: unknown): t is Style => STYLES.includes(t as Style));
   } catch { /* stockage indisponible */ }
 }
 
@@ -33,10 +35,10 @@ const save = (): void => { try { localStorage.setItem(KEY, JSON.stringify(profil
 export const isField = (f: string | undefined): f is TextField => !!f && f in LIMITS;
 export function setField(f: TextField, v: string): void { profile[f] = v.slice(0, LIMITS[f]); save(); }
 
-/** Ajoute ou retire un univers des goûts ; renvoie son nouvel état. */
-export function toggleTaste(skin: string): boolean {
-  const on = !profile.tastes.includes(skin);
-  profile.tastes = on ? [...profile.tastes, skin] : profile.tastes.filter((t) => t !== skin);
+/** Ajoute ou retire un style des goûts ; renvoie son nouvel état. */
+export function toggleTaste(style: string): boolean {
+  const on = !profile.tastes.includes(style);
+  profile.tastes = on ? [...profile.tastes, style] : profile.tastes.filter((t) => t !== style);
   save();
   return on;
 }

@@ -1,4 +1,4 @@
-import { WEB_URL } from '../core/native';
+import { isNative, WEB_URL } from '../core/native';
 import type { Mood, Track } from '../core/types';
 import { ENERGY, items, ROW_NAMES, RS, SKINS, SW, type Skin } from '../core/constants';
 import { prefs, st } from '../core/state';
@@ -7,7 +7,9 @@ import { listenAttrs, onName, PLATFORMS, playlistOn } from '../core/platform';
 import type { Platform } from '../core/types';
 import { mxHtml, mxs, mxSaved } from '../moodmix/ui';
 import { LIMITS, netUrl, NETS, profile, type Net, type TextField } from '../core/profile';
-import { ROW_SKINS } from '../core/constants';
+import { STYLES } from '../data/styles';
+import { heures, hj } from '../core/histoires';
+import { histoireCard } from './histoire';
 import { accountEmail, signedIn } from '../core/account';
 import { favLabel, favMoods, favTrackBtn, favTracks, HEART_ICON, isFavMood, played } from '../core/library';
 
@@ -36,7 +38,7 @@ function homeLink(tab: string, icon: string, title: string, sub: string): string
 }
 
 export function screenMoods(): string {
-  let h = '<div class="rows" role="group" aria-label="Univers">';
+  let h = (hj.show ? histoireCard() : '') + '<div class="rows" role="group" aria-label="Univers">';
   for (let r = 0; r < ROW_NAMES.length; r++) {
     h += '<button type="button" class="rowtab" data-row="' + r + '" aria-pressed="' + (st.row === r) + '">' + ROW_NAMES[r] + '</button>';
   }
@@ -170,8 +172,8 @@ const GEAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 /** E-mail prérempli à l'équipe : la personne le relit et l'envoie elle-même. */
 export function wishMail(): string {
-  const names = profile.tastes.map((t) => ROW_NAMES[ROW_SKINS.indexOf(t as (typeof ROW_SKINS)[number])]).filter(Boolean);
-  const body = profile.wish.trim() + (names.length ? '\n\nMes univers : ' + names.join(', ') : '') + (profile.artists.trim() ? '\nMes artistes : ' + profile.artists.trim() : '');
+  const names = profile.tastes;
+  const body = profile.wish.trim() + (names.length ? '\n\nMes styles : ' + names.join(', ') : '') + (profile.artists.trim() ? '\nMes artistes : ' + profile.artists.trim() : '');
   return 'mailto:contact@moodboxapp.com?subject=' + encodeURIComponent('Une idée pour Mood Box') + '&body=' + encodeURIComponent(body);
 }
 
@@ -181,10 +183,10 @@ const field = (f: TextField, label: string, ph: string, attrs = ''): string =>
 export function screenProfile(): string {
   let h = '<h2 class="pname st-title">Profil</h2>' + accountBlock() +
     homeLink('library', HEART_ICON, 'Ma sélection', 'Tes favoris, tes mixes et tes écoutes') +
-    homeLink('style', GEAR_ICON, 'Settings', 'Appli de musique, interface, affichage');
+    homeLink('style', GEAR_ICON, 'Settings', 'Appli de musique, histoires, interface');
   h += '<div class="pr-sec"><h3>Tes goûts</h3>' + field('name', 'Pseudo', 'Comme tu veux', 'autocomplete="nickname"') +
-    '<div class="st-h" id="pr-t">Tes univers</div><div class="tastes" role="group" aria-labelledby="pr-t">' +
-    ROW_SKINS.map((s, i) => '<button type="button" class="rowtab" data-taste="' + s + '" aria-pressed="' + profile.tastes.includes(s) + '">' + ROW_NAMES[i] + '</button>').join('') + '</div>' +
+    '<div class="st-h" id="pr-t">Tes styles de musique</div><div class="tastes" role="group" aria-labelledby="pr-t">' +
+    STYLES.map((s) => '<button type="button" class="rowtab" data-taste="' + esc(s) + '" aria-pressed="' + profile.tastes.includes(s) + '">' + esc(s) + '</button>').join('') + '</div>' +
     field('artists', 'Tes artistes du moment', 'Sade, Daft Punk…') + '</div>';
   h += '<div class="pr-sec"><h3>Tes réseaux</h3><p class="st-note st-lead">De simples liens. Mood Box ne se connecte pas à ces comptes.</p>' + (Object.keys(NETS) as Net[]).map((n) => {
     const url = netUrl(n);
@@ -199,9 +201,28 @@ export function screenProfile(): string {
   return h + '<p class="st-note">Ton profil reste sur cet appareil. Il n’est pas envoyé à Mood Box et disparaît si tu te déconnectes.</p>';
 }
 
+const heure = (m: number): string => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const toggle = (id: string, label: string, on: boolean): string =>
+  '<div class="toggle"><span id="hj-' + id + '-l">' + label + '</span><button type="button" class="sw-btn" role="switch" aria-labelledby="hj-' + id + '-l" aria-checked="' + on + '" data-hj-set="' + id + '"></button></div>';
+
+/** Réglages des histoires : accueil, notifications (app seulement), nombre par jour, heures. */
+function histoiresBlock(): string {
+  const n = hj.n, hs = heures();
+  let h = '<div class="st-h">L’histoire du jour</div><div class="hj-set">' + toggle('show', 'Afficher sur l’accueil', hj.show) + (isNative() ? toggle('notif', 'Recevoir une notification', hj.notif) : '') + '</div>' +
+    '<p class="st-note st-lead" id="hj-note" role="status"></p>';
+  if (hj.show || hj.notif) {
+    h += '<div class="hj-lab" id="hj-n">Histoires par jour</div><div class="pf-seg" role="group" aria-labelledby="hj-n">' + [1, 2, 3].map((i) => '<button type="button" class="btn" data-hj-n="' + i + '" aria-pressed="' + (n === i) + '">' + i + '</button>').join('') + '</div>' +
+      hj.at.slice(0, n).map((m, i) => '<div class="hj-time"><label for="hj-at-' + i + '">' + (n === 1 ? 'Nouvelle histoire à' : (i ? i + 1 + 'e' : '1re') + ' histoire à') + '</label><input class="field" type="time" id="hj-at-' + i + '" data-hj-at="' + i + '" value="' + heure(m) + '"></div>').join('') +
+      (hs.length < n ? '<p class="st-note st-lead">Deux histoires à la même heure n’en font qu’une.</p>' : '') +
+      '<p class="st-note st-lead">Tes styles de musique passent en premier. Tu les choisis dans ton Profil.</p>';
+  }
+  return h;
+}
+
 export function screenStyle(): string {
   let h = '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + 'Profil</button><span class="nav-title">Settings</span></div><h2 class="pname st-title">Settings</h2><div class="st-h">Écouter sur</div><div class="pf-seg" role="group" aria-label="Plateforme d’écoute">' +
     (Object.keys(PLATFORMS) as Platform[]).map((p) => '<button type="button" class="btn" data-platform="' + p + '" aria-pressed="' + (prefs.platform === p) + '">' + PLATFORMS[p] + '</button>').join('') + '</div>';
+  h += histoiresBlock();
   h += '<div class="st-h">Interface</div><p class="st-note st-lead">Par défaut, l’interface suit l’univers que tu explores.</p><div class="skins" role="group" aria-label="Interface">';
   h += '<button type="button" class="skin" data-skin="auto" aria-pressed="' + (prefs.skin === 'auto') + '"><span class="sw"><i style="background:' + SW.veille[0] + '"></i><i style="background:' +
     SW.lounge[0] + '"></i><i style="background:' + SW.velours[2] + '"></i><i style="background:' + SW.club[2] + '"></i><i style="background:' + SW.overdrive[2] + '"></i></span><span class="nm">Suit l’univers</span></button>';

@@ -2,6 +2,7 @@
 
 Visuels de base : `png/` (rendus depuis `visuals.html` par `sh tools/social/render.sh`).
 Banque de 513 visuels : `bank/` · vidéos story : `videos/` · calendrier 30 jours × 5 publications : `calendrier.md` (et `calendrier.csv` pour un tableur ou un outil de planification).
+Stories de la banque : fond vif tiré de la pochette et vrai écran du mood. Les écrans (`ecrans/`) se refont avec `sh tools/social/ecrans.sh <id>…`, puis `sh tools/social/bank.sh smood-`.
 Planche complète : l'artefact « Mood Box · kit média ».
 
 ## Contenu de la banque

@@ -1,0 +1,12 @@
+/* ---------- Logo de l'univers, à côté de « mood box » ---------- */
+:root[data-skin="veille"]{--logo-univers:url("../assets/univers/veille.svg")}
+:root[data-skin="lounge"]{--logo-univers:url("../assets/univers/lounge.svg")}
+:root[data-skin="velours"]{--logo-univers:url("../assets/univers/velours.svg")}
+:root[data-skin="club"]{--logo-univers:url("../assets/univers/club.svg")}
+:root[data-skin="projection"]{--logo-univers:url("../assets/univers/projection.svg")}
+:root[data-skin="concert"]{--logo-univers:url("../assets/univers/concert.svg")}
+:root[data-skin="calendrier"]{--logo-univers:url("../assets/univers/calendrier.svg")}
+:root[data-skin="chrome"]{--logo-univers:url("../assets/univers/chrome.svg")}
+:root[data-skin="block"]{--logo-univers:url("../assets/univers/block.svg")}
+:root[data-skin="overdrive"]{--logo-univers:url("../assets/univers/overdrive.svg")}
+.brandline b.brand::after{content:"";flex:none;width:20px;height:20px;margin-left:-1px;background:var(--logo-univers) no-repeat center/contain}

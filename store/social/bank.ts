@@ -1,5 +1,5 @@
 // Banque de visuels réseaux sociaux : un visuel par ?v=<id> (liste : catalog() dans bank-data.mjs).
-import { items, ROW_NAMES, ROW_SKINS, SW, ENERGY, LETTERS, RS } from '../../src/core/constants';
+import { items, ROW_NAMES, ROW_SKINS, SW, ENERGY, LETTERS, RS, PALS } from '../../src/core/constants';
 import { drawCover } from '../../src/ui/covers';
 import type { Mood } from '../../src/core/types';
 import { DAYS, DUELS, QUIZ, SITUATIONS, QUOTES, QUESTIONS, VIDEOS } from './bank-data.mjs';
@@ -40,43 +40,79 @@ const skinColors = (r: number) => {
   return { bg, text, kick, soft };
 };
 
+// ---------- Stories claires : fond vif tiré de la pochette, vrai écran de l'appli ----------
+const chroma = (hex: string) => { const c = hex.replace('#', '').match(/../g)!.map((x) => parseInt(x, 16) / 255); return Math.max(...c) - Math.min(...c); };
+const EH = ['#7C8CFF', '#4FB8B0', '#E8C547', '#FF8A3D', '#E8413C'];
+/** Couple vif [fond, encre] : la couleur la plus franche de la pochette, sinon celle de l'énergie. */
+const vivid = (m: Mood): [string, string] => {
+  const p = PALS[(m.pal | 0) % PALS.length];
+  const c = [p[0], p[1]].filter((x) => lum(x) > 0.12 && chroma(x) >= 0.2).sort((a, b) => chroma(b) - chroma(a))[0] ?? EH[m.energy - 1];
+  const o = c === p[0] ? p[1] : p[0];
+  const ink = contrast(o, c) >= 4.5 ? o : contrast('#131116', c) >= 4.5 ? '#131116' : '#F3EEE6';
+  return [c, ink];
+};
+const rgb = (hex: string) => hex.replace('#', '').match(/../g)!.map((x) => parseInt(x, 16));
+const gap = (a: string, b: string) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));
+/** Deux fonds bien distincts pour un duel : si les pochettes se ressemblent, le second prend la couleur de marque la plus éloignée. */
+const pairs = (a: Mood, b: Mood): [[string, string], [string, string]] => {
+  const A = vivid(a), B = vivid(b);
+  return gap(A[0], B[0]) >= 110 ? [A, B] : [A, [[...EH].sort((x, y) => gap(y, A[0]) - gap(x, A[0]))[0], '#131116']];
+};
+/** Pochette en couleurs vives : le couple est ajouté aux palettes le temps du rendu. */
+const vcv = (m: Mood, w: number, h: number, style = '', pair = vivid(m)) => {
+  const pal = PALS.push(pair) - 1;
+  return `<canvas data-m="${m.id}" data-pal="${pal}" style="display:block;width:${w}px;height:${h}px;${style}"></canvas>`;
+};
+const brand = (ink: string) => `<div style="display:flex;align-items:center;gap:9px;color:${ink}"><img src="../media-kit/moodbox-icon-arrondie-1024.png" style="width:34px;height:34px" alt=""><span class="g" style="font-size:19px">mood box</span></div>`;
+
 const V: Record<string, () => string> = {};
 
+/** Téléphone avec l'écran du mood (store/social/ecrans), coupé par le bas de l'image. */
+const phone = (m: Mood, w: number, style = '') => `<div style="position:relative;flex:none;width:${w}px;height:${w * 2.1}px;padding:${w * 0.028}px;border-radius:${w * 0.15}px;background:#131116;box-shadow:0 22px 44px rgba(19,17,22,.35);transform:rotate(-3deg);transform-origin:50% 0;${style}"><img src="./ecrans/${m.id}.jpg" style="display:block;width:100%;border-radius:${w * 0.123}px" alt=""><i style="position:absolute;top:${w * 0.056}px;left:50%;width:${w * 0.26}px;height:${w * 0.067}px;margin-left:-${w * 0.13}px;border-radius:99px;background:#131116"></i></div>`;
+const ptop = (n: number, ink: string) => `<span style="position:absolute;top:30px;right:28px;font-size:13px;font-weight:500;color:${ink}">${n}/7</span>`;
+
 // ---------- Ta semaine en moods ----------
-DAYS.forEach(([d, title, sub, slots]: [string, string, string, [string, string][]]) => {
-  // Les 5 moods du jour en égaliseur : une colonne par mood, haute selon son énergie
-  const eq = `<div class="eq" style="display:flex;align-items:flex-end;gap:8px;height:190px;margin-top:20px">${slots.map(([, id]) => { const m = byId(id); return cv(m, 54, 50 + 35 * (m.energy - 1)); }).join('')}</div>`;
-  const cover = (k: string, t: string, s: string) => `<div class="in">${wm()}${k ? eq : ''}<div style="margin-top:auto">${k ? `<div class="m" style="color:var(--signal);margin-bottom:14px">${k}</div>` : ''}<h1 class="g" style="font-size:44px">${t}</h1><p class="p" style="margin-top:16px;max-width:270px">${s}</p></div></div>`;
-  V[`jour-${d}-1`] = () => cover('Ta semaine en moods · ' + d, title, sub) + pg(1, 7);
+DAYS.forEach(([d, title, sub, slots]: [string, string, string, [string, string][]], k: number) => {
+  const ms = slots.map(([, id]) => byId(id)), bg = EH[[0, 1, 2, 3, 2, 3, 1][k]], ink = '#131116';
+  // Couverture : 3 moods du jour, ouverts dans l'appli
+  const cover = (s: string) => `<div class="in" style="padding:24px 28px 0;background:${bg};color:${ink}">${brand(ink)}${ptop(1, ink)}
+    <h1 class="g" data-fit="30" style="font-size:46px;margin-top:20px">${title}</h1><p class="p" style="margin-top:10px;font-size:15px;font-weight:500;color:${ink}">${s}</p>
+    <div style="position:absolute;left:0;right:0;top:220px;height:240px">${phone(ms[0], 150, 'position:absolute;left:-14px;top:44px;transform:rotate(-9deg)')}${phone(ms[4], 150, 'position:absolute;right:-14px;top:44px;transform:rotate(9deg)')}${phone(ms[2], 168, 'position:absolute;left:96px;top:0;transform:none')}</div></div>`;
+  V[`jour-${d}-1`] = () => cover(sub);
   // Variante pour un vendredi 1er janvier (2027)
-  if (d === 'vendredi') V['jour-vendredi-1-jour-de-l-an'] = () => cover('Ta semaine en moods · ' + d, title, 'Premier jour de l\u2019année, zéro réunion.') + pg(1, 7);
-  slots.forEach(([h, id], i) => {
+  if (d === 'vendredi') V['jour-vendredi-1-jour-de-l-an'] = () => cover('Premier jour de l\u2019année, zéro réunion.');
+  slots.forEach(([h], i) => {
     V[`jour-${d}-${i + 2}`] = () => {
-      const m = byId(id);
-      return `<div class="in"><div class="g" style="font-size:80px;color:${E[m.energy - 1]}">${h}</div>
-        <div style="margin-top:auto">${meta(m)}<h2 class="g" style="font-size:40px;margin-top:14px">${m.name}</h2><p class="p" style="margin-top:12px">${m.desc}</p></div></div>` + pg(i + 2, 7);
+      const m = ms[i], [c, on] = vivid(m);
+      return `<div class="in" style="padding:22px 28px 0;background:${c};color:${on}">${vcv(m, 360, 260, 'position:absolute;left:0;bottom:0;opacity:.28')}${ptop(i + 2, on)}
+        <div class="g" style="font-size:58px;letter-spacing:0">${h}</div><h2 class="g" data-fit="26" style="font-size:36px;margin-top:6px">${m.name}</h2>
+        <p class="p" style="position:relative;margin-top:8px;font-size:14px;font-weight:500;text-wrap:balance;color:${on}">${m.desc}</p>
+        ${phone(m, 226, 'align-self:center;margin-top:22px')}</div>`;
     };
   });
-  V[`jour-${d}-7`] = () => cover('', 'Et toi, c\u2019est<br>quoi ton mood ?', 'Enregistre pour ' + d + ' prochain. 100 moods de 100 titres, lien en bio.') + pg(7, 7);
+  V[`jour-${d}-7`] = () => `<div class="in" style="padding:24px 28px 0;background:${bg};color:${ink}">${brand(ink)}${ptop(7, ink)}
+    <h1 class="g" style="font-size:38px;margin-top:22px;white-space:nowrap">Et toi, c\u2019est<br>quoi ton mood ?</h1><p class="p" style="margin-top:12px;font-size:15px;font-weight:500;color:${ink}">Il y en a 100 dans l\u2019appli. Lien en bio.</p>
+    <div style="position:absolute;left:28px;right:28px;top:204px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${Array.from({ length: 20 }, (_, i) => cv(items[(k * 9 + i * 21) % 100], 54, 54)).join('')}</div></div>`;
 });
 
 // ---------- Mood du jour (post 4:5 et story 9:16) ----------
 items.forEach((m) => {
-  const r = row(m);
-  V['mood-' + m.id] = () => `<div class="in"><div class="top">${wm()}<span class="m" style="color:var(--soft)">${num(m)} / 100</span></div>
-    <div style="margin-top:16px">${cv(m, 304, 150)}</div>
-    <div class="m" style="color:${E[m.energy - 1]};margin-top:18px">Mood du jour · ${LETTERS[r]} ${ROW_NAMES[r]}</div>
-    <h1 class="g" style="font-size:${m.name.length > 22 ? 28 : 34}px;margin-top:10px">${m.name}</h1>
-    <p class="p" style="margin-top:10px">${m.desc}</p>
-    <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">${meta(m)}</div>
-    <p class="p" style="margin-top:10px;font-size:12px">Avec ${artists(m).join(', ')}…</p></div>`;
-  V['smood-' + m.id] = () => `<div class="in" style="padding:56px 28px 100px">${wm('var(--papier)', 16)}
-    <div class="m" style="color:${E[m.energy - 1]};margin-top:30px">Mood du jour · ${num(m)}</div>
-    <h1 class="g" style="font-size:${m.name.length > 22 ? 32 : 40}px;margin-top:12px">${m.name}</h1>
-    <div style="margin-top:20px">${cv(m, 304, 240)}</div>
-    <div style="margin-top:18px">${meta(m)}</div>
-    <p class="p" style="margin-top:12px">${m.desc}</p>
-    <p class="p" style="margin-top:8px;font-size:12px">Avec ${artists(m).join(', ')}…</p></div>`;
+    V['mood-' + m.id] = () => {
+    const [bg, ink] = vivid(m);
+    return `<div class="in" style="padding:24px 28px 0;background:${bg};color:${ink}">${vcv(m, 360, 260, 'position:absolute;left:0;bottom:0;opacity:.28')}
+      ${brand(ink)}<h1 class="g" data-fit="30" style="font-size:44px;margin-top:16px">${m.name}</h1>
+      <p class="p" style="position:relative;margin-top:8px;font-size:14px;font-weight:500;text-wrap:balance;color:${ink}">100 titres, avec ${artists(m).join(', ')}…</p>
+      ${phone(m, 226, 'align-self:center;margin-top:20px')}</div>`;
+  };
+  // Story : l'écran du mood dans l'appli (store/social/ecrans, par tools/social/ecrans.sh)
+  V['smood-' + m.id] = () => {
+    const [bg, ink] = vivid(m);
+    return `<div class="in" style="padding:58px 28px 0;background:${bg};color:${ink}">
+      ${vcv(m, 360, 400, 'position:absolute;left:0;bottom:0;opacity:.28')}
+      <div style="position:relative">${brand(ink)}<h1 class="g" data-fit="34" style="font-size:44px;margin-top:20px">${m.name}</h1>
+        <p class="p" style="margin-top:10px;font-size:14px;font-weight:500;text-wrap:balance;color:${ink}">100 titres à lancer dans Apple&nbsp;Music, Spotify ou Deezer</p></div>
+      <div style="position:relative;flex:none;align-self:center;margin-top:26px;width:252px;height:540px;padding:7px;border-radius:38px;background:#131116;box-shadow:0 22px 44px rgba(19,17,22,.35);transform:rotate(-3deg);transform-origin:50% 0"><img src="./ecrans/${m.id}.jpg" style="display:block;width:252px;border-radius:31px" alt=""><i style="position:absolute;top:14px;left:50%;width:66px;height:17px;margin-left:-33px;border-radius:9px;background:#131116"></i></div></div>`;
+  };
 });
 
 // ---------- Univers (carrousels de 7) ----------
@@ -105,9 +141,12 @@ DUELS.forEach(([a, b]: [string, string], i: number) => {
   V['duel-' + (i + 1)] = () => `<div class="in">${wm()}<h1 class="g" style="font-size:32px;margin-top:18px">Tu choisis lequel ?</h1>
     <div style="margin-top:auto;display:flex;gap:12px;align-items:flex-start">${side(A, 132, 132)}<div class="g" style="font-size:16px;color:var(--signal);margin-top:58px">ou</div>${side(B, 132, 132)}</div>
     <p class="p" style="margin-top:18px">Réponds en commentaire : ${A.name} ou ${B.name} ?</p></div>`;
-  V['sduel-' + (i + 1)] = () => `<div class="in" style="padding:56px 28px 40px">${wm('var(--papier)', 16)}<div class="m" style="color:var(--signal);margin-top:40px">Duel · vote en story</div><h1 class="g" style="font-size:40px;margin-top:12px">Ce soir, tu mets lequel ?</h1>
-    <div style="margin-top:34px;display:flex;gap:14px">${side(A, 145, 180)}${side(B, 145, 180)}</div>
-    </div>`;
+  const [pa, pb] = pairs(A, B);
+  const half = (m: Mood, p: [string, string], top: number, wave: number) => `<div style="position:relative;flex:1;overflow:hidden;background:${p[0]};color:${p[1]}">${vcv(m, 360, 170, `position:absolute;left:0;top:${wave}px`, p)}
+      <div style="position:absolute;left:28px;right:28px;top:${top}px"><h2 class="g" data-fit="25" style="font-size:42px">${m.name}</h2><p class="p" style="margin-top:8px;font-size:14px;font-weight:500;color:${p[1]}">${ENERGY[m.energy]}, ${m.bpm} bpm</p></div></div>`;
+  V['sduel-' + (i + 1)] = () => `<div class="in" style="padding:0">${half(A, pa, 112, 156)}${half(B, pb, 46, 100)}
+    <div style="position:absolute;left:28px;top:58px">${brand(pa[1])}</div>
+    <div class="g" style="position:absolute;left:28px;top:320px;transform:translateY(-50%);background:var(--papier);color:var(--nuit);border-radius:999px;padding:13px 20px;font-size:19px">Ce soir, tu mets lequel ?</div></div>`;
   V['xduel-' + (i + 1)] = () => `<div class="in" style="flex-direction:row;gap:26px;align-items:center;padding:30px 34px">
     <div style="flex:1.1">${wm()}<h1 class="g" style="font-size:38px;margin-top:26px">${A.name}<br><span style="color:var(--signal)">ou</span><br>${B.name} ?</h1></div>
     ${cv(A, 140, 220)}${cv(B, 140, 220)}</div>`;
@@ -144,8 +183,10 @@ QUOTES.forEach((q: string, i: number) => {
 
 // ---------- Stories question ----------
 QUESTIONS.forEach((q: string, i: number) => {
-  V['sq-' + (i + 1)] = () => `<div class="in" style="padding:56px 28px 40px">${wm('var(--papier)', 16)}<div style="margin-top:60px">${meter(90)}</div>
-    <h1 class="g" style="font-size:44px;margin-top:28px">${q}</h1><p class="p" style="margin-top:14px">Réponds ici, on fait la playlist de la communauté.</p></div>`;
+  const bg = [EH[2], EH[3], EH[1], EH[0]][i % 4];
+  V['sq-' + (i + 1)] = () => `<div class="in" style="padding:58px 28px 40px;background:${bg};color:var(--nuit)">${brand('var(--nuit)')}
+    <h1 class="g" style="font-size:46px;margin-top:44px">${q}</h1><p class="p" style="margin-top:14px;font-size:15px;font-weight:500;color:var(--nuit)">Réponds ici, on fait la playlist de la communauté.</p>
+    <div style="position:absolute;left:28px;right:28px;bottom:-14px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${[0, 1, 2, 3, 4, 5, 6, 7].map((k) => cv(items[(i * 13 + k * 11) % 100], 70, 70)).join('')}</div></div>`;
 });
 
 // ---------- Gabarits des vidéos story (l'écran de l'appli est incrusté à 52,150 / 256 × 455) ----------
@@ -162,4 +203,12 @@ const v = new URLSearchParams(location.search).get('v') ?? '';
 const f = document.getElementById('f')!;
 // Espaces insécables avant la ponctuation haute
 f.innerHTML = (V[v] ?? (() => '?' + v))().replace(/ ([?!:;])/g, '&nbsp;$1');
-document.querySelectorAll<HTMLCanvasElement>('canvas[data-m]').forEach((c) => drawCover(c, byId(c.dataset.m!)));
+// Titres ajustés : une ligne si possible, jamais sous la taille minimale
+await document.fonts.load('700 44px "Space Grotesk"');
+document.querySelectorAll<HTMLElement>('[data-fit]').forEach((h) => {
+  let s = parseFloat(h.style.fontSize);
+  h.style.whiteSpace = 'nowrap';
+  while (s > +h.dataset.fit! && h.scrollWidth > h.clientWidth) h.style.fontSize = --s + 'px';
+  h.style.whiteSpace = '';
+});
+document.querySelectorAll<HTMLCanvasElement>('canvas[data-m]').forEach((c) => drawCover(c, c.dataset.pal ? { ...byId(c.dataset.m!), pal: +c.dataset.pal } : byId(c.dataset.m!)));

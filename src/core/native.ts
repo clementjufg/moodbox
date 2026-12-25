@@ -9,17 +9,56 @@ export const WEB_URL = 'https://moodboxapp.com/';
 /** Barre d'état : texte clair sur les univers sombres, foncé sur les clairs. */
 export async function syncStatusBar(): Promise<void> {
   if (!isNative()) return;
+  await setStatusBar(getComputedStyle(document.documentElement).colorScheme.includes('dark'));
+}
+
+/** Texte clair (fond sombre) ou foncé, pour un écran qui a ses propres couleurs. */
+export async function setStatusBar(dark: boolean): Promise<void> {
+  if (!isNative()) return;
   const { StatusBar, Style } = await import('@capacitor/status-bar');
-  const dark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
   await StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light }).catch(() => {});
 }
 
-interface WidgetLink { addListener(e: 'open', f: (d: { mood: string }) => void): Promise<PluginListenerHandle> }
+/* ---------- Notifications des histoires, programmées sur le téléphone (rien ne passe par un serveur) ---------- */
+
+/** Renvoie le module, pas le plugin : résolue avec un plugin Capacitor, une promesse appellerait son « then » natif et ne finirait jamais. */
+const notifs = () => import('@capacitor/local-notifications');
+
+/** Demande l'autorisation au besoin ; vrai si les notifications peuvent s'afficher. */
+export async function askNotifs(): Promise<boolean> {
+  if (!isNative()) return false;
+  const { LocalNotifications: N } = await notifs();
+  return (await N.requestPermissions()).display === 'granted';
+}
+
+/** Remplace toutes les notifications prévues par cette liste ; faux si l'autorisation manque. */
+export async function planNotifs(list: { t: number; id: string; title: string; body: string }[]): Promise<boolean> {
+  if (!isNative()) return false;
+  const { LocalNotifications: N } = await notifs(), { notifications } = await N.getPending();
+  if (notifications.length) await N.cancel({ notifications: notifications.map(({ id }) => ({ id })) });
+  if (!list.length) return true;
+  if ((await N.checkPermissions()).display !== 'granted') return false;
+  await N.schedule({ notifications: list.map((x, i) => ({ id: i + 1, title: x.title, body: x.body, schedule: { at: new Date(x.t), allowWhileIdle: true }, extra: { hj: x.id } })) });
+  return true;
+}
+
+/** Appelle f avec l'histoire de la notification touchée. Si elle vient de lancer l'app, c'est notre AppDelegate qui la transmet. */
+export function onNotif(f: (id: string) => void): void {
+  if (!isNative()) return;
+  if (hasLink()) widgetLink.addListener('story', (d) => f(d.hj)).catch(() => {});
+  notifs().then(({ LocalNotifications: N }) => N.addListener('localNotificationActionPerformed', (a) => { const id = a.notification.extra?.hj; if (typeof id === 'string') f(id); })).catch(() => {});
+}
+
+interface WidgetLink {
+  addListener(e: 'open', f: (d: { mood: string }) => void): Promise<PluginListenerHandle>;
+  addListener(e: 'story', f: (d: { hj: string }) => void): Promise<PluginListenerHandle>;
+}
+const widgetLink = registerPlugin<WidgetLink>('WidgetLink');
+const hasLink = (): boolean => Capacitor.getPlatform() === 'ios' && Capacitor.isPluginAvailable('WidgetLink');
 
 /** Appelle f avec l'id du mood touché dans le widget iPhone (ios/App/MoodWidget). */
 export function onWidgetMood(f: (id: string) => void): void {
-  if (Capacitor.getPlatform() !== 'ios' || !Capacitor.isPluginAvailable('WidgetLink')) return;
-  registerPlugin<WidgetLink>('WidgetLink').addListener('open', (d) => f(d.mood)).catch(() => {});
+  if (hasLink()) widgetLink.addListener('open', (d) => f(d.mood)).catch(() => {});
 }
 
 interface InstagramStory { available(): Promise<{ value: boolean }>; share(o: { image: string; link: string }): Promise<void>; addListener(e: 'linkCopied', f: () => void): Promise<PluginListenerHandle> }

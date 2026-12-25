@@ -8,6 +8,33 @@
   "i": "BEAA19305003",
   "via": "isrc"
  },
+ "50 cent | in da club": {
+  "u": "https://open.spotify.com/track/7iL6o9tox1zgHpKUfh9vuC",
+  "s": "ok",
+  "a": "50 Cent",
+  "t": "In Da Club",
+  "c": "Get Rich Or Die Tryin'",
+  "i": "USIR10300033",
+  "via": "isrc"
+ },
+ "a flock of seagulls | i ran (so far away)": {
+  "u": "https://open.spotify.com/track/6vKVuBeExHlEh9cZ8Ppk8t",
+  "s": "ok",
+  "a": "A Flock Of Seagulls",
+  "t": "I Ran (So Far Away)",
+  "c": "A Flock of Seagulls",
+  "i": "GBAHK0100091",
+  "via": "isrc"
+ },
+ "a taste of honey | boogie oogie oogie": {
+  "u": "https://open.spotify.com/track/07NrCEN3egNvw8td2LxqJO",
+  "s": "ok",
+  "a": "A Taste Of Honey",
+  "t": "Boogie Oogie Oogie - Remastered 2004",
+  "c": "A Taste Of Honey",
+  "i": "USCA20400123",
+  "via": "isrc"
+ },
  "a winged victory for the sullen | requiem for the static king part one": {
   "u": "https://open.spotify.com/track/22EHB5z2GwYNPA1wZ3LtL4",
   "s": "doubt",
@@ -34,6 +61,15 @@
   "i": "DEUM71721371",
   "via": "isrc"
  },
+ "a-ha | the sun always shines on t.v.": {
+  "u": "https://open.spotify.com/track/0HoaLXRp7jJtdQFunUyUGc",
+  "s": "ok",
+  "a": "a-ha",
+  "t": "The Sun Always Shines on T.V.",
+  "c": "Hunting High and Low",
+  "i": "USWB19901219",
+  "via": "isrc"
+ },
  "aaliyah | at your best (you are love)": {
   "u": "https://open.spotify.com/track/4lRrk574qIHpoEEKC1zuam",
   "s": "ok",
@@ -52,6 +88,24 @@
   "i": "USUYG1353137",
   "via": "isrc"
  },
+ "abba | dancing queen": {
+  "u": "https://open.spotify.com/track/0GjEhVFGZW8afUYGChu3Rr",
+  "s": "ok",
+  "a": "ABBA",
+  "t": "Dancing Queen",
+  "c": "Arrival",
+  "i": "SEAYD7601020",
+  "via": "isrc"
+ },
+ "abba | gimme! gimme! gimme! (a man after midnight)": {
+  "u": "https://open.spotify.com/track/6yWlLpJpW9B9tV6e73QfAQ",
+  "s": "ok",
+  "a": "ABBA",
+  "t": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+  "c": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+  "i": "SEAYD7901120",
+  "via": "isrc"
+ },
  "abba | happy new year": {
   "u": "https://open.spotify.com/track/4AsvGVDWs16fqIiIdDzyvX",
   "s": "ok",
@@ -59,6 +113,33 @@
   "t": "Happy New Year",
   "c": "Super Trouper",
   "i": "SEAYD8001060",
+  "via": "isrc"
+ },
+ "abba | mamma mia": {
+  "u": "https://open.spotify.com/track/6bdeY2PVJFHtWNfXjusjtf",
+  "s": "ok",
+  "a": "ABBA",
+  "t": "Mamma Mia",
+  "c": "Mamma Mia",
+  "i": "SEAYD7501010",
+  "via": "isrc"
+ },
+ "abba | voulez-vous": {
+  "u": "https://open.spotify.com/track/17OqI90oTFZ3J8PVu6j07V",
+  "s": "ok",
+  "a": "ABBA",
+  "t": "Voulez-Vous",
+  "c": "Voulez-Vous",
+  "i": "SEAYD7901020",
+  "via": "isrc"
+ },
+ "abdullah ibrahim | the wedding": {
+  "u": "https://open.spotify.com/track/7LFxvUn4zq8ofLVvL5EFiH",
+  "s": "ok",
+  "a": "Abdullah Ibrahim",
+  "t": "The Wedding",
+  "c": "Solotude",
+  "i": "GBYG52175019",
   "via": "isrc"
  },
  "ac/dc | you shook me all night long": {
@@ -106,6 +187,15 @@
   "i": "BEP011000054",
   "via": "isrc"
  },
+ "ahmad jamal | swahililand": {
+  "u": "https://open.spotify.com/track/7qwuryqoBBEH56d3iEhIBO",
+  "s": "ok",
+  "a": "Ahmad Jamal",
+  "t": "Swahililand",
+  "c": "Crystal",
+  "i": "USAT20105784",
+  "via": "isrc"
+ },
  "air | all i need": {
   "u": "https://open.spotify.com/track/6T10XPeC9X5xEaD6tMcK6M",
   "s": "ok",
@@ -122,6 +212,15 @@
   "t": "Alone in Kyoto",
   "c": "Talkie Walkie",
   "i": "FRS630300098",
+  "via": "isrc"
+ },
+ "air | alpha beta gaga": {
+  "u": "https://open.spotify.com/track/2sNGaLOMBIkyVFPsQqPQdW",
+  "s": "ok",
+  "a": "Air",
+  "t": "Alpha Beta Gaga",
+  "c": "Talkie Walkie",
+  "i": "FRS630300096",
   "via": "isrc"
  },
  "air | ce matin-là": {
@@ -220,6 +319,15 @@
   "t": "Surfing on a Rocket",
   "c": "Talkie Walkie",
   "i": "FRS630300094",
+  "via": "isrc"
+ },
+ "air | talisman": {
+  "u": "https://open.spotify.com/track/4XxbBFfKlXY2E5PN3dHAfz",
+  "s": "ok",
+  "a": "Air",
+  "t": "Talisman",
+  "c": "Moon Safari",
+  "i": "FRS639700590",
   "via": "isrc"
  },
  "air | venus": {
@@ -321,6 +429,33 @@
   "i": "FRU540700054",
   "via": "isrc"
  },
+ "alexander scriabin | étude in d-sharp minor, op. 8 no. 12": {
+  "u": "https://open.spotify.com/track/4WY0PgtNasyMuXwdvxEtNN",
+  "s": "ok",
+  "a": "Alexander Scriabin, Christian Blandford",
+  "t": "Étude in D-Sharp Minor, Op. 8, No. 12",
+  "c": "The Designer's Curse - Forgotten Horrors (Original Game Soundtrack)",
+  "i": "GXHUT2583299",
+  "via": "isrc"
+ },
+ "alexandra stréliski | plus tôt": {
+  "u": "https://open.spotify.com/track/47RTHmct0BmZefpMLuCdJX",
+  "s": "ok",
+  "a": "Alexandra Streliski",
+  "t": "Plus tôt",
+  "c": "Plus tôt",
+  "i": "CA0RZ1800001",
+  "via": "isrc"
+ },
+ "alfa mist | keep on": {
+  "u": "https://open.spotify.com/track/1GzBTeJLSh6frMPWxvNygc",
+  "s": "ok",
+  "a": "Alfa Mist",
+  "t": "Keep On",
+  "c": "Antiphon",
+  "i": "USCGH1770624",
+  "via": "isrc"
+ },
  "alicia keys | if i ain't got you": {
   "u": "https://open.spotify.com/track/3XVBdLihbNbxUwZosxcGuJ",
   "s": "ok",
@@ -338,6 +473,41 @@
   "c": "The Diary Of Alicia Keys",
   "i": "USJAY0300430",
   "via": "isrc"
+ },
+ "alphaville | big in japan": {
+  "u": "https://open.spotify.com/track/3BZGi1yUqQyCNC868AqUGG",
+  "s": "ok",
+  "a": "Alphaville",
+  "t": "Big in Japan",
+  "c": "Forever Young",
+  "i": "DEA629260037",
+  "via": "isrc"
+ },
+ "alphaville | forever young": {
+  "u": "https://open.spotify.com/track/4S1VYqwfkLit9mKVY3MXoo",
+  "s": "ok",
+  "a": "Alphaville",
+  "t": "Forever Young",
+  "c": "Forever Young",
+  "i": "DEA629260150",
+  "via": "isrc"
+ },
+ "alphaville | sounds like a melody": {
+  "u": "https://open.spotify.com/track/3ISKwLMuxKyp8mkxYpRzSa",
+  "s": "ok",
+  "a": "Alphaville, Bernhard Lloyd",
+  "t": "Sounds Like a Melody",
+  "c": "First Harvest 1984-1992",
+  "i": "DEA629260050",
+  "via": "isrc"
+ },
+ "ambulo | night drives": {
+  "u": "https://open.spotify.com/track/6yFGDSTyzLJCj8DhfEz6QO",
+  "s": "doubt",
+  "a": "Ky Vöss",
+  "t": "Night Drives",
+  "c": "The After",
+  "i": "QZTAT2199753"
  },
  "amel larrieux | get up": {
   "u": "https://open.spotify.com/track/2ER50sjIrGpBHj4TsZC5vu",
@@ -357,6 +527,14 @@
   "i": "USWB19901792",
   "via": "isrc"
  },
+ "amii stewart | knock on wood": {
+  "u": "https://open.spotify.com/track/7uPY04JODJM6EKFoJp65LL",
+  "s": "check",
+  "a": "Amii Stewart",
+  "t": "Knock on Wood",
+  "c": "Ultimate 70s",
+  "i": "GBAJE7900107"
+ },
  "amy winehouse | back to black": {
   "u": "https://open.spotify.com/track/30FURVTCpbKyykjSEQzGkH",
   "s": "ok",
@@ -364,6 +542,15 @@
   "t": "Back To Black",
   "c": "Back To Black",
   "i": "GBUM70604698",
+  "via": "isrc"
+ },
+ "amy winehouse | rehab": {
+  "u": "https://open.spotify.com/track/53e2iXhhuDfhcrzIWDpL2D",
+  "s": "ok",
+  "a": "Amy Winehouse",
+  "t": "Rehab",
+  "c": "Back To Black",
+  "i": "GBUM70603730",
   "via": "isrc"
  },
  "amy winehouse | tears dry on their own": {
@@ -454,6 +641,24 @@
   "t": "Mango Tree - US Version",
   "c": "Memories Of An Old Friend",
   "i": "AUAP10600002",
+  "via": "isrc"
+ },
+ "angèle | balance ton quoi": {
+  "u": "https://open.spotify.com/track/2jX5c5RFp0A9E1GDsvGxIa",
+  "s": "ok",
+  "a": "Angèle",
+  "t": "Balance ton quoi",
+  "c": "Brol",
+  "i": "BE8HB1800006",
+  "via": "isrc"
+ },
+ "anita ward | ring my bell": {
+  "u": "https://open.spotify.com/track/7GK2KVYH8FrTC9zehmjVMd",
+  "s": "ok",
+  "a": "Anita Ward",
+  "t": "Ring My Bell",
+  "c": "Ring My Bell",
+  "i": "USSZ10503009",
   "via": "isrc"
  },
  "ann peebles | i can't stand the rain": {
@@ -635,6 +840,32 @@
   "i": "USUM71820049",
   "via": "isrc"
  },
+ "armand van helden | my my my": {
+  "u": "https://open.spotify.com/track/6knYEIvRYScYgx0kvULEah",
+  "s": "ok",
+  "a": "Armand Van Helden",
+  "t": "My My My - AVH Rework",
+  "c": "My My My (AVH Rework)",
+  "i": "GBEFR2309227",
+  "via": "isrc"
+ },
+ "armand van helden | you don't know me": {
+  "u": "https://open.spotify.com/track/6j7Fdvi61J0qwjqh1OPeFM",
+  "s": "ok",
+  "a": "Armand Van Helden, Duane Harden",
+  "t": "You Don't Know Me (feat. Duane Harden)",
+  "c": "You Don't Know Me (feat. Duane Harden)",
+  "i": "GBANR9800170",
+  "via": "isrc"
+ },
+ "art tatum | tea for two": {
+  "u": "https://open.spotify.com/track/0Otf1ZfYNIjhqFIuJk0fsy",
+  "s": "ok",
+  "a": "Art Tatum",
+  "t": "Tea for Two",
+  "c": "Piano Starts Here",
+  "i": "USSM13300772"
+ },
  "arvo pärt | fratres": {
   "u": "https://open.spotify.com/track/1PpPmXhYxq8bNJ1QnQMU35",
   "s": "ok",
@@ -662,6 +893,15 @@
   "i": "HKJ962001411",
   "via": "isrc"
  },
+ "arvo pärt | variationen zur gesundung von arinuschka": {
+  "u": "https://open.spotify.com/track/0NGejSeoxOb402Keb0scyq",
+  "s": "ok",
+  "a": "Arvo Pärt",
+  "t": "Variationen zur Gesundung von Arinuschka",
+  "c": "Silentium",
+  "i": "QZSQG2420802",
+  "via": "isrc"
+ },
  "ash ra tempel | daydream": {
   "u": "https://open.spotify.com/track/2HXzC0IR1rg2RprmcuoYAd",
   "s": "ok",
@@ -669,6 +909,23 @@
   "t": "Daydream",
   "c": "Soul Jazz Records Presents DEUTSCHE ELEKTRONISCHE MUSIK: Experimental German Rock And Electronic Music 1972-83",
   "i": "GBBCK7700162",
+  "via": "isrc"
+ },
+ "aso | lemon": {
+  "u": "https://open.spotify.com/track/3nPD1JUSPmq5toj1cxwYyb",
+  "s": "doubt",
+  "a": "Yanoso",
+  "t": "Lemon Fizz",
+  "c": "Lemon Fizz",
+  "i": "DE1H32300121"
+ },
+ "aso | seasons": {
+  "u": "https://open.spotify.com/track/2lZVI15HmlumtomrH1kSxH",
+  "s": "ok",
+  "a": "Aso",
+  "t": "Seasons",
+  "c": "Two / Seven EP",
+  "i": "TCACS1631600",
   "via": "isrc"
  },
  "astrud gilberto | agua de beber": {
@@ -732,6 +989,15 @@
   "c": "Levels",
   "i": "SEUM71100962"
  },
+ "avicii | wake me up": {
+  "u": "https://open.spotify.com/track/0nrRP2bk19rLc0orkWPQk2",
+  "s": "ok",
+  "a": "Avicii",
+  "t": "Wake Me Up",
+  "c": "True",
+  "i": "SEUM71301326",
+  "via": "isrc"
+ },
  "axelle red | sensualité": {
   "u": "https://open.spotify.com/track/6ri4yWOtcfGpTcigL2YeBe",
   "s": "ok",
@@ -766,6 +1032,24 @@
   "t": "Everybody (Backstreet's Back) - Radio Edit",
   "c": "Backstreet's Back (European Version)",
   "i": "USJI19710083",
+  "via": "isrc"
+ },
+ "badbadnotgood | lavender": {
+  "u": "https://open.spotify.com/track/3ORCL5YEFVUluwAG4DIijX",
+  "s": "ok",
+  "a": "BADBADNOTGOOD, KAYTRANADA",
+  "t": "Lavender (feat. Kaytranada)",
+  "c": "IV",
+  "i": "USD8D1634005",
+  "via": "isrc"
+ },
+ "badbadnotgood | time moves slow": {
+  "u": "https://open.spotify.com/track/6QqVfQuRlMVFH33f9U37gx",
+  "s": "ok",
+  "a": "BADBADNOTGOOD, Sam Herring",
+  "t": "Time Moves Slow (feat. Sam Herring)",
+  "c": "IV",
+  "i": "USD8D1634003",
   "via": "isrc"
  },
  "baden powell & vinicius de moraes | berimbau": {
@@ -810,6 +1094,42 @@
   "t": "Destination Sunshine",
   "c": "Destination Sunshine",
   "i": "GBGUY9900012",
+  "via": "isrc"
+ },
+ "bananarama | venus": {
+  "u": "https://open.spotify.com/track/4XX1pFUkQOZTYp6Hb6a6Ae",
+  "s": "ok",
+  "a": "Bananarama",
+  "t": "Venus",
+  "c": "True Confessions (Collector's Edition)",
+  "i": "GBAAP9600095",
+  "via": "isrc"
+ },
+ "basement jaxx | good luck": {
+  "u": "https://open.spotify.com/track/5k0F60cX1Vi9CxzZ0MfEGE",
+  "s": "ok",
+  "a": "Basement Jaxx, Lisa Kekaula",
+  "t": "Good Luck",
+  "c": "The Singles",
+  "i": "GBBKS0300096",
+  "via": "isrc"
+ },
+ "basement jaxx | red alert": {
+  "u": "https://open.spotify.com/track/1lLacHBitnE9H4bdN3CefH",
+  "s": "ok",
+  "a": "Basement Jaxx, Blu James",
+  "t": "Red Alert",
+  "c": "Remedy",
+  "i": "GBBKS9800247",
+  "via": "isrc"
+ },
+ "basement jaxx | romeo": {
+  "u": "https://open.spotify.com/track/4tI7eIbEUfInHS3sxfqkkr",
+  "s": "ok",
+  "a": "Basement Jaxx",
+  "t": "Romeo",
+  "c": "Rooty",
+  "i": "GBBKS0100006",
   "via": "isrc"
  },
  "basement jaxx | where's your head at": {
@@ -902,6 +1222,24 @@
   "i": "US3841400045",
   "via": "isrc"
  },
+ "bee gees | more than a woman": {
+  "u": "https://open.spotify.com/track/3KfFrcJoCFXU2uFiO7XwTh",
+  "s": "ok",
+  "a": "Bee Gees",
+  "t": "More Than A Woman - From \"Saturday Night Fever\" Soundtrack",
+  "c": "Saturday Night Fever (The Original Movie Soundtrack Deluxe Edition)",
+  "i": "NLF057790033",
+  "via": "isrc"
+ },
+ "bee gees | night fever": {
+  "u": "https://open.spotify.com/track/5xEvUd79jX9gcBJ2gJfWEt",
+  "s": "ok",
+  "a": "Bee Gees",
+  "t": "Night Fever - From \"Saturday Night Fever\" Soundtrack",
+  "c": "Bee Gees Blanket the World",
+  "i": "NLF057790035",
+  "via": "isrc"
+ },
  "bee gees | stayin' alive": {
   "u": "https://open.spotify.com/track/2Lz4iCypeUTy62CP3Xwk6i",
   "s": "ok",
@@ -909,6 +1247,15 @@
   "t": "Stayin' Alive - From \"Saturday Night Fever\" Soundtrack",
   "c": "Bee Gees Blanket the World",
   "i": "NLF057790034",
+  "via": "isrc"
+ },
+ "bee gees | you should be dancing": {
+  "u": "https://open.spotify.com/track/2xiOdusRnZezQok1RgLNeS",
+  "s": "ok",
+  "a": "Bee Gees",
+  "t": "You Should Be Dancing",
+  "c": "Children Of The World",
+  "i": "NLF057690020",
   "via": "isrc"
  },
  "belle and sebastian | get me away from here, i'm dying": {
@@ -1019,6 +1366,15 @@
   "i": "FR42T0000001",
   "via": "isrc"
  },
+ "benny benassi | satisfaction": {
+  "u": "https://open.spotify.com/track/1n7omixiROWs5q6xpWiQuL",
+  "s": "ok",
+  "a": "Benny Benassi, The Biz",
+  "t": "Satisfaction - Isak Original Extended",
+  "c": "Hypnotica (Benny Benassi Presents The Biz)",
+  "i": "IT00D0206401",
+  "via": "isrc"
+ },
  "bert jansch | blackwaterside": {
   "u": "https://open.spotify.com/track/4eAvrg0llMC1Xyi2o7Y969",
   "s": "check",
@@ -1053,6 +1409,33 @@
   "t": "Clean up Woman",
   "c": "I Love The Way You Love",
   "i": "USAT20617756",
+  "via": "isrc"
+ },
+ "beyoncé | crazy in love": {
+  "u": "https://open.spotify.com/track/0TwBtDAWpkpM3srywFVOV5",
+  "s": "ok",
+  "a": "Beyoncé, JAŸ-Z",
+  "t": "Crazy In Love (feat. JAŸ-Z)",
+  "c": "Dangerously In Love",
+  "i": "USSM10305425",
+  "via": "isrc"
+ },
+ "beyoncé | single ladies (put a ring on it)": {
+  "u": "https://open.spotify.com/track/557un1HgwYMuqfWGSTmnxw",
+  "s": "ok",
+  "a": "Beyoncé",
+  "t": "Single Ladies (Put a Ring on It)",
+  "c": "I AM...SASHA FIERCE - Platinum Edition",
+  "i": "USSM10803760",
+  "via": "isrc"
+ },
+ "bibio | lovers' carvings": {
+  "u": "https://open.spotify.com/track/2cRYvcyWfz7jieYIBkI7JR",
+  "s": "ok",
+  "a": "Bibio",
+  "t": "lovers’ carvings",
+  "c": "Ambivalence Avenue",
+  "i": "GBBPW0900007",
   "via": "isrc"
  },
  "big thief | not": {
@@ -1190,6 +1573,65 @@
   "i": "NOBIP1701020",
   "via": "isrc"
  },
+ "birocratic | tony's belly": {
+  "miss": true
+ },
+ "black eyed peas | i gotta feeling": {
+  "u": "https://open.spotify.com/track/4kLLWz7srcuLKA7Et40PQR",
+  "s": "ok",
+  "a": "Black Eyed Peas",
+  "t": "I Gotta Feeling",
+  "c": "THE E.N.D. (THE ENERGY NEVER DIES) [Deluxe Version]",
+  "i": "USUM70965169",
+  "via": "isrc"
+ },
+ "black eyed peas | let's get it started": {
+  "u": "https://open.spotify.com/track/1r4Aalrsn4Mzd5cY59Lckh",
+  "s": "ok",
+  "a": "Black Eyed Peas",
+  "t": "Let's Get It Started",
+  "c": "Club R&B",
+  "i": "USIR10400344",
+  "via": "isrc"
+ },
+ "blazo | lost memories": {
+  "u": "https://open.spotify.com/track/373gDROnujxNTFa1FojYIl",
+  "s": "doubt",
+  "a": "Linkin Park",
+  "t": "Lost",
+  "c": "Lost",
+  "i": "USWB12206229"
+ },
+ "blazo | the fable story": {
+  "miss": true
+ },
+ "blockhead | the music scene": {
+  "u": "https://open.spotify.com/track/12TyU7JblI0e8WhMTck8bF",
+  "s": "ok",
+  "a": "Blockhead",
+  "t": "The Music Scene",
+  "c": "The Music Scene",
+  "i": "GBCFB0902601",
+  "via": "isrc"
+ },
+ "blondie | call me": {
+  "u": "https://open.spotify.com/track/15iQTgs6zIsnIkVbQfnXrI",
+  "s": "ok",
+  "a": "Blondie",
+  "t": "Call Me",
+  "c": "Once More Into The Bleach",
+  "i": "USCH38900008",
+  "via": "isrc"
+ },
+ "blondie | heart of glass": {
+  "u": "https://open.spotify.com/track/4v2rkl1mC3zVAz0nXMx9r4",
+  "s": "ok",
+  "a": "Blondie",
+  "t": "Heart Of Glass",
+  "c": "Parallel Lines",
+  "i": "USCH37800029",
+  "via": "isrc"
+ },
  "blood orange | charcoal baby": {
   "u": "https://open.spotify.com/track/3bBmpVl9rQKJsFFGLFilIS",
   "s": "ok",
@@ -1198,6 +1640,14 @@
   "c": "Negro Swan",
   "i": "GBCEL1800202",
   "via": "isrc"
+ },
+ "bluewerks | like i do": {
+  "u": "https://open.spotify.com/track/6RnkFd8Fqqgk1Uni8RgqCQ",
+  "s": "doubt",
+  "a": "David Guetta, Martin Garrix, Brooks",
+  "t": "Like I Do",
+  "c": "Like I Do",
+  "i": "GB28K1820005"
  },
  "boards of canada | dawn chorus": {
   "u": "https://open.spotify.com/track/1AzyK709SaGmKOT32r0jSj",
@@ -1369,6 +1819,15 @@
   "i": "FR4E42227000",
   "via": "isrc"
  },
+ "bob sinclar | world, hold on (children of the sky)": {
+  "u": "https://open.spotify.com/track/6kTwzV93qpcovlRPmBOXmn",
+  "s": "ok",
+  "a": "Bob Sinclar, FISHER, Steve Edwards",
+  "t": "World Hold On (Children Of The Sky) - FISHER Rework",
+  "c": "World Hold On (Children Of The Sky) [FISHER Rework]",
+  "i": "FR4E42227000",
+  "via": "isrc"
+ },
  "bobby womack | across 110th street": {
   "u": "https://open.spotify.com/track/2zyTP97uGsIc1C4KNNEkyn",
   "s": "ok",
@@ -1450,6 +1909,24 @@
   "i": "USPR38619998",
   "via": "isrc"
  },
+ "boney m. | daddy cool": {
+  "u": "https://open.spotify.com/track/3WMbD1OyfKuwWDWMNbPQ4g",
+  "s": "ok",
+  "a": "Boney M.",
+  "t": "Daddy Cool",
+  "c": "Take The Heat Off Me",
+  "i": "DEC737600002",
+  "via": "isrc"
+ },
+ "boney m. | rasputin": {
+  "u": "https://open.spotify.com/track/5jkFvD4UJrmdoezzT1FRoP",
+  "s": "ok",
+  "a": "Boney M.",
+  "t": "Rasputin",
+  "c": "Nightflight to Venus",
+  "i": "DED167800008",
+  "via": "isrc"
+ },
  "bonobo | black sands": {
   "u": "https://open.spotify.com/track/6uoM7KHsyJsHZqBQHKjQbc",
   "s": "ok",
@@ -1459,6 +1936,15 @@
   "i": "GBCFB1000010",
   "via": "isrc"
  },
+ "bonobo | cirrus": {
+  "u": "https://open.spotify.com/track/2hNTfrAILBLesbPootV83e",
+  "s": "ok",
+  "a": "Bonobo",
+  "t": "Cirrus",
+  "c": "Cirrus",
+  "i": "GBCFB1300100",
+  "via": "isrc"
+ },
  "bonobo | kerala": {
   "u": "https://open.spotify.com/track/3AuSogI89rld1KqfUpL3Np",
   "s": "ok",
@@ -1466,6 +1952,15 @@
   "t": "Kerala",
   "c": "Kerala",
   "i": "GBCFB1604707",
+  "via": "isrc"
+ },
+ "bonobo | ketto": {
+  "u": "https://open.spotify.com/track/4Gkd4msFAFTiDxFZcg9r8i",
+  "s": "ok",
+  "a": "Bonobo",
+  "t": "Ketto",
+  "c": "Days To Come",
+  "i": "GBCFB0600911",
   "via": "isrc"
  },
  "bonobo | kiara": {
@@ -1538,6 +2033,15 @@
   "i": "USSM17500295",
   "via": "isrc"
  },
+ "brad mehldau | blackbird": {
+  "u": "https://open.spotify.com/track/6PtZaHjsx2Pnk3x9O92bB2",
+  "s": "ok",
+  "a": "Brad Mehldau",
+  "t": "Blackbird",
+  "c": "The Art of the Trio, Vol. 1",
+  "i": "USWB19600698",
+  "via": "isrc"
+ },
  "brandy | almost doesn't count": {
   "u": "https://open.spotify.com/track/5ZCv9I8mgChcYkSrLuLSTc",
   "s": "ok",
@@ -1554,6 +2058,15 @@
   "t": "Baby I'm Yours",
   "c": "By Your Side",
   "i": "FR0NT0900390",
+  "via": "isrc"
+ },
+ "breakbot | by your side": {
+  "u": "https://open.spotify.com/track/5tabVoe7vQLX9V1OYQnUda",
+  "s": "ok",
+  "a": "Breakbot, Pacific!",
+  "t": "By Your Side Part2",
+  "c": "By Your Side",
+  "i": "FR0NT1200040",
   "via": "isrc"
  },
  "breakbot | fantasy": {
@@ -1654,6 +2167,15 @@
   "i": "US2U61623706",
   "via": "isrc"
  },
+ "britney spears | ...baby one more time": {
+  "u": "https://open.spotify.com/track/4DmpbdZlXb7hTVJDgrnuqH",
+  "s": "ok",
+  "a": "Britney Spears",
+  "t": "...Baby One More Time",
+  "c": "Pure... 90s Dance Party",
+  "i": "USJI19810404",
+  "via": "isrc"
+ },
  "britney spears | toxic": {
   "u": "https://open.spotify.com/track/6I9VzXrHxO9rA9A5euc8Ak",
   "s": "ok",
@@ -1662,6 +2184,22 @@
   "c": "In The Zone",
   "i": "USJI10301005",
   "via": "isrc"
+ },
+ "brock berrigan | hot toddy": {
+  "u": "https://open.spotify.com/track/2j78jKwxM210khJeUedqRd",
+  "s": "doubt",
+  "a": "Ted Heath",
+  "t": "Hot Toddy",
+  "c": "Dynamic Swing - Ted Heath",
+  "i": "AUXN22018958"
+ },
+ "brock berrigan | point blank": {
+  "u": "https://open.spotify.com/track/6yMh8Xi6hhSNXtPe2e7tlj",
+  "s": "doubt",
+  "a": "Bruce Springsteen",
+  "t": "Point Blank",
+  "c": "The River",
+  "i": "USSM18000396"
  },
  "brodinski | let the beat control your body": {
   "u": "https://open.spotify.com/track/5Ku0pfmAZUyEbO5grfQsyP",
@@ -1672,6 +2210,15 @@
   "i": "FR8Q11100153",
   "via": "isrc"
  },
+ "bronski beat | smalltown boy": {
+  "u": "https://open.spotify.com/track/5vmRQ3zELMLUQPo2FLQ76x",
+  "s": "ok",
+  "a": "Bronski Beat",
+  "t": "Smalltown Boy",
+  "c": "The Age of Consent",
+  "i": "GBAAP0200005",
+  "via": "isrc"
+ },
  "bruno mars | 24k magic": {
   "u": "https://open.spotify.com/track/6b8Be6ljOzmkOmFslEb23P",
   "s": "ok",
@@ -1679,6 +2226,24 @@
   "t": "24K Magic",
   "c": "24K Magic",
   "i": "USAT21602944",
+  "via": "isrc"
+ },
+ "bruno mars | locked out of heaven": {
+  "u": "https://open.spotify.com/track/3w3y8KPTfNeOKPiqUTakBh",
+  "s": "ok",
+  "a": "Bruno Mars",
+  "t": "Locked out of Heaven",
+  "c": "Unorthodox Jukebox",
+  "i": "USAT21203287",
+  "via": "isrc"
+ },
+ "bruno mars | treasure": {
+  "u": "https://open.spotify.com/track/55h7vJchibLdUkxdlX3fK7",
+  "s": "ok",
+  "a": "Bruno Mars",
+  "t": "Treasure",
+  "c": "Unorthodox Jukebox",
+  "i": "USAT21206909",
   "via": "isrc"
  },
  "bruno mars | uptown funk": {
@@ -1696,6 +2261,18 @@
   "t": "Exchange",
   "c": "T R A P S O U L",
   "i": "USRC11502185",
+  "via": "isrc"
+ },
+ "bsd.u | sound in water": {
+  "miss": true
+ },
+ "bud powell | un poco loco": {
+  "u": "https://open.spotify.com/track/2uhe5PssRumOJN6jDz2MYJ",
+  "s": "ok",
+  "a": "Bud Powell",
+  "t": "Un Poco Loco",
+  "c": "The Amazing Bud Powell",
+  "i": "USBN29800297",
   "via": "isrc"
  },
  "burial | endorphin": {
@@ -1733,6 +2310,14 @@
   "c": "ED REC Vol.3",
   "i": "FR0NT0800230",
   "via": "isrc"
+ },
+ "béla bartók | romanian folk dances": {
+  "u": "https://open.spotify.com/track/5VefrwYK4LUxgXN8bpOIdN",
+  "s": "ok",
+  "a": "Béla Bartók, Kurt Nikkanen, Rohan De Silva",
+  "t": "Romanian Folk Dances, Sz.56: I. Allegro moderato",
+  "c": "Bartok: Sonatas & Romanian Folk Dances",
+  "i": "GBVVQ1027004"
  },
  "caetano veloso | coração vagabundo": {
   "u": "https://open.spotify.com/track/5NDmf6BvOSrzcJhAtpvV0U",
@@ -1796,6 +2381,36 @@
   "i": "USUM71115507",
   "via": "isrc"
  },
+ "calvin harris | acceptable in the 80s": {
+  "miss": true
+ },
+ "calvin harris | feel so close": {
+  "u": "https://open.spotify.com/track/2Q9xfsMeYEPqiLcVwgEeTE",
+  "s": "ok",
+  "a": "Calvin Harris, Nero",
+  "t": "Feel So Close - Nero Dub",
+  "c": "Feel So Close",
+  "i": "GBARL1100755",
+  "via": "isrc"
+ },
+ "calvin harris | summer": {
+  "u": "https://open.spotify.com/track/6YUTL4dYpB9xZO5qExPf05",
+  "s": "ok",
+  "a": "Calvin Harris",
+  "t": "Summer",
+  "c": "Motion",
+  "i": "GBARL1400296",
+  "via": "isrc"
+ },
+ "calvin harris | this is what you came for": {
+  "u": "https://open.spotify.com/track/0azC730Exh71aQlOt9Zj3y",
+  "s": "ok",
+  "a": "Calvin Harris, Rihanna",
+  "t": "This Is What You Came For",
+  "c": "This Is What You Came For",
+  "i": "GBARL1600460",
+  "via": "isrc"
+ },
  "cameo | word up!": {
   "u": "https://open.spotify.com/track/7LoGfKBAaOl0nxhodJ1240",
   "s": "ok",
@@ -1812,6 +2427,24 @@
   "t": "Young Hearts Run Free",
   "c": "Young Hearts Run Free (US Internet Release)",
   "i": "USWB19700370",
+  "via": "isrc"
+ },
+ "caravan palace | lone digger": {
+  "u": "https://open.spotify.com/track/750jVPZnBVLItCUxaRR5iC",
+  "s": "ok",
+  "a": "Caravan Palace",
+  "t": "Lone Digger",
+  "c": "<I°_°I>",
+  "i": "FR89R1500001",
+  "via": "isrc"
+ },
+ "carl carlton | she's a bad mama jama": {
+  "u": "https://open.spotify.com/track/2DLtx53kRHYfouNzLKAqkG",
+  "s": "ok",
+  "a": "Carl Carlton",
+  "t": "She's A Bad Mama Jama (She's Built, She's Stacked)",
+  "c": "Carl Carlton (Expanded Edition)",
+  "i": "USMR18189051",
   "via": "isrc"
  },
  "carlos lyra | você e eu": {
@@ -1877,6 +2510,14 @@
   "i": "FR01Q9800002",
   "via": "isrc"
  },
+ "cassius | i love you so": {
+  "u": "https://open.spotify.com/track/4SqWKzw0CbA05TGszDgMlc",
+  "s": "doubt",
+  "a": "The Walters",
+  "t": "I Love You So",
+  "c": "I Love You So",
+  "i": "TCACC1438995"
+ },
  "cassius | la mouche": {
   "u": "https://open.spotify.com/track/3VDDp7OsZlRSYbO90F4Ono",
   "s": "ok",
@@ -1884,6 +2525,15 @@
   "t": "La Mouche",
   "c": "1999 (Deluxe Edition)",
   "i": "FR01Q9800005",
+  "via": "isrc"
+ },
+ "cassius | the sound of violence": {
+  "u": "https://open.spotify.com/track/0mJXMlZntHgMGKUyrPkMcp",
+  "s": "ok",
+  "a": "Cassius",
+  "t": "The Sound of Violence",
+  "c": "Au Rêve (Deluxe Edition)",
+  "i": "FR01Q0200051",
   "via": "isrc"
  },
  "cassius | toop toop": {
@@ -1976,6 +2626,15 @@
   "i": "BRDUM0100072",
   "via": "isrc"
  },
+ "cerrone | love in c minor": {
+  "u": "https://open.spotify.com/track/2gn7anBRe9H5zzkRKtFIcN",
+  "s": "ok",
+  "a": "Cerrone",
+  "t": "Love in C Minor",
+  "c": "Love in C Minor",
+  "i": "FRF887600180",
+  "via": "isrc"
+ },
  "cerrone | supernature": {
   "u": "https://open.spotify.com/track/00RHrZB3i6B6PwX30ouZBK",
   "s": "ok",
@@ -1983,6 +2642,42 @@
   "t": "Supernature",
   "c": "3 - Supernature",
   "i": "FRF887700150",
+  "via": "isrc"
+ },
+ "chaka khan | ain't nobody": {
+  "u": "https://open.spotify.com/track/2yp7yqSwOeMHnALnp1B1vG",
+  "s": "ok",
+  "a": "Chaka Khan",
+  "t": "Ain’t Nobody",
+  "c": "I Feel Love",
+  "i": "USWB19600662",
+  "via": "isrc"
+ },
+ "chaka khan | i'm every woman": {
+  "u": "https://open.spotify.com/track/1oFiPGBafH9Woo9AMwgBSl",
+  "s": "ok",
+  "a": "Chaka Khan",
+  "t": "I'm Every Woman",
+  "c": "Chaka",
+  "i": "USWB17800019",
+  "via": "isrc"
+ },
+ "change | a lover's holiday": {
+  "u": "https://open.spotify.com/track/7I11o0YO6wgwOS3WWQHG3m",
+  "s": "check",
+  "a": "Change",
+  "t": "A Lover's Holiday (Single Edit)",
+  "c": "The Glow of Love",
+  "i": "ITB450700039",
+  "via": "isrc"
+ },
+ "change | the glow of love": {
+  "u": "https://open.spotify.com/track/51dIOQVVLyC1XTGRrqAokv",
+  "s": "ok",
+  "a": "Change, Luther Vandross",
+  "t": "The Glow of Love",
+  "c": "Glow of Love (Disco Mix - Original 12 Inch Version)",
+  "i": "ITB450700036",
   "via": "isrc"
  },
  "charlie byrd | samba dees days": {
@@ -2000,6 +2695,15 @@
   "t": "Feral Love",
   "c": "Pain Is Beauty",
   "i": "USA2P1332106",
+  "via": "isrc"
+ },
+ "cheryl lynn | got to be real": {
+  "u": "https://open.spotify.com/track/58r4JuwHhXLAkttkaUZfLw",
+  "s": "ok",
+  "a": "Cheryl Lynn",
+  "t": "Got to Be Real",
+  "c": "Cheryl Lynn (Expanded Edition)",
+  "i": "USSM17800983",
   "via": "isrc"
  },
  "chet baker | almost blue": {
@@ -2029,6 +2733,15 @@
   "i": "AUFF81300504",
   "via": "isrc"
  },
+ "chic | everybody dance": {
+  "u": "https://open.spotify.com/track/6sh2gkdFAxmDEIwtLRrJyR",
+  "s": "ok",
+  "a": "CHIC",
+  "t": "Everybody Dance - 2006 Remaster",
+  "c": "Definitive Groove: Chic",
+  "i": "USAT20615997",
+  "via": "isrc"
+ },
  "chic | good times": {
   "u": "https://open.spotify.com/track/0G3fbPbE1vGeABDEZF0jeG",
   "s": "ok",
@@ -2036,6 +2749,24 @@
   "t": "Good Times",
   "c": "Risqué",
   "i": "USAT20001676",
+  "via": "isrc"
+ },
+ "chic | i want your love": {
+  "u": "https://open.spotify.com/track/1Ldc16Fn1PpjasAUWx9mFm",
+  "s": "ok",
+  "a": "CHIC",
+  "t": "I Want Your Love",
+  "c": "The 12\" Singles Collection",
+  "i": "USAT29200020",
+  "via": "isrc"
+ },
+ "chic | le freak": {
+  "u": "https://open.spotify.com/track/2Znta32gZvOyF5cQn4seTU",
+  "s": "ok",
+  "a": "CHIC",
+  "t": "Le Freak",
+  "c": "The Studio Album Collection 1977-1992",
+  "i": "USAT27800012",
   "via": "isrc"
  },
  "chicane | offshore": {
@@ -2119,6 +2850,24 @@
   "i": "USSM12002039",
   "via": "isrc"
  },
+ "chris lake | turn off the lights": {
+  "u": "https://open.spotify.com/track/42CMeHqi0S8sbKvrzLyixS",
+  "s": "ok",
+  "a": "Chris Lake, Alexis Roberts",
+  "t": "Turn off the Lights",
+  "c": "Turn off the Lights",
+  "i": "QMDA61831832",
+  "via": "isrc"
+ },
+ "christina aguilera | genie in a bottle": {
+  "u": "https://open.spotify.com/track/11mwFrKvLXCbcVGNxffGyP",
+  "s": "ok",
+  "a": "Christina Aguilera",
+  "t": "Genie In a Bottle",
+  "c": "Christina Aguilera (Expanded Edition)",
+  "i": "USRC19900032",
+  "via": "isrc"
+ },
  "christine and the queens | christine": {
   "u": "https://open.spotify.com/track/6tNDVXXaYWsBd3Mqhfelvl",
   "s": "ok",
@@ -2126,6 +2875,15 @@
   "t": "Christine",
   "c": "Chaleur Humaine",
   "i": "FR6P11400780",
+  "via": "isrc"
+ },
+ "christine and the queens | saint claude": {
+  "u": "https://open.spotify.com/track/7zp7JGAykY6Z19qP633p5M",
+  "s": "ok",
+  "a": "Christine and the Queens",
+  "t": "Saint Claude",
+  "c": "Chaleur Humaine (Edition Collector)",
+  "i": "FR6P11501580",
   "via": "isrc"
  },
  "christophe maé | on s'attache": {
@@ -2189,6 +2947,24 @@
   "t": "Sweet",
   "c": "Cigarettes After Sex",
   "i": "USBQU1700036",
+  "via": "isrc"
+ },
+ "clara luciani | respire encore": {
+  "u": "https://open.spotify.com/track/0n9eeQnvzmMcq0l4DeGWQH",
+  "s": "ok",
+  "a": "Clara Luciani",
+  "t": "Respire encore",
+  "c": "Cœur",
+  "i": "FRUM72100566",
+  "via": "isrc"
+ },
+ "claude debussy | arabesque no. 1": {
+  "u": "https://open.spotify.com/track/0di2h5h1TVBV6ccgEcgLKv",
+  "s": "ok",
+  "a": "Claude Debussy, Marius-François Gaillard",
+  "t": "Arabesque no.1",
+  "c": "Debussy's Traces",
+  "i": "QMQQH1809399",
   "via": "isrc"
  },
  "claude debussy | clair de lune": {
@@ -2261,6 +3037,15 @@
   "t": "Rise Slow - Spanish Version",
   "c": "Rise Slow (Spanish Version)",
   "i": "QT6ED2635220"
+ },
+ "cleo sol | why don't you": {
+  "u": "https://open.spotify.com/track/64ka8E2PpNo4NxSCiRBj1H",
+  "s": "ok",
+  "a": "Cleo Sol",
+  "t": "Why Don't You",
+  "c": "Why Don't You",
+  "i": "TCADB1791147",
+  "via": "isrc"
  },
  "cluster | hollywood": {
   "u": "https://open.spotify.com/track/741KQX9BobWT2bV5s5nO2D",
@@ -2415,6 +3200,15 @@
   "i": "USAT20506555",
   "via": "isrc"
  },
+ "culture club | do you really want to hurt me": {
+  "u": "https://open.spotify.com/track/1I6q6nwNjNgik1Qe8Oi0Y7",
+  "s": "ok",
+  "a": "Culture Club",
+  "t": "Do You Really Want To Hurt Me",
+  "c": "Kissing To Be Clever",
+  "i": "GBAAA8200048",
+  "via": "isrc"
+ },
  "curtis mayfield | move on up": {
   "u": "https://open.spotify.com/track/4fuJtHbjZtnS7VeXWwuIkW",
   "s": "ok",
@@ -2458,6 +3252,24 @@
   "t": "Girls Just Want to Have Fun",
   "c": "She's So Unusual",
   "i": "USSM18300548",
+  "via": "isrc"
+ },
+ "cyndi lauper | time after time": {
+  "u": "https://open.spotify.com/track/7o9uu2GDtVDr9nsR7ZRN73",
+  "s": "ok",
+  "a": "Cyndi Lauper",
+  "t": "Time After Time",
+  "c": "She's So Unusual",
+  "i": "USSM18300650",
+  "via": "isrc"
+ },
+ "cécile chaminade | automne": {
+  "u": "https://open.spotify.com/track/1gsj6lNZP58tc1foqlDzQ4",
+  "s": "perf",
+  "a": "Les plus belles comptines d'Okoo, Salvatore Adamo",
+  "t": "Automne (Colchique dans les prés) - Les plus belles comptines d'Okoo (Volume 2)",
+  "c": "Les plus belles comptines d'Okoo (Volume 2)",
+  "i": "FR9W12126352",
   "via": "isrc"
  },
  "céline dion | pour que tu m'aimes encore": {
@@ -2523,6 +3335,15 @@
   "i": "USVI29900212",
   "via": "isrc"
  },
+ "daddy yankee | gasolina": {
+  "u": "https://open.spotify.com/track/5YoITs1m0q8UOQ4AW7N5ga",
+  "s": "ok",
+  "a": "Daddy Yankee",
+  "t": "Gasolina",
+  "c": "Barrio Fino (Bonus Track Version)",
+  "i": "QM6N21759342",
+  "via": "isrc"
+ },
  "daft punk | around the world": {
   "u": "https://open.spotify.com/track/1pKYYY0dkg23sQQXi0Q5zN",
   "s": "ok",
@@ -2550,6 +3371,15 @@
   "i": "GBDUW0000060",
   "via": "isrc"
  },
+ "daft punk | digital love": {
+  "u": "https://open.spotify.com/track/2VEZx7NWsZ1D0eJ4uv5Fym",
+  "s": "ok",
+  "a": "Daft Punk",
+  "t": "Digital Love",
+  "c": "Discovery",
+  "i": "GBDUW0000058",
+  "via": "isrc"
+ },
  "daft punk | get lucky": {
   "u": "https://open.spotify.com/track/66xHyI6ITToQPm7PdOzIyn",
   "s": "ok",
@@ -2557,6 +3387,24 @@
   "t": "Get Lucky (feat. Pharrell Williams and Nile Rodgers)",
   "c": "Random Access Memories",
   "i": "USQX91300108",
+  "via": "isrc"
+ },
+ "daft punk | harder, better, faster, stronger": {
+  "u": "https://open.spotify.com/track/5W3cjX2J3tjhG8zb6u0qHn",
+  "s": "ok",
+  "a": "Daft Punk",
+  "t": "Harder, Better, Faster, Stronger",
+  "c": "Discovery",
+  "i": "GBDUW0000059",
+  "via": "isrc"
+ },
+ "daft punk | lose yourself to dance": {
+  "u": "https://open.spotify.com/track/7tvz58QxYKRLDpGn53i8TG",
+  "s": "ok",
+  "a": "Daft Punk, Pharrell Williams",
+  "t": "Lose Yourself to Dance (feat. Pharrell Williams)",
+  "c": "Random Access Memories",
+  "i": "USQX91300106",
   "via": "isrc"
  },
  "daft punk | one more time": {
@@ -2658,6 +3506,15 @@
   "i": "IEABD0100002",
   "via": "isrc"
  },
+ "daniel balavoine | l'aziza": {
+  "u": "https://open.spotify.com/track/1uFWyT4KLFXisiVkiBPCTb",
+  "s": "ok",
+  "a": "Daniel Balavoine",
+  "t": "L'Aziza",
+  "c": "Sauver l'amour (Remastered)",
+  "i": "FRZ018500210",
+  "via": "isrc"
+ },
  "daniel balavoine | mon fils ma bataille": {
   "u": "https://open.spotify.com/track/0tZdYg6Tf2aGq2C4FyNzwN",
   "s": "ok",
@@ -2738,6 +3595,15 @@
   "i": "FR6V81272266",
   "via": "isrc"
  },
+ "darkside | paper trails": {
+  "u": "https://open.spotify.com/track/1DK2JuYarBeNwcLNPw1Qyo",
+  "s": "ok",
+  "a": "DARKSIDE",
+  "t": "Paper Trails",
+  "c": "Psychic",
+  "i": "USMTD1303939",
+  "via": "isrc"
+ },
  "darondo | didn't i": {
   "u": "https://open.spotify.com/track/0JZ8rXI6tcnhmMCdcIGEMc",
   "s": "ok",
@@ -2783,6 +3649,23 @@
   "i": "FRZ110101797",
   "via": "isrc"
  },
+ "david guetta | love is gone": {
+  "u": "https://open.spotify.com/track/7IhvFoVnDcaiVRpsmouGk1",
+  "s": "ok",
+  "a": "David Guetta, Chris Willis",
+  "t": "Love Is Gone",
+  "c": "Love Is Gone",
+  "i": "FRZID0700040"
+ },
+ "david guetta | titanium": {
+  "u": "https://open.spotify.com/track/4FLvw0zEwjMaEfcqvUpTeR",
+  "s": "ok",
+  "a": "David Guetta, Sia",
+  "t": "Titanium (feat. Sia) - Extended",
+  "c": "Titanium (feat. Sia)",
+  "i": "GB28K1100179",
+  "via": "isrc"
+ },
  "dazz band | let it whip": {
   "u": "https://open.spotify.com/track/2UCgWpa2r4ytWueNItYbWE",
   "s": "ok",
@@ -2799,6 +3682,24 @@
   "t": "You Spin Me Round (Like A Record)",
   "c": "You Spin Me Round (Like A Record)",
   "i": "GBARL2301511",
+  "via": "isrc"
+ },
+ "deadmau5 | ghosts 'n' stuff": {
+  "u": "https://open.spotify.com/track/6XnpcIta7G3NJfRA7qBX0e",
+  "s": "ok",
+  "a": "deadmau5, Rob Swire",
+  "t": "Ghosts 'n' Stuff",
+  "c": "Ghosts 'n' Stuff",
+  "i": "GBTDG0900131",
+  "via": "isrc"
+ },
+ "deadmau5 | strobe": {
+  "u": "https://open.spotify.com/track/1sgyYCbGhkX3auLHCQ825G",
+  "s": "ok",
+  "a": "deadmau5",
+  "t": "Strobe",
+  "c": "For Lack Of A Better Name",
+  "i": "GBTDG0900141",
   "via": "isrc"
  },
  "death cab for cutie | i will follow you into the dark": {
@@ -2828,6 +3729,15 @@
   "i": "FR54R0000370",
   "via": "isrc"
  },
+ "depeche mode | enjoy the silence": {
+  "u": "https://open.spotify.com/track/6WK9dVrRABMkUXFLNlgWFh",
+  "s": "ok",
+  "a": "Depeche Mode",
+  "t": "Enjoy the Silence",
+  "c": "The Singles 86-98",
+  "i": "GBAJH9800146",
+  "via": "isrc"
+ },
  "depeche mode | just can't get enough": {
   "u": "https://open.spotify.com/track/4d3eYbHixrNcFVn1iS3BTx",
   "s": "ok",
@@ -2835,6 +3745,33 @@
   "t": "Just Can't Get Enough",
   "c": "Speak & Spell",
   "i": "GBAJH0600205",
+  "via": "isrc"
+ },
+ "depeche mode | people are people": {
+  "u": "https://open.spotify.com/track/4WoKuMjwJXuy9IqX6AH5JE",
+  "s": "ok",
+  "a": "Depeche Mode",
+  "t": "People Are People",
+  "c": "Some Great Reward (Deluxe)",
+  "i": "GBAJH0601312",
+  "via": "isrc"
+ },
+ "depeche mode | personal jesus": {
+  "u": "https://open.spotify.com/track/2Vx5GB4ALbzdEn4diBCxUk",
+  "s": "ok",
+  "a": "Depeche Mode",
+  "t": "Personal Jesus",
+  "c": "Violator",
+  "i": "GBAJH0600289",
+  "via": "isrc"
+ },
+ "desireless | voyage, voyage": {
+  "u": "https://open.spotify.com/track/2Qp6cFHutloELLkfFcTRJu",
+  "s": "ok",
+  "a": "Desireless",
+  "t": "Voyage, voyage",
+  "c": "More Love & Good Vibrations",
+  "i": "FR6V80700567",
   "via": "isrc"
  },
  "destiny's child | say my name": {
@@ -2846,6 +3783,15 @@
   "i": "USSM19901056",
   "via": "isrc"
  },
+ "destiny's child | survivor": {
+  "u": "https://open.spotify.com/track/7qtAgn9mwxygsPOsUDVRRt",
+  "s": "ok",
+  "a": "Destiny's Child",
+  "t": "Survivor",
+  "c": "Survivor",
+  "i": "USSM10019326",
+  "via": "isrc"
+ },
  "devendra banhart | carmensita": {
   "u": "https://open.spotify.com/track/5MPqe7vjJQwNemxS39SaxD",
   "s": "ok",
@@ -2853,6 +3799,33 @@
   "t": "Carmensita",
   "c": "Smokey Rolls Down Thunder Canyon",
   "i": "GBBKS0700325",
+  "via": "isrc"
+ },
+ "diana ross | i'm coming out": {
+  "u": "https://open.spotify.com/track/64kN5vtSeGeOXeF9zulRn1",
+  "s": "ok",
+  "a": "Diana Ross",
+  "t": "I'm Coming Out",
+  "c": "Diana",
+  "i": "USMO18000073",
+  "via": "isrc"
+ },
+ "diana ross | love hangover": {
+  "u": "https://open.spotify.com/track/4poc2NX2Ap8MnZjOtoiGir",
+  "s": "ok",
+  "a": "Diana Ross",
+  "t": "Love Hangover",
+  "c": "Diana Ross",
+  "i": "USMO10500228",
+  "via": "isrc"
+ },
+ "diana ross | upside down": {
+  "u": "https://open.spotify.com/track/3spmBjPY8HCNCR6Y0H7Ahd",
+  "s": "ok",
+  "a": "Diana Ross",
+  "t": "Upside Down",
+  "c": "Diana",
+  "i": "USMO18000379",
   "via": "isrc"
  },
  "dimitri from paris | sacré français": {
@@ -2864,6 +3837,54 @@
   "i": "FR4E41410640",
   "via": "isrc"
  },
+ "disclosure | latch": {
+  "u": "https://open.spotify.com/track/51ODNNDZm21HU7wI7cccRr",
+  "s": "ok",
+  "a": "Disclosure, Sam Smith",
+  "t": "Latch",
+  "c": "Settle (Special Edition)",
+  "i": "GBUM71302810",
+  "via": "isrc"
+ },
+ "disclosure | when a fire starts to burn": {
+  "u": "https://open.spotify.com/track/1SU92PvmDTowaZGmo5oI82",
+  "s": "ok",
+  "a": "Disclosure",
+  "t": "When A Fire Starts To Burn",
+  "c": "Settle (Deluxe Version)",
+  "i": "GBUM71302618",
+  "via": "isrc"
+ },
+ "disclosure | white noise": {
+  "u": "https://open.spotify.com/track/7ANO3LRdvefIongRYm5Smz",
+  "s": "ok",
+  "a": "Disclosure, AlunaGeorge",
+  "t": "White Noise",
+  "c": "Settle (Deluxe Version)",
+  "i": "GBUM71302855",
+  "via": "isrc"
+ },
+ "disclosure | you & me": {
+  "u": "https://open.spotify.com/track/1t1TlScCLPDiWihHFGHrrB",
+  "s": "ok",
+  "a": "Disclosure, Eliza Doolittle",
+  "t": "You & Me",
+  "c": "Settle (Deluxe Version)",
+  "i": "GBUM71302856",
+  "via": "isrc"
+ },
+ "dj cam | love junkies": {
+  "miss": true
+ },
+ "dj cam | swim": {
+  "u": "https://open.spotify.com/track/5gaSe6qpwxL4TOgXwzRDFo",
+  "s": "ok",
+  "a": "DJ Cam, Chris James",
+  "t": "Swim",
+  "c": "Seven",
+  "i": "FRR661000002",
+  "via": "isrc"
+ },
  "dj falcon | hello my friend": {
   "u": "https://open.spotify.com/track/1G2ozC53GtFh69M4F3Eukn",
   "s": "doubt",
@@ -2871,6 +3892,15 @@
   "t": "Hello",
   "c": "Hello",
   "i": "GX4R52444209"
+ },
+ "dj krush | kemuri": {
+  "u": "https://open.spotify.com/track/2mxTWNaUEHwdedwdS9KYcW",
+  "s": "ok",
+  "a": "DJ KRUSH",
+  "t": "Kemuri",
+  "c": "The Man From Mo’ Wax (Original Motion Picture Soundtrack)",
+  "i": "GBAQH9400029",
+  "via": "isrc"
  },
  "dj mehdi | lucky boy": {
   "u": "https://open.spotify.com/track/4SXxLcswumm8Cs7CZciU0J",
@@ -2888,6 +3918,51 @@
   "t": "Signatune",
   "c": "Lucky Boy",
   "i": "FR0NT0600130",
+  "via": "isrc"
+ },
+ "dj okawari | flower dance": {
+  "u": "https://open.spotify.com/track/1hp8K7DBnm5ih8BHApF5ZN",
+  "s": "ok",
+  "a": "DJ Okawari",
+  "t": "Flower Dance",
+  "c": "A Cup Of Coffee",
+  "i": "JPZ921010253",
+  "via": "isrc"
+ },
+ "dj okawari | luv letter": {
+  "u": "https://open.spotify.com/track/60mjatPf9M1fXkBmei0ATb",
+  "s": "ok",
+  "a": "DJ Okawari",
+  "t": "Luv Letter",
+  "c": "MIRROR",
+  "i": "JPZ920905105",
+  "via": "isrc"
+ },
+ "dj shadow | building steam with a grain of salt": {
+  "u": "https://open.spotify.com/track/4Ms0GKHCtr5Lpg4dKOhO2I",
+  "s": "ok",
+  "a": "DJ Shadow",
+  "t": "Building Steam With A Grain Of Salt",
+  "c": "Endtroducing.....",
+  "i": "GBAQH9600066",
+  "via": "isrc"
+ },
+ "dj shadow | midnight in a perfect world": {
+  "u": "https://open.spotify.com/track/1a9maLxqpx3cxjY1lTj62B",
+  "s": "ok",
+  "a": "DJ Shadow",
+  "t": "Midnight In A Perfect World",
+  "c": "Endtroducing.....",
+  "i": "GBAQH9600061",
+  "via": "isrc"
+ },
+ "dj shadow | stem/long stem": {
+  "u": "https://open.spotify.com/track/1EfflLyN9aRCSdEZlZKori",
+  "s": "ok",
+  "a": "DJ Shadow",
+  "t": "Stem / Long Stem - Medley",
+  "c": "Endtroducing.....",
+  "i": "GBAQH9600069",
   "via": "isrc"
  },
  "djavan | flor de lis": {
@@ -2917,6 +3992,42 @@
   "i": "USRC11903454",
   "via": "isrc"
  },
+ "dom dolla | take it": {
+  "u": "https://open.spotify.com/track/14fIlfcmFPlj4V2IazeJ25",
+  "s": "ok",
+  "a": "Dom Dolla",
+  "t": "Take It",
+  "c": "Take It",
+  "i": "AUDCB1701202",
+  "via": "isrc"
+ },
+ "domenico scarlatti | sonata in d minor, k. 9": {
+  "u": "https://open.spotify.com/track/1I7PwZcBlExL3f98TGY6bX",
+  "s": "perf",
+  "a": "Domenico Scarlatti, Ivo Kahanek",
+  "t": "Sonata in D Minor, K 9",
+  "c": "Domenico Scarlatti: 550 Sonatas for Solo Keyboard, Vol. 1 (Ivo Kahánek)",
+  "i": "CZD941800096",
+  "via": "isrc"
+ },
+ "donna summer | bad girls": {
+  "u": "https://open.spotify.com/track/1ibRqifchaAfeNdQGpbRVW",
+  "s": "ok",
+  "a": "Donna Summer",
+  "t": "Bad Girls",
+  "c": "Bad Girls",
+  "i": "USPR39402398",
+  "via": "isrc"
+ },
+ "donna summer | hot stuff": {
+  "u": "https://open.spotify.com/track/2zMJN9JvDlvGP4jB03l1Bz",
+  "s": "ok",
+  "a": "Donna Summer",
+  "t": "Hot Stuff",
+  "c": "Bad Girls",
+  "i": "USPR37907202",
+  "via": "isrc"
+ },
  "donna summer | i feel love": {
   "u": "https://open.spotify.com/track/1vCBk33l9HaWp5FOnhSGxk",
   "s": "ok",
@@ -2924,6 +4035,15 @@
   "t": "I Feel Love",
   "c": "I Remember Yesterday",
   "i": "USPR39402393",
+  "via": "isrc"
+ },
+ "donna summer | love to love you baby": {
+  "u": "https://open.spotify.com/track/0tNFxcsvTVXBeCBkb1JJ7i",
+  "s": "ok",
+  "a": "Donna Summer",
+  "t": "Love To Love You Baby",
+  "c": "Disco Dancing",
+  "i": "USWWW0125678",
   "via": "isrc"
  },
  "donny hathaway | a song for you": {
@@ -2962,6 +4082,15 @@
   "i": "GBAJE6500151",
   "via": "isrc"
  },
+ "dontcry | redbone": {
+  "u": "https://open.spotify.com/track/2hYuPn9UXZCqkA3mMedCXe",
+  "s": "ok",
+  "a": "Dontcry",
+  "t": "Redbone",
+  "c": "Redbone",
+  "i": "QZB4J1858736",
+  "via": "isrc"
+ },
  "doris monteiro | mudando de conversa": {
   "u": "https://open.spotify.com/track/4hInuOs9Q1wcm4dwyPGklb",
   "s": "ok",
@@ -2971,6 +4100,24 @@
   "i": "BREMI7800598",
   "via": "isrc"
  },
+ "dua lipa | levitating": {
+  "u": "https://open.spotify.com/track/39LLxExYz6ewLAcYrzQQyP",
+  "s": "ok",
+  "a": "Dua Lipa",
+  "t": "Levitating",
+  "c": "Future Nostalgia",
+  "i": "GBAHT1901299",
+  "via": "isrc"
+ },
+ "dua lipa | new rules": {
+  "u": "https://open.spotify.com/track/2ekn2ttSfGqwhhate0LSR0",
+  "s": "ok",
+  "a": "Dua Lipa",
+  "t": "New Rules",
+  "c": "Dua Lipa (Deluxe)",
+  "i": "GBAHT1600310",
+  "via": "isrc"
+ },
  "dua lipa | physical": {
   "u": "https://open.spotify.com/track/5px6upUHM3fhOP621Edp4V",
   "s": "ok",
@@ -2978,6 +4125,60 @@
   "t": "Physical",
   "c": "Physical",
   "i": "GBAHT1901298",
+  "via": "isrc"
+ },
+ "duck sauce | barbra streisand": {
+  "u": "https://open.spotify.com/track/1tQCOdjHZAv7wlKaV54QsQ",
+  "s": "ok",
+  "a": "Duck Sauce, A-Trak, Armand Van Helden",
+  "t": "Barbra Streisand",
+  "c": "Quack",
+  "i": "QMSDU2000011",
+  "via": "isrc"
+ },
+ "duke dumont | need u (100%)": {
+  "u": "https://open.spotify.com/track/1I0mRrowc6HCoED6hoAB2q",
+  "s": "ok",
+  "a": "Duke Dumont, A*M*E",
+  "t": "Need U (100%) (feat. A*M*E)",
+  "c": "Need U (100%) (feat. A*M*E) [Remixes]",
+  "i": "GBCEN1300002",
+  "via": "isrc"
+ },
+ "duran duran | hungry like the wolf": {
+  "u": "https://open.spotify.com/track/39lSeqnyjZJejRuaREfyLL",
+  "s": "ok",
+  "a": "Duran Duran",
+  "t": "Hungry Like the Wolf - 2009 Remaster",
+  "c": "Rio (Collector's Edition)",
+  "i": "GBAYE0901090",
+  "via": "isrc"
+ },
+ "duran duran | ordinary world": {
+  "u": "https://open.spotify.com/track/0wokCRaKD0zPNhMRXAgVsr",
+  "s": "ok",
+  "a": "Duran Duran",
+  "t": "Ordinary World",
+  "c": "Duran Duran",
+  "i": "GBAYE9200048",
+  "via": "isrc"
+ },
+ "duran duran | rio": {
+  "u": "https://open.spotify.com/track/43eBgYRTmu5BJnCJDBU5Hb",
+  "s": "ok",
+  "a": "Duran Duran",
+  "t": "Rio - 2009 Remaster",
+  "c": "Rio (Collector's Edition)",
+  "i": "GBAYE0901087",
+  "via": "isrc"
+ },
+ "duran duran | save a prayer": {
+  "u": "https://open.spotify.com/track/1ff8lsrJ2kuZuofMw81EQo",
+  "s": "ok",
+  "a": "Duran Duran",
+  "t": "Save a Prayer - 2009 Remaster",
+  "c": "Rio (Collector's Edition)",
+  "i": "GBAYE0901094",
   "via": "isrc"
  },
  "dustin o'halloran | opus 23": {
@@ -3025,6 +4226,24 @@
   "i": "USEE11300353",
   "via": "isrc"
  },
+ "earth, wind & fire | boogie wonderland": {
+  "u": "https://open.spotify.com/track/6ztstiyZL6FXzh4aG46ZPD",
+  "s": "ok",
+  "a": "Earth, Wind & Fire, The Emotions",
+  "t": "Boogie Wonderland (with The Emotions)",
+  "c": "I Am",
+  "i": "USSM19922860",
+  "via": "isrc"
+ },
+ "earth, wind & fire | fantasy": {
+  "u": "https://open.spotify.com/track/2GH5jo15wbTv1Ll7zXEzSg",
+  "s": "ok",
+  "a": "Earth, Wind & Fire",
+  "t": "Fantasy",
+  "c": "All 'N All",
+  "i": "USSM17700629",
+  "via": "isrc"
+ },
  "earth, wind & fire | getaway": {
   "u": "https://open.spotify.com/track/67J6NR2Tdl0h2epWHcCBBN",
   "s": "ok",
@@ -3032,6 +4251,15 @@
   "t": "Getaway",
   "c": "Spirit",
   "i": "USSM19916868",
+  "via": "isrc"
+ },
+ "earth, wind & fire | let's groove": {
+  "u": "https://open.spotify.com/track/3koCCeSaVUyrRo3N2gHrd8",
+  "s": "ok",
+  "a": "Earth, Wind & Fire",
+  "t": "Let's Groove",
+  "c": "Raise!",
+  "i": "USSM18100641",
   "via": "isrc"
  },
  "earth, wind & fire | september": {
@@ -3050,6 +4278,15 @@
   "t": "Shining Star",
   "c": "That's The Way Of The World",
   "i": "USSM17400660",
+  "via": "isrc"
+ },
+ "ed sheeran | shape of you": {
+  "u": "https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI3",
+  "s": "ok",
+  "a": "Ed Sheeran",
+  "t": "Shape of You",
+  "c": "÷ (Deluxe)",
+  "i": "GBAHS1600463",
   "via": "isrc"
  },
  "eddie kendricks | keep on truckin'": {
@@ -3088,6 +4325,24 @@
   "i": "BRMCA6700195",
   "via": "isrc"
  },
+ "edvard grieg | lyric pieces: notturno": {
+  "u": "https://open.spotify.com/track/02uo6ZrlKJhrtGER2uVQRe",
+  "s": "perf",
+  "a": "Edvard Grieg, Mikhail Pletnev",
+  "t": "Lyric Pieces – Book 5, Op. 54: No. 4, Nocturne",
+  "c": "Grieg. Piano Works",
+  "i": "USB8U1600280",
+  "via": "isrc"
+ },
+ "edvard grieg | lyric pieces: wedding day at troldhaugen": {
+  "u": "https://open.spotify.com/track/5swSVyYE0r4W0mU7n8EZD9",
+  "s": "perf",
+  "a": "Wilhelm Ohmen",
+  "t": "Lyric Pieces: Wedding Day at Troldhaugen",
+  "c": "Berühmte Zugaben, Vol. 2",
+  "i": "DEAT71208985",
+  "via": "isrc"
+ },
  "edward artemiev | solaris": {
   "u": "https://open.spotify.com/track/4zGP1fWooPwujzx3VnGcHd",
   "s": "doubt",
@@ -3104,6 +4359,32 @@
   "c": "War And Peace",
   "i": "USMO17000050",
   "via": "isrc"
+ },
+ "eevee | moonlight": {
+  "u": "https://open.spotify.com/track/5JsVVR6uQ7GyLwJVxQjpnT",
+  "s": "ok",
+  "a": "eevee eveline",
+  "t": "moonlight",
+  "c": "cant.leave Lofi",
+  "i": "JP92W2509012",
+  "via": "isrc"
+ },
+ "eiffel 65 | blue (da ba dee)": {
+  "u": "https://open.spotify.com/track/5p7L0FjkpMhYB64OzYgZU2",
+  "s": "ok",
+  "a": "Eiffel 65, Gabry Ponte",
+  "t": "Blue (Da Ba Dee) - Gabry Ponte Ice Pop Radio",
+  "c": "Blue (Da Ba Dee)",
+  "i": "ITT019810102",
+  "via": "isrc"
+ },
+ "elijah who | lazy afternoon": {
+  "u": "https://open.spotify.com/track/7K0EOXrr9E0bR70LQlr8KA",
+  "s": "doubt",
+  "a": "Irene Kral",
+  "t": "Lazy Afternoon",
+  "c": "The Band And I",
+  "i": "USBN20200205"
  },
  "elis regina & tom jobim | só tinha de ser com você": {
   "u": "https://open.spotify.com/track/33NLorbVmhAZ0nmgOhWFbY",
@@ -3149,6 +4430,14 @@
   "c": "Soleil Samba",
   "i": "USPR36202480",
   "via": "isrc"
+ },
+ "elli et jacno | main dans la main": {
+  "u": "https://open.spotify.com/track/4v7uhE2htIC0nlYDDQKkWx",
+  "s": "doubt",
+  "a": "Elli & Jacno",
+  "t": "Main dans la main",
+  "c": "Tout Va Sauter",
+  "i": "FRZ080800349"
  },
  "elliott smith | angeles": {
   "u": "https://open.spotify.com/track/6HLW5MFFoBu15s3JWlbsJF",
@@ -3231,6 +4520,33 @@
   "i": "BREMI5900026",
   "via": "isrc"
  },
+ "emancipator | anthem": {
+  "u": "https://open.spotify.com/track/4qCYYhzI5bCz7JxV7VD4HH",
+  "s": "ok",
+  "a": "Emancipator",
+  "t": "Anthem",
+  "c": "Soon It Will Be Cold Enough",
+  "i": "TCABY1497187",
+  "via": "isrc"
+ },
+ "emancipator | lionheart": {
+  "u": "https://open.spotify.com/track/1MfZ0TFSbzeWtZSZWlScxz",
+  "s": "ok",
+  "a": "Emancipator",
+  "t": "Lionheart",
+  "c": "Soon It Will Be Cold Enough",
+  "i": "TCABY1497175",
+  "via": "isrc"
+ },
+ "emancipator | soon it will be cold enough to build fires": {
+  "u": "https://open.spotify.com/track/7cHRys0Lhk9642dLaPUMkm",
+  "s": "ok",
+  "a": "Emancipator",
+  "t": "Soon It Will Be Cold Enough to Build Fires",
+  "c": "Soon It Will Be Cold Enough",
+  "i": "TCABY1497186",
+  "via": "isrc"
+ },
  "emeralds | candy shoppe": {
   "u": "https://open.spotify.com/track/3arqQGuSd3iOva7BH6jLqm",
   "s": "ok",
@@ -3276,6 +4592,51 @@
   "i": "GBAAA8600074",
   "via": "isrc"
  },
+ "enrique granados | danzas españolas: andaluza": {
+  "u": "https://open.spotify.com/track/2giSlIrNkYjrGrtqUo8UbE",
+  "s": "ok",
+  "a": "Enrique Granados, Benita Meshulam",
+  "t": "Danzas Espanolas - Andaluza (No. 5)",
+  "c": "Goyescas",
+  "i": "US99C0512507",
+  "via": "isrc"
+ },
+ "erasure | a little respect": {
+  "u": "https://open.spotify.com/track/0gwTpNr6ERJo01xub8dI2z",
+  "s": "ok",
+  "a": "Erasure",
+  "t": "A Little Respect",
+  "c": "A Little Respect",
+  "i": "GBAJH9900159",
+  "via": "isrc"
+ },
+ "erasure | sometimes": {
+  "u": "https://open.spotify.com/track/6vWxekG1V3KJ5UQC3r34DK",
+  "s": "ok",
+  "a": "Erasure",
+  "t": "Sometimes - 2011 Remaster",
+  "c": "Sometimes",
+  "i": "GBAJH1100066",
+  "via": "isrc"
+ },
+ "eric prydz | call on me": {
+  "u": "https://open.spotify.com/track/1As4KC3YYpu89aBt7EqL2m",
+  "s": "ok",
+  "a": "Eric Prydz",
+  "t": "Call on Me",
+  "c": "Call On Me (Remixes)",
+  "i": "GBCEN0400131",
+  "via": "isrc"
+ },
+ "eric prydz | pjanoo": {
+  "u": "https://open.spotify.com/track/0F2BxpbxH8Yc3pLub48hrb",
+  "s": "check",
+  "a": "Eric Prydz",
+  "t": "Pjanoo - Radio Edit",
+  "c": "Pjanoo",
+  "i": "GBCEN0800951",
+  "via": "isrc"
+ },
  "erik satie | gnossienne no. 1": {
   "u": "https://open.spotify.com/track/0LZNQF8LymynItVKYhGIDR",
   "s": "ok",
@@ -3318,6 +4679,24 @@
   "c": "Entremont Plays Satie",
   "i": "USSM11509439"
  },
+ "erik satie | je te veux": {
+  "u": "https://open.spotify.com/track/43X3chUGhdhFLUIHJglQJg",
+  "s": "ok",
+  "a": "Erik Satie, Stéphane Blet",
+  "t": "Je te veux",
+  "c": "Erik Satie Piano Works",
+  "i": "FRX201615150",
+  "via": "isrc"
+ },
+ "erroll garner | misty": {
+  "u": "https://open.spotify.com/track/1V87tTQ0lLptQroX7uD3ZA",
+  "s": "ok",
+  "a": "Erroll Garner",
+  "t": "Misty",
+  "c": "Jazz Around Midnight: Erroll Garner",
+  "i": "USPR35400074",
+  "via": "isrc"
+ },
  "erykah badu | bag lady": {
   "u": "https://open.spotify.com/track/7BgUcOjSOlKJXASLgJ6bx1",
   "s": "ok",
@@ -3345,6 +4724,15 @@
   "i": "USUR19902259",
   "via": "isrc"
  },
+ "erykah badu | on & on": {
+  "u": "https://open.spotify.com/track/0tNuJpBgtE65diL6Q8Q7fI",
+  "s": "ok",
+  "a": "Erykah Badu",
+  "t": "On & On",
+  "c": "Baduizm",
+  "i": "USUR19700556",
+  "via": "isrc"
+ },
  "erykah badu | tyrone": {
   "u": "https://open.spotify.com/track/1MCem6JigI6jgQPMgriKbU",
   "s": "check",
@@ -3352,6 +4740,15 @@
   "t": "Tyrone - Live",
   "c": "Live",
   "i": "USUR19700441",
+  "via": "isrc"
+ },
+ "etienne de crécy | am i wrong": {
+  "u": "https://open.spotify.com/track/3JIrefSf1HEDk4dccWWHQ3",
+  "s": "ok",
+  "a": "Etienne de Crécy ",
+  "t": "Am I Wrong",
+  "c": "Tempovision",
+  "i": "FRR900000030",
   "via": "isrc"
  },
  "etta james | at last": {
@@ -3398,6 +4795,15 @@
   "i": "USSM18600196",
   "via": "isrc"
  },
+ "eurythmics | love is a stranger": {
+  "u": "https://open.spotify.com/track/3Zxcum5knMTjhQ5JkhjkdS",
+  "s": "ok",
+  "a": "Eurythmics, Annie Lennox, Dave Stewart",
+  "t": "Love Is a Stranger - 2005 Remaster",
+  "c": "Sweet Dreams (Are Made Of This)",
+  "i": "GBARL0300584",
+  "via": "isrc"
+ },
  "eurythmics | sweet dreams (are made of this)": {
   "u": "https://open.spotify.com/track/1TfqLAPs4K3s2rJMoCokcS",
   "s": "ok",
@@ -3405,6 +4811,24 @@
   "t": "Sweet Dreams (Are Made of This) - 2005 Remaster",
   "c": "Sweet Dreams (Are Made Of This)",
   "i": "GBARL0300589",
+  "via": "isrc"
+ },
+ "eurythmics | there must be an angel (playing with my heart)": {
+  "u": "https://open.spotify.com/track/4XUIgBuVeDzK216SWKdZuQ",
+  "s": "ok",
+  "a": "Eurythmics, Annie Lennox, Dave Stewart",
+  "t": "There Must Be an Angel (Playing with My Heart)",
+  "c": "Be Yourself Tonight",
+  "i": "GBARL0300617",
+  "via": "isrc"
+ },
+ "evelyn \"champagne\" king | shame": {
+  "u": "https://open.spotify.com/track/2lKRE5CbFx6J4w1ZGsfqVp",
+  "s": "ok",
+  "a": "Evelyn \"Champagne\" King",
+  "t": "Shame",
+  "c": "Smooth Talk (Expanded Edition)",
+  "i": "USRC17708313",
   "via": "isrc"
  },
  "explosions in the sky | first breath after coma": {
@@ -3425,6 +4849,15 @@
   "i": "GBBRP0355005",
   "via": "isrc"
  },
+ "ezra collective | victory dance": {
+  "u": "https://open.spotify.com/track/2BJXCCfQmQ9LFx2MRnVM94",
+  "s": "ok",
+  "a": "Ezra Collective",
+  "t": "Victory Dance",
+  "c": "Victory Dance",
+  "i": "USBQU2100148",
+  "via": "isrc"
+ },
  "fairport convention | matty groves": {
   "u": "https://open.spotify.com/track/4VqNDs8F2k4Yoq3h8AEdND",
   "s": "ok",
@@ -3443,6 +4876,24 @@
   "i": "GBAAN6900035",
   "via": "isrc"
  },
+ "faithless | god is a dj": {
+  "u": "https://open.spotify.com/track/4exGSaz6lVTxxZVF1xVD4k",
+  "s": "ok",
+  "a": "Faithless, David Guetta",
+  "t": "God is A DJ",
+  "c": "God Is a DJ",
+  "i": "GBCEN2100218",
+  "via": "isrc"
+ },
+ "faithless | insomnia": {
+  "u": "https://open.spotify.com/track/5z5wYWL1IO6y2yEFBOiGt0",
+  "s": "ok",
+  "a": "Faithless, Rollo Armstrong, Sister Bliss",
+  "t": "Insomnia",
+  "c": "Reverence",
+  "i": "GBBXH9820026",
+  "via": "isrc"
+ },
  "fakear | la lune rousse": {
   "u": "https://open.spotify.com/track/4K1gaUG8NTnIqWrsLfXf1B",
   "s": "ok",
@@ -3450,6 +4901,68 @@
   "t": "La lune rousse",
   "c": "Sauvage",
   "i": "FR0Z41301100",
+  "via": "isrc"
+ },
+ "falco | rock me amadeus": {
+  "u": "https://open.spotify.com/track/67Dd0BI81gu6QT7otMd4Gm",
+  "s": "ok",
+  "a": "Falco",
+  "t": "Rock Me Amadeus",
+  "c": "Rock Me Amadeus EP",
+  "i": "ATB158500018",
+  "via": "isrc"
+ },
+ "fat jon | shiki no uta": {
+  "u": "https://open.spotify.com/track/3IYPLyQDgCJsyRgJ1NWWGv",
+  "s": "doubt",
+  "a": "MINMI",
+  "t": "Shiki no Uta",
+  "c": "samurai champloo music record departure",
+  "i": "JPVI00405950"
+ },
+ "fatboy slim | praise you": {
+  "u": "https://open.spotify.com/track/6fpFhipHQhDgCpSeCTXJvA",
+  "s": "ok",
+  "a": "Fatboy Slim",
+  "t": "Praise You (Mixed)",
+  "c": "Right Here, Right Then (DJ Mix)",
+  "i": "GB5KW2203463",
+  "via": "isrc"
+ },
+ "fatboy slim | right here, right now": {
+  "u": "https://open.spotify.com/track/3szSyYRapmpvq9UKU3drwy",
+  "s": "ok",
+  "a": "Fatboy Slim, Topic, Marco Generani",
+  "t": "Right Here, Right Now - Rework",
+  "c": "Right Here, Right Now (Rework)",
+  "i": "GBHAD2600010",
+  "via": "isrc"
+ },
+ "fatboy slim | the rockafeller skank": {
+  "u": "https://open.spotify.com/track/18MSYWuOIDb8YhBHOjfjkX",
+  "s": "ok",
+  "a": "Fatboy Slim",
+  "t": "The Rockafeller Skank",
+  "c": "The Rockafeller Skank EP",
+  "i": "GBBMQ9900048",
+  "via": "isrc"
+ },
+ "fatboy slim | weapon of choice": {
+  "u": "https://open.spotify.com/track/1sooHNTnK4CAn7HLTU3Q59",
+  "s": "ok",
+  "a": "Fatboy Slim",
+  "t": "Weapon of Choice",
+  "c": "Weapon of Choice EP",
+  "i": "GBBMQ1000206",
+  "via": "isrc"
+ },
+ "fedde le grand | put your hands up for detroit": {
+  "u": "https://open.spotify.com/track/2tyMOrVliF1wRnumVdcEwP",
+  "s": "check",
+  "a": "Fedde Le Grand",
+  "t": "Put Your Hands Up For Detroit - Radio Edit",
+  "c": "Put Your Hands Up For Detroit",
+  "i": "GBHAD0600321",
   "via": "isrc"
  },
  "feder | goodbye": {
@@ -3468,6 +4981,15 @@
   "t": "Lordly (feat. Alex Aiono)",
   "c": "Lordly (feat. Alex Aiono)",
   "i": "FRZ041601072",
+  "via": "isrc"
+ },
+ "federico mompou | música callada: no. 1": {
+  "u": "https://open.spotify.com/track/0ppLq6l89BrLlRJCBgwfM1",
+  "s": "perf",
+  "a": "Federico Mompou, Guillaume Coppola",
+  "t": "Música Callada: No. 1, Angelico",
+  "c": "Musiques du silence",
+  "i": "FR6V51800120",
   "via": "isrc"
  },
  "feist | 1234": {
@@ -3506,6 +5028,15 @@
   "i": "FRUM70600215",
   "via": "isrc"
  },
+ "felix mendelssohn | songs without words: venetian gondola song": {
+  "u": "https://open.spotify.com/track/7MrTBxenbv9BsJBKzVTCOw",
+  "a": "Felix Mendelssohn, Yu Kosuge",
+  "t": "無言歌集　第5巻 第5番 イ短調「ヴェネツィアの舟歌 第3」作品62-5",
+  "c": "メンデルスゾーン：ピアノ協奏曲第1番 他",
+  "s": "perf",
+  "i": "JPN200900846",
+  "via": "isrc"
+ },
  "fennesz | endless summer": {
   "u": "https://open.spotify.com/track/2DYGS6lBV7lId0oviQaeJL",
   "s": "ok",
@@ -3540,6 +5071,42 @@
   "t": "The Lion's Roar",
   "c": "The Lion's Roar",
   "i": "GBDNH1100096",
+  "via": "isrc"
+ },
+ "fisher | losing it": {
+  "u": "https://open.spotify.com/track/6ho0GyrWZN3mhi9zVRW7xi",
+  "s": "ok",
+  "a": "FISHER",
+  "t": "Losing It",
+  "c": "Losing It",
+  "i": "CA5KR1821202",
+  "via": "isrc"
+ },
+ "fkj & masego | tadow": {
+  "u": "https://open.spotify.com/track/6FMMd1fixOMmhplCevpjL7",
+  "s": "ok",
+  "a": "Masego, FKJ",
+  "t": "Tadow",
+  "c": "Lady Lady",
+  "i": "QM24S1703810",
+  "via": "isrc"
+ },
+ "fkj | better give u up": {
+  "u": "https://open.spotify.com/track/4c60yLpE5lXvICT0pyEaZ5",
+  "s": "ok",
+  "a": "FKJ",
+  "t": "Better Give U Up",
+  "c": "French Kiwi Juice",
+  "i": "FR10S1734393",
+  "via": "isrc"
+ },
+ "fkj | ylang ylang": {
+  "u": "https://open.spotify.com/track/4labmONYiTJwI6SRtnogMj",
+  "s": "ok",
+  "a": "FKJ, ((( O )))",
+  "t": "Ylang Ylang",
+  "c": "Ylang Ylang",
+  "i": "GBKPL1970166",
   "via": "isrc"
  },
  "fleet foxes | blue ridge mountains": {
@@ -3659,6 +5226,24 @@
   "i": "USLB12010001",
   "via": "isrc"
  },
+ "floating points | nuits sonores": {
+  "u": "https://open.spotify.com/track/6EbN8Dtjek4BEjL9f085HC",
+  "s": "ok",
+  "a": "Floating Points",
+  "t": "Nuits Sonores",
+  "c": "Nuits Sonores / Nectarines",
+  "i": "GB4HG1400008",
+  "via": "isrc"
+ },
+ "floating points | silhouettes (i, ii & iii)": {
+  "u": "https://open.spotify.com/track/3iwaoa7ypARKkQG3JrgEXr",
+  "s": "ok",
+  "a": "Floating Points",
+  "t": "Silhouettes (I, II & III)",
+  "c": "Elaenia",
+  "i": "UKCFH1500002",
+  "via": "isrc"
+ },
  "floetry | say yes": {
   "u": "https://open.spotify.com/track/2fE4MbwX3QGMzNaMjGVhtw",
   "s": "ok",
@@ -3684,6 +5269,71 @@
   "t": "Savoir aimer",
   "c": "Savoir Aimer",
   "i": "FRZ039701480",
+  "via": "isrc"
+ },
+ "flying lotus | camel": {
+  "u": "https://open.spotify.com/track/1s3rwO3RQ8AeHhQVnUxOgh",
+  "s": "ok",
+  "a": "Flying Lotus",
+  "t": "Camel",
+  "c": "Los Angeles",
+  "i": "GBBPW0800007",
+  "via": "isrc"
+ },
+ "flying lotus | massage situation": {
+  "u": "https://open.spotify.com/track/5Uqk4advjDTn8XHZegplGL",
+  "s": "ok",
+  "a": "Flying Lotus",
+  "t": "Massage Situation",
+  "c": "Reset EP",
+  "i": "GBBPW0700095",
+  "via": "isrc"
+ },
+ "flying lotus | tea leaf dancers": {
+  "u": "https://open.spotify.com/track/1D6Xuo2PmLcK247cgvX7AV",
+  "s": "ok",
+  "a": "Flying Lotus, Andreya Triana",
+  "t": "Tea Leaf Dancers",
+  "c": "Reset EP",
+  "i": "GBBPW0700093",
+  "via": "isrc"
+ },
+ "force of nature | tale of mystic": {
+  "miss": true
+ },
+ "four tet | angel echoes": {
+  "u": "https://open.spotify.com/track/4ja4D4qcwGC5Zg1IwDWsIL",
+  "s": "ok",
+  "a": "Four Tet",
+  "t": "Angel Echoes",
+  "c": "There Is Love in You (Expanded Edition)",
+  "i": "GBCEL0900699",
+  "via": "isrc"
+ },
+ "four tet | baby": {
+  "u": "https://open.spotify.com/track/48PoAQ3TOA2FYCneuagdL6",
+  "s": "ok",
+  "a": "Four Tet",
+  "t": "Baby",
+  "c": "4T Recordings",
+  "i": "GBXNG2051002",
+  "via": "isrc"
+ },
+ "four tet | morning side": {
+  "u": "https://open.spotify.com/track/1VdODpkKqLQ20VNlyN2H9e",
+  "s": "doubt",
+  "a": "Donny & Marie Osmond",
+  "t": "Morning Side Of The Mountain",
+  "c": "I'm Leaving It All Up To You",
+  "i": "USUM71801216"
+ },
+ "four tet | two thousand and seventeen": {
+  "u": "https://open.spotify.com/track/2ZIaH69kaz55RM4Pjx6KXl",
+  "s": "ok",
+  "a": "Four Tet",
+  "t": "Two Thousand and Seventeen",
+  "c": "New Energy",
+  "i": "GBXNG1744401",
   "via": "isrc"
  },
  "four tops | i can't help myself (sugar pie honey bunch)": {
@@ -3766,6 +5416,15 @@
   "i": "FRG951300230",
   "via": "isrc"
  },
+ "francis poulenc | improvisation no. 15 \"hommage à édith piaf\"": {
+  "u": "https://open.spotify.com/track/2yj35O7A9fKllxbePaHVEs",
+  "s": "perf",
+  "a": "Andy Jurik",
+  "t": "Improvisation No. 15 (Hommage à Edith Piaf)",
+  "c": "strive",
+  "i": "QZN722000002",
+  "via": "isrc"
+ },
  "frank ocean | ivy": {
   "u": "https://open.spotify.com/track/2ZWlPOoWh0626oTaHrnl2a",
   "s": "ok",
@@ -3802,6 +5461,94 @@
   "i": "USUM71202995",
   "via": "isrc"
  },
+ "frank sinatra | what are you doing new year's eve?": {
+  "u": "https://open.spotify.com/track/19NdiithlwC8EfytiHVk7a",
+  "s": "doubt",
+  "a": "Ella Fitzgerald",
+  "t": "What Are You Doing New Year's Eve?",
+  "c": "Ella Wishes You A Swinging Christmas (Expanded Edition)",
+  "i": "USF096025280"
+ },
+ "frankie goes to hollywood | relax": {
+  "u": "https://open.spotify.com/track/5WJ92b9eMC0xZ7BaukU1E4",
+  "s": "ok",
+  "a": "Frankie Goes To Hollywood",
+  "t": "Relax",
+  "c": "Maximum Joy",
+  "i": "GBAHW0100371",
+  "via": "isrc"
+ },
+ "frankie goes to hollywood | two tribes": {
+  "u": "https://open.spotify.com/track/5NN5MQyE3Lo91zAEHpGa7S",
+  "s": "ok",
+  "a": "Frankie Goes To Hollywood",
+  "t": "Two Tribes",
+  "c": "Welcome To The Pleasuredome",
+  "i": "GBAHW9900024",
+  "via": "isrc"
+ },
+ "franz liszt | consolation no. 3": {
+  "u": "https://open.spotify.com/track/3DE2mPWhLryGAYi7qgtepN",
+  "s": "perf",
+  "a": "Jeffrey Reid Baker",
+  "t": "Consolation No. 3",
+  "c": "Fantastic World Of Franz Liszt",
+  "i": "USSYN9919975",
+  "via": "isrc"
+ },
+ "franz liszt | liebestraum no. 3": {
+  "u": "https://open.spotify.com/track/2u9VGZmVz7Rm01SfDgzcfA",
+  "s": "perf",
+  "a": "Franz Liszt, Lang Lang",
+  "t": "Liebestraum No. 3 in A-Flat Major, S. 541 / 3",
+  "c": "Liszt - My Piano Hero",
+  "i": "USSM11103277",
+  "via": "isrc"
+ },
+ "franz liszt | un sospiro": {
+  "u": "https://open.spotify.com/track/4E1Rquqd8ZAnOy3BYK0K1Z",
+  "s": "perf",
+  "a": "Franz Liszt, Van Cliburn",
+  "t": "Un sospiro",
+  "c": "My Favorite Liszt",
+  "i": "USBC19901736",
+  "via": "isrc"
+ },
+ "franz schubert | impromptu in g-flat major, d. 899 no. 3": {
+  "u": "https://open.spotify.com/track/6Yoair2zwxjfXXo3d1METX",
+  "s": "ok",
+  "a": "Håkon Austbø",
+  "t": "Impromptu in G Flat Major, D. 899 (Op. 90), No. 3: Andante",
+  "c": "Schubert: Impromptus",
+  "i": "USV351305507",
+  "via": "isrc"
+ },
+ "franz schubert | moment musical no. 3": {
+  "u": "https://open.spotify.com/track/3OVbOs3BE3AH7tkYl8CHlF",
+  "s": "ok",
+  "a": "Franz Schubert, Tristan Pfaff",
+  "t": "Moment musical No. 3, Op. 94",
+  "c": "Piano Encores",
+  "i": "FR0V61510714"
+ },
+ "franz schubert | piano sonata in b-flat major, d. 960: i. molto moderato": {
+  "u": "https://open.spotify.com/track/4uP8h4PphlZh938Xk8n98B",
+  "s": "perf",
+  "a": "Franz Schubert, Athanasius Jung",
+  "t": "Piano Sonata in B-Flat Major, D. 960: I. Molto Moderato",
+  "c": "Franz Schubert: Piano Sonata D. 960, Wanderer Fantasy D. 720",
+  "i": "QZW9K2378694",
+  "via": "isrc"
+ },
+ "françois couperin | les barricades mystérieuses": {
+  "u": "https://open.spotify.com/track/3ntI5kwRir9u4Ob9v66fUM",
+  "s": "perf",
+  "a": "François Couperin, Miloš Karadaglić",
+  "t": "Les Barricades mystérieuses",
+  "c": "Baroque",
+  "i": "USSM12303900",
+  "via": "isrc"
+ },
  "françois feldman | les valses de vienne": {
   "u": "https://open.spotify.com/track/6J8iEzFAr5Y3rlUWwCgvA0",
   "s": "ok",
@@ -3809,6 +5556,42 @@
   "t": "Les valses de Vienne",
   "c": "Une Presence",
   "i": "FRZ038900720",
+  "via": "isrc"
+ },
+ "fred again.. | delilah (pull me out of this)": {
+  "u": "https://open.spotify.com/track/0Ftrkz2waaHcjKb4qYvLmz",
+  "s": "ok",
+  "a": "Fred again.., Delilah Montagu",
+  "t": "Delilah (pull me out of this)",
+  "c": "Delilah (pull me out of this)",
+  "i": "GBAHS2201028",
+  "via": "isrc"
+ },
+ "fred again.. | jungle": {
+  "u": "https://open.spotify.com/track/31B7wLv4yvtjDoTTmbnxeE",
+  "s": "ok",
+  "a": "Fred again..",
+  "t": "Jungle",
+  "c": "Jungle",
+  "i": "GBAHS2200844",
+  "via": "isrc"
+ },
+ "fred again.. | marea (we've lost dancing)": {
+  "u": "https://open.spotify.com/track/1t0Jmqg1pKVBbxjQFZebeR",
+  "s": "ok",
+  "a": "Fred again.., The Blessed Madonna",
+  "t": "Marea (we’ve lost dancing)",
+  "c": "Marea (we’ve lost dancing)",
+  "i": "GBAHS2100041",
+  "via": "isrc"
+ },
+ "fred again.. | turn on the lights again..": {
+  "u": "https://open.spotify.com/track/6gdDu39yYqPcaTgCwYEW8i",
+  "s": "ok",
+  "a": "Fred again.., Swedish House Mafia, Future",
+  "t": "Turn On The Lights again.. (feat. Future)",
+  "c": "Turn On The Lights again.. (feat. Future)",
+  "i": "GBAHS2201001",
   "via": "isrc"
  },
  "fred falke | 808 love": {
@@ -3837,6 +5620,24 @@
   "i": "USF067300010",
   "via": "isrc"
  },
+ "frédéric chopin | ballade no. 4 in f minor": {
+  "u": "https://open.spotify.com/track/3oFlCEQVmSNWIi9JAVzs3F",
+  "s": "ok",
+  "a": "Frédéric Chopin, Randolph Hokanson",
+  "t": "Ballade No. 4 in F Minor, Op. 52",
+  "c": "Ballade No. 4 in F Minor, Op. 52",
+  "i": "AEA2Z2549488",
+  "via": "isrc"
+ },
+ "frédéric chopin | nocturne in c-sharp minor, op. posth.": {
+  "u": "https://open.spotify.com/track/5anH7bV37RQ8Vr3tvHWvTO",
+  "s": "perf",
+  "a": "Frédéric Chopin, Idil Biret",
+  "t": "Nocturne in C-Sharp Minor, Op. Posth.",
+  "c": "Chopin: Nocturnes, Vol. 1",
+  "i": "HKI199231412",
+  "via": "isrc"
+ },
  "frédéric chopin | nocturne op. 9 no. 1": {
   "u": "https://open.spotify.com/track/4aijBhctU1NMf17f2HgYKN",
   "s": "ok",
@@ -3853,6 +5654,24 @@
   "t": "Prélude Op. 28 No. 4 en Mi mineur: Largo",
   "c": "Chopin - Sacre - Bortkiewicz: Préludes",
   "i": "FR1Q42100012"
+ },
+ "frédéric chopin | waltz in a minor, b. 150": {
+  "u": "https://open.spotify.com/track/6sO089sV6XG3Y7bH7aqdX3",
+  "s": "ok",
+  "a": "Boris Nikoloff, Frédéric Chopin",
+  "t": "Waltz in A minor, B. 150",
+  "c": "In Your Arms: Jazzy Piano, Vol. 12",
+  "i": "UKZVC2300229",
+  "via": "isrc"
+ },
+ "frédéric chopin | étude op. 10 no. 3 \"tristesse\"": {
+  "u": "https://open.spotify.com/track/3KApx7nUu4gAV7aTQxcYLz",
+  "s": "perf",
+  "a": "Frédéric Chopin, Chong Park",
+  "t": "Etude, Op. 10: No. 3, Tristesse",
+  "c": "Chopin: Fantaisie-Impromptu, Op. 66 & Etude, Op. 10",
+  "i": "KRB871430008",
+  "via": "isrc"
  },
  "funkadelic | (not just) knee deep": {
   "u": "https://open.spotify.com/track/2KD8aFAUQU5Ee5p8vk8vG6",
@@ -3879,6 +5698,15 @@
   "t": "One Nation Under A Groove",
   "c": "The Best Of Funkadelic, 1976 - 1981",
   "i": "GBAWA0518717",
+  "via": "isrc"
+ },
+ "gabriel fauré | nocturne no. 6": {
+  "u": "https://open.spotify.com/track/6NILOF5e68Jf54AIS7pcBV",
+  "s": "ok",
+  "a": "Gabriel Fauré",
+  "t": "Nocturne No. 6, Op. 63 - Remastered",
+  "c": "The Best of Fauré",
+  "i": "DEUE11885001",
   "via": "isrc"
  },
  "gal costa | baby": {
@@ -3917,6 +5745,15 @@
   "i": "USCA19886872",
   "via": "isrc"
  },
+ "gary numan | cars": {
+  "u": "https://open.spotify.com/track/4DSla2dkEgoOC7d0D4ZbtG",
+  "s": "ok",
+  "a": "Gary Numan",
+  "t": "Cars",
+  "c": "Cars",
+  "i": "GBAZP9700067",
+  "via": "isrc"
+ },
  "gas | pop 1": {
   "u": "https://open.spotify.com/track/3T6hC2yWf0fsUxM7uWXkDn",
   "s": "ok",
@@ -3935,6 +5772,15 @@
   "i": "DEU671600249",
   "via": "isrc"
  },
+ "george benson | give me the night": {
+  "u": "https://open.spotify.com/track/5gaUkg5JNk8c4mr2jnpX8H",
+  "s": "ok",
+  "a": "George Benson",
+  "t": "Give Me the Night",
+  "c": "Give Me the Night",
+  "i": "USWB10000902",
+  "via": "isrc"
+ },
  "george clinton | atomic dog": {
   "u": "https://open.spotify.com/track/1CMEA6mUbANAAW8gDC15Gz",
   "s": "ok",
@@ -3944,6 +5790,15 @@
   "i": "USCA20000328",
   "via": "isrc"
  },
+ "george gershwin | three preludes: no. 2": {
+  "u": "https://open.spotify.com/track/2x9JeUrgyQ1O0omT4YbDKo",
+  "s": "perf",
+  "a": "George Gershwin, Wolfgang Schlei, Nexas Quartet",
+  "t": "Three Preludes: No. 2, Andante con moto",
+  "c": "George Gershwin: Music for Saxophone Quartet",
+  "i": "ITLF52415949",
+  "via": "isrc"
+ },
  "george harrison | here comes the moon": {
   "u": "https://open.spotify.com/track/0bIdIeFq2cOUAxGo5AHBI0",
   "s": "ok",
@@ -3951,6 +5806,15 @@
   "t": "Here Comes the Moon",
   "c": "George Harrison",
   "i": "GBEXP0300013",
+  "via": "isrc"
+ },
+ "george michael | faith": {
+  "u": "https://open.spotify.com/track/0nd1Vs5BIoIU4TJlzR8KVB",
+  "s": "ok",
+  "a": "George Michael",
+  "t": "Faith - Remastered",
+  "c": "Faith",
+  "i": "GBARL1000855",
   "via": "isrc"
  },
  "gesaffelstein | hate or glory": {
@@ -4025,6 +5889,15 @@
   "i": "US2AR0130501",
   "via": "isrc"
  },
+ "gims | bella": {
+  "u": "https://open.spotify.com/track/1vELwZM3uBYWd8HrtddD4l",
+  "s": "ok",
+  "a": "GIMS",
+  "t": "Bella",
+  "c": "Subliminal (La face cachée)",
+  "i": "FR7U61200156",
+  "via": "isrc"
+ },
  "ginuwine | so anxious": {
   "u": "https://open.spotify.com/track/2zbjlcLi1VQWqDNYdhyx1l",
   "s": "ok",
@@ -4088,6 +5961,51 @@
   "i": "FR6V88200357",
   "via": "isrc"
  },
+ "gloria gaynor | never can say goodbye": {
+  "u": "https://open.spotify.com/track/5t3TuLA2ZUCxoPLUgISqzT",
+  "s": "ok",
+  "a": "Gloria Gaynor",
+  "t": "Never Can Say Goodbye - Rerecorded",
+  "c": "I Will Survive (Rerecorded)",
+  "i": "FR6V88200358",
+  "via": "isrc"
+ },
+ "gogo penguin | hopopono": {
+  "u": "https://open.spotify.com/track/3Z3wyUUPcKyw4nJkW2PqBA",
+  "s": "ok",
+  "a": "GoGo Penguin",
+  "t": "Hopopono",
+  "c": "v2.0 (Deluxe Edition)",
+  "i": "GBVTB1409010",
+  "via": "isrc"
+ },
+ "gogo penguin | murmuration": {
+  "u": "https://open.spotify.com/track/6DNWsuWuAXAlpmsad1sGfz",
+  "s": "ok",
+  "a": "GoGo Penguin",
+  "t": "Murmuration",
+  "c": "v2.0 (Deluxe Edition)",
+  "i": "GBVTB1409001",
+  "via": "isrc"
+ },
+ "gogo penguin | raven": {
+  "u": "https://open.spotify.com/track/28woJcutSKXdibqx4cJwis",
+  "s": "ok",
+  "a": "GoGo Penguin",
+  "t": "Raven",
+  "c": "A Humdrum Star (Deluxe)",
+  "i": "FRUM71702040",
+  "via": "isrc"
+ },
+ "gold | capitaine abandonné": {
+  "u": "https://open.spotify.com/track/0Hz226dT0ypX4JP7jHg9LW",
+  "s": "ok",
+  "a": "Gold",
+  "t": "Capitaine Abandonné",
+  "c": "GOLD Le long chemin (50ème anniversaire)",
+  "i": "TCACW1732555",
+  "via": "isrc"
+ },
  "gold | plus près des étoiles": {
   "u": "https://open.spotify.com/track/05OmZz1tixVBtXMx3cb4oc",
   "s": "ok",
@@ -4124,6 +6042,15 @@
   "i": "USRE19900467",
   "via": "isrc"
  },
+ "gorgon city | ready for your love": {
+  "u": "https://open.spotify.com/track/1y7agAufBsudgRXuq6Ekqb",
+  "s": "ok",
+  "a": "Gorgon City, MNEK",
+  "t": "Ready For Your Love",
+  "c": "Sirens (Deluxe)",
+  "i": "GBUM71307023",
+  "via": "isrc"
+ },
  "graham central station | hair": {
   "u": "https://open.spotify.com/track/4o1yx2u3jBmR360WIXZ3L0",
   "s": "ok",
@@ -4142,6 +6069,15 @@
   "i": "USRE10700769",
   "via": "isrc"
  },
+ "gramatik | muy tranquilo": {
+  "u": "https://open.spotify.com/track/0CnZPCeJ1B5Lj6KGPDVsE4",
+  "s": "ok",
+  "a": "Gramatik",
+  "t": "Muy Tranquilo",
+  "c": "Coffee Shop Selection",
+  "i": "USQY51535084",
+  "via": "isrc"
+ },
  "gregory alan isakov | san luis": {
   "u": "https://open.spotify.com/track/0mnWNvwXRNu82bpfi2rsuz",
   "s": "ok",
@@ -4158,6 +6094,24 @@
   "t": "At the River",
   "c": "Vertigo",
   "i": "GBAHK9900067",
+  "via": "isrc"
+ },
+ "groove armada | i see you baby": {
+  "u": "https://open.spotify.com/track/7zdScymclyy48QjCvbYjm2",
+  "s": "ok",
+  "a": "Groove Armada, Gramma Funk",
+  "t": "I See You Baby (feat. Gramma Funk)",
+  "c": "Vertigo",
+  "i": "GBAHK9900065",
+  "via": "isrc"
+ },
+ "groove armada | superstylin'": {
+  "u": "https://open.spotify.com/track/2yWyFT6bW1Rd9cjVvYi4v8",
+  "s": "ok",
+  "a": "Groove Armada",
+  "t": "Superstylin'",
+  "c": "Goodbye Country (Hello Nightclub)",
+  "i": "GBAHK0100089",
   "via": "isrc"
  },
  "grouper | alien observer": {
@@ -4358,6 +6312,41 @@
   "i": "USSM12200612",
   "via": "isrc"
  },
+ "harry styles | watermelon sugar": {
+  "u": "https://open.spotify.com/track/6UelLqGlWMcVH1E5c4H7lY",
+  "s": "ok",
+  "a": "Harry Styles",
+  "t": "Watermelon Sugar",
+  "c": "Fine Line",
+  "i": "USSM11912587",
+  "via": "isrc"
+ },
+ "hauschka | constant growth of fear": {
+  "u": "https://open.spotify.com/track/7aDJfX6l3NW4qtGsxbAeIN",
+  "s": "perf",
+  "a": "Fourth Eye",
+  "t": "Constant Growth",
+  "c": "Constant Growth",
+  "i": "QZAKB2472266"
+ },
+ "heatwave | always and forever": {
+  "u": "https://open.spotify.com/track/3w0pyHgJJW9JN0cJxmi33Z",
+  "s": "ok",
+  "a": "Heatwave",
+  "t": "Always and Forever",
+  "c": "Too Hot to Handle (Expanded Edition)",
+  "i": "USSM17200024",
+  "via": "isrc"
+ },
+ "heatwave | boogie nights": {
+  "u": "https://open.spotify.com/track/4NTSDu34al733aIuUWVJHo",
+  "s": "ok",
+  "a": "Heatwave",
+  "t": "Boogie Nights",
+  "c": "Too Hot to Handle (Expanded Edition)",
+  "i": "GBBBM9999966",
+  "via": "isrc"
+ },
  "helios | halving the compass": {
   "u": "https://open.spotify.com/track/6HpwXqmk1xMW88w4nCpJV1",
   "s": "check",
@@ -4429,6 +6418,24 @@
   "i": "FRZ036500680",
   "via": "isrc"
  },
+ "hiatus kaiyote | molasses": {
+  "u": "https://open.spotify.com/track/2m6knc5tEfzVYwGY6GlCPm",
+  "s": "ok",
+  "a": "Hiatus Kaiyote",
+  "t": "Molasses",
+  "c": "Choose Your Weapon",
+  "i": "USSM11409077",
+  "via": "isrc"
+ },
+ "hiatus kaiyote | nakamarra": {
+  "u": "https://open.spotify.com/track/1I0O4q0Pq5x6n9d24Es5uN",
+  "s": "ok",
+  "a": "Hiatus Kaiyote",
+  "t": "Nakamarra",
+  "c": "Tawk Tomahawk",
+  "i": "USQX91301416",
+  "via": "isrc"
+ },
  "hiroshi yoshimura | blink": {
   "u": "https://open.spotify.com/track/7t3VZQzCG5IW3PHRHT6Tip",
   "s": "ok",
@@ -4465,6 +6472,14 @@
   "i": "USDEA2019205",
   "via": "isrc"
  },
+ "hoogway | tides": {
+  "u": "https://open.spotify.com/track/2JiHR4gCDjXwYVRDmwdk95",
+  "s": "doubt",
+  "a": "Ed Sheeran",
+  "t": "Tides",
+  "c": "=",
+  "i": "GBAHS2100670"
+ },
  "hooverphonic | 2wicky": {
   "miss": true
  },
@@ -4486,6 +6501,15 @@
   "i": "USA2P1382438",
   "via": "isrc"
  },
+ "hot chocolate | you sexy thing": {
+  "u": "https://open.spotify.com/track/714hERk9U1W8FMYkoC83CO",
+  "s": "ok",
+  "a": "Hot Chocolate",
+  "t": "You Sexy Thing",
+  "c": "Hot Chocolate",
+  "i": "GBAYE0900553",
+  "via": "isrc"
+ },
  "house of pain | jump around": {
   "u": "https://open.spotify.com/track/6JymsaWDHk2Yj4e0yNBIFH",
   "s": "ok",
@@ -4502,6 +6526,15 @@
   "t": "Oui ou non",
   "c": "Brol La Suite",
   "i": "BE8HB1990007"
+ },
+ "howard jones | what is love?": {
+  "u": "https://open.spotify.com/track/5DavNXYIpQ5tcLvUk0rkMm",
+  "s": "ok",
+  "a": "Howard Jones",
+  "t": "What Is Love?",
+  "c": "Celebrating Together: The 40th Anniversary EP",
+  "i": "GBAHS0600042",
+  "via": "isrc"
  },
  "hozier | cherry wine": {
   "u": "https://open.spotify.com/track/1FWFmQZwvNctmy8kT5ESw1",
@@ -4521,6 +6554,14 @@
   "i": "IEACJ1400147",
   "via": "isrc"
  },
+ "ian ewing | mint": {
+  "u": "https://open.spotify.com/track/5lZWkMnL8yK1VS3ie3Vggv",
+  "s": "doubt",
+  "a": "Masaru Imada, 今田あきら, Toshiyuki Honda",
+  "t": "MINT BREEZE",
+  "c": "ミント・ブリーズ",
+  "i": "JPG920700757"
+ },
  "ibrahim maalouf | beirut": {
   "u": "https://open.spotify.com/track/0Sy2FEb4SM0EEZZPCZTolt",
   "s": "ok",
@@ -4529,6 +6570,23 @@
   "c": "Diagnostic (Version remasterisée)",
   "i": "FRP8H1100110",
   "via": "isrc"
+ },
+ "idealism | controlla": {
+  "u": "https://open.spotify.com/track/0G9PVi5b7MRem2BAhJgEqv",
+  "s": "ok",
+  "a": "Idealism",
+  "t": "controlla",
+  "c": "rainy evening",
+  "i": "QM42K1608245",
+  "via": "isrc"
+ },
+ "idealism | hiraeth": {
+  "u": "https://open.spotify.com/track/7Bu7bhBR0ZzJYV6rXy2WBE",
+  "s": "doubt",
+  "a": "Friedrich Hahn",
+  "t": "Hiraeth",
+  "c": "Hiraeth",
+  "i": "SE7DX2407040"
  },
  "images | les démons de minuit": {
   "u": "https://open.spotify.com/track/2ne2QYNb5DjByvKPOtzQaM",
@@ -4557,6 +6615,24 @@
   "i": "USMO10000945",
   "via": "isrc"
  },
+ "indochine | 3e sexe": {
+  "u": "https://open.spotify.com/track/1HkQYQyt8Pufc7HK5Jb9Gh",
+  "s": "ok",
+  "a": "Indochine",
+  "t": "3e sexe",
+  "c": "Le Birthday album",
+  "i": "FRZ058500230",
+  "via": "isrc"
+ },
+ "indochine | canary bay": {
+  "u": "https://open.spotify.com/track/3WOFIGsCzse0Wa3kd1UGG8",
+  "s": "ok",
+  "a": "Indochine",
+  "t": "Canary Bay",
+  "c": "3",
+  "i": "FRZ058500070",
+  "via": "isrc"
+ },
  "indochine | l'aventurier": {
   "u": "https://open.spotify.com/track/2UC5XnHA1Wn9FjQmbjNca9",
   "s": "ok",
@@ -4564,6 +6640,15 @@
   "t": "L'aventurier",
   "c": "L'aventurier",
   "i": "FRZ058200040",
+  "via": "isrc"
+ },
+ "inxs | need you tonight": {
+  "u": "https://open.spotify.com/track/3h04eZTnmFLRMjZajbrp2R",
+  "s": "ok",
+  "a": "INXS",
+  "t": "Need You Tonight",
+  "c": "Kick (Remastered 2011)",
+  "i": "GBAMX8700008",
   "via": "isrc"
  },
  "iron & wine | boy with a coin": {
@@ -4620,6 +6705,15 @@
   "i": "USSUB0311877",
   "via": "isrc"
  },
+ "isaac albéniz | españa: tango": {
+  "u": "https://open.spotify.com/track/5RbWFkaXrEe8xnevFDddMq",
+  "s": "ok",
+  "a": "Isaac Albéniz Memorial",
+  "t": "Espana - Tango",
+  "c": "Espana & Suite Espanola No. 1",
+  "i": "TCAFY2101023",
+  "via": "isrc"
+ },
  "isaac hayes | theme from shaft": {
   "u": "https://open.spotify.com/track/7KMILVTQdVS4zQ8ilTcpRO",
   "s": "ok",
@@ -4662,6 +6756,59 @@
   "t": "The Engulfed Cathedral",
   "c": "Wild Blue Yonder",
   "i": "USA5R0814802"
+ },
+ "j dilla | don't cry": {
+  "u": "https://open.spotify.com/track/67c5M9gVWemCV5SGH5cc4v",
+  "s": "ok",
+  "a": "J Dilla",
+  "t": "Don't Cry",
+  "c": "Donuts",
+  "i": "US2S70626018",
+  "via": "isrc"
+ },
+ "j dilla | last donut of the night": {
+  "u": "https://open.spotify.com/track/2zdg5ICoK5WGKCpX1LAdOf",
+  "s": "ok",
+  "a": "J Dilla",
+  "t": "Last Donut Of The Night",
+  "c": "Donuts",
+  "i": "US2S70626030",
+  "via": "isrc"
+ },
+ "j dilla | so far to go": {
+  "u": "https://open.spotify.com/track/4omO3Xwm4REEK5HGT6e6yY",
+  "s": "ok",
+  "a": "J Dilla, Common, D'Angelo",
+  "t": "So Far to Go",
+  "c": "The Shining",
+  "i": "GBEQT1003089",
+  "via": "isrc"
+ },
+ "j dilla | time: the donut of the heart": {
+  "u": "https://open.spotify.com/track/6ywnTBL62OTd8HUaztJizb",
+  "s": "ok",
+  "a": "J Dilla",
+  "t": "Time: The Donut of the Heart",
+  "c": "Donuts",
+  "i": "US2S70626010",
+  "via": "isrc"
+ },
+ "j dilla | workinonit": {
+  "u": "https://open.spotify.com/track/33T6ABvdB3P2iYOWJnBjsQ",
+  "s": "ok",
+  "a": "J Dilla",
+  "t": "Workinonit",
+  "c": "Donuts",
+  "i": "US2S70626002",
+  "via": "isrc"
+ },
+ "j'san | night breeze": {
+  "u": "https://open.spotify.com/track/3yzRkW7dxp2vD2WMlkHyIK",
+  "s": "doubt",
+  "a": "Rick Sanders, Black Aura",
+  "t": "Night Breeze",
+  "c": "Night Breeze",
+  "i": "GB7B72000012"
  },
  "jabberwocky | photomaton": {
   "u": "https://open.spotify.com/track/7FAyIPD8YLpUQc5r0MSv60",
@@ -4868,6 +7015,42 @@
   "i": "USRH11900591",
   "via": "isrc"
  },
+ "jamie xx | gosh": {
+  "u": "https://open.spotify.com/track/79Jl8KMvmnXedTjjW6pJan",
+  "s": "ok",
+  "a": "Jamie xx, MC Moose",
+  "t": "Gosh",
+  "c": "In Colour",
+  "i": "UK7MC1500001",
+  "via": "isrc"
+ },
+ "jamie xx | loud places": {
+  "u": "https://open.spotify.com/track/1jy7SkRcmBCTcv4ZMtwz29",
+  "s": "ok",
+  "a": "Jamie xx, Romy",
+  "t": "Loud Places",
+  "c": "In Colour",
+  "i": "UK7MC1500008",
+  "via": "isrc"
+ },
+ "jamiroquai | canned heat": {
+  "u": "https://open.spotify.com/track/0SqvPqsItAvSR7yAtgAdqK",
+  "s": "ok",
+  "a": "Jamiroquai",
+  "t": "Canned Heat - Remastered 2006",
+  "c": "Party Songs",
+  "i": "GBARL0601480",
+  "via": "isrc"
+ },
+ "jamiroquai | cosmic girl": {
+  "u": "https://open.spotify.com/track/0z9qvTX4humiQ5r3ky3eG9",
+  "s": "ok",
+  "a": "Jamiroquai",
+  "t": "Cosmic Girl - Remastered 2006",
+  "c": "Party Songs",
+  "i": "GBARL0601476",
+  "via": "isrc"
+ },
  "jamiroquai | seven days in sunny june": {
   "u": "https://open.spotify.com/track/2bwxqGKS5GPXfNanAIRe2p",
   "s": "ok",
@@ -4893,6 +7076,15 @@
   "t": "Too Young to Die - Remastered 2006",
   "c": "High Times: Singles 1992-2006",
   "i": "GBARL0601471",
+  "via": "isrc"
+ },
+ "jamiroquai | virtual insanity": {
+  "u": "https://open.spotify.com/track/2Bxt2qamL6iu0XN0Td484J",
+  "s": "ok",
+  "a": "Jamiroquai",
+  "t": "Virtual Insanity - Remastered 2013",
+  "c": "Travelling Without Moving (Remastered)",
+  "i": "GBARL1201220",
   "via": "isrc"
  },
  "jean-jacques goldman | encore un matin": {
@@ -4949,6 +7141,15 @@
   "i": "FR79F8900010",
   "via": "isrc"
  },
+ "jean-michel blais | il": {
+  "u": "https://open.spotify.com/track/4B8EjjA17i3CjqBYBVd3Cf",
+  "s": "ok",
+  "a": "Jean-Michel Blais",
+  "t": "il",
+  "c": "Il",
+  "i": "CAAA11611902",
+  "via": "isrc"
+ },
  "jean-michel jarre | oxygène, pt. 2": {
   "u": "https://open.spotify.com/track/2jTeRHMi5lJzhLJTV2HfSI",
   "s": "ok",
@@ -4983,6 +7184,15 @@
   "t": "Équinoxe, Pt. 5",
   "c": "Équinoxe",
   "i": "FR14F7800260",
+  "via": "isrc"
+ },
+ "jean-philippe rameau | les tendres plaintes": {
+  "u": "https://open.spotify.com/track/1LIH7WVp2euH5jnjPXfTI6",
+  "s": "ok",
+  "a": "Jean-Philippe Rameau, Olga Prats",
+  "t": "Les Tendres Plaintes",
+  "c": "Piano Singular",
+  "i": "PTNF10710259",
   "via": "isrc"
  },
  "jean-pierre françois | je te survivrai": {
@@ -5030,6 +7240,24 @@
   "i": "USSM19400916",
   "via": "isrc"
  },
+ "jennifer lopez | on the floor": {
+  "u": "https://open.spotify.com/track/3C0nOe05EIt1390bVABLyN",
+  "s": "ok",
+  "a": "Jennifer Lopez, Pitbull",
+  "t": "On The Floor",
+  "c": "Love?",
+  "i": "USUM71104034",
+  "via": "isrc"
+ },
+ "jessie ware | free yourself": {
+  "u": "https://open.spotify.com/track/1BXAyGazbybUVNQ0VmGsdl",
+  "s": "ok",
+  "a": "Jessie Ware",
+  "t": "Free Yourself",
+  "c": "Free Yourself",
+  "i": "GBUM72204289",
+  "via": "isrc"
+ },
  "jhené aiko | sativa": {
   "u": "https://open.spotify.com/track/2pg2TiYo9Rb8KeB5JjP7jS",
   "s": "ok",
@@ -5046,6 +7274,15 @@
   "t": "The Worst",
   "c": "Sail Out",
   "i": "USUM71312346",
+  "via": "isrc"
+ },
+ "jhfly | sheets": {
+  "u": "https://open.spotify.com/track/6jQRU08H1gW1y8lHGrDzrW",
+  "s": "ok",
+  "a": "jhfly",
+  "t": "Sheets",
+  "c": "Sounds and Things",
+  "i": "DEQ121751954",
   "via": "isrc"
  },
  "jill scott | a long walk": {
@@ -5083,6 +7320,23 @@
   "c": "Sings Top Ten",
   "i": "USMO10400416",
   "via": "isrc"
+ },
+ "jinsang | affection": {
+  "u": "https://open.spotify.com/track/0HSwIZSDeOQX8Cu9pCGkjS",
+  "s": "ok",
+  "a": "Jinsang",
+  "t": "Affection",
+  "c": "Life",
+  "i": "DEQ121644250",
+  "via": "isrc"
+ },
+ "jinsang | solitude": {
+  "u": "https://open.spotify.com/track/5rGAX5zORx2QV562Y37EO1",
+  "s": "doubt",
+  "a": "Rellunan",
+  "t": "Solitude",
+  "c": "Solitude",
+  "i": "QZX8H2324038"
  },
  "joan baez | diamonds & rust": {
   "u": "https://open.spotify.com/track/4O0sGJdqpHMaWz7KoVd7tb",
@@ -5128,6 +7382,15 @@
   "i": "USMC10001694",
   "via": "isrc"
  },
+ "joe hisaishi | summer": {
+  "u": "https://open.spotify.com/track/23HUlzt20YuALl5Q2gWsKu",
+  "s": "ok",
+  "a": "Joe Hisaishi",
+  "t": "Summer",
+  "c": "菊次郎の夏 (オリジナル・サウンドトラック)",
+  "i": "JPPO09900690",
+  "via": "isrc"
+ },
  "joe | all the things (your man won't do)": {
   "u": "https://open.spotify.com/track/2EF8z4XKEfoPo5bzt1de6l",
   "s": "ok",
@@ -5153,6 +7416,45 @@
   "t": "The Sun's Gone Dim and the Sky's Turned Black",
   "c": "The Sun's Gone Dim and the Sky's Turned Black",
   "i": "GBAFL0600038",
+  "via": "isrc"
+ },
+ "johann sebastian bach | goldberg variations: aria": {
+  "u": "https://open.spotify.com/track/6d7so4wup8aSQbNM49QeD0",
+  "s": "perf",
+  "a": "Johann Sebastian Bach, Jacques Loussier Trio",
+  "t": "Goldberg Variations: Aria",
+  "c": "My Personal Favorites: The Jacques Loussier Trio Plays Bach",
+  "i": "USTE10347901",
+  "via": "isrc"
+ },
+ "johann sebastian bach | partita no. 2 in c minor: sinfonia": {
+  "u": "https://open.spotify.com/track/7EYaymBWILVLtS33aX4To2",
+  "s": "perf",
+  "a": "Johann Sebastian Bach, Lisa Ruping Cheng",
+  "t": "Partita No 2 in C Minor: Sinfonia",
+  "c": "Partita No 2",
+  "i": "QZHZ41915925",
+  "via": "isrc"
+ },
+ "johann sebastian bach | the well-tempered clavier: prelude in c major, bwv 846": {
+  "miss": true
+ },
+ "johannes brahms | intermezzo in a major, op. 118 no. 2": {
+  "u": "https://open.spotify.com/track/0hJpCGTmPURhsRk2gHloFA",
+  "s": "ok",
+  "a": "Dirk Joeres",
+  "t": "Intermezzo in A Major, Op. 118, No. 2",
+  "c": "Brahms and Friends",
+  "i": "US6R21353996",
+  "via": "isrc"
+ },
+ "johannes brahms | waltz in a-flat major, op. 39 no. 15": {
+  "u": "https://open.spotify.com/track/0Hs210G1rHBd3Iy7yZoWcN",
+  "s": "ok",
+  "a": "The New Classical Consortium",
+  "t": "Waltz in A-Flat Major, Op. 39: No. 15",
+  "c": "The Classical Dreamer, Vol. 2",
+  "i": "US3L61201403",
   "via": "isrc"
  },
  "john coltrane | naima": {
@@ -5260,6 +7562,15 @@
   "t": "Requiem pour un fou",
   "c": "Derrière l'amour",
   "i": "FRZ037600550",
+  "via": "isrc"
+ },
+ "joji | slow dancing in the dark": {
+  "u": "https://open.spotify.com/track/0JTkyKEyEVs6rc1NwwwOy4",
+  "s": "ok",
+  "a": "Joji",
+  "t": "SLOW DANCING IN THE DARK",
+  "c": "BALLADS 1",
+  "i": "ZZOPM1800452",
   "via": "isrc"
  },
  "jon hopkins | abandon window": {
@@ -5546,6 +7857,42 @@
   "i": "FRZ607800010",
   "via": "isrc"
  },
+ "juliette armanet | le dernier jour du disco": {
+  "u": "https://open.spotify.com/track/3NwQsPQbVS3VfXJfYtoloj",
+  "s": "ok",
+  "a": "Juliette Armanet",
+  "t": "Le Dernier Jour du Disco",
+  "c": "Le Dernier Jour du Disco",
+  "i": "FRUM72101697",
+  "via": "isrc"
+ },
+ "junior jack | e samba": {
+  "u": "https://open.spotify.com/track/42BzrNJywzMnrcO9iyU3em",
+  "s": "ok",
+  "a": "Junior Jack",
+  "t": "E Samba",
+  "c": "Trust It",
+  "i": "BEP010310083",
+  "via": "isrc"
+ },
+ "justice vs simian | we are your friends": {
+  "u": "https://open.spotify.com/track/5f5RzlEgheGXEsYAvmYil8",
+  "s": "ok",
+  "a": "Justice, Simian",
+  "t": "We Are Your Friends - Justice Vs Simian",
+  "c": "We Are Your Friends",
+  "i": "GBAAA0600209",
+  "via": "isrc"
+ },
+ "justice | d.a.n.c.e.": {
+  "u": "https://open.spotify.com/track/33yAEqzKXexYM3WlOYtTfQ",
+  "s": "ok",
+  "a": "Justice",
+  "t": "D.A.N.C.E.",
+  "c": "Justice",
+  "i": "FR0NT0700420",
+  "via": "isrc"
+ },
  "justice | dvno": {
   "u": "https://open.spotify.com/track/7pdDBqpilpdW7c40DpFMW9",
   "s": "ok",
@@ -5553,6 +7900,15 @@
   "t": "DVNO",
   "c": "Justice",
   "i": "FR0NT0700350",
+  "via": "isrc"
+ },
+ "justice | genesis": {
+  "u": "https://open.spotify.com/track/4wSmqFg31t6LsQWtzYAJob",
+  "s": "ok",
+  "a": "Justice",
+  "t": "Genesis",
+  "c": "Justice",
+  "i": "FR0NT0700300",
   "via": "isrc"
  },
  "justice | let there be light": {
@@ -5573,6 +7929,15 @@
   "i": "FR0NT0600350",
   "via": "isrc"
  },
+ "justice | safe and sound": {
+  "u": "https://open.spotify.com/track/2OPmeyf31LlcIpYcJ4aegt",
+  "s": "ok",
+  "a": "Justice",
+  "t": "Safe and Sound (WWW)",
+  "c": "Woman Worldwide",
+  "i": "FR8EU1800010",
+  "via": "isrc"
+ },
  "justice | the party": {
   "u": "https://open.spotify.com/track/7dkPG811ZnHikb319Jzskd",
   "s": "doubt",
@@ -5580,6 +7945,24 @@
   "t": "The Party",
   "c": "The Party",
   "i": "QZFYZ2372331"
+ },
+ "justin timberlake | can't stop the feeling!": {
+  "u": "https://open.spotify.com/track/6JV2JOEocMgcZxYSZelKcc",
+  "s": "ok",
+  "a": "Justin Timberlake",
+  "t": "CAN'T STOP THE FEELING! (from DreamWorks Animation's \"TROLLS\")",
+  "c": "CAN'T STOP THE FEELING! (from DreamWorks Animation's \"TROLLS\")",
+  "i": "USRC11600876",
+  "via": "isrc"
+ },
+ "justin timberlake | sexyback": {
+  "u": "https://open.spotify.com/track/4Lvc9SbPc0svm9TEoMgFzB",
+  "s": "ok",
+  "a": "Justin Timberlake, Timbaland",
+  "t": "SexyBack (feat. Timbaland)",
+  "c": "FutureSex/LoveSounds Deluxe Edition",
+  "i": "USJI10600283",
+  "via": "isrc"
  },
  "jóhann jóhannsson | arrival": {
   "u": "https://open.spotify.com/track/4KBwrmtoKe5QjfW2RhhpOf",
@@ -5637,6 +8020,15 @@
   "i": "GBUM72005748",
   "via": "isrc"
  },
+ "kanye west | gold digger": {
+  "u": "https://open.spotify.com/track/1PS1QMdUqOal0ai3Gt7sDQ",
+  "s": "ok",
+  "a": "Kanye West, Jamie Foxx",
+  "t": "Gold Digger",
+  "c": "Late Registration",
+  "i": "USUM70500143",
+  "via": "isrc"
+ },
  "karen dalton | something on your mind": {
   "u": "https://open.spotify.com/track/2hMvVb266xwViakYCoUlym",
   "s": "ok",
@@ -5664,6 +8056,15 @@
   "i": "USCA21001262",
   "via": "isrc"
  },
+ "katy perry | i kissed a girl": {
+  "u": "https://open.spotify.com/track/4EvigHSRUMwU3ZBn3YnLPH",
+  "s": "ok",
+  "a": "Katy Perry",
+  "t": "I Kissed A Girl",
+  "c": "I Kissed A Girl (3-Track)",
+  "i": "USCA20801738",
+  "via": "isrc"
+ },
  "kavinsky | nightcall": {
   "u": "https://open.spotify.com/track/2KejCKgm7l3uefW9cFt8cH",
   "s": "ok",
@@ -5680,6 +8081,51 @@
   "t": "Odd Look",
   "c": "Odd Look",
   "i": "FRS711300690",
+  "via": "isrc"
+ },
+ "kaytranada | 10%": {
+  "u": "https://open.spotify.com/track/6Ti0coAmnSsv3Wx09RhoY6",
+  "s": "ok",
+  "a": "KAYTRANADA, Kali Uchis",
+  "t": "10%",
+  "c": "10%",
+  "i": "USRC11901973",
+  "via": "isrc"
+ },
+ "kaytranada | glowed up": {
+  "u": "https://open.spotify.com/track/4v20N4W83XDJORt7WCedII",
+  "s": "ok",
+  "a": "KAYTRANADA, Anderson .Paak",
+  "t": "GLOWED UP",
+  "c": "99.9%",
+  "i": "GBBKS1600021",
+  "via": "isrc"
+ },
+ "kaytranada | leave me alone": {
+  "u": "https://open.spotify.com/track/3Tv4HYUEAPd69onHSxTavp",
+  "s": "ok",
+  "a": "KAYTRANADA, Shay Lia",
+  "t": "LEAVE ME ALONE",
+  "c": "LEAVE ME ALONE",
+  "i": "GBBKS1400190",
+  "via": "isrc"
+ },
+ "kc and the sunshine band | get down tonight": {
+  "u": "https://open.spotify.com/track/7dNUfw7xbVXz4wyQTsMYmt",
+  "s": "ok",
+  "a": "KC & The Sunshine Band",
+  "t": "Get Down Tonight",
+  "c": "The TK Years",
+  "i": "GBAYE7500046",
+  "via": "isrc"
+ },
+ "kc and the sunshine band | that's the way (i like it)": {
+  "u": "https://open.spotify.com/track/3PR79C1jVvLLLmgdyHkXl3",
+  "s": "ok",
+  "a": "KC & The Sunshine Band",
+  "t": "That's the Way (I Like It) - 2004 Remaster",
+  "c": "KC & the Sunshine Band",
+  "i": "GBAYE0400454",
   "via": "isrc"
  },
  "keane | somewhere only we know": {
@@ -5745,6 +8191,15 @@
   "i": "USSM10020938",
   "via": "isrc"
  },
+ "kerri chandler | bar a thym": {
+  "u": "https://open.spotify.com/track/6ZfF8Yn9qgfAekLIXnLpav",
+  "s": "ok",
+  "a": "Kerri Chandler",
+  "t": "Bar A Thym",
+  "c": "Bar A Thym / Sunshine & Twilight",
+  "i": "NL8FJ2300062",
+  "via": "isrc"
+ },
  "kesha | tik tok": {
   "u": "https://open.spotify.com/track/5PSba04SiAEUe3q6PyaTpQ",
   "s": "ok",
@@ -5781,6 +8236,24 @@
   "i": "GB5EM1901847",
   "via": "isrc"
  },
+ "khruangbin | people everywhere (still alive)": {
+  "u": "https://open.spotify.com/track/0jaFQzTV7zKwuys2YGLpaC",
+  "s": "ok",
+  "a": "Khruangbin",
+  "t": "People Everywhere (Still Alive)",
+  "c": "The Universe Smiles Upon You",
+  "i": "GB5EM1501518",
+  "via": "isrc"
+ },
+ "khruangbin | so we won't forget": {
+  "u": "https://open.spotify.com/track/4MkbQPmIGOHMsdl0omYIpj",
+  "s": "ok",
+  "a": "Khruangbin",
+  "t": "So We Won't Forget",
+  "c": "So We Won't Forget",
+  "i": "USJ5G2019309",
+  "via": "isrc"
+ },
  "khruangbin | two fish and an egg": {
   "u": "https://open.spotify.com/track/6kD5DLbXoFVTy4owuDqn3T",
   "s": "doubt",
@@ -5788,6 +8261,15 @@
   "t": "Two Fish - Alt Take",
   "c": "How Love Begins (Extended Edition)",
   "i": "QM7282496016"
+ },
+ "khruangbin | white gloves": {
+  "u": "https://open.spotify.com/track/25qwrQWcjb7djVCnag96lv",
+  "s": "ok",
+  "a": "Khruangbin",
+  "t": "White Gloves",
+  "c": "White Gloves",
+  "i": "GB5EM1501517",
+  "via": "isrc"
  },
  "kid cudi | day 'n' nite": {
   "u": "https://open.spotify.com/track/60PAzFNW3vAiAiVK6DRJfB",
@@ -5816,6 +8298,31 @@
   "i": "FR9W11809222",
   "via": "isrc"
  },
+ "kiefer | be real": {
+  "u": "https://open.spotify.com/track/0FYI7okUJY0epeb4vXnwqa",
+  "s": "doubt",
+  "a": "Sullivan Ellington",
+  "t": "Be Real",
+  "c": "Be Real",
+  "i": "BK4DA2646486"
+ },
+ "kiefer | golden ticket": {
+  "u": "https://open.spotify.com/track/3hf6jRdbWZ1FToCBM1Fosl",
+  "s": "doubt",
+  "a": "Primus",
+  "t": "Golden Ticket",
+  "c": "Primus & the Chocolate Factory With the Fungi Ensemble",
+  "i": "USATO1400524"
+ },
+ "kiesza | hideaway": {
+  "u": "https://open.spotify.com/track/3TFD2Do7ozJ0YzePGcLWZE",
+  "s": "ok",
+  "a": "Kiesza",
+  "t": "Hideaway",
+  "c": "Hideaway",
+  "i": "USUM71400121",
+  "via": "isrc"
+ },
  "kim weston | take me in your arms": {
   "u": "https://open.spotify.com/track/0nFWirsCDL31XthTzvnGdb",
   "s": "ok",
@@ -5823,6 +8330,24 @@
   "t": "Take Me in Your Arms (Rock Me a Little While)",
   "c": "Take Me in Your Arms",
   "i": "USESK1325308",
+  "via": "isrc"
+ },
+ "kim wilde | cambodia": {
+  "u": "https://open.spotify.com/track/0E1h6hLwXORrLrFwJ6KBCz",
+  "s": "ok",
+  "a": "Kim Wilde",
+  "t": "Cambodia - Reprise",
+  "c": "Select (Deluxe Edition)",
+  "i": "GBAYE8200159",
+  "via": "isrc"
+ },
+ "kim wilde | kids in america": {
+  "u": "https://open.spotify.com/track/3LaHsdzzmvhx6TJedpomVy",
+  "s": "ok",
+  "a": "Kim Wilde",
+  "t": "Kids In America",
+  "c": "Kim Wilde",
+  "i": "GBAYE8100054",
   "via": "isrc"
  },
  "kings of convenience | cayman islands": {
@@ -5915,6 +8440,25 @@
   "i": "FR6V81680342",
   "via": "isrc"
  },
+ "knowmadic | sundays": {
+  "u": "https://open.spotify.com/track/2yj8xbWxfrW8azD7VDQBER",
+  "s": "doubt",
+  "a": "Emotional Oranges",
+  "t": "Sundays",
+  "c": "The Juice: Vol. II",
+  "i": "USUM71920237"
+ },
+ "knxwledge | do you mind": {
+  "u": "https://open.spotify.com/track/6LfRPV70or6c1gKnewsdu1",
+  "s": "doubt",
+  "a": "Ndotz, Kyla, DJ Paleface",
+  "t": "Do You Mind (with Ndotz)",
+  "c": "Do You Mind (with Ndotz)",
+  "i": "QT8BX2697344"
+ },
+ "knxwledge | learnbetter": {
+  "miss": true
+ },
  "kool & the gang | celebration": {
   "u": "https://open.spotify.com/track/3K7Q9PHUWPTaknlbFPThn2",
   "s": "ok",
@@ -5922,6 +8466,24 @@
   "t": "Celebration",
   "c": "Celebrate!",
   "i": "USPR38007190",
+  "via": "isrc"
+ },
+ "kool & the gang | fresh": {
+  "u": "https://open.spotify.com/track/2XCS307uWXbbiww2Lh7tde",
+  "s": "ok",
+  "a": "Kool & The Gang",
+  "t": "Fresh - Original 12\" Remix",
+  "c": "The 12\" Collection And More (Funk Essentials)",
+  "i": "USMR18489011",
+  "via": "isrc"
+ },
+ "kool & the gang | get down on it": {
+  "u": "https://open.spotify.com/track/4Cv6ongCvJy9JfSkWVnb5D",
+  "s": "ok",
+  "a": "Kool & The Gang",
+  "t": "Get Down On It",
+  "c": "Something Special",
+  "i": "USDJ20110815",
   "via": "isrc"
  },
  "kool & the gang | hollywood swinging": {
@@ -5940,6 +8502,15 @@
   "t": "Jungle Boogie",
   "c": "Wild And Peaceful",
   "i": "USPR37308011",
+  "via": "isrc"
+ },
+ "kool & the gang | ladies' night": {
+  "u": "https://open.spotify.com/track/2uKJxjqcFu2Pr2CEsGGYJa",
+  "s": "ok",
+  "a": "Kool & The Gang",
+  "t": "Ladies Night",
+  "c": "Ladies' Night",
+  "i": "USMR17989031",
   "via": "isrc"
  },
  "kool & the gang | open sesame": {
@@ -5987,6 +8558,15 @@
   "i": "DEC610900215",
   "via": "isrc"
  },
+ "kraftwerk | the model": {
+  "u": "https://open.spotify.com/track/1FL9DHDSED6lxNMDJUJQvB",
+  "s": "ok",
+  "a": "Kraftwerk",
+  "t": "The Model - 2009 Remaster",
+  "c": "The Man-Machine (2009 Remaster)",
+  "i": "USCA20903078",
+  "via": "isrc"
+ },
  "kraftwerk | trans-europe express": {
   "u": "https://open.spotify.com/track/3UjH6apk0ogZeIqhHbjrRU",
   "s": "ok",
@@ -6005,6 +8585,15 @@
   "i": "DEG939600441",
   "via": "isrc"
  },
+ "kruder & dorfmeister | original bedroom rockers": {
+  "u": "https://open.spotify.com/track/348kpkfbJUZn7GBpOEvPh4",
+  "s": "ok",
+  "a": "Kruder & Dorfmeister",
+  "t": "Original Bedroom Rockers",
+  "c": "G-Stoned",
+  "i": "ATG249301104",
+  "via": "isrc"
+ },
  "kungs vs cookin' on 3 burners | this girl": {
   "u": "https://open.spotify.com/track/1A8j067qyiNwQnZT0bzUpZ",
   "s": "ok",
@@ -6012,6 +8601,24 @@
   "t": "This Girl (Kungs Vs. Cookin' On 3 Burners)",
   "c": "Layers",
   "i": "FR9W11601798",
+  "via": "isrc"
+ },
+ "kupla | kingdom in blue": {
+  "u": "https://open.spotify.com/track/03bCn8SLZw7F48oIVYA0pF",
+  "s": "ok",
+  "a": "Kupla",
+  "t": "Kingdom in Blue",
+  "c": "Kingdom in Blue",
+  "i": "TCAEQ2084605",
+  "via": "isrc"
+ },
+ "kupla | owls of the night": {
+  "u": "https://open.spotify.com/track/1VhYR6YJzIVoapCHengJ7i",
+  "s": "check",
+  "a": "Kupla",
+  "t": "Owls of the Night",
+  "c": "1 Am. Study Session",
+  "i": "TCAEN1970809",
   "via": "isrc"
  },
  "kurt vile | pretty pimpin": {
@@ -6050,6 +8657,24 @@
   "i": "GBAYE0100913",
   "via": "isrc"
  },
+ "kylie minogue | magic": {
+  "u": "https://open.spotify.com/track/2DQl9TEKWtgmKvMZEUP1Qj",
+  "s": "ok",
+  "a": "Kylie Minogue",
+  "t": "Magic",
+  "c": "Magic",
+  "i": "GB5KW2001917",
+  "via": "isrc"
+ },
+ "l'impératrice | agitations tropicales": {
+  "u": "https://open.spotify.com/track/2La21GqU4fKTQLcfLxTeoz",
+  "s": "ok",
+  "a": "L'Impératrice",
+  "t": "Agitations tropicales",
+  "c": "Odyssée - EP",
+  "i": "GBMJG1509536",
+  "via": "isrc"
+ },
  "l'impératrice | vanille fraise": {
   "u": "https://open.spotify.com/track/7nZ9CzhiFRPhOQCn7eDSnn",
   "s": "ok",
@@ -6057,6 +8682,23 @@
   "t": "Vanille fraise",
   "c": "Vanille fraise",
   "i": "FR9W11523834",
+  "via": "isrc"
+ },
+ "l'indécis | playa del ingles": {
+  "u": "https://open.spotify.com/track/2t6IxTASaSFkZEt61tQ6W6",
+  "s": "doubt",
+  "a": "Quevedo, Myke Towers",
+  "t": "PLAYA DEL INGLÉS",
+  "c": "PLAYA DEL INGLÉS",
+  "i": "ES5152201707"
+ },
+ "l'indécis | soulful": {
+  "u": "https://open.spotify.com/track/6CKMbke67ujzy1R7xYdQz2",
+  "s": "ok",
+  "a": "L'Indécis",
+  "t": "Soulful",
+  "c": "Playtime",
+  "i": "GBKQU1817357",
   "via": "isrc"
  },
  "lady gaga | bad romance": {
@@ -6075,6 +8717,15 @@
   "t": "Just Dance",
   "c": "Just Dance",
   "i": "USUM70807646",
+  "via": "isrc"
+ },
+ "lady gaga | poker face": {
+  "u": "https://open.spotify.com/track/1QV6tiMFM6fSOKOGLMHYYg",
+  "s": "ok",
+  "a": "Lady Gaga",
+  "t": "Poker Face",
+  "c": "The Fame",
+  "i": "USUM70824409",
   "via": "isrc"
  },
  "lakeside | fantastic voyage": {
@@ -6211,6 +8862,15 @@
   "i": "FRT409200060",
   "via": "isrc"
  },
+ "laurent voulzy | rockollection": {
+  "u": "https://open.spotify.com/track/5malKsHoNFj6KKcEzQrovt",
+  "s": "ok",
+  "a": "Laurent Voulzy",
+  "t": "Rockollection",
+  "c": "Florilège",
+  "i": "FRZ057700010",
+  "via": "isrc"
+ },
  "laurent wolf | no stress": {
   "u": "https://open.spotify.com/track/4UMPPga9jtAqvZSKjxeJ29",
   "s": "ok",
@@ -6274,6 +8934,14 @@
   "i": "USSM19803105",
   "via": "isrc"
  },
+ "leavv | cocoon": {
+  "u": "https://open.spotify.com/track/79nz6puC2rx26h5JHH2sju",
+  "s": "doubt",
+  "a": "sellar",
+  "t": "cocoon",
+  "c": "cocoon",
+  "i": "QZAKB2419375"
+ },
  "ledisi | pieces of me": {
   "u": "https://open.spotify.com/track/6aVJQcBuTixMKRbpZYdohf",
   "s": "ok",
@@ -6317,6 +8985,15 @@
   "t": "Estamos Aí",
   "c": "Leny Andrade",
   "i": "QM6N21449478",
+  "via": "isrc"
+ },
+ "leon bridges | bad bad news": {
+  "u": "https://open.spotify.com/track/7FxzgizJRGTQ3fxUqfvljg",
+  "s": "ok",
+  "a": "Leon Bridges",
+  "t": "Bad Bad News",
+  "c": "Good Thing",
+  "i": "USSM11800491",
   "via": "isrc"
  },
  "leon bridges | beyond": {
@@ -6400,6 +9077,15 @@
   "i": "USVR40200503",
   "via": "isrc"
  },
+ "level 42 | lessons in love": {
+  "u": "https://open.spotify.com/track/1yq07QFAhR8dlZ0qJNuI8q",
+  "s": "ok",
+  "a": "Level 42",
+  "t": "Lessons In Love",
+  "c": "Running In The Family (Super Deluxe Edition)",
+  "i": "GBAKW8601003",
+  "via": "isrc"
+ },
  "lhasa de sela | con toda palabra": {
   "u": "https://open.spotify.com/track/5UtNpaeLCGYl4A6KREX979",
   "s": "ok",
@@ -6436,6 +9122,15 @@
   "i": "GBCPZ0601560",
   "via": "isrc"
  },
+ "lili boulanger | d'un vieux jardin": {
+  "u": "https://open.spotify.com/track/21H476aabOOqCbQ5f3YP4f",
+  "s": "ok",
+  "a": "Lili Boulanger, Martin Malto",
+  "t": "D'un vieux jardin - No. 1 de Trois morceaux (pour piano)",
+  "c": "D'un vieux jardin [No. 1 de Trois morceaux (pour piano)]",
+  "i": "DETL61501077",
+  "via": "isrc"
+ },
  "linda perhacs | parallelograms": {
   "u": "https://open.spotify.com/track/7vfih9HPftqMG5BK3ghsoz",
   "s": "ok",
@@ -6443,6 +9138,15 @@
   "t": "Parallelograms",
   "c": "Parallelograms",
   "i": "USUM70996092",
+  "via": "isrc"
+ },
+ "lindstrøm & christabelle | lovesick": {
+  "u": "https://open.spotify.com/track/4XHXSqd2AbcnhnJh8PPWvA",
+  "s": "ok",
+  "a": "Lindstrøm, Christabelle",
+  "t": "Lovesick",
+  "c": "Real Life Is No Cool",
+  "i": "NOFEE0902020",
   "via": "isrc"
  },
  "lindstrøm | i feel space": {
@@ -6463,6 +9167,41 @@
   "i": "NOAPI0809010",
   "via": "isrc"
  },
+ "lio | banana split": {
+  "u": "https://open.spotify.com/track/0d33HR5KCaVKTnvXIBqLXS",
+  "s": "ok",
+  "a": "Les Fatals Picards, Lio",
+  "t": "Banana Split (feat. Lio)",
+  "c": "Banana Split (feat. Lio)",
+  "i": "FR7Z81800396"
+ },
+ "lionel richie | all night long (all night)": {
+  "u": "https://open.spotify.com/track/1DxT6f6mH7kLriOUWbujup",
+  "s": "ok",
+  "a": "Lionel Richie",
+  "t": "All Night Long (All Night)",
+  "c": "Can't Slow Down",
+  "i": "USMO18390005",
+  "via": "isrc"
+ },
+ "lipps inc. | funkytown": {
+  "u": "https://open.spotify.com/track/2XVQdI3m0giGxNrwUhV3yP",
+  "s": "ok",
+  "a": "Lipps Inc.",
+  "t": "Funkytown",
+  "c": "Mouth To Mouth",
+  "i": "USIR20300047",
+  "via": "isrc"
+ },
+ "lisa stansfield | all around the world": {
+  "u": "https://open.spotify.com/track/0piPn2zyL4Yi60ml53qNXE",
+  "s": "ok",
+  "a": "Lisa Stansfield",
+  "t": "All Around the World",
+  "c": "Affection (Deluxe)",
+  "i": "GBARK8900003",
+  "via": "isrc"
+ },
  "lizzo | about damn time": {
   "u": "https://open.spotify.com/track/6HMtHNpW6YPi1hrw9tgF8P",
   "s": "ok",
@@ -6470,6 +9209,33 @@
   "t": "About Damn Time",
   "c": "Special",
   "i": "USAT22203704",
+  "via": "isrc"
+ },
+ "lizzo | good as hell": {
+  "u": "https://open.spotify.com/track/2rjjNUYONZqC7wSd1i6OFq",
+  "s": "ok",
+  "a": "Lizzo, Ariana Grande",
+  "t": "Good as Hell (feat. Ariana Grande)",
+  "c": "Cuz I Love You (Super Deluxe)",
+  "i": "USAT21905910",
+  "via": "isrc"
+ },
+ "lizzo | juice": {
+  "u": "https://open.spotify.com/track/68NXcaBtQoTqHTfItHUf6E",
+  "s": "ok",
+  "a": "Lizzo",
+  "t": "Juice",
+  "c": "Tempo (feat. Missy Elliott)",
+  "i": "USAT21813044",
+  "via": "isrc"
+ },
+ "lmfao | party rock anthem": {
+  "u": "https://open.spotify.com/track/7mitXLIMCflkhZiD34uEQI",
+  "s": "ok",
+  "a": "LMFAO, Lauren Bennett, GoonRock",
+  "t": "Party Rock Anthem",
+  "c": "Sorry For Party Rocking",
+  "i": "USUM71100061",
   "via": "isrc"
  },
  "lmfao | sexy and i know it": {
@@ -6508,6 +9274,15 @@
   "i": "NZUM71700064",
   "via": "isrc"
  },
+ "los del río | macarena": {
+  "u": "https://open.spotify.com/track/07DcH2UllHvVRKjD2HEJuC",
+  "s": "ok",
+  "a": "Los Del Rio",
+  "t": "Macarena - Bayside Boys Remix",
+  "c": "Macarena (EP)",
+  "i": "ES5109500537",
+  "via": "isrc"
+ },
  "loscil | sickbay": {
   "u": "https://open.spotify.com/track/4ATmrrl62WO59u6kihcS6U",
   "s": "ok",
@@ -6517,6 +9292,15 @@
   "i": "USI4R0402055",
   "via": "isrc"
  },
+ "lost frequencies | are you with me": {
+  "u": "https://open.spotify.com/track/39QlSLkqq5shnpAXchT9sI",
+  "s": "ok",
+  "a": "Lost Frequencies",
+  "t": "Are You With Me",
+  "c": "Are You With Me",
+  "i": "NLF711403495",
+  "via": "isrc"
+ },
  "lost frequencies | reality": {
   "u": "https://open.spotify.com/track/5Xu7nrKiVHslrdlNHRsSsP",
   "s": "ok",
@@ -6524,6 +9308,15 @@
   "t": "Reality",
   "c": "Reality",
   "i": "NLF711502765",
+  "via": "isrc"
+ },
+ "lou bega | mambo no. 5": {
+  "u": "https://open.spotify.com/track/3l8WwsQTLPysuRph7WIRYq",
+  "s": "ok",
+  "a": "Lou Bega",
+  "t": "Mambo No. 5 (A Little Bit Of...)",
+  "c": "Mambo No. 5 (A Little Bit Of...)",
+  "i": "DEH259900010",
   "via": "isrc"
  },
  "low | lullaby": {
@@ -6590,6 +9383,44 @@
   "t": "Una Mattina",
   "c": "Solo Piano",
   "i": "ITC490700114",
+  "via": "isrc"
+ },
+ "ludwig van beethoven | bagatelle, op. 126 no. 5": {
+  "u": "https://open.spotify.com/track/4osF6TdMfdujVqXfQw3tOo",
+  "s": "perf",
+  "a": "Ludwig van Beethoven, Caio Pagano",
+  "t": "Bagatelle, Op. 126 No. 5 Quasi Allegretto - G Major",
+  "c": "Últimos Pensamentos Musicais",
+  "i": "BXGBR2100018",
+  "via": "isrc"
+ },
+ "ludwig van beethoven | für elise": {
+  "u": "https://open.spotify.com/track/0H2VhGUC3P3hvwz8rdGIpC",
+  "s": "ok",
+  "a": "Ludwig van Beethoven, Lang Lang",
+  "t": "Für Elise, Bagatelle in A Minor, WoO 59",
+  "c": "Beethoven: Bagatelle No. 25 in A Minor, WoO 59 \"Für Elise\"",
+  "i": "DEN961801800"
+ },
+ "ludwig van beethoven | piano sonata no. 14 \"moonlight\": i. adagio sostenuto": {
+  "u": "https://open.spotify.com/track/544xCXud3QPa8SIpC6GKzJ",
+  "s": "perf",
+  "a": "Ludwig van Beethoven",
+  "t": "PIANO SONATA NO. 14, ”MOONLIGHT”: I. ADAGIO SOSTENUTO",
+  "c": "BGM FROM TV SERIES ”THE EMINENCE IN SHADOW”",
+  "i": "JPD732300110",
+  "via": "isrc"
+ },
+ "ludwig van beethoven | piano sonata no. 8 \"pathétique\": ii. adagio cantabile": {
+  "miss": true
+ },
+ "luis fonsi | despacito": {
+  "u": "https://open.spotify.com/track/7CUYHcu0RnbOnMz4RuN07w",
+  "s": "ok",
+  "a": "Luis Fonsi, Daddy Yankee",
+  "t": "Despacito (Featuring Daddy Yankee)",
+  "c": "Despacito (Featuring Daddy Yankee)",
+  "i": "USUM71607007",
   "via": "isrc"
  },
  "luiz bonfá | manhã de carnaval": {
@@ -6699,6 +9530,33 @@
   "c": "No Sleep At All",
   "i": "CAZ840890403"
  },
+ "madlib | footprints": {
+  "u": "https://open.spotify.com/track/1kG9xavW6HN2IhFliFZ3SW",
+  "s": "ok",
+  "a": "Madlib",
+  "t": "Footprints",
+  "c": "Shades Of Blue: Madlib Invades Blue Note",
+  "i": "USBN20300114",
+  "via": "isrc"
+ },
+ "madlib | slim's return": {
+  "u": "https://open.spotify.com/track/74iAhjBEJ9PqlXxMSV73Ry",
+  "s": "ok",
+  "a": "Madlib",
+  "t": "Slim's Return",
+  "c": "Shades Of Blue: Madlib Invades Blue Note",
+  "i": "USBN20300102",
+  "via": "isrc"
+ },
+ "madonna | holiday": {
+  "u": "https://open.spotify.com/track/4cUSgvW6wlxqzzxE3P4voV",
+  "s": "ok",
+  "a": "Madonna",
+  "t": "Holiday",
+  "c": "The Immaculate Collection",
+  "i": "USWB19903785",
+  "via": "isrc"
+ },
  "madonna | hung up": {
   "u": "https://open.spotify.com/track/3850dYVgOFIXJh5U4BFEWH",
   "s": "ok",
@@ -6706,6 +9564,51 @@
   "t": "Hung Up",
   "c": "Confessions on a Dance Floor",
   "i": "USWB10504319",
+  "via": "isrc"
+ },
+ "madonna | into the groove": {
+  "u": "https://open.spotify.com/track/09DXOIotVDH6ehrY8ecbmA",
+  "s": "ok",
+  "a": "Madonna",
+  "t": "Into the Groove",
+  "c": "Into The Groove",
+  "i": "USWB10903605",
+  "via": "isrc"
+ },
+ "madonna | like a prayer": {
+  "u": "https://open.spotify.com/track/2v7ywbUzCgcVohHaKUcacV",
+  "s": "ok",
+  "a": "Madonna",
+  "t": "Like a Prayer",
+  "c": "Like a Prayer",
+  "i": "USWB10002775",
+  "via": "isrc"
+ },
+ "madonna | like a virgin": {
+  "u": "https://open.spotify.com/track/1ZPlNanZsJSPK5h9YZZFbZ",
+  "s": "ok",
+  "a": "Madonna",
+  "t": "Like a Virgin",
+  "c": "Like a Virgin",
+  "i": "USWB10002748",
+  "via": "isrc"
+ },
+ "madonna | vogue": {
+  "u": "https://open.spotify.com/track/7j5TIXPi0cCbSSqItmbyZy",
+  "s": "ok",
+  "a": "Madonna",
+  "t": "Vogue",
+  "c": "The Immaculate Collection",
+  "i": "USWB19903855",
+  "via": "isrc"
+ },
+ "magic system | premier gaou": {
+  "u": "https://open.spotify.com/track/6YmE0GgmWES5NTntP8qKSG",
+  "s": "ok",
+  "a": "MAGIC SYSTEM, Kriss & Lexa, Bob Sinclar",
+  "t": "Premier Gaou",
+  "c": "Premier Gaou, The Remixes",
+  "i": "QM4TW1817534",
   "via": "isrc"
  },
  "mahalia | simmer": {
@@ -6717,6 +9620,15 @@
   "i": "GBAHS1900857",
   "via": "isrc"
  },
+ "major lazer | lean on": {
+  "u": "https://open.spotify.com/track/2e7s0oEzUoJtDSPtYJuVvD",
+  "s": "ok",
+  "a": "Major Lazer, MØ, DJ Snake",
+  "t": "Lean On (feat. MØ & DJ Snake)",
+  "c": "Peace Is the Mission",
+  "i": "QMUY41500008",
+  "via": "isrc"
+ },
  "mandrill | fencewalk": {
   "u": "https://open.spotify.com/track/1SGTEdUECjytlDGrB6W5nm",
   "s": "ok",
@@ -6724,6 +9636,15 @@
   "t": "Fencewalk",
   "c": "Composite Truth",
   "i": "USPR37307321",
+  "via": "isrc"
+ },
+ "manuel de falla | ritual fire dance": {
+  "u": "https://open.spotify.com/track/6SxVRtzUZxTnFJT31kin3B",
+  "s": "ok",
+  "a": "Manuel de Falla, Aaron Sinclair",
+  "t": "Ritual Fire Dance",
+  "c": "Notes of Nature",
+  "i": "CA5KR2179247",
   "via": "isrc"
  },
  "manuel göttsching | e2-e4": {
@@ -6825,6 +9746,24 @@
   "i": "GBARL1401524",
   "via": "isrc"
  },
+ "mark ronson | uptown funk": {
+  "u": "https://open.spotify.com/track/32OlwWuMpZ6b0aN2RZOeMS",
+  "s": "ok",
+  "a": "Mark Ronson, Bruno Mars",
+  "t": "Uptown Funk (feat. Bruno Mars)",
+  "c": "Uptown Special",
+  "i": "GBARL1401524",
+  "via": "isrc"
+ },
+ "mark ronson | valerie": {
+  "u": "https://open.spotify.com/track/4fQP5D2Nx7x3thVgobp0MQ",
+  "s": "ok",
+  "a": "Mark Ronson, Amy Winehouse",
+  "t": "Valerie (feat. Amy Winehouse) - Sugarush Beat Company Dub",
+  "c": "Valerie (feat. Amy Winehouse)",
+  "i": "GBARL0701011",
+  "via": "isrc"
+ },
  "marsha ambrosius | far away": {
   "u": "https://open.spotify.com/track/68JtQx6Jono0AhPJxpXcl4",
   "s": "ok",
@@ -6853,6 +9792,15 @@
   "via": "isrc"
  },
  "martin solveig & dragonette | hello": {
+  "u": "https://open.spotify.com/track/2zS9d35OfMFfc4oFf1BTeQ",
+  "s": "check",
+  "a": "Martin Solveig, Dragonette",
+  "t": "Hello",
+  "c": "Hello",
+  "i": "FR2PA1000020",
+  "via": "isrc"
+ },
+ "martin solveig | hello": {
   "u": "https://open.spotify.com/track/2zS9d35OfMFfc4oFf1BTeQ",
   "s": "check",
   "a": "Martin Solveig, Dragonette",
@@ -6945,6 +9893,24 @@
   "i": "USMO16400486",
   "via": "isrc"
  },
+ "masego & fkj | tadow": {
+  "u": "https://open.spotify.com/track/6FMMd1fixOMmhplCevpjL7",
+  "s": "ok",
+  "a": "Masego, FKJ",
+  "t": "Tadow",
+  "c": "Lady Lady",
+  "i": "QM24S1703810",
+  "via": "isrc"
+ },
+ "masego | navajo": {
+  "u": "https://open.spotify.com/track/6zWU7YALeEDMcPGhKKZJhV",
+  "s": "ok",
+  "a": "Masego",
+  "t": "Navajo",
+  "c": "Navajo",
+  "i": "QM24S1702110",
+  "via": "isrc"
+ },
  "massive attack | angel": {
   "u": "https://open.spotify.com/track/7uv632EkfwYhXoqf8rhYrg",
   "s": "ok",
@@ -6981,6 +9947,14 @@
   "i": "GBAAA9100034",
   "via": "isrc"
  },
+ "masters at work | work": {
+  "u": "https://open.spotify.com/track/72TFWvU3wUYdUuxejTTIzt",
+  "s": "doubt",
+  "a": "Rihanna, Drake",
+  "t": "Work",
+  "c": "ANTI (Deluxe)",
+  "i": "QM5FT1600116"
+ },
  "matt corby | resolution": {
   "u": "https://open.spotify.com/track/3Q4XRpk21TVZD98QsRJgDR",
   "s": "ok",
@@ -6988,6 +9962,42 @@
   "t": "Resolution",
   "c": "Resolution",
   "i": "GBAHS1300204",
+  "via": "isrc"
+ },
+ "mau p | drugs from amsterdam": {
+  "u": "https://open.spotify.com/track/0w7JPlp7eEQI2EKW3ayXrv",
+  "s": "ok",
+  "a": "Mau P",
+  "t": "Drugs From Amsterdam",
+  "c": "Drugs From Amsterdam",
+  "i": "GBK6Y2251421",
+  "via": "isrc"
+ },
+ "maurice ravel | jeux d'eau": {
+  "u": "https://open.spotify.com/track/71D96l0l02rB92gsQAK6EL",
+  "s": "ok",
+  "a": "Maurice Ravel",
+  "t": "Jeux D'eau",
+  "c": "Maurice Ravel Plays His Finest Works",
+  "i": "US6R21300728",
+  "via": "isrc"
+ },
+ "maurice ravel | le tombeau de couperin: prélude": {
+  "u": "https://open.spotify.com/track/1aMRqGXq10ynGPvrBaZV1V",
+  "s": "perf",
+  "a": "Maurice Ravel, Louis de Froment, (Grand) Orchestre Radio Tele Luxembourg",
+  "t": "Le tombeau de Couperin - Prélude",
+  "c": "Maurice Ravel, Daphnis Et Chloé Suite No. 1",
+  "i": "KYCC20003137",
+  "via": "isrc"
+ },
+ "maurice ravel | pavane pour une infante défunte": {
+  "u": "https://open.spotify.com/track/3nMesKO4nOyRrP1pUKQulO",
+  "s": "perf",
+  "a": "Maurice Ravel, Gautier Capuçon, Orchestre de chambre de Paris, Lionel Bringuier",
+  "t": "Pavane pour une infante défunte, M. 19",
+  "c": "Destination Paris - Ravel: Pavane pour un infante défunte",
+  "i": "GBAYC2301400",
   "via": "isrc"
  },
  "max richter | dream 1 (before the wind blows it away)": {
@@ -7007,6 +10017,15 @@
   "i": "DEN961500380"
  },
  "max richter | on the nature of daylight": {
+  "u": "https://open.spotify.com/track/60jU45mZ7jYI9m1alYmA8C",
+  "s": "perf",
+  "a": "The Academy Studio Orchestra",
+  "t": "On the Nature of Daylight - Music from the Motion Picture \"Shutter Island\"",
+  "c": "The Director's Choice: Martin Scorcese - Music from His Movies",
+  "i": "NLG620449229",
+  "via": "isrc"
+ },
+ "max richter | on the nature of daylight (piano)": {
   "u": "https://open.spotify.com/track/60jU45mZ7jYI9m1alYmA8C",
   "s": "perf",
   "a": "The Academy Studio Orchestra",
@@ -7111,6 +10130,60 @@
   "i": "USCA29300475",
   "via": "isrc"
  },
+ "mcfadden & whitehead | ain't no stoppin' us now": {
+  "u": "https://open.spotify.com/track/4Ymk3pqpkGx19gyxxUj5LK",
+  "s": "ok",
+  "a": "McFadden & Whitehead",
+  "t": "Ain't No Stoppin' Us Now",
+  "c": "McFadden & Whitehead",
+  "i": "USSM17801255",
+  "via": "isrc"
+ },
+ "meduza | piece of your heart": {
+  "u": "https://open.spotify.com/track/1DFD5Fotzgn6yYXkYsKiGs",
+  "s": "ok",
+  "a": "MEDUZA, Goodboys",
+  "t": "Piece Of Your Heart",
+  "c": "Piece Of Your Heart",
+  "i": "DEUM71807719",
+  "via": "isrc"
+ },
+ "men without hats | the safety dance": {
+  "u": "https://open.spotify.com/track/7vQskjhrpolEnw7Scj8r2X",
+  "s": "ok",
+  "a": "Men Without Hats",
+  "t": "The Safety Dance - Music From the Motion Picture",
+  "c": "Ghosts Of Girlfriends Past (Music From the Motion Picture) (Edited)",
+  "i": "USMC18314274",
+  "via": "isrc"
+ },
+ "mf doom | coffin nails": {
+  "u": "https://open.spotify.com/track/0o73cSWmV0YJeHvzDbJDdn",
+  "s": "ok",
+  "a": "MF DOOM",
+  "t": "Coffin Nails",
+  "c": "Metal Fingers Presents: Special Herbs Vol. 5 & 6",
+  "i": "USHKR0910605",
+  "via": "isrc"
+ },
+ "mf doom | one beer": {
+  "u": "https://open.spotify.com/track/4BnrGx9tWNF8aiXl1UhDBa",
+  "s": "ok",
+  "a": "MF DOOM",
+  "t": "One Beer",
+  "c": "MM..FOOD",
+  "i": "USBWK0700040",
+  "via": "isrc"
+ },
+ "michael jackson | beat it": {
+  "u": "https://open.spotify.com/track/3BovdzfaX4jb5KFQwoPfAw",
+  "s": "ok",
+  "a": "Michael Jackson",
+  "t": "Beat It",
+  "c": "Thriller",
+  "i": "USSM19902990",
+  "via": "isrc"
+ },
  "michael jackson | billie jean": {
   "u": "https://open.spotify.com/track/7J1uxwnxfQLu4APicE5Rnj",
   "s": "ok",
@@ -7129,6 +10202,33 @@
   "i": "USSM17900816",
   "via": "isrc"
  },
+ "michael jackson | rock with you": {
+  "u": "https://open.spotify.com/track/5yxIenY5kSLlgTr3XGYw9p",
+  "s": "ok",
+  "a": "Michael Jackson",
+  "t": "Rock With You",
+  "c": "HIStory - PAST, PRESENT AND FUTURE - BOOK I",
+  "i": "USSM17900001",
+  "via": "isrc"
+ },
+ "michael jackson | thriller": {
+  "u": "https://open.spotify.com/track/2LlQb7Uoj1kKyGhlkBf9aC",
+  "s": "ok",
+  "a": "Michael Jackson",
+  "t": "Thriller",
+  "c": "Thriller",
+  "i": "USSM19902989",
+  "via": "isrc"
+ },
+ "michael jackson | wanna be startin' somethin'": {
+  "u": "https://open.spotify.com/track/1hu2s7qkm5bo03eODpRQO3",
+  "s": "ok",
+  "a": "Michael Jackson",
+  "t": "Wanna Be Startin' Somethin'",
+  "c": "Thriller",
+  "i": "USSM19902986",
+  "via": "isrc"
+ },
  "michael kiwanuka | love & hate": {
   "u": "https://open.spotify.com/track/7oOEFDLSQscl0uGulnIEmG",
   "s": "ok",
@@ -7145,6 +10245,15 @@
   "t": "I Keep Forgettin' (Every Time You're Near)",
   "c": "If That's What It Takes",
   "i": "USWB19903128",
+  "via": "isrc"
+ },
+ "michael nyman | the heart asks pleasure first": {
+  "u": "https://open.spotify.com/track/4RW7EZi7SHSLRwvn1Q8Mqj",
+  "s": "ok",
+  "a": "Michael Nyman",
+  "t": "The Heart Asks Pleasure First",
+  "c": "The Piano: Music From The Motion Picture",
+  "i": "GBDVE9300007",
   "via": "isrc"
  },
  "michel berger | le paradis blanc": {
@@ -7276,6 +10385,15 @@
   "i": "USSM15900115",
   "via": "isrc"
  },
+ "miley cyrus | flowers": {
+  "u": "https://open.spotify.com/track/7DSAEUvxU8FajXtRloy8M0",
+  "s": "ok",
+  "a": "Miley Cyrus",
+  "t": "Flowers",
+  "c": "Endless Summer Vacation",
+  "i": "USSM12209777",
+  "via": "isrc"
+ },
  "milton nascimento | cais": {
   "u": "https://open.spotify.com/track/1UvOFJFyfsm2OJkE3s48fs",
   "s": "ok",
@@ -7319,6 +10437,51 @@
   "t": "Disco Science",
   "c": "Production",
   "i": "FRIDO1001380",
+  "via": "isrc"
+ },
+ "mk | 17": {
+  "u": "https://open.spotify.com/track/15DwFznkBJir7AK9PyMyRR",
+  "s": "ok",
+  "a": "MK",
+  "t": "17",
+  "c": "17",
+  "i": "GBARL1701492",
+  "via": "isrc"
+ },
+ "mndsgn | camelblues": {
+  "u": "https://open.spotify.com/track/5afxMT80ZvKcrCeJCV2PXL",
+  "s": "ok",
+  "a": "Mndsgn",
+  "t": "Camelblues",
+  "c": "Yawn Zen",
+  "i": "US2S71438008",
+  "via": "isrc"
+ },
+ "mndsgn | cosmic perspective": {
+  "u": "https://open.spotify.com/track/402uLp5EjZ2ADaW0ADZN8O",
+  "s": "ok",
+  "a": "Mndsgn",
+  "t": "Cosmic Perspective",
+  "c": "Body Wash",
+  "i": "US2S71672002",
+  "via": "isrc"
+ },
+ "moby | bodyrock": {
+  "u": "https://open.spotify.com/track/4SmLw5muRRxFoCgTImHqYj",
+  "s": "ok",
+  "a": "Moby",
+  "t": "Bodyrock",
+  "c": "Play: The Complete Recordings",
+  "i": "GBAJH9900040",
+  "via": "isrc"
+ },
+ "moby | feeling so real": {
+  "u": "https://open.spotify.com/track/3GsqIJdj8V6UH06aiVfQQ7",
+  "s": "ok",
+  "a": "Moby",
+  "t": "Feeling so Real",
+  "c": "Everything Is Wrong",
+  "i": "GBAJH0300287",
   "via": "isrc"
  },
  "moby | god moving over the face of the waters": {
@@ -7393,6 +10556,31 @@
   "i": "GBXW00100002",
   "via": "isrc"
  },
+ "moloko | sing it back": {
+  "u": "https://open.spotify.com/track/0JAuefEn9V3NCNKb31IF0O",
+  "s": "ok",
+  "a": "Moloko",
+  "t": "Sing It Back",
+  "c": "I Am Not a Doctor",
+  "i": "GBBND9800239"
+ },
+ "monma | slow day": {
+  "u": "https://open.spotify.com/track/02ezEgr7k9BBrxrjnTbHcY",
+  "s": "doubt",
+  "a": "Linai",
+  "t": "Slow Day",
+  "c": "Somewhere Nice",
+  "i": "QT9XM2646742"
+ },
+ "moonchild | cure": {
+  "u": "https://open.spotify.com/track/3eNs7LmBTKPNUUY14UYxLb",
+  "s": "ok",
+  "a": "Moonchild",
+  "t": "Cure",
+  "c": "Cure",
+  "i": "GBEUE1700023",
+  "via": "isrc"
+ },
  "morcheeba | rome wasn't built in a day": {
   "u": "https://open.spotify.com/track/2LG0s0LxEoAvqXpDm9SDTx",
   "s": "ok",
@@ -7447,6 +10635,24 @@
   "i": "US38Y1730809",
   "via": "isrc"
  },
+ "mounika. | cut my hair": {
+  "u": "https://open.spotify.com/track/1AO8NBggot5C7I5aJSUmpf",
+  "s": "ok",
+  "a": "Mounika., Cavetown",
+  "t": "Cut My Hair",
+  "c": "How Are You",
+  "i": "CH6541722273",
+  "via": "isrc"
+ },
+ "mousse t. | horny": {
+  "u": "https://open.spotify.com/track/0aIaGZ4JcLZi19cIP1L0ab",
+  "s": "ok",
+  "a": "Mousse T., Hot 'N' Juicy, Boris Dlugosch",
+  "t": "Horny - Boris Dub 1",
+  "c": "Horny (Remixes)",
+  "i": "DEP080100438",
+  "via": "isrc"
+ },
  "mr. oizo | flat beat": {
   "u": "https://open.spotify.com/track/7GP1ZmPGH1puBliT9S6Fi5",
   "s": "ok",
@@ -7474,6 +10680,15 @@
   "i": "GBCFB9900510",
   "via": "isrc"
  },
+ "mr. scruff | kalimba": {
+  "u": "https://open.spotify.com/track/5N3TeRrBRTw5dwq9HZd2AD",
+  "s": "ok",
+  "a": "Mr. Scruff",
+  "t": "Kalimba",
+  "c": "Ninja Tuna with Bonus Bait",
+  "i": "GBCFB0800202",
+  "via": "isrc"
+ },
  "mtume | juicy fruit": {
   "u": "https://open.spotify.com/track/223kK8LVBwzkk3Ck7Ua0Sk",
   "s": "ok",
@@ -7482,6 +10697,14 @@
   "c": "Juicy Fruit",
   "i": "USSM18300593",
   "via": "isrc"
+ },
+ "mujo | vibes": {
+  "u": "https://open.spotify.com/track/0J8SaNDSey1dVKohr3Hpte",
+  "s": "doubt",
+  "a": "Walter, Naid",
+  "t": "Vibes",
+  "c": "Vibes",
+  "i": "QZNWX2002168"
  },
  "mumford & sons | little lion man": {
   "u": "https://open.spotify.com/track/2KrN3MCNztKcSleZgHEj83",
@@ -7544,6 +10767,24 @@
   "t": "Désenchantée",
   "c": "L'autre (Deluxe)",
   "i": "FRY539100020",
+  "via": "isrc"
+ },
+ "mylène farmer | libertine": {
+  "u": "https://open.spotify.com/track/7fWyvjzFApvptPTyI5ChWW",
+  "s": "ok",
+  "a": "Mylène Farmer",
+  "t": "Libertine",
+  "c": "Cendres de lune (Deluxe)",
+  "i": "FRY538680010",
+  "via": "isrc"
+ },
+ "mylène farmer | pourvu qu'elles soient douces": {
+  "u": "https://open.spotify.com/track/0FHE4w4Nhp5fcH6hlGREb3",
+  "s": "ok",
+  "a": "Mylène Farmer",
+  "t": "Pourvu qu'elles soient douces",
+  "c": "Ainsi soit je (Deluxe)",
+  "i": "FRY538880130",
   "via": "isrc"
  },
  "mylène farmer | sans contrefaçon": {
@@ -7636,6 +10877,23 @@
   "i": "USRE10900198",
   "via": "isrc"
  },
+ "nelly | hot in herre": {
+  "u": "https://open.spotify.com/track/04KTF78FFg8sOHC1BADqbY",
+  "s": "ok",
+  "a": "Nelly",
+  "t": "Hot In Herre",
+  "c": "Nellyville",
+  "i": "USUR10200371",
+  "via": "isrc"
+ },
+ "nena | 99 luftballons": {
+  "u": "https://open.spotify.com/track/2IJftBfq7pJ43tfnOR0RB3",
+  "s": "ok",
+  "a": "Nena",
+  "t": "99 Luftballons",
+  "c": "Nena",
+  "i": "DEE868300011"
+ },
  "neu! | e-musik": {
   "u": "https://open.spotify.com/track/0vPB64Pxg4QyNw11UqTTF2",
   "s": "ok",
@@ -7663,6 +10921,15 @@
   "i": "DEA340002080",
   "via": "isrc"
  },
+ "new order | bizarre love triangle": {
+  "u": "https://open.spotify.com/track/6wVViUl2xSRoDK2T7dMZbR",
+  "s": "ok",
+  "a": "New Order",
+  "t": "Bizarre Love Triangle",
+  "c": "Brotherhood (Collector's Edition)",
+  "i": "GBCRL0800398",
+  "via": "isrc"
+ },
  "new order | blue monday": {
   "u": "https://open.spotify.com/track/1RSy7B2vfPi84N80QJ6frX",
   "s": "ok",
@@ -7670,6 +10937,24 @@
   "t": "Blue Monday - 2016 Remaster",
   "c": "Singles (2016 Remaster)",
   "i": "GBAAP1500066",
+  "via": "isrc"
+ },
+ "new order | ceremony": {
+  "u": "https://open.spotify.com/track/5CRPGdCSOfstyTVK9Ja5EQ",
+  "s": "ok",
+  "a": "New Order",
+  "t": "Ceremony",
+  "c": "Substance",
+  "i": "GBAAP0000867",
+  "via": "isrc"
+ },
+ "new order | true faith": {
+  "u": "https://open.spotify.com/track/4fpxnJGDWFxjGvLJOqPPt8",
+  "s": "ok",
+  "a": "New Order",
+  "t": "True Faith",
+  "c": "Substance",
+  "i": "GBAAP0001118",
   "via": "isrc"
  },
  "niagara | l'amour à la plage": {
@@ -7780,6 +11065,24 @@
   "i": "GBUM71308747",
   "via": "isrc"
  },
+ "nightmares on wax | les nuits": {
+  "u": "https://open.spotify.com/track/64EfSAF5nxhIfUw1GbPPCC",
+  "s": "ok",
+  "a": "Nightmares On Wax",
+  "t": "Les Nuits",
+  "c": "Carboot Soul",
+  "i": "GBBPW9900021",
+  "via": "isrc"
+ },
+ "nightmares on wax | you wish": {
+  "u": "https://open.spotify.com/track/6G6M4fl2I0eqEQnzyTwR8m",
+  "s": "ok",
+  "a": "Nightmares On Wax",
+  "t": "You Wish",
+  "c": "In A Space Outta Sound",
+  "i": "GBBPW0500164",
+  "via": "isrc"
+ },
  "nils frahm | ambre": {
   "u": "https://open.spotify.com/track/25zykbJGBYXYjnq5VyhO3N",
   "s": "ok",
@@ -7823,6 +11126,23 @@
   "t": "Toilet",
   "c": "Toilet",
   "i": "QZBRF1807764"
+ },
+ "nina simone | love me or leave me": {
+  "u": "https://open.spotify.com/track/2XzHou7MZzOBQBqjWw86Nt",
+  "s": "ok",
+  "a": "Nina Simone",
+  "t": "Love Me Or Leave Me",
+  "c": "Let It All Out",
+  "i": "USPR36500080",
+  "via": "isrc"
+ },
+ "nohidea | tidal": {
+  "u": "https://open.spotify.com/track/637qdF3g2jeWHncxRO1Dol",
+  "s": "doubt",
+  "a": "Sebastian Mozambo",
+  "t": "Tidal Seperation",
+  "c": "Tidal Seperation",
+  "i": "DE1H12500241"
  },
  "norah jones | come away with me": {
   "u": "https://open.spotify.com/track/7h4pDxUMvMYvOJwC9XBI0X",
@@ -7887,6 +11207,85 @@
   "i": "BRWMB0200003",
   "via": "isrc"
  },
+ "nujabes | aruarian dance": {
+  "u": "https://open.spotify.com/track/4sUTagdmyuyAxd7RvbygpQ",
+  "s": "ok",
+  "a": "Nujabes",
+  "t": "aruarian dance",
+  "c": "samurai champloo music record departure",
+  "i": "JPVI00424660",
+  "via": "isrc"
+ },
+ "nujabes | feather": {
+  "u": "https://open.spotify.com/track/0s1nGaLTeCvTl3if7sllIG",
+  "s": "ok",
+  "a": "Nujabes, Cise Starr, Akin Yai",
+  "t": "Feather",
+  "c": "Modal Soul",
+  "i": "JPH491605000",
+  "via": "isrc"
+ },
+ "nujabes | luv(sic) part 3": {
+  "u": "https://open.spotify.com/track/0t60hvgPizno7zXwimDlt2",
+  "s": "ok",
+  "a": "Nujabes, Shing02",
+  "t": "Luv (sic)",
+  "c": "Luv(sic) Hexalogy",
+  "i": "JPH491605019"
+ },
+ "nujabes | luv(sic), pt. 3": {
+  "u": "https://open.spotify.com/track/0t60hvgPizno7zXwimDlt2",
+  "s": "ok",
+  "a": "Nujabes, Shing02",
+  "t": "Luv (sic)",
+  "c": "Luv(sic) Hexalogy",
+  "i": "JPH491605019",
+  "via": "isrc"
+ },
+ "nujabes | reflection eternal": {
+  "u": "https://open.spotify.com/track/7JGLv2GbS3HSVoMKo3WaWG",
+  "s": "ok",
+  "a": "Nujabes",
+  "t": "reflection eternal",
+  "c": "Modal Soul",
+  "i": "JPH491605002",
+  "via": "isrc"
+ },
+ "nymano | cocoa": {
+  "u": "https://open.spotify.com/track/3JQEvZrmBmznPWMT0DiYI9",
+  "s": "doubt",
+  "a": "Mr Vex",
+  "t": "Cocoa",
+  "c": "Cocoa",
+  "i": "QT6F42606105"
+ },
+ "odyssey | going back to my roots": {
+  "u": "https://open.spotify.com/track/4Tt9ZMW6fk0TJrkq4HjYXA",
+  "s": "ok",
+  "a": "Odyssey",
+  "t": "Going Back to My Roots",
+  "c": "Odyssey",
+  "i": "USA561454063",
+  "via": "isrc"
+ },
+ "odyssey | native new yorker": {
+  "u": "https://open.spotify.com/track/3Kcjw3GPSdkzadROWCNGpq",
+  "s": "ok",
+  "a": "Odyssey",
+  "t": "Native New Yorker",
+  "c": "Ultimate Disco Classics",
+  "i": "USRC19900633",
+  "via": "isrc"
+ },
+ "ofenbach | be mine": {
+  "u": "https://open.spotify.com/track/2KklXplRtxMsBYo474Es0w",
+  "s": "ok",
+  "a": "Ofenbach",
+  "t": "Be Mine",
+  "c": "Be Mine",
+  "i": "FR9W11620052",
+  "via": "isrc"
+ },
  "ofenbach | katchi": {
   "u": "https://open.spotify.com/track/2NF8A7C6tICScdRaZ0BrEe",
   "s": "ok",
@@ -7931,6 +11330,38 @@
   "c": "There's Nothing Like This",
   "i": "GBF080400017",
   "via": "isrc"
+ },
+ "omd | electricity": {
+  "u": "https://open.spotify.com/track/0dJRhlMEqJ50Ll5G3huQf3",
+  "s": "doubt",
+  "a": "Orchestral Manoeuvres In The Dark",
+  "t": "Electricity",
+  "c": "Le Lycéen (Original Motion Picture Soundtrack)",
+  "i": "GBAAA8000013"
+ },
+ "omd | enola gay": {
+  "u": "https://open.spotify.com/track/4EcKInJBFa6DB3Ug9y1lU4",
+  "s": "check",
+  "a": "Uni, OMD",
+  "t": "Enola Gay - OMD Remix",
+  "c": "Enola Gay (OMD Remix)",
+  "i": "QZTB32330168"
+ },
+ "omd | maid of orleans": {
+  "u": "https://open.spotify.com/track/5KGPz0EcptGsUt3mziN0T4",
+  "s": "doubt",
+  "a": "Orchestral Manoeuvres In The Dark",
+  "t": "Maid Of Orleans (The Waltz Joan Of Arc)",
+  "c": "Architecture & Morality Singles",
+  "i": "GBUM71902221"
+ },
+ "omd | souvenir": {
+  "u": "https://open.spotify.com/track/6LlrpGRgTSTNkkfUOCKzlr",
+  "s": "doubt",
+  "a": "Orchestral Manoeuvres In The Dark",
+  "t": "Souvenir",
+  "c": "Architecture & Morality Singles",
+  "i": "GBUM71902219"
  },
  "oneohtrix point never | chrome country": {
   "u": "https://open.spotify.com/track/4TBVy5cFYGmK5BA3rdMGEQ",
@@ -7977,6 +11408,15 @@
   "i": "BRPGD7100028",
   "via": "isrc"
  },
+ "oscar peterson | hymn to freedom": {
+  "u": "https://open.spotify.com/track/5BPL1ID6U4u9RDKloJNhbe",
+  "s": "ok",
+  "a": "Oscar Peterson Trio",
+  "t": "Hymn To Freedom",
+  "c": "Night Train",
+  "i": "USF096300400",
+  "via": "isrc"
+ },
  "otis redding | (sittin' on) the dock of the bay": {
   "u": "https://open.spotify.com/track/7bwt3onTC1MCsCfI648J44",
   "s": "ok",
@@ -8013,6 +11453,24 @@
   "i": "USRH11604076",
   "via": "isrc"
  },
+ "outkast | hey ya!": {
+  "u": "https://open.spotify.com/track/2PpruBYCo4H7WOBJ7Q2EwM",
+  "s": "ok",
+  "a": "Outkast",
+  "t": "Hey Ya!",
+  "c": "Speakerboxxx/The Love Below",
+  "i": "USAR10300924",
+  "via": "isrc"
+ },
+ "outkast | ms. jackson": {
+  "u": "https://open.spotify.com/track/0I3q5fE6wg7LIfHGngUTnV",
+  "s": "ok",
+  "a": "Outkast",
+  "t": "Ms. Jackson",
+  "c": "Stankonia",
+  "i": "USLF20000357",
+  "via": "isrc"
+ },
  "parcels | somethinggreater": {
   "u": "https://open.spotify.com/track/1Uxti0PEEdieT526B8dAxZ",
   "s": "ok",
@@ -8020,6 +11478,15 @@
   "t": "Somethinggreater",
   "c": "Day/Night",
   "i": "FR6P12100630",
+  "via": "isrc"
+ },
+ "parcels | tieduprightnow": {
+  "u": "https://open.spotify.com/track/66tkDkPsznE5zIHNt4QkXB",
+  "s": "ok",
+  "a": "Parcels",
+  "t": "Tieduprightnow",
+  "c": "Tieduprightnow",
+  "i": "FRU701800011",
   "via": "isrc"
  },
  "parliament | flash light": {
@@ -8049,6 +11516,24 @@
   "i": "USPR37502461",
   "via": "isrc"
  },
+ "parov stelar | catgroove": {
+  "u": "https://open.spotify.com/track/1Mv6JFhtA8VP45rc4OZZeE",
+  "s": "ok",
+  "a": "Parov Stelar",
+  "t": "Catgroove",
+  "c": "Coco, Pt. 2",
+  "i": "ATE610800080",
+  "via": "isrc"
+ },
+ "partenaire particulier | partenaire particulier": {
+  "u": "https://open.spotify.com/track/1MyNA6n6HpBvJkQtiK6G8b",
+  "s": "ok",
+  "a": "Partenaire Particulier",
+  "t": "Partenaire Particulier",
+  "c": "Jeux Interdits",
+  "i": "FRZ788500001",
+  "via": "isrc"
+ },
  "pascal obispo | lucie": {
   "u": "https://open.spotify.com/track/0Tx0IpdSKfuYxAiCne2w4o",
   "s": "ok",
@@ -8065,6 +11550,24 @@
   "t": "Tombé pour elle (L'île aux oiseaux)",
   "c": "Un jour comme aujourd'hui",
   "i": "FRZ089400240",
+  "via": "isrc"
+ },
+ "patrice rushen | forget me nots": {
+  "u": "https://open.spotify.com/track/5ERZGchTi6sysVmA913Ryx",
+  "s": "ok",
+  "a": "Patrice Rushen",
+  "t": "Forget Me Nots - Remastered",
+  "c": "Straight from the Heart (Remastered)",
+  "i": "USEE10183258",
+  "via": "isrc"
+ },
+ "patrice rushen | haven't you heard": {
+  "u": "https://open.spotify.com/track/1AAanCnoJF7USJKG9dEjey",
+  "s": "ok",
+  "a": "Patrice Rushen",
+  "t": "Haven't You Heard",
+  "c": "Pizzazz",
+  "i": "USEE10183612",
   "via": "isrc"
  },
  "patricia kaas | mademoiselle chante le blues": {
@@ -8121,6 +11624,15 @@
   "i": "USSM17400119",
   "via": "isrc"
  },
+ "paul johnson | get get down": {
+  "u": "https://open.spotify.com/track/4h4AEqy0iBbjdlbtWvIx5O",
+  "s": "ok",
+  "a": "Paul Johnson",
+  "t": "Get Get Down",
+  "c": "Get Get Down",
+  "i": "QMLA71300087",
+  "via": "isrc"
+ },
  "paul mccartney | every night": {
   "u": "https://open.spotify.com/track/3YyUft6cq4Hy1swCCfBTju",
   "s": "ok",
@@ -8174,6 +11686,15 @@
   "i": "BRMVP0300297",
   "via": "isrc"
  },
+ "peggy gou | (it goes like) nanana": {
+  "u": "https://open.spotify.com/track/5Hijdt7rmbj9fUJdXEs6Nz",
+  "s": "ok",
+  "a": "Peggy Gou",
+  "t": "(It Goes Like) Nanana",
+  "c": "(It Goes Like) Nanana",
+  "i": "GBBKS2300081",
+  "via": "isrc"
+ },
  "penguin cafe orchestra | music for a found harmonium": {
   "u": "https://open.spotify.com/track/4Nf4pScvTosqe9xz0FCBui",
   "s": "ok",
@@ -8219,6 +11740,24 @@
   "i": "USAT29902050",
   "via": "isrc"
  },
+ "pet shop boys | always on my mind": {
+  "u": "https://open.spotify.com/track/07ABETRdek3ACMpRPvQuaT",
+  "s": "ok",
+  "a": "Pet Shop Boys",
+  "t": "Always on My Mind",
+  "c": "Discography - Complete Singles Collection",
+  "i": "GBAYE8700080",
+  "via": "isrc"
+ },
+ "pet shop boys | domino dancing": {
+  "u": "https://open.spotify.com/track/4mVLzFbc3gaCoWCEENLouc",
+  "s": "ok",
+  "a": "Pet Shop Boys",
+  "t": "Domino Dancing",
+  "c": "Discography - Complete Singles Collection",
+  "i": "GBAYE8800056",
+  "via": "isrc"
+ },
  "pet shop boys | it's a sin": {
   "u": "https://open.spotify.com/track/3GNwCZIv4xKUiyoaQfj9Ah",
   "s": "ok",
@@ -8226,6 +11765,15 @@
   "t": "It's a Sin",
   "c": "Discography - Complete Singles Collection",
   "i": "GBAYE8700057",
+  "via": "isrc"
+ },
+ "pet shop boys | west end girls": {
+  "u": "https://open.spotify.com/track/2lwnmAQ7VLWmdHA17MHf9G",
+  "s": "ok",
+  "a": "Pet Shop Boys",
+  "t": "West End Girls - 2018 Remaster",
+  "c": "Please (2018 Remaster)",
+  "i": "GBAYE1700763",
   "via": "isrc"
  },
  "pete seeger | where have all the flowers gone?": {
@@ -8271,6 +11819,22 @@
   "i": "USQ4E1300686",
   "via": "isrc"
  },
+ "philanthrope & mondo loops | maple": {
+  "u": "https://open.spotify.com/track/42OVQFMwtsVVgND9Pl9RXm",
+  "s": "ok",
+  "a": "Mondo Loops",
+  "t": "Maple Sunsets",
+  "c": "Maple Sunsets",
+  "i": "USANG2447313"
+ },
+ "philanthrope | wasting time": {
+  "u": "https://open.spotify.com/track/1Batnbgv43qsQuao831JFp",
+  "s": "doubt",
+  "a": "Molvuff",
+  "t": "Wasting Time",
+  "c": "Wasting Time",
+  "i": "SE5XG2335943"
+ },
  "philip glass | mad rush": {
   "u": "https://open.spotify.com/track/6QxaEyYRpz0MrormYjt020",
   "s": "ok",
@@ -8306,6 +11870,14 @@
   "c": "Nonchalances",
   "i": "FRZ418210000",
   "via": "isrc"
+ },
+ "phlocalyst | tranquil": {
+  "u": "https://open.spotify.com/track/5sSbwGgPENLHIqGs6HHW5g",
+  "s": "doubt",
+  "a": "Gwynasha",
+  "t": "Tranquil",
+  "c": "Tranquil",
+  "i": "SE5XG2428394"
  },
  "phoebe bridgers | funeral": {
   "u": "https://open.spotify.com/track/1cXbqxstF4p2EMysm18xZN",
@@ -8379,6 +11951,15 @@
   "i": "USRC11401783",
   "via": "isrc"
  },
+ "pitbull | give me everything": {
+  "u": "https://open.spotify.com/track/4QNpBfC0zvjKqPJcyqBy9W",
+  "s": "ok",
+  "a": "Pitbull, AFROJACK, Ne-Yo, Nayer",
+  "t": "Give Me Everything (feat. Nayer)",
+  "c": "Planet Pit (Deluxe Version)",
+  "i": "USJAY1100032",
+  "via": "isrc"
+ },
  "plastic bertrand | ça plane pour moi": {
   "u": "https://open.spotify.com/track/4sf4Lq52b2iCoAgpge7a9g",
   "s": "ok",
@@ -8386,6 +11967,15 @@
   "t": "Ca Plane Pour Moi",
   "c": "Plastic Bertrand",
   "i": "BEB017765001",
+  "via": "isrc"
+ },
+ "pointer sisters | i'm so excited": {
+  "u": "https://open.spotify.com/track/1ot6jEe4w4hYnsOPjd3xKQ",
+  "s": "ok",
+  "a": "The Pointer Sisters",
+  "t": "I'm So Excited",
+  "c": "So Excited! (Expanded Edition)",
+  "i": "USRC18203285",
   "via": "isrc"
  },
  "polo & pan | canopée": {
@@ -8404,6 +11994,15 @@
   "t": "Feel Good",
   "c": "Feel Good",
   "i": "FRPDG2000090",
+  "via": "isrc"
+ },
+ "polo & pan | nanã": {
+  "u": "https://open.spotify.com/track/5JM9DkgW3tAlUqogCXw9KE",
+  "s": "ok",
+  "a": "Polo & Pan",
+  "t": "Nanã",
+  "c": "Canopée",
+  "i": "FRPDG1600040",
   "via": "isrc"
  },
  "portishead | glory box": {
@@ -8442,6 +12041,31 @@
   "i": "GBAQT9400063",
   "via": "isrc"
  },
+ "potsu | i'm closing my eyes": {
+  "u": "https://open.spotify.com/track/3QGAyyUDUhFCbJFLUL9P50",
+  "s": "ok",
+  "a": "potsu",
+  "t": "i'm closing my eyes",
+  "c": "i'm closing my eyes",
+  "i": "TLREW2232114"
+ },
+ "potsu | just friends": {
+  "u": "https://open.spotify.com/track/0MGyuy2FEYWKubSNS00zjf",
+  "s": "ok",
+  "a": "potsu",
+  "t": "just friends",
+  "c": "just friends",
+  "i": "TLREW2232133"
+ },
+ "pretty lights | finally moving": {
+  "u": "https://open.spotify.com/track/3WS7spXVlbeC5kjePmHMQW",
+  "s": "ok",
+  "a": "Pretty Lights",
+  "t": "Finally Moving",
+  "c": "Taking up Your Precious Time",
+  "i": "USTC70806759",
+  "via": "isrc"
+ },
  "prince | 1999": {
   "u": "https://open.spotify.com/track/2H7PHVdQ3mXqEHXcvclTB0",
   "s": "ok",
@@ -8478,6 +12102,15 @@
   "i": "USWB19903319",
   "via": "isrc"
  },
+ "prince | let's go crazy": {
+  "u": "https://open.spotify.com/track/5dNycZ5wpyN5RIpwaXIXG6",
+  "s": "ok",
+  "a": "Prince",
+  "t": "Let's Go Crazy - 2015 Paisley Park Remaster",
+  "c": "Purple Rain (Deluxe Expanded Edition)",
+  "i": "USWB11700462",
+  "via": "isrc"
+ },
  "prince | sign o' the times": {
   "u": "https://open.spotify.com/track/6YVLQAwCi2YIoatDRDw8of",
   "s": "ok",
@@ -8485,6 +12118,59 @@
   "t": "Sign 'O' the Times",
   "c": "Sign \"O\" the Times",
   "i": "USWB19903192",
+  "via": "isrc"
+ },
+ "prince | when doves cry": {
+  "u": "https://open.spotify.com/track/6sby78fghipoXHQLeeZFFH",
+  "s": "ok",
+  "a": "Prince",
+  "t": "When Doves Cry",
+  "c": "Purple Rain",
+  "i": "USWB10001877",
+  "via": "isrc"
+ },
+ "psalm trees | fiji": {
+  "u": "https://open.spotify.com/track/2UUYjsZgI6HBleWp5yCJH1",
+  "s": "doubt",
+  "a": "Solbeats",
+  "t": "Fiji",
+  "c": "Fiji",
+  "i": "DE1H32400188"
+ },
+ "purple disco machine | fireworks": {
+  "u": "https://open.spotify.com/track/4NHhpxnyXdUTsq6pxy5NLg",
+  "s": "ok",
+  "a": "Purple Disco Machine, Moss Kena, The Knocks",
+  "t": "Fireworks (feat. Moss Kena & The Knocks)",
+  "c": "Fireworks (feat. Moss Kena & The Knocks)",
+  "i": "AUDCB1701705",
+  "via": "isrc"
+ },
+ "purple disco machine | hypnotized": {
+  "u": "https://open.spotify.com/track/0vWUhCPxpJOJR5urYbZypB",
+  "s": "ok",
+  "a": "Purple Disco Machine, Sophie and the Giants",
+  "t": "Hypnotized",
+  "c": "Hypnotized",
+  "i": "AUDCB1701555",
+  "via": "isrc"
+ },
+ "purple disco machine | in the dark": {
+  "u": "https://open.spotify.com/track/52qTK7CEx1Vso4Evkx6ZCM",
+  "s": "ok",
+  "a": "Purple Disco Machine, Sophie and the Giants",
+  "t": "In The Dark",
+  "c": "In The Dark",
+  "i": "AUDCB1701963",
+  "via": "isrc"
+ },
+ "pyotr ilyich tchaikovsky | the seasons: june (barcarolle)": {
+  "u": "https://open.spotify.com/track/7A3rpTi2GT9EGleiiJrnU7",
+  "s": "perf",
+  "a": "Pyotr Ilyich Tchaikovsky, Olga Zahmatova",
+  "t": "The Seasons, June, Barcarolle",
+  "c": "世界上最好的古典音乐: Pyotr Tchaikovsky, The Seasons",
+  "i": "PLH492398238",
   "via": "isrc"
  },
  "pépé bradock | deep burnt": {
@@ -8495,6 +12181,15 @@
   "c": "Expansions In The NYC",
   "i": "USNRS2241790"
  },
+ "quantic | time is the enemy": {
+  "u": "https://open.spotify.com/track/1u57KEu6HA1ndHVJ1lLnso",
+  "s": "ok",
+  "a": "Quantic",
+  "t": "Time Is the Enemy",
+  "c": "The 5th Exotic",
+  "i": "GBEUE0100603",
+  "via": "isrc"
+ },
  "queen | don't stop me now": {
   "u": "https://open.spotify.com/track/50xzmCWSivMUKh61Js0nWZ",
   "s": "ok",
@@ -8502,6 +12197,15 @@
   "t": "Don't Stop Me Now",
   "c": "Jazz (Deluxe Edition)",
   "i": "GBUM71029610",
+  "via": "isrc"
+ },
+ "quincy jones | ai no corrida": {
+  "u": "https://open.spotify.com/track/0SzAKZYTUvDLqlPgllEb3N",
+  "s": "ok",
+  "a": "Quincy Jones, Charles May",
+  "t": "Ai No Corrida",
+  "c": "The Dude",
+  "i": "USAM10200263",
   "via": "isrc"
  },
  "radiohead | exit music (for a film)": {
@@ -8600,6 +12304,15 @@
   "i": "GBAFL9300048",
   "via": "isrc"
  },
+ "reynaldo hahn | le rossignol éperdu": {
+  "u": "https://open.spotify.com/track/7m9iSipjLsUeGYtJjToEpv",
+  "s": "perf",
+  "a": "Reynaldo Hahn, Berliner Blockflöten Orchester, Simon Borutzki",
+  "t": "Le Rossignol éperdu",
+  "c": "Berliner Blockflöten Orchester: Alla Turca",
+  "i": "DEN421817014",
+  "via": "isrc"
+ },
  "rhye | hunger": {
   "u": "https://open.spotify.com/track/7keDap8WPVeNBJSbDTq2NX",
   "s": "ok",
@@ -8663,6 +12376,60 @@
   "i": "USUM70734700",
   "via": "isrc"
  },
+ "rihanna | umbrella": {
+  "u": "https://open.spotify.com/track/49FYlytm3dAAraYgpoJZux",
+  "s": "ok",
+  "a": "Rihanna, JAŸ-Z",
+  "t": "Umbrella",
+  "c": "Good Girl Gone Bad: Reloaded",
+  "i": "USUM70736771",
+  "via": "isrc"
+ },
+ "rihanna | we found love": {
+  "u": "https://open.spotify.com/track/3kPqlVbnqoEvG9gdtgRhAX",
+  "s": "ok",
+  "a": "Rihanna, Calvin Harris",
+  "t": "We Found Love",
+  "c": "We Found Love (Extended Version)",
+  "i": "USUM71115507",
+  "via": "isrc"
+ },
+ "rita mitsouko | c'est comme ça": {
+  "u": "https://open.spotify.com/track/3y9FzflARxBDRuARWGDWmq",
+  "s": "ok",
+  "a": "Les Rita Mitsouko",
+  "t": "C'est comme ça",
+  "c": "The No Comprendo",
+  "i": "FRZ188610025",
+  "via": "isrc"
+ },
+ "rita mitsouko | marcia baila": {
+  "u": "https://open.spotify.com/track/43THPstJP6RXLMd7ryXyNf",
+  "s": "ok",
+  "a": "Les Rita Mitsouko",
+  "t": "Marcia Baïla",
+  "c": "Rita Mitsouko",
+  "i": "FRZ188400070",
+  "via": "isrc"
+ },
+ "rjd2 | ghostwriter": {
+  "u": "https://open.spotify.com/track/3clsAF9Gj3dVBnNrZSCh63",
+  "s": "ok",
+  "a": "RJD2",
+  "t": "Ghostwriter",
+  "c": "Deadringer (Deluxe)",
+  "i": "USA4T0403506",
+  "via": "isrc"
+ },
+ "rjd2 | the horror": {
+  "u": "https://open.spotify.com/track/19tmqkxqmAF1LOoJANJpU7",
+  "s": "ok",
+  "a": "RJD2",
+  "t": "The Horror",
+  "c": "Deadringer (Deluxe)",
+  "i": "USA4T0403501",
+  "via": "isrc"
+ },
  "robbie williams | rock dj": {
   "u": "https://open.spotify.com/track/6z1nP0YrYucdywMce7niwa",
   "s": "ok",
@@ -8671,6 +12438,36 @@
   "c": "Sing When You're Winning",
   "i": "GBAYK0000160",
   "via": "isrc"
+ },
+ "robert glasper experiment | afro blue": {
+  "u": "https://open.spotify.com/track/54UvJyQbXWXEdbkAH8OEdt",
+  "s": "ok",
+  "a": "Robert Glasper Experiment, Erykah Badu",
+  "t": "Afro Blue",
+  "c": "DRIVING JAZZ～ドライブにおすすめのジャズ50選",
+  "i": "USBN21100478",
+  "via": "isrc"
+ },
+ "robert schumann | arabeske, op. 18": {
+  "u": "https://open.spotify.com/track/3jxpZaiX25bZk31tiLJmVd",
+  "s": "perf",
+  "a": "Robert Schumann, Elena Gilels",
+  "t": "Arabeske, Op. 18",
+  "c": "Robert Schumann: Piano Pieces",
+  "i": "RUAAX2601906",
+  "via": "isrc"
+ },
+ "robert schumann | kinderszenen: träumerei": {
+  "u": "https://open.spotify.com/track/3Bo0343bq0cWVd2tC4X78T",
+  "s": "perf",
+  "a": "Robert Schumann, Liebrecht Vanbeckevoort",
+  "t": "Kinderszenen, Traumerei",
+  "c": "Schumann (1)",
+  "i": "NLP710900198",
+  "via": "isrc"
+ },
+ "robert schumann | kreisleriana: i. äußerst bewegt": {
+  "miss": true
  },
  "roberta flack | killing me softly with his song": {
   "u": "https://open.spotify.com/track/3gsCAGsWr6pUm1Vy7CPPob",
@@ -8690,6 +12487,23 @@
   "i": "BC0YA2300001",
   "via": "isrc"
  },
+ "robin s | show me love": {
+  "u": "https://open.spotify.com/track/4t0UsYzmmmZRMTWn77jiGF",
+  "s": "ok",
+  "a": "Robin S",
+  "t": "Show Me Love",
+  "c": "Show Me Love",
+  "i": "USAT29300075",
+  "via": "isrc"
+ },
+ "robin schulz | prayer in c": {
+  "u": "https://open.spotify.com/track/3hAtRglvQBjmRxWvuPbSvM",
+  "s": "check",
+  "a": "Lilly Wood and The Prick, Robin Schulz",
+  "t": "Prayer In C (Robin Schulz Radio Edit)",
+  "c": "Prayer In C (Robin Schulz Radio Edit) - Single",
+  "i": "DEA621400286"
+ },
  "robin schulz | sugar": {
   "u": "https://open.spotify.com/track/3NFuE3uDOr6QUw9UZ9HzKo",
   "s": "ok",
@@ -8708,6 +12522,15 @@
   "i": "USWB10805863",
   "via": "isrc"
  },
+ "roisin murphy | murphy's law": {
+  "u": "https://open.spotify.com/track/4vPHYmIczB9quxzX6JxO5Q",
+  "s": "ok",
+  "a": "Róisín Murphy, Crooked Man",
+  "t": "Murphy's Law (Murphy's Big Dub)",
+  "c": "Murphy's Law (Crooked Mixes)",
+  "i": "GB5KW2000812",
+  "via": "isrc"
+ },
  "rone | bye bye macadam": {
   "u": "https://open.spotify.com/track/609ztq0z70ty0fFR3KUuJl",
   "s": "ok",
@@ -8717,6 +12540,15 @@
   "i": "FRT091200049",
   "via": "isrc"
  },
+ "room 5 | make luv": {
+  "u": "https://open.spotify.com/track/6xXEw4y39shgIp6pacKQFH",
+  "s": "ok",
+  "a": "Room 5, Oliver Cheatham",
+  "t": "Make Luv",
+  "c": "Music & You",
+  "i": "BEP010310109",
+  "via": "isrc"
+ },
  "rosa passos | chega de saudade": {
   "u": "https://open.spotify.com/track/6QxLkPb0bYvRESFAYNIV6J",
   "s": "ok",
@@ -8724,6 +12556,15 @@
   "t": "Chega de Saudade",
   "c": "Rosa Passos Canta Antônio Carlos Jobim - 40 Anos de Bossa Nova",
   "i": "BRLUM9800102",
+  "via": "isrc"
+ },
+ "rose royce | car wash": {
+  "u": "https://open.spotify.com/track/2fwhPYJviq6R9qGZs5vTFQ",
+  "s": "ok",
+  "a": "Rose Royce",
+  "t": "Car Wash",
+  "c": "Love Funk",
+  "i": "USMC17605519",
   "via": "isrc"
  },
  "roxy music | avalon": {
@@ -8816,6 +12657,24 @@
   "i": "JPB601700373",
   "via": "isrc"
  },
+ "röyksopp | eple": {
+  "u": "https://open.spotify.com/track/3lFFvF5PtAKKvtnfWTxutX",
+  "s": "ok",
+  "a": "Röyksopp",
+  "t": "Eple",
+  "c": "Eple",
+  "i": "GBCFC0100018",
+  "via": "isrc"
+ },
+ "röyksopp | happy up here": {
+  "u": "https://open.spotify.com/track/1ixtaZc0Adil3yD1ItPqSl",
+  "s": "ok",
+  "a": "Röyksopp",
+  "t": "Happy Up Here",
+  "c": "Happy Up Here",
+  "i": "FRZ110802634",
+  "via": "isrc"
+ },
  "röyksopp | royksopp forever": {
   "u": "https://open.spotify.com/track/2Ps4gzRj3TS6gRFE464o92",
   "s": "ok",
@@ -8832,6 +12691,15 @@
   "t": "So Easy",
   "c": "Melody A.M.",
   "i": "GBCFC0100006",
+  "via": "isrc"
+ },
+ "röyksopp | what else is there?": {
+  "u": "https://open.spotify.com/track/2cTOee6bTauDFK1QuDS1BD",
+  "s": "ok",
+  "a": "Röyksopp",
+  "t": "What Else Is There?",
+  "c": "The Understanding",
+  "i": "FRS940500063",
   "via": "isrc"
  },
  "rüfüs du sol | innerbloom": {
@@ -8924,6 +12792,23 @@
   "i": "GBBBM0002166",
   "via": "isrc"
  },
+ "saib | ice cream": {
+  "u": "https://open.spotify.com/track/4P7zaGQ8rQ6k1szdZt5wxg",
+  "s": "doubt",
+  "a": "Xavier Picardo",
+  "t": "Ice Cream",
+  "c": "Ice Cream",
+  "i": "QZPLS2367508"
+ },
+ "saib | west lake": {
+  "u": "https://open.spotify.com/track/22D3kIP0ckACcHEPoZosVU",
+  "s": "ok",
+  "a": "Saib",
+  "t": "West Lake",
+  "c": "Chillhop Essentials Fall 2017",
+  "i": "TCADH1737752",
+  "via": "isrc"
+ },
  "sam & dave | hold on, i'm comin'": {
   "u": "https://open.spotify.com/track/6PgVDY8GTkxF3GmhVGPzoB",
   "s": "ok",
@@ -8986,6 +12871,22 @@
   "i": "GBUM70703430",
   "via": "isrc"
  },
+ "sango | agape": {
+  "u": "https://open.spotify.com/track/3KU0ucfc9uTEgo1ngqHPVi",
+  "s": "doubt",
+  "a": "Bear's Den",
+  "t": "Agape",
+  "c": "Islands",
+  "i": "GB6TW1400045"
+ },
+ "sango | fade": {
+  "u": "https://open.spotify.com/track/5P9TPusKbs5icIsNlgBP00",
+  "s": "doubt",
+  "a": "Sun goes around",
+  "t": "Fade away",
+  "c": "Sun goes around",
+  "i": "TCJPF1759185"
+ },
  "satoshi ashikawa | still space": {
   "u": "https://open.spotify.com/track/0WTv3SFbdlvtRMnDUThSqd",
   "s": "ok",
@@ -9002,6 +12903,33 @@
   "t": "Wildfires",
   "c": "Untitled (Black Is)",
   "i": "UKMEH2000068",
+  "via": "isrc"
+ },
+ "scott joplin | maple leaf rag": {
+  "u": "https://open.spotify.com/track/78fBfI146fnV2tDPtLiib1",
+  "s": "ok",
+  "a": "Scott Joplin",
+  "t": "Maple Leaf Rag",
+  "c": "Maple Leaf Rag",
+  "i": "USBT21610958",
+  "via": "isrc"
+ },
+ "scott joplin | the entertainer": {
+  "u": "https://open.spotify.com/track/1mq9PSQpvFzBdUAIpetDxS",
+  "s": "ok",
+  "a": "Scott Joplin",
+  "t": "The Entertainer",
+  "c": "30 Greatest Scott Joplin Ragtime Piano Pieces",
+  "i": "USCGJ1712865",
+  "via": "isrc"
+ },
+ "sean paul | get busy": {
+  "u": "https://open.spotify.com/track/287NMNikZezvQLEQgvqFZz",
+  "s": "ok",
+  "a": "Sean Paul",
+  "t": "Get Busy",
+  "c": "Dutty Classics Collection",
+  "i": "USAT21700967",
   "via": "isrc"
  },
  "sebastian | embody": {
@@ -9031,6 +12959,42 @@
   "i": "FRZ037300050",
   "via": "isrc"
  },
+ "sergei prokofiev | romeo and juliet, op. 75: montagues and capulets": {
+  "u": "https://open.spotify.com/track/06VlARwX8RKWexkH2OX8ps",
+  "s": "perf",
+  "a": "Anna Malikova",
+  "t": "Romeo & Juliet Op. 75 : 'Montagues and Capulets'",
+  "c": "Sergei Prokofiev : Romeo & Juliet Op. 75 - Sarcasms Op.17 - Visions fugitives Op.22",
+  "i": "ITX671002306",
+  "via": "isrc"
+ },
+ "sergei rachmaninoff | moment musical, op. 16 no. 4": {
+  "u": "https://open.spotify.com/track/41v8xpas5vvI54smcRJ3Yd",
+  "s": "perf",
+  "a": "Sergei Rachmaninoff, Katerina Zaitseva",
+  "t": "Moment Musical Op. 16 No. 4 in E Minor",
+  "c": "Sergei Rachmaninoff",
+  "i": "USL4R2507440",
+  "via": "isrc"
+ },
+ "sergei rachmaninoff | prelude in c-sharp minor, op. 3 no. 2": {
+  "u": "https://open.spotify.com/track/5XwTZAccEaOMeGiyHzl5PT",
+  "s": "perf",
+  "a": "Sergei Rachmaninoff, Lazar Berman",
+  "t": "Prélude In C Sharp Minor, Op. 3, No. 2: Lento - Agitato - Tempo primo",
+  "c": "Rachmaninov: \"Paganini\" Rhapsody; 6 Preludes; \"Corelli\" Variations",
+  "i": "DEF058000910",
+  "via": "isrc"
+ },
+ "sergei rachmaninoff | prelude in g minor, op. 23 no. 5": {
+  "u": "https://open.spotify.com/track/0WYRTAtYK4ig1KiJofLae6",
+  "s": "perf",
+  "a": "Sergei Rachmaninoff, Lang Lang",
+  "t": "Prelude in G Minor, Op. 23, No. 5: Alla marcia",
+  "c": "Rachmaninov: Piano Concerto No.2; Rhapsody on a Theme of Paganini; Prelude op.23",
+  "i": "DEUM71724135",
+  "via": "isrc"
+ },
  "seu jorge | carolina": {
   "u": "https://open.spotify.com/track/5rrQVPDt0mapp7sSuQHN1s",
   "s": "ok",
@@ -9056,6 +13020,33 @@
   "t": "Hips Don't Lie (feat. Wyclef Jean)",
   "c": "Oral Fixation, Vol. 2 (Expanded Edition)",
   "i": "USSM10600677",
+  "via": "isrc"
+ },
+ "shakira | waka waka (this time for africa)": {
+  "u": "https://open.spotify.com/track/0W8nDs4H2cqxxAgszNMYO3",
+  "s": "ok",
+  "a": "Shakira, Freshlyground",
+  "t": "Waka Waka (Esto es Africa) (feat. Freshlyground)",
+  "c": "Waka Waka (Esto es Africa) (feat. Freshlyground)",
+  "i": "USSM11001354",
+  "via": "isrc"
+ },
+ "shalamar | a night to remember": {
+  "u": "https://open.spotify.com/track/7HsQs0NklOI4ugxEpJgude",
+  "s": "ok",
+  "a": "Shalamar",
+  "t": "A Night to Remember",
+  "c": "A Night to Remember",
+  "i": "GBAJE8200003",
+  "via": "isrc"
+ },
+ "shapeshifters | lola's theme": {
+  "u": "https://open.spotify.com/track/4rlQc5xD1BzmYAHIpJyRsy",
+  "s": "ok",
+  "a": "The Shapeshifters",
+  "t": "Lola's Theme",
+  "c": "Lola's Theme",
+  "i": "GBGYY0400009",
   "via": "isrc"
  },
  "sharon jones & the dap-kings | 100 days, 100 nights": {
@@ -9103,6 +13094,14 @@
   "i": "FRZ167900170",
   "via": "isrc"
  },
+ "shing02 | battlecry": {
+  "u": "https://open.spotify.com/track/7hzm68uGbxcvQY9FAtpk2s",
+  "s": "ok",
+  "a": "Nujabes, Shing02",
+  "t": "battlecry",
+  "c": "samurai champloo music record departure",
+  "i": "JPVI00423020"
+ },
  "shirley collins | adieu to old england": {
   "u": "https://open.spotify.com/track/3w1kQfFnoyP8AB6bmChfzq",
   "s": "doubt",
@@ -9136,6 +13135,15 @@
   "t": "Tonight",
   "c": "Colour Green",
   "i": "US54F0610016",
+  "via": "isrc"
+ },
+ "sigue sigue sputnik | love missile f1-11": {
+  "u": "https://open.spotify.com/track/2nnK8on14B6tYkiPEBL84w",
+  "s": "ok",
+  "a": "Sigue Sigue Sputnik",
+  "t": "Love Missile F1-11",
+  "c": "Flaunt It",
+  "i": "GBAYE8600097",
   "via": "isrc"
  },
  "sigur rós | fljótavík": {
@@ -9255,6 +13263,60 @@
   "i": "USSM16900831",
   "via": "isrc"
  },
+ "simple minds | alive and kicking": {
+  "u": "https://open.spotify.com/track/471SXWs7Ko4d2rkKOk7oPF",
+  "s": "ok",
+  "a": "Simple Minds",
+  "t": "Alive And Kicking",
+  "c": "Once Upon A Time (Super Deluxe)",
+  "i": "GBAAA0200627",
+  "via": "isrc"
+ },
+ "simple minds | don't you (forget about me)": {
+  "u": "https://open.spotify.com/track/3fH4KjXFYMmljxrcGrbPj9",
+  "s": "ok",
+  "a": "Simple Minds",
+  "t": "Don't You (Forget About Me)",
+  "c": "Once Upon A Time (Super Deluxe)",
+  "i": "GBAAA8500001",
+  "via": "isrc"
+ },
+ "sister sledge | he's the greatest dancer": {
+  "u": "https://open.spotify.com/track/35xPnZxqS9epbCaw8MOxFr",
+  "s": "ok",
+  "a": "Sister Sledge",
+  "t": "He's the Greatest Dancer - 2006 Remaster",
+  "c": "Definitive Groove: Sister Sledge",
+  "i": "USAT20616083",
+  "via": "isrc"
+ },
+ "sister sledge | lost in music": {
+  "u": "https://open.spotify.com/track/47eSFHsPDVJwssTTG62Af3",
+  "s": "ok",
+  "a": "Sister Sledge",
+  "t": "Lost in Music - 1995 Remaster",
+  "c": "We Are Family (1995 Remaster)",
+  "i": "USAT20102163",
+  "via": "isrc"
+ },
+ "sister sledge | thinking of you": {
+  "u": "https://open.spotify.com/track/7mimnm2QlSzW3J38FRMETP",
+  "s": "ok",
+  "a": "Sister Sledge",
+  "t": "Thinking of You - 1995 Remaster",
+  "c": "We Are Family (1995 Remaster)",
+  "i": "USAT20102165",
+  "via": "isrc"
+ },
+ "sister sledge | we are family": {
+  "u": "https://open.spotify.com/track/2DYtBXueUkZyUZAHKJAAIs",
+  "s": "ok",
+  "a": "Sister Sledge, Bernard Edwards",
+  "t": "We Are Family - 2006 Remaster",
+  "c": "Definitive Groove: Sister Sledge",
+  "i": "USAT20616084",
+  "via": "isrc"
+ },
  "slave | slide": {
   "u": "https://open.spotify.com/track/2du5UEJ0j38dZsbh9uSz7S",
   "s": "ok",
@@ -9263,6 +13325,14 @@
   "c": "Slave",
   "i": "USAT20105620",
   "via": "isrc"
+ },
+ "sleepy fish | beneath the ocean": {
+  "u": "https://open.spotify.com/track/3gWZZaslns5RmnGJXLIfQL",
+  "s": "doubt",
+  "a": "Chloe May Evans",
+  "t": "Beneath the Ocean",
+  "c": "Ocean of Time",
+  "i": "FRX762255786"
  },
  "slowdive | alison": {
   "u": "https://open.spotify.com/track/33HRECrmuelZxOpid6XTNX",
@@ -9318,6 +13388,14 @@
   "i": "USSM12500318",
   "via": "isrc"
  },
+ "smile high | mmm hmm": {
+  "u": "https://open.spotify.com/track/5AcpOmbZKJKdvtoBMUtx15",
+  "s": "doubt",
+  "a": "Qua L'amar",
+  "t": "Mmm Hmm",
+  "c": "The Qua L'amar Revue",
+  "i": "USDHM1407700"
+ },
  "smokey robinson & the miracles | ooo baby baby": {
   "u": "https://open.spotify.com/track/5xsRYN6tszVTxdlVWAYP67",
   "s": "ok",
@@ -9354,6 +13432,15 @@
   "i": "DET189200600",
   "via": "isrc"
  },
+ "snarky puppy | lingus": {
+  "u": "https://open.spotify.com/track/68d6ZfyMUYURol2y15Ta2Y",
+  "s": "ok",
+  "a": "Snarky Puppy",
+  "t": "Lingus",
+  "c": "We Like It Here",
+  "i": "US8JA1411008",
+  "via": "isrc"
+ },
  "snarky puppy | shofukan": {
   "u": "https://open.spotify.com/track/1BWsQm7kOBjK2aSFYg5HQZ",
   "s": "ok",
@@ -9388,6 +13475,24 @@
   "t": "I Want You Around",
   "c": "I Want You Around",
   "i": "QZG9T1900001",
+  "via": "isrc"
+ },
+ "soft cell | bedsitter": {
+  "u": "https://open.spotify.com/track/6ZMda6mscE8eRkuwlw8yFB",
+  "s": "ok",
+  "a": "Soft Cell",
+  "t": "Bedsitter - Remastered 2008",
+  "c": "Non Stop Erotic Cabaret (Deluxe Edition / Remastered 2008)",
+  "i": "GBF088100763",
+  "via": "isrc"
+ },
+ "soft cell | tainted love": {
+  "u": "https://open.spotify.com/track/4GDmAT5ZZyHdBo32UYDIvM",
+  "s": "ok",
+  "a": "Soft Cell",
+  "t": "Tainted Love - Remastered 2008",
+  "c": "Non Stop Erotic Cabaret (Deluxe Edition / Remastered 2008)",
+  "i": "GBF088100017",
   "via": "isrc"
  },
  "solange | cranes in the sky": {
@@ -9444,6 +13549,24 @@
   "i": "GBPUP0915202",
   "via": "isrc"
  },
+ "spandau ballet | gold": {
+  "u": "https://open.spotify.com/track/0Z9UkcT1pnrmLciUJPcMMS",
+  "s": "ok",
+  "a": "Spandau Ballet",
+  "t": "Gold - 2003 Remaster",
+  "c": "True (Special Edition)",
+  "i": "GBAYK0200004",
+  "via": "isrc"
+ },
+ "spandau ballet | true": {
+  "u": "https://open.spotify.com/track/1WfcVgyKPrwdQ3Gi7abQBU",
+  "s": "ok",
+  "a": "Spandau Ballet",
+  "t": "True",
+  "c": "Once More",
+  "i": "GBUM70911469",
+  "via": "isrc"
+ },
  "spice girls | wannabe": {
   "u": "https://open.spotify.com/track/1Je1IMUlBXcx1Fz0WE7oPT",
   "s": "ok",
@@ -9453,6 +13576,24 @@
   "i": "GBAAA9600008",
   "via": "isrc"
  },
+ "spiller | groovejet (if this ain't love)": {
+  "u": "https://open.spotify.com/track/6Orm8JtjK71ilhmtsuvudw",
+  "s": "ok",
+  "a": "Spiller, Sophie Ellis-Bextor",
+  "t": "Groovejet (If This Ain't Love)",
+  "c": "Groovejet (If This Ain't Love)",
+  "i": "GBCPZ0019728",
+  "via": "isrc"
+ },
+ "st germain | montego bay spleen": {
+  "u": "https://open.spotify.com/track/38LpbjQx5XAA95pb7AGRnE",
+  "s": "ok",
+  "a": "St Germain",
+  "t": "Montego Bay Spleen",
+  "c": "Tourist (Remastered)",
+  "i": "FR92S1200002",
+  "via": "isrc"
+ },
  "st germain | rose rouge": {
   "u": "https://open.spotify.com/track/1divptdjcWXvF1aflfTQnw",
   "s": "ok",
@@ -9460,6 +13601,24 @@
   "t": "Rose rouge",
   "c": "Tourist (Remastered)",
   "i": "FR92S1200001",
+  "via": "isrc"
+ },
+ "st germain | so flute": {
+  "u": "https://open.spotify.com/track/1XAzFYJR94m9T4AgshhO99",
+  "s": "ok",
+  "a": "St Germain",
+  "t": "So Flute",
+  "c": "Tourist (Remastered)",
+  "i": "FR92S1200003",
+  "via": "isrc"
+ },
+ "st germain | sure thing": {
+  "u": "https://open.spotify.com/track/1msXkHv84LKikJGKcfdGBu",
+  "s": "ok",
+  "a": "St Germain",
+  "t": "Sure Thing",
+  "c": "Tourist (Remastered)",
+  "i": "FR92S1200006",
   "via": "isrc"
  },
  "stan getz & charlie byrd | desafinado": {
@@ -9658,6 +13817,24 @@
   "i": "USMO10000310",
   "via": "isrc"
  },
+ "stromae | alors on danse": {
+  "u": "https://open.spotify.com/track/3LSgimWw447KOR7SRM83Va",
+  "s": "ok",
+  "a": "Stromae, Kanye West",
+  "t": "Alors On Danse",
+  "c": "Alors On Danse",
+  "i": "BET671000153",
+  "via": "isrc"
+ },
+ "stromae | papaoutai": {
+  "u": "https://open.spotify.com/track/34dx8DACTJsc3rsJdaEIQw",
+  "s": "ok",
+  "a": "Stromae",
+  "t": "Papaoutai",
+  "c": "racine carrée",
+  "i": "BET671300160",
+  "via": "isrc"
+ },
  "sufjan stevens | casimir pulaski day": {
   "u": "https://open.spotify.com/track/53TIOhzNpRpl8xKdscSQSv",
   "s": "ok",
@@ -9748,6 +13925,15 @@
   "i": "FRZIN1001263",
   "via": "isrc"
  },
+ "supermode | tell me why": {
+  "u": "https://open.spotify.com/track/4yhGkvdYU5bi4950r80FRo",
+  "s": "check",
+  "a": "Supermode, Axwell, Steve Angello",
+  "t": "Tell Me Why - Radio Edit",
+  "c": "Tell Me Why",
+  "i": "GBKCF2000928",
+  "via": "isrc"
+ },
  "suzanne ciani | lixiviation": {
   "u": "https://open.spotify.com/track/34bJWU1tMawO9rwQ1adWrb",
   "s": "ok",
@@ -9774,6 +13960,23 @@
   "i": "GBAAA1200643",
   "via": "isrc"
  },
+ "swedish house mafia | one": {
+  "u": "https://open.spotify.com/track/5D6U4PnRd0OU3xlVAz41OH",
+  "s": "ok",
+  "a": "Swedish House Mafia",
+  "t": "One",
+  "c": "One (Your Name) (feat. Pharrell Williams)",
+  "i": "GBAAA1000093",
+  "via": "isrc"
+ },
+ "swum | grief": {
+  "u": "https://open.spotify.com/track/3QiHLDBsQTCQao4HLDNSHy",
+  "s": "doubt",
+  "a": "Ferdinand De Marne",
+  "t": "Grief",
+  "c": "Emotional Frequencies",
+  "i": "QM6MZ2423985"
+ },
  "syd | all about me": {
   "u": "https://open.spotify.com/track/7AXWSA3MrpbAZupErraBmp",
   "s": "ok",
@@ -9790,6 +13993,15 @@
   "t": "Is It Because I'm Black",
   "c": "Is It Because I'm Black",
   "i": "USCW61018201",
+  "via": "isrc"
+ },
+ "sylvester | you make me feel (mighty real)": {
+  "u": "https://open.spotify.com/track/0RnCUYXa7jhgTXtiMXF2PQ",
+  "s": "ok",
+  "a": "Sylvester",
+  "t": "You Make Me Feel (Mighty Real)",
+  "c": "Step II",
+  "i": "USC4R2002968",
   "via": "isrc"
  },
  "sylvia telles | dindi": {
@@ -9882,6 +14094,23 @@
   "i": "USAM16800004",
   "via": "isrc"
  },
+ "ta-ku | long distance": {
+  "u": "https://open.spotify.com/track/5KozKBGrvgLyxEDRb8VBHj",
+  "s": "doubt",
+  "a": "NOMA",
+  "t": "Long Distance",
+  "c": "Long Distance",
+  "i": "SE5W32600069"
+ },
+ "talk talk | it's my life": {
+  "u": "https://open.spotify.com/track/4jhsuQCUCJKA5f0bXb6XdJ",
+  "s": "ok",
+  "a": "Talk Talk",
+  "t": "It's My Life - 1997 Remaster",
+  "c": "It's My Life",
+  "i": "GBAYE9700491",
+  "via": "isrc"
+ },
  "talk talk | life's what you make it": {
   "u": "https://open.spotify.com/track/2iWTHXaFtRSMhd5OLpYD7f",
   "s": "ok",
@@ -9889,6 +14118,15 @@
   "t": "Life's What You Make It - 1997 Remaster",
   "c": "The Colour of Spring",
   "i": "GBAYE9702149",
+  "via": "isrc"
+ },
+ "talk talk | such a shame": {
+  "u": "https://open.spotify.com/track/35JhxrwW2bBAiMcnrmuLEN",
+  "s": "ok",
+  "a": "Talk Talk",
+  "t": "Such a Shame - 1997 Remaster",
+  "c": "It's My Life",
+  "i": "GBAYE9700489",
   "via": "isrc"
  },
  "tamba trio | mas que nada": {
@@ -9954,6 +14192,87 @@
   "i": "GBUM71807164",
   "via": "isrc"
  },
+ "taxi girl | cherchez le garçon": {
+  "u": "https://open.spotify.com/track/0MJLw7QGn79f346Sbu6rA2",
+  "s": "ok",
+  "a": "Taxi Girl",
+  "t": "Cherchez le garçon",
+  "c": "Chercher Le Garçon",
+  "i": "FRZ111000263",
+  "via": "isrc"
+ },
+ "taylor swift | love story": {
+  "u": "https://open.spotify.com/track/5xPsybHWRHbTYO44xnREY5",
+  "s": "ok",
+  "a": "Taylor Swift",
+  "t": "Love Story",
+  "c": "Fearless (International Version)",
+  "i": "USCJY0803447",
+  "via": "isrc"
+ },
+ "tears for fears | everybody wants to rule the world": {
+  "u": "https://open.spotify.com/track/2YiCMmONQcoMPX2bV1LxE0",
+  "s": "ok",
+  "a": "Tears For Fears",
+  "t": "Everybody Wants To Rule The World",
+  "c": "Songs From The Big Chair",
+  "i": "GBF088590110",
+  "via": "isrc"
+ },
+ "tears for fears | head over heels": {
+  "u": "https://open.spotify.com/track/2zMZktCS0HT1GHIgEsf6kx",
+  "s": "ok",
+  "a": "Tears For Fears",
+  "t": "Head Over Heels",
+  "c": "Songs From The Big Chair",
+  "i": "GBF088590130",
+  "via": "isrc"
+ },
+ "tears for fears | mad world": {
+  "u": "https://open.spotify.com/track/0Qv7xi6uPSqH2k82tOkGSt",
+  "s": "ok",
+  "a": "Tears For Fears",
+  "t": "Mad World",
+  "c": "The Hurting",
+  "i": "GBF088200040",
+  "via": "isrc"
+ },
+ "tears for fears | shout": {
+  "u": "https://open.spotify.com/track/6UQDkQdtvj3f7F7edAsqda",
+  "s": "ok",
+  "a": "Tears For Fears",
+  "t": "Shout",
+  "c": "Songs From The Big Chair",
+  "i": "GBF088490125",
+  "via": "isrc"
+ },
+ "teena marie | i need your lovin'": {
+  "u": "https://open.spotify.com/track/4CCJB3TUBjvfgahZiTvFg0",
+  "s": "ok",
+  "a": "Teena Marie",
+  "t": "I Need Your Lovin'",
+  "c": "Irons In The Fire",
+  "i": "USMO18000009",
+  "via": "isrc"
+ },
+ "teena marie | lovergirl": {
+  "u": "https://open.spotify.com/track/55WqWjdQKEhL2sE5T7IIuY",
+  "s": "ok",
+  "a": "Teena Marie",
+  "t": "Lovergirl",
+  "c": "Maid In Manhattan - Music from the Motion Picture",
+  "i": "USSM18400102",
+  "via": "isrc"
+ },
+ "teena marie | square biz": {
+  "u": "https://open.spotify.com/track/7eh1Fov3OjwOx0vqiwnFaK",
+  "s": "ok",
+  "a": "Teena Marie",
+  "t": "Square Biz - Remastered 2002",
+  "c": "It Must Be Magic (Remastered 2002 / Expanded Edition)",
+  "i": "USMO18100041",
+  "via": "isrc"
+ },
  "tems | free mind": {
   "u": "https://open.spotify.com/track/2mzM4Y0Rnx2BDZqRnhQ5Q6",
   "s": "ok",
@@ -9988,6 +14307,15 @@
   "t": "God Only Knows - Mono",
   "c": "Pet Sounds (Original Mono & Stereo Mix)",
   "i": "USCA29600682",
+  "via": "isrc"
+ },
+ "the beatles | birthday": {
+  "u": "https://open.spotify.com/track/1ABegtCPBMMJaMpfDyATjE",
+  "s": "ok",
+  "a": "The Beatles",
+  "t": "Birthday - Remastered 2009",
+  "c": "The Beatles (Remastered 2009)",
+  "i": "GBAYE0601661",
   "via": "isrc"
  },
  "the beatles | blackbird": {
@@ -10044,6 +14372,15 @@
   "i": "USUM70965169",
   "via": "isrc"
  },
+ "the black eyed peas | pump it": {
+  "u": "https://open.spotify.com/track/3hSvKgvU1AFT2LRTGbXS5w",
+  "s": "ok",
+  "a": "Black Eyed Peas",
+  "t": "Pump It",
+  "c": "Pump It",
+  "i": "USIR10500407",
+  "via": "isrc"
+ },
  "the brothers johnson | stomp!": {
   "u": "https://open.spotify.com/track/6VZdUa8JjaGF2LGsiRG9lC",
   "s": "ok",
@@ -10071,6 +14408,42 @@
   "i": "USA370651091",
   "via": "isrc"
  },
+ "the chemical brothers | galvanize": {
+  "u": "https://open.spotify.com/track/4bz7uB4edifWKJXSDxwHcs",
+  "s": "ok",
+  "a": "The Chemical Brothers, Q-Tip",
+  "t": "Galvanize",
+  "c": "Push The Button",
+  "i": "GBAAA0400719",
+  "via": "isrc"
+ },
+ "the chemical brothers | go": {
+  "u": "https://open.spotify.com/track/2cNjgoSh1TBHFQIhfzRJUE",
+  "s": "ok",
+  "a": "The Chemical Brothers, Q-Tip",
+  "t": "Go",
+  "c": "Born In The Echoes",
+  "i": "GBUM71502365",
+  "via": "isrc"
+ },
+ "the chemical brothers | hey boy hey girl": {
+  "u": "https://open.spotify.com/track/7kXmJwrZGIhDaLT9sNo3ut",
+  "s": "ok",
+  "a": "The Chemical Brothers",
+  "t": "Hey Boy Hey Girl",
+  "c": "Surrender",
+  "i": "GBAAA9900303",
+  "via": "isrc"
+ },
+ "the chemical brothers | star guitar": {
+  "u": "https://open.spotify.com/track/3LwacSZVLQHDvKS7EAaOiK",
+  "s": "ok",
+  "a": "The Chemical Brothers",
+  "t": "Star Guitar",
+  "c": "Star Guitar",
+  "i": "GBAAA0100915",
+  "via": "isrc"
+ },
  "the chi-lites | have you seen her": {
   "u": "https://open.spotify.com/track/6E36aOi1VIpJee77KyuufL",
   "s": "ok",
@@ -10078,6 +14451,24 @@
   "t": "Have You Seen Her",
   "c": "Hit Highlights from the Chi-Lites",
   "i": "GBBPJ9800221",
+  "via": "isrc"
+ },
+ "the cinematic orchestra | all that you give": {
+  "u": "https://open.spotify.com/track/6vifb1Bh7078BRcVixLRyQ",
+  "s": "ok",
+  "a": "The Cinematic Orchestra, Fontella Bass",
+  "t": "All That You Give",
+  "c": "Every Day",
+  "i": "GBCFB0408235",
+  "via": "isrc"
+ },
+ "the cinematic orchestra | arrival of the birds": {
+  "u": "https://open.spotify.com/track/1xRCmlU2GyzGem2vw4glxK",
+  "s": "ok",
+  "a": "The Cinematic Orchestra, London Metropolitan Orchestra",
+  "t": "Arrival of the Birds",
+  "c": "The Crimson Wing: Mystery Of The Flamingos",
+  "i": "USWD10835201",
   "via": "isrc"
  },
  "the cinematic orchestra | to build a home": {
@@ -10096,6 +14487,33 @@
   "t": "Brick House",
   "c": "Commodores",
   "i": "USMO17700548",
+  "via": "isrc"
+ },
+ "the cure | boys don't cry": {
+  "u": "https://open.spotify.com/track/1QFh8OH1e78dGd3VyJZCAC",
+  "s": "ok",
+  "a": "The Cure",
+  "t": "Boys Don't Cry",
+  "c": "Three Imaginary Boys",
+  "i": "GBALB7800001",
+  "via": "isrc"
+ },
+ "the cure | close to me": {
+  "u": "https://open.spotify.com/track/63EbhPn7ErTnAxJNZixVTS",
+  "s": "ok",
+  "a": "The Cure",
+  "t": "Close To Me",
+  "c": "The Head On The Door",
+  "i": "GBALB8500007",
+  "via": "isrc"
+ },
+ "the cure | just like heaven": {
+  "u": "https://open.spotify.com/track/0lNudhCTfcGBQVvSO22g4r",
+  "s": "ok",
+  "a": "The Cure",
+  "t": "Just Like Heaven",
+  "c": "Kiss Me Kiss Me Kiss Me",
+  "i": "GBALB8700003",
   "via": "isrc"
  },
  "the cure | lovesong": {
@@ -10167,6 +14585,33 @@
   "t": "God Make Me Funky",
   "c": "Survival Of The Fittest",
   "i": "USAR10001600",
+  "via": "isrc"
+ },
+ "the human league | being boiled": {
+  "u": "https://open.spotify.com/track/6fbeOOv9u5JQwZx4pyW4mY",
+  "s": "ok",
+  "a": "The Human League",
+  "t": "Being Boiled",
+  "c": "Travelogue",
+  "i": "GBAAA0300623",
+  "via": "isrc"
+ },
+ "the human league | don't you want me": {
+  "u": "https://open.spotify.com/track/3L7RtEcu1Hw3OXrpnthngx",
+  "s": "ok",
+  "a": "The Human League",
+  "t": "Don't You Want Me",
+  "c": "Dare!",
+  "i": "GBAAA0200924",
+  "via": "isrc"
+ },
+ "the human league | together in electric dreams": {
+  "u": "https://open.spotify.com/track/3AkIyTbqmIzgsUSWedUC0g",
+  "s": "ok",
+  "a": "The Human League",
+  "t": "(Together In) Electric Dreams",
+  "c": "Live At the Dome",
+  "i": "TCAAW1177888",
   "via": "isrc"
  },
  "the impressions | people get ready": {
@@ -10256,6 +14701,24 @@
   "t": "I'll Be There",
   "c": "Third Album",
   "i": "USMO17082635",
+  "via": "isrc"
+ },
+ "the jacksons | blame it on the boogie": {
+  "u": "https://open.spotify.com/track/3qI94hINNNeb4S7xQi18lS",
+  "s": "ok",
+  "a": "The Jacksons",
+  "t": "Blame It on the Boogie",
+  "c": "Destiny",
+  "i": "USSM17801024",
+  "via": "isrc"
+ },
+ "the jacksons | shake your body (down to the ground)": {
+  "u": "https://open.spotify.com/track/7g4I3DeFlZLeqMjw0ONBqs",
+  "s": "ok",
+  "a": "The Jacksons",
+  "t": "Shake Your Body (Down to the Ground)",
+  "c": "Destiny",
+  "i": "USSM19922858",
   "via": "isrc"
  },
  "the killers | mr. brightside": {
@@ -10372,6 +14835,15 @@
   "t": "Bloom - Bonus Track",
   "c": "Woodland",
   "i": "TCAAZ1171906",
+  "via": "isrc"
+ },
+ "the prodigy | no good (start the dance)": {
+  "u": "https://open.spotify.com/track/2Jb5Qyy37fdGOTJ6iPYq1y",
+  "s": "ok",
+  "a": "The Prodigy",
+  "t": "No Good (Start the Dance)",
+  "c": "Music for the Jilted Generation",
+  "i": "GBBKS9400117",
   "via": "isrc"
  },
  "the righteous brothers | you've lost that lovin' feelin'": {
@@ -10509,6 +14981,23 @@
   "i": "USMO17290001",
   "via": "isrc"
  },
+ "the trammps | disco inferno": {
+  "u": "https://open.spotify.com/track/5jUA1njy3h6ynHLvPdEVHt",
+  "s": "ok",
+  "a": "The Trammps",
+  "t": "Disco Inferno",
+  "c": "Disco Inferno",
+  "i": "USAT27600009"
+ },
+ "the weather girls | it's raining men": {
+  "u": "https://open.spotify.com/track/2IvetNzSZMH5gwjInoyr18",
+  "s": "ok",
+  "a": "The Weather Girls",
+  "t": "It's Raining Men",
+  "c": "Success",
+  "i": "USSM18200382",
+  "via": "isrc"
+ },
  "the weeknd | blinding lights": {
   "u": "https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b",
   "s": "ok",
@@ -10525,6 +15014,15 @@
   "t": "World Spins Madly On",
   "c": "Say I Am You",
   "i": "CAN110501047",
+  "via": "isrc"
+ },
+ "the whispers | and the beat goes on": {
+  "u": "https://open.spotify.com/track/42MAEkamRaomzO3UWqGdh3",
+  "s": "ok",
+  "a": "The Whispers",
+  "t": "And the Beat Goes On",
+  "c": "The Whispers / Happy Holidays to You",
+  "i": "GBAJE7900036",
   "via": "isrc"
  },
  "the xx | angels": {
@@ -10572,6 +15070,24 @@
   "i": "GBBKS0900197",
   "via": "isrc"
  },
+ "thelma houston | don't leave me this way": {
+  "u": "https://open.spotify.com/track/6RqeSykmswmQedR15bu0iv",
+  "s": "ok",
+  "a": "Thelma Houston",
+  "t": "Don't Leave Me This Way",
+  "c": "Thelma Houston",
+  "i": "ITD560201239",
+  "via": "isrc"
+ },
+ "thelonious monk | 'round midnight": {
+  "u": "https://open.spotify.com/track/282AcZh5dlISsxXIUJqLtg",
+  "s": "ok",
+  "a": "Thelonious Monk",
+  "t": "'Round Midnight",
+  "c": "Piano Solo",
+  "i": "FRZ051700484",
+  "via": "isrc"
+ },
  "thievery corporation | lebanese blonde": {
   "u": "https://open.spotify.com/track/0KVNBXWdsyZs5dicoOTUyq",
   "s": "ok",
@@ -10579,6 +15095,24 @@
   "t": "Lebanese Blonde",
   "c": "Mirror Conspiracy",
   "i": "USESL0003304",
+  "via": "isrc"
+ },
+ "thievery corporation | shadows of ourselves": {
+  "u": "https://open.spotify.com/track/2PNXV6VjjcR1OkWx2DF8WP",
+  "s": "ok",
+  "a": "Thievery Corporation",
+  "t": "Shadows of Ourselves - Remastered 2022",
+  "c": "Mirror Conspiracy (Remastered 2022)",
+  "i": "QZUDB2200009",
+  "via": "isrc"
+ },
+ "thievery corporation | the richest man in babylon": {
+  "u": "https://open.spotify.com/track/18TKP9YyHVTsad8ZHm9rVd",
+  "s": "ok",
+  "a": "Thievery Corporation",
+  "t": "The Richest Man In Babylon",
+  "c": "The Richest Man In Babylon",
+  "i": "USESL0306011",
   "via": "isrc"
  },
  "this mortal coil | song to the siren": {
@@ -10618,6 +15152,24 @@
  },
  "thomas bangalter | spinal scratch": {
   "miss": true
+ },
+ "thompson twins | hold me now": {
+  "u": "https://open.spotify.com/track/6weLNyzrQmvKm8J2b9YAeQ",
+  "s": "ok",
+  "a": "Thompson Twins",
+  "t": "Hold Me Now - 2024 Remaster",
+  "c": "Hold Me Now",
+  "i": "GB5KW2401111",
+  "via": "isrc"
+ },
+ "tigran hamasyan | markos and markos": {
+  "u": "https://open.spotify.com/track/5YQV81brQo3KZbszwGSKC8",
+  "s": "ok",
+  "a": "Tigran Hamasyan",
+  "t": "Markos and Markos",
+  "c": "An Ancient Observer",
+  "i": "USNO11601114",
+  "via": "isrc"
  },
  "tim buckley | song to the siren": {
   "u": "https://open.spotify.com/track/5ckwOX7SVzt9OISbGkD299",
@@ -10664,6 +15216,15 @@
   "i": "BRMCA7000003",
   "via": "isrc"
  },
+ "tina turner | what's love got to do with it": {
+  "u": "https://open.spotify.com/track/3ErsOxqe2RmXkR65wkygDz",
+  "s": "ok",
+  "a": "Tina Turner",
+  "t": "What's Love Got to Do with It - 2015 Remaster",
+  "c": "Private Dancer (30th Anniversary Issue)",
+  "i": "GBAYE1401507",
+  "via": "isrc"
+ },
  "tlc | red light special": {
   "u": "https://open.spotify.com/track/6dW75XbJ1WAMljOXWjTK46",
   "s": "ok",
@@ -10671,6 +15232,15 @@
   "t": "Red Light Special",
   "c": "Crazysexycool",
   "i": "USLF29400005",
+  "via": "isrc"
+ },
+ "todd terje | delorean dynamite": {
+  "u": "https://open.spotify.com/track/1hgKK1QcEwF7WKqToo8VOX",
+  "s": "ok",
+  "a": "Todd Terje",
+  "t": "Delorean Dynamite",
+  "c": "Delorean Dynamite",
+  "i": "NOOLS1401060",
   "via": "isrc"
  },
  "todd terje | inspector norse": {
@@ -10708,6 +15278,60 @@
   "c": "So Much Love To Give",
   "i": "GBCFZ0400276"
  },
+ "tom misch | beautiful escape": {
+  "u": "https://open.spotify.com/track/6m0lkuDCha77hh7tB5J7IO",
+  "s": "ok",
+  "a": "Tom Misch, Zak Abel",
+  "t": "Beautiful Escape",
+  "c": "Beat Tape 2",
+  "i": "GBWWP1501115",
+  "via": "isrc"
+ },
+ "tom misch | disco yes": {
+  "u": "https://open.spotify.com/track/3DgxO6V88Xcz73d70Xkn9e",
+  "s": "ok",
+  "a": "Tom Misch, Poppy Ajudha",
+  "t": "Disco Yes",
+  "c": "Geography",
+  "i": "GBKPL1790990",
+  "via": "isrc"
+ },
+ "tom misch | it runs through me": {
+  "u": "https://open.spotify.com/track/34E503ICqrdbhDGHwlBwLg",
+  "s": "ok",
+  "a": "Tom Misch, De La Soul",
+  "t": "It Runs Through Me (feat. De La Soul)",
+  "c": "It Runs Through Me (feat. De La Soul)",
+  "i": "GBKPL1790989",
+  "via": "isrc"
+ },
+ "tom misch | movie": {
+  "u": "https://open.spotify.com/track/4cym0xDygF2EG2cfqaYneM",
+  "s": "ok",
+  "a": "Tom Misch",
+  "t": "Movie",
+  "c": "Movie",
+  "i": "GBKPL1790881",
+  "via": "isrc"
+ },
+ "tom misch | south of the river": {
+  "u": "https://open.spotify.com/track/0Nj9d53XQTd7o33cC6ZFbL",
+  "s": "ok",
+  "a": "Tom Misch",
+  "t": "South of the River",
+  "c": "South of the River",
+  "i": "GBWWP1702913",
+  "via": "isrc"
+ },
+ "tomppabeats | monday loop": {
+  "u": "https://open.spotify.com/track/6PpTjHkwJj9LxMsqj05xGl",
+  "s": "ok",
+  "a": "Tomppabeats",
+  "t": "Monday Loop",
+  "c": "Harbor",
+  "i": "DEQ121639507",
+  "via": "isrc"
+ },
  "toni braxton | un-break my heart": {
   "u": "https://open.spotify.com/track/5Ihd9HrPvOADyVoonH9ZjB",
   "s": "ok",
@@ -10733,6 +15357,15 @@
   "t": "Aquarela",
   "c": "Aquarela",
   "i": "BRPGD8300001",
+  "via": "isrc"
+ },
+ "toro y moi | so many details": {
+  "u": "https://open.spotify.com/track/5UlsI7NwU10as9JBLrfe9K",
+  "s": "ok",
+  "a": "Toro y Moi",
+  "t": "So Many Details",
+  "c": "So Many Details",
+  "i": "US22N1307703",
   "via": "isrc"
  },
  "toro y moi | talamak": {
@@ -10825,6 +15458,33 @@
   "i": "GBANY9500050",
   "via": "isrc"
  },
+ "tsutchie | fly": {
+  "u": "https://open.spotify.com/track/1SatzszyEoO7doHAVbU233",
+  "s": "ok",
+  "a": "TSUTCHIE, AZUMA RIKI",
+  "t": "FLY feat. AZUMA RIKI",
+  "c": "samurai champloo music record playlist",
+  "i": "JPVI00441600",
+  "via": "isrc"
+ },
+ "tubeway army | are 'friends' electric?": {
+  "u": "https://open.spotify.com/track/3xfOF1wyjUZocifZ5WLeFx",
+  "s": "ok",
+  "a": "Tubeway Army",
+  "t": "Are 'Friends' Electric? - 1998 Remaster",
+  "c": "Replicas (1998 Remaster)",
+  "i": "GBAZP9700052",
+  "via": "isrc"
+ },
+ "tycho | a walk": {
+  "u": "https://open.spotify.com/track/0sQNqu37YQQSI3K0ueswyA",
+  "s": "ok",
+  "a": "Tycho",
+  "t": "A Walk",
+  "c": "Dive",
+  "i": "US2J71104501",
+  "via": "isrc"
+ },
  "tycho | ascension": {
   "u": "https://open.spotify.com/track/2A4HTbcbi9rQfsFK5rl1sD",
   "s": "ok",
@@ -10852,6 +15512,15 @@
   "i": "US2J71104505",
   "via": "isrc"
  },
+ "tycho | dive": {
+  "u": "https://open.spotify.com/track/4Cy6hgJGkLsOD1S8x4ysFF",
+  "s": "ok",
+  "a": "Tycho",
+  "t": "Dive",
+  "c": "Dive",
+  "i": "US2J71104504",
+  "via": "isrc"
+ },
  "tycho | glider": {
   "u": "https://open.spotify.com/track/1Tdztsar5OYy0c8ttXsdA2",
   "s": "ok",
@@ -10859,6 +15528,15 @@
   "t": "Glider",
   "c": "Epoch (Deluxe Version)",
   "i": "US2J71607901",
+  "via": "isrc"
+ },
+ "tycho | montana": {
+  "u": "https://open.spotify.com/track/0Ntw9D4GrU6szmM3VyJEaR",
+  "s": "ok",
+  "a": "Tycho",
+  "t": "Montana",
+  "c": "Montana",
+  "i": "US2J71400802",
   "via": "isrc"
  },
  "tycho | spectre": {
@@ -10896,6 +15574,24 @@
   "i": "FR0NT0500057",
   "via": "isrc"
  },
+ "ultravox | vienna": {
+  "u": "https://open.spotify.com/track/1Z400mv5bDPqaAuPUrPCWP",
+  "s": "ok",
+  "a": "Ultravox",
+  "t": "Vienna - 2009 Remaster",
+  "c": "Vienna",
+  "i": "GBAYK0900022",
+  "via": "isrc"
+ },
+ "underworld | born slippy .nuxx": {
+  "u": "https://open.spotify.com/track/7xQYVjs4wZNdCwO0EeAWMC",
+  "s": "ok",
+  "a": "Underworld",
+  "t": "Born Slippy (Nuxx)",
+  "c": "1992 - 2012",
+  "i": "UK7EF9500001",
+  "via": "isrc"
+ },
  "usher | u got it bad": {
   "u": "https://open.spotify.com/track/7J41dYQolQJEtj3UmKLu5r",
   "s": "ok",
@@ -10905,6 +15601,32 @@
   "i": "USAR10100232",
   "via": "isrc"
  },
+ "usher | yeah!": {
+  "u": "https://open.spotify.com/track/5rb9QrpfcKFHM1EUbSIurX",
+  "s": "ok",
+  "a": "USHER, Lil Jon, Ludacris",
+  "t": "Yeah! (feat. Lil Jon & Ludacris)",
+  "c": "Confessions (Expanded Edition)",
+  "i": "USAR10301423",
+  "via": "isrc"
+ },
+ "uyama hiroto | one dream": {
+  "u": "https://open.spotify.com/track/68rNp5dNIZhUlFoXd1vcJd",
+  "s": "ok",
+  "a": "Uyama Hiroto",
+  "t": "One Dream",
+  "c": "a son of the sun",
+  "i": "JPH491805014",
+  "via": "isrc"
+ },
+ "uyama hiroto | waltz of reminiscence": {
+  "u": "https://open.spotify.com/track/43G05YGHeTBec5gAgAj41l",
+  "s": "doubt",
+  "a": "Tonbi, Omame.",
+  "t": "Waltz of Reminiscence",
+  "c": "Waltz of Reminiscence",
+  "i": "JP92U2500258"
+ },
  "van halen | jump": {
   "u": "https://open.spotify.com/track/7N3PAbqfTjSEU1edb2tY8j",
   "s": "ok",
@@ -10912,6 +15634,15 @@
   "t": "Jump - 2015 Remaster",
   "c": "1984 (Remastered)",
   "i": "USWB11403680",
+  "via": "isrc"
+ },
+ "van mccoy | the hustle": {
+  "u": "https://open.spotify.com/track/39vbs4ZA9YZdqVdLDdrNHn",
+  "s": "check",
+  "a": "Van McCoy",
+  "t": "The Hustle",
+  "c": "Disco Baby (50th Anniversary)",
+  "i": "USAR49911014",
   "via": "isrc"
  },
  "van morrison | into the mystic": {
@@ -11049,6 +15780,15 @@
   "i": "GBMZV0600052",
   "via": "isrc"
  },
+ "vengaboys | boom, boom, boom, boom!!": {
+  "u": "https://open.spotify.com/track/0l5bjwbZyGVCjUUaKQfRom",
+  "s": "ok",
+  "a": "Vengaboys",
+  "t": "Boom, Boom, Boom, Boom!!",
+  "c": "Boom, Boom, Boom, Boom!!",
+  "i": "NLC529811150",
+  "via": "isrc"
+ },
  "victoria monét | on my mama": {
   "u": "https://open.spotify.com/track/1o8Z7GD1CeOaVBEyuzu4HO",
   "s": "ok",
@@ -11058,6 +15798,14 @@
   "i": "USRC12204025",
   "via": "isrc"
  },
+ "village people | y.m.c.a.": {
+  "u": "https://open.spotify.com/track/2MtwLMtwLU17payh5C4fYG",
+  "s": "ok",
+  "a": "Village People",
+  "t": "Y.M.C.A",
+  "c": "83 Seoul International Song Festival",
+  "i": "KSA012262491"
+ },
  "vinicius de moraes & toquinho | tarde em itapoã": {
   "u": "https://open.spotify.com/track/4JjbMAMvPDN8dSUCVEtm2L",
   "s": "ok",
@@ -11065,6 +15813,24 @@
   "t": "Tarde Em Itapoã",
   "c": "O Melhor da Parceria",
   "i": "BRSGL7100075",
+  "via": "isrc"
+ },
+ "visage | fade to grey": {
+  "u": "https://open.spotify.com/track/3yobQNuKVJ62WDU7h725Fu",
+  "s": "ok",
+  "a": "Visage",
+  "t": "Fade To Grey",
+  "c": "Visage",
+  "i": "USPR38080067",
+  "via": "isrc"
+ },
+ "visage | mind of a toy": {
+  "u": "https://open.spotify.com/track/1lld4SU1apHCwDnHYFaJpg",
+  "s": "ok",
+  "a": "Visage",
+  "t": "Mind Of A Toy",
+  "c": "Visage",
+  "i": "USPR38082011",
   "via": "isrc"
  },
  "vitalic | no fun": {
@@ -11092,6 +15858,15 @@
   "t": "Aulos",
   "c": "Aulos",
   "i": "FR0NT1710001",
+  "via": "isrc"
+ },
+ "vulfpeck | 1612": {
+  "u": "https://open.spotify.com/track/2h7tTDVfZK8YEAOroBJJ2i",
+  "s": "ok",
+  "a": "Vulfpeck",
+  "t": "1612",
+  "c": "Fugue State",
+  "i": "TCABZ1466842",
   "via": "isrc"
  },
  "vulfpeck | back pocket": {
@@ -11165,6 +15940,24 @@
   "i": "USMEX0800099",
   "via": "isrc"
  },
+ "wax tailor | positively inclined": {
+  "u": "https://open.spotify.com/track/6BZJGDzjHjpezP5a7q0amz",
+  "s": "ok",
+  "a": "Wax Tailor, Marina Quaisse, ASM",
+  "t": "Positively Inclined",
+  "c": "Hope & Sorrow",
+  "i": "FR2DK0680070",
+  "via": "isrc"
+ },
+ "wax tailor | que sera": {
+  "u": "https://open.spotify.com/track/4I1LbLy9xIFZ9sftxGSLDR",
+  "s": "ok",
+  "a": "Wax Tailor",
+  "t": "Que Sera",
+  "c": "Tales of the Forgotten Melodies",
+  "i": "FRP180400180",
+  "via": "isrc"
+ },
  "weyes blood | andromeda": {
   "u": "https://open.spotify.com/track/51EMSRpNm9Rg5rGViVCczv",
   "s": "ok",
@@ -11172,6 +15965,15 @@
   "t": "Andromeda",
   "c": "Titanic Rising",
   "i": "USSUB1923202",
+  "via": "isrc"
+ },
+ "wham! | last christmas": {
+  "u": "https://open.spotify.com/track/2FRnf9qhLbvw8fu4IBXx78",
+  "s": "ok",
+  "a": "Wham!",
+  "t": "Last Christmas",
+  "c": "LAST CHRISTMAS",
+  "i": "GBBBM8400019",
   "via": "isrc"
  },
  "wham! | wake me up before you go-go": {
@@ -11183,7 +15985,25 @@
   "i": "GBBBN0009712",
   "via": "isrc"
  },
+ "whitney houston | how will i know": {
+  "u": "https://open.spotify.com/track/7mMWGhaIiDmbsGaAAcmwGm",
+  "s": "ok",
+  "a": "Whitney Houston",
+  "t": "How Will I Know",
+  "c": "Whitney Houston (The Deluxe Anniversary Edition)",
+  "i": "USAR18500150",
+  "via": "isrc"
+ },
  "whitney houston | i wanna dance with somebody": {
+  "u": "https://open.spotify.com/track/2tUBqZG2AbRi7Q0BIrVrEj",
+  "s": "ok",
+  "a": "Whitney Houston",
+  "t": "I Wanna Dance with Somebody (Who Loves Me)",
+  "c": "Whitney",
+  "i": "USAR18700121",
+  "via": "isrc"
+ },
+ "whitney houston | i wanna dance with somebody (who loves me)": {
   "u": "https://open.spotify.com/track/2tUBqZG2AbRi7Q0BIrVrEj",
   "s": "ok",
   "a": "Whitney Houston",
@@ -11246,6 +16066,36 @@
   "i": "USAT29902210",
   "via": "isrc"
  },
+ "wim mertens | struggle for pleasure": {
+  "u": "https://open.spotify.com/track/1AaQVPnaSUvhylEecHItJA",
+  "s": "ok",
+  "a": "Wim Mertens, Hans François, Luk Schollaert, Pieter Vereertbrugghen",
+  "t": "Struggle for Pleasure",
+  "c": "Struggle for Pleasure",
+  "i": "BEZ769918902",
+  "via": "isrc"
+ },
+ "wolfgang amadeus mozart | fantasia in d minor, k. 397": {
+  "u": "https://open.spotify.com/track/3ydoyF8GjQMPKlV4AwSaXU",
+  "s": "ok",
+  "a": "Wolfgang Amadeus Mozart, Stefano Ligoratti",
+  "t": "Fantasia in D Minor, K. 397",
+  "c": "Fantasia in D Minor, K. 397",
+  "i": "AEA2Z2493872",
+  "via": "isrc"
+ },
+ "wolfgang amadeus mozart | piano sonata no. 11: iii. rondo alla turca": {
+  "u": "https://open.spotify.com/track/63ZB0mwfELJwDm5wvevbV0",
+  "s": "perf",
+  "a": "Wolfgang Amadeus Mozart, George King, Viralnoise",
+  "t": "Piano Sonata No. 11 III. Rondo alla Turca",
+  "c": "Classical Masterpieces, Vol. 3",
+  "i": "QZSDU2405559",
+  "via": "isrc"
+ },
+ "wolfgang amadeus mozart | piano sonata no. 16 in c major, k. 545: i. allegro": {
+  "miss": true
+ },
  "woody guthrie | this land is your land": {
   "u": "https://open.spotify.com/track/3ZjrfGcb3A2PMGA1vRNgSk",
   "s": "ok",
@@ -11254,6 +16104,17 @@
   "c": "This Land is Your Land: The Asch Recordings, Vol. 1",
   "i": "USSF19710001",
   "via": "isrc"
+ },
+ "wun two | malaga": {
+  "u": "https://open.spotify.com/track/10iGVNZ6VQsMrukvse0c99",
+  "s": "doubt",
+  "a": "Boztown",
+  "t": "Malaga",
+  "c": "Rhodes Trip",
+  "i": "ATR981196428"
+ },
+ "wun two | yamakawa": {
+  "miss": true
  },
  "yann tiersen | comptine d'un autre été, l'après-midi": {
   "u": "https://open.spotify.com/track/14rZjW3RioG7WesZhYESso",
@@ -11273,6 +16134,33 @@
   "i": "FR91U0100001",
   "via": "isrc"
  },
+ "yazoo | don't go": {
+  "u": "https://open.spotify.com/track/4E38j0no7asRz5iMWSw0sU",
+  "s": "ok",
+  "a": "Yazoo",
+  "t": "Don't Go - 2008 Remaster",
+  "c": "Upstairs at Eric's (Remastered)",
+  "i": "GBAJH0800097",
+  "via": "isrc"
+ },
+ "yazoo | only you": {
+  "u": "https://open.spotify.com/track/35Z6VecLZ0lWcyU6Cb185o",
+  "s": "ok",
+  "a": "Yazoo",
+  "t": "Only You (2018 Remaster)",
+  "c": "Four Pieces",
+  "i": "GB5KW1800060",
+  "via": "isrc"
+ },
+ "yazoo | situation": {
+  "u": "https://open.spotify.com/track/2FxExrzsBcKK4jawMcaJe7",
+  "s": "ok",
+  "a": "Yazoo",
+  "t": "Situation (7\" Mix)",
+  "c": "Situation Remix - 1990",
+  "i": "GBAJH0600163",
+  "via": "isrc"
+ },
  "yebba | evergreen": {
   "u": "https://open.spotify.com/track/4UuwnKoOKWYYnerZKZMtvD",
   "s": "ok",
@@ -11289,6 +16177,50 @@
   "t": "Tonight",
   "c": "Tonight",
   "i": "FR47T0800016",
+  "via": "isrc"
+ },
+ "yusei | clouds": {
+  "u": "https://open.spotify.com/track/1SdqjTA5M0ZAIQOKY1vl4E",
+  "s": "doubt",
+  "a": "Evie morris",
+  "t": "Clouds",
+  "c": "Infinite Space",
+  "i": "SE57V2359578"
+ },
+ "yussef dayes | black classical music": {
+  "u": "https://open.spotify.com/track/4DPh5NuaRuSSMTemdEoFCk",
+  "s": "ok",
+  "a": "Yussef Dayes, Venna, Charlie Stacey",
+  "t": "Black Classical Music (feat. Venna & Charlie Stacey)",
+  "c": "Black Classical Music (feat. Venna & Charlie Stacey)",
+  "i": "GBAYE2300245",
+  "via": "isrc"
+ },
+ "yussef kamaal | joint 17": {
+  "u": "https://open.spotify.com/track/5MJNFfr1ZcBith6OTHb2gv",
+  "s": "ok",
+  "a": "Yussef Kamaal",
+  "t": "Joint 17",
+  "c": "Black Focus",
+  "i": "GBMEF1600922",
+  "via": "isrc"
+ },
+ "yussef kamaal | strings of light": {
+  "u": "https://open.spotify.com/track/3hEOsfDNsdpV78Ty01vaxi",
+  "s": "ok",
+  "a": "Yussef Kamaal",
+  "t": "Strings of Light",
+  "c": "Black Focus",
+  "i": "GBMEF1600916",
+  "via": "isrc"
+ },
+ "yvonne elliman | if i can't have you": {
+  "u": "https://open.spotify.com/track/6GQLHDE3YwtVUdDcMv8xwf",
+  "s": "ok",
+  "a": "Yvonne Elliman",
+  "t": "If I Can't Have You",
+  "c": "Night Flight",
+  "i": "NLF057790003",
   "via": "isrc"
  },
  "zapp | computer love": {
@@ -11361,6 +16293,15 @@
   "t": "Tombé pour la France",
   "c": "Tombé Pour La France",
   "i": "FRZ189800171",
+  "via": "isrc"
+ },
+ "étienne daho | week-end à rome": {
+  "u": "https://open.spotify.com/track/0l1TYKi4obpzywy5rQp1s3",
+  "s": "ok",
+  "a": "Étienne Daho",
+  "t": "Week-end à Rome - 2014 Remaster",
+  "c": "La notte, la notte (2014 Remaster)",
+  "i": "FRZ111400002",
   "via": "isrc"
  },
  "étienne daho | épaule tattoo": {

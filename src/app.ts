@@ -19,7 +19,10 @@ import { onRemoteChange, startSync } from './core/account';
 import { exportData, openDelete, openSignIn, openSignOut } from './ui/account';
 import { mixUrl, moodUrl, parseHash } from './core/share';
 import { openShareSheet } from './ui/share';
-import { onWidgetMood, syncStatusBar, tap } from './core/native';
+import { openHistoire } from './ui/histoire';
+import { askNotifs, isNative, onNotif, onWidgetMood, planNotifs, syncStatusBar, tap } from './core/native';
+import { hj, histoire, histoireDuJour, loadHistoires, onHistoires, programme, regle, stylesChanges, trieHeures } from './core/histoires';
+import type { Histoire } from './data/histoires';
 import { drop } from './core/vault';
 import { isField, loadProfile, netUrl, NETS, profile, setField, toggleTaste, type Net } from './core/profile';
 import { mxAfter, mxClick, mxGenerate, mxRestore, mxs, mxSave, mxText } from './moodmix/ui';
@@ -237,6 +240,9 @@ function onClick(e: MouseEvent): void {
   }
   const fav = target.closest('[data-fav]');
   if (fav) { onFav(fav.getAttribute('data-fav') || ''); return; }
+  if (target.closest('[data-hj]')) { lireHistoire(); return; }
+  const set = target.closest('[data-hj-set],[data-hj-n]');
+  if (set) { void onHistoireSet(set); return; }
   const sh = target.closest('[data-share]');
   if (sh) {
     const i = +(sh.getAttribute('data-share') || '').slice(2), m = items[i];
@@ -290,7 +296,7 @@ function onClick(e: MouseEvent): void {
   // « button[data-skin] » : <html> porte aussi data-skin, un toucher dans le vide ne doit pas compter comme un choix.
   if (target.closest('[data-wish][aria-disabled="true"]')) { e.preventDefault(); document.querySelector<HTMLElement>('[data-pr="wish"]')?.focus(); return; }
   const taste = target.closest('[data-taste]');
-  if (taste) { taste.setAttribute('aria-pressed', String(toggleTaste(taste.getAttribute('data-taste') || ''))); refreshWish(); return; }
+  if (taste) { taste.setAttribute('aria-pressed', String(toggleTaste(taste.getAttribute('data-taste') || ''))); stylesChanges(); refreshWish(); return; }
   const t = target.closest('[data-back],[data-tab],[data-row],[data-open],[data-again],button[data-skin],[data-anim],[data-platform]');
   if (!t) return;
   if (t.hasAttribute('data-back')) { goBack(); return; }
@@ -324,6 +330,61 @@ function onClick(e: MouseEvent): void {
   st.tab = tab;
   remember();
   render(0, 'fade');
+}
+
+/** Ouvre une histoire (celle du jour par défaut), avec sa feuille de partage. */
+function lireHistoire(choix?: Histoire): void {
+  openHistoire($('app'), (h, i) => openShareSheet($('app'), {
+    heading: 'Partager l’histoire', sub: h.title, linkTitle: h.title + ' · Mood Box', url: moodUrl(i),
+    file: 'mood-box-histoire-' + h.id + '.png', kicker: 'L’histoire du jour', title: h.title, mood: items[i], meta: h.track + ' · ' + items[i].name,
+  }), choix);
+}
+
+/** Réglages des histoires : accueil, notification, nombre par jour. */
+async function onHistoireSet(b: Element): Promise<void> {
+  const n = b.getAttribute('data-hj-n'), k = b.getAttribute('data-hj-set');
+  let refus = false;
+  if (n) regle({ n: +n });
+  else if (k === 'show') regle({ show: !hj.show });
+  else if (hj.notif) regle({ notif: false });
+  else if (await askNotifs().catch(() => false)) regle({ notif: true });
+  else refus = true;
+  if (st.tab !== 'style') return;
+  render($('screen').scrollTop);
+  if (refus) $('hj-note').textContent = 'Les notifications sont bloquées. Autorise-les dans l’app Réglages de ton iPhone, rubrique Mood Box, puis réessaie.';
+}
+
+/** Heure d'une histoire : gardée à chaque cran, sans redessiner pour ne pas fermer le sélecteur d'iOS. */
+function onHistoireAt(e: Event): void {
+  const el = e.target as HTMLInputElement, i = el.dataset?.hjAt;
+  if (!i) return;
+  const m = /^(\d\d):(\d\d)/.exec(el.value);
+  if (m) regle({ at: hj.at.map((v, j) => (j === +i ? +m[1] * 60 + +m[2] : v)) });
+}
+
+/** Saisie finie : heures remises dans l'ordre, note de doublon à jour, champ vidé rempli à nouveau. */
+function onHistoireAtEnd(e: Event): void {
+  if (!(e.target as HTMLElement).dataset?.hjAt) return;
+  setTimeout(() => {
+    if (st.tab !== 'style' || document.activeElement?.matches('[data-hj-at]')) return;
+    trieHeures();
+    render($('screen').scrollTop);
+  });
+}
+
+/** Programme les 30 prochaines notifications ; regroupe les changements rapprochés. */
+let planT = 0;
+function planHistoires(): void {
+  if (!isNative()) return;
+  clearTimeout(planT);
+  planT = window.setTimeout(() => {
+    planNotifs(hj.notif ? programme(30).map(({ t, h }) => ({ t, id: h.id, title: 'L’histoire du jour · ' + h.style, body: h.title })) : []).then((ok) => {
+      if (ok || !hj.notif) return;
+      // Autorisation retirée dans les Réglages de l'iPhone : l'interrupteur dit la vérité.
+      regle({ notif: false });
+      if (st.tab === 'style') render($('screen').scrollTop);
+    }).catch(() => {});
+  }, 400);
 }
 
 /** Déplie ou replie le filtre de la playlist (le replier efface la recherche). */
@@ -425,6 +486,8 @@ function openShared(): boolean {
 function setPlatform(p: Platform): void {
   setPref('platform', p);
   render($('screen').scrollTop);
+  // Une histoire ouverte n'est pas redessinée : son lien d'écoute suit la nouvelle appli.
+  document.querySelectorAll<HTMLAnchorElement>('.hj-row a[data-listen]').forEach((a) => { const t = trackOf(+(a.dataset.listen ?? -1)); if (t) a.href = linkOn(p, t); });
 }
 
 /** Balayage depuis le bord gauche = retour (comme sur iOS). */
@@ -454,9 +517,14 @@ function clock(): void {
 
 /* ---------- Démarrage ---------- */
 
+const closeSheets = (): void => document.querySelectorAll('.hj-ov [data-hj-x],.intro-ov [data-i-close],.ps-ov [data-ps-x],.pf-ov [data-pf-x]').forEach((b) => (b as HTMLElement).click());
+
 export function start(): void {
   loadPrefs();
   loadProfile();
+  loadHistoires();
+  onHistoires(planHistoires);
+  planHistoires();
   clock();
   setInterval(clock, 30000);
   if (prefs.last) {
@@ -466,6 +534,8 @@ export function start(): void {
   }
   document.addEventListener('click', onClick);
   document.addEventListener('input', onProfileInput);
+  document.addEventListener('change', onHistoireAt);
+  document.addEventListener('focusout', onHistoireAtEnd);
   void syncStatusBar();
   // Afficheur réduit au défilement, avec une marge pour éviter le va-et-vient.
   const scr = $('screen'), top = document.querySelector('.top');
@@ -489,10 +559,25 @@ export function start(): void {
     if (i < 0) return;
     // Widget touché : on va droit au mood, sans présentation ni feuille ouverte.
     direct = true;
-    document.querySelectorAll('.intro-ov [data-i-close],.ps-ov [data-ps-x],.pf-ov [data-pf-x]').forEach((b) => (b as HTMLElement).click());
+    closeSheets();
     openMood(i);
   });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  onNotif((id) => {
+    const h = histoire(id);
+    if (!h) return;
+    direct = true;
+    closeSheets();
+    // La feuille précédente se retire d'abord : une seule histoire à la fois.
+    setTimeout(() => lireHistoire(h), 350);
+  });
+  let vue = histoireDuJour().id;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { vue = histoireDuJour().id; return; }
+    refresh();
+    planHistoires();
+    // L'heure de la suivante est passée pendant l'absence.
+    if (histoireDuJour().id !== vue && st.tab === 'moods' && !document.querySelector('.hj-ov')) render($('screen').scrollTop);
+  });
   addEventListener('hashchange', openShared);
   addEventListener('resize', () => { resizeScope(); drawCovers(); });
   document.fonts?.ready.then(drawCovers);
