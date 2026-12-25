@@ -1,5 +1,7 @@
 import { reduceMotion } from '../core/constants';
 
+export const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>';
+
 // Mouvement des feuilles du bas (.pf-ov > .pf-sheet) : sortie animée et glissement au doigt.
 
 const EASE = 'cubic-bezier(.32,.72,0,1)', DIM = .45;

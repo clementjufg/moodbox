@@ -6,7 +6,7 @@ import { sheet } from './account';
 import { dragSheet } from './sheet';
 import { storyImage, type Story } from './story';
 
-export interface ShareItem extends Story { heading: string; sub: string; linkTitle: string; url: string; file: string }
+export interface ShareItem extends Story { heading: string; sub: string; linkTitle: string; url: string; file: string; /** Conseil en plus, sous le mode d'emploi. */ note?: string }
 
 /** Pages de partage officielles : la personne relit et publie elle-même. */
 const NETWORKS: Record<string, (title: string, url: string) => string> = {
@@ -33,7 +33,7 @@ export function openShareSheet(host: HTMLElement, it: ShareItem): void {
     '<button type="button" class="btn pf-btn" data-sh="save" disabled>' + tx('Garder l’image') + '</button>' +
     '</div></div><div class="pf-seg sh-nets" role="group" aria-label="' + tx('Partager le lien sur') + '">' +
     Object.entries(NETWORKS).map(([n, u]) => '<a class="btn" href="' + esc(u(it.linkTitle, it.url)) + '" target="_blank" rel="noopener">' + n + '</a>').join('') +
-    '</div><p class="sh-note" role="status">' + tx('Story : choisis Instagram dans le menu. Le lien est copié, colle-le avec le sticker Lien.') + '</p>' +
+    '</div><p class="sh-note" role="status">' + tx('Story : choisis Instagram dans le menu. Le lien est copié, colle-le avec le sticker Lien.') + '</p>' + (it.note ? '<p class="sh-note">' + esc(it.note) + '</p>' : '') +
     '<button type="button" class="btn ghost pf-cancel" data-x>' + tx('Annuler') + '</button>',
     () => { if (src) setTimeout(() => URL.revokeObjectURL(src), 1000); });
   const q = <T extends HTMLElement>(sel: string) => s.el.querySelector<T>(sel);

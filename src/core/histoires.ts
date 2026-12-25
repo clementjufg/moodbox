@@ -15,13 +15,14 @@ export interface Reglages {
   /** Heures, en minutes depuis minuit ; seules les n premières servent, dans l'ordre. */
   at: number[];
   notif: boolean;
-  /** Notification des anniversaires d'artistes, et son heure en minutes. */
+  /** Anniversaires d'artistes : carte sur l'accueil, notification, et son heure en minutes. */
+  annivShow: boolean;
   anniv: boolean;
   annivAt: number;
 }
 interface Etat { id: string; /** Moment de la dernière rotation. */ t: number; /** De la plus anciennement à la plus récemment vue. */ vues: string[] }
 
-const frais = (): Reglages => ({ show: true, n: 1, at: [540, 780, 1140], notif: false, anniv: false, annivAt: 600 });
+const frais = (): Reglages => ({ show: true, n: 1, at: [540, 780, 1140], notif: false, annivShow: true, anniv: false, annivAt: 600 });
 export const hj: Reglages = frais();
 let etat: Etat | null = null, onChange = (): void => {};
 
@@ -39,6 +40,7 @@ export function loadHistoires(): void {
     if (!p) return;
     hj.show = p.show !== false;
     hj.notif = p.notif === true;
+    hj.annivShow = p.annivShow !== false;
     hj.anniv = p.anniv === true;
     if (minute(p.annivAt)) hj.annivAt = p.annivAt;
     if (Number.isInteger(p.n) && p.n >= 1 && p.n <= MAX) hj.n = p.n;

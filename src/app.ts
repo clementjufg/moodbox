@@ -22,8 +22,10 @@ import { exportData, openDelete, openSignIn, openSignOut } from './ui/account';
 import { mixUrl, moodUrl, parseHash } from './core/share';
 import { openShareSheet } from './ui/share';
 import { openHistoire } from './ui/histoire';
+import { openAnniversaires } from './ui/anniversaires';
 import { askNotifs, isNative, onNotif, onWidgetMood, planNotifs, syncStatusBar, tap } from './core/native';
-import { ANNIV, annivAVenir } from './core/anniversaires';
+import { age, ANNIV, annivAVenir } from './core/anniversaires';
+import type { Anniversaire } from './data/anniversaires';
 import { hj, histoire, histoireDuJour, loadHistoires, onHistoires, programme, regle, stylesChanges, trieHeures } from './core/histoires';
 import type { Histoire } from './data/histoires';
 import { drop } from './core/vault';
@@ -157,18 +159,22 @@ function openMood(i: number): void {
   render(0, 'in');
 }
 
+/** Amène un morceau de la playlist affichée à l'écran et le surligne. */
+function montre(morceau: string): void {
+  setTimeout(() => {
+    const li = [...document.querySelectorAll<HTMLElement>('#screen li a[data-listen]')].find((a) => trackOf(+a.dataset.listen!)?.title === morceau)?.closest('li');
+    li?.classList.add('ici');
+    li?.scrollIntoView({ block: 'center' });
+  }, 400);
+}
+
 /** Anniversaire touché : ouvre le mood de l'artiste, à la hauteur de son morceau. */
 function openAnniv(cle: string): boolean {
   const k = cle.indexOf('/'), i = items.findIndex((m) => m.id === cle.slice(0, k));
   if (i < 0) return false;
   closeSheets();
   openMood(i);
-  const morceau = cle.slice(k + 1);
-  setTimeout(() => {
-    const li = [...document.querySelectorAll<HTMLElement>('#screen li a[data-listen]')].find((a) => trackOf(+a.dataset.listen!)?.title === morceau)?.closest('li');
-    li?.classList.add('ici');
-    li?.scrollIntoView({ block: 'center' });
-  }, 400);
+  montre(cle.slice(k + 1));
   return true;
 }
 
@@ -259,6 +265,7 @@ function onClick(e: MouseEvent): void {
   const fav = target.closest('[data-fav]');
   if (fav) { onFav(fav.getAttribute('data-fav') || ''); return; }
   if (target.closest('[data-hj]')) { lireHistoire(); return; }
+  if (target.closest('[data-anniv]')) { openAnniversaires($('app'), partageAnniv); return; }
   const set = target.closest('[data-hj-set],[data-hj-n]');
   if (set) { void onHistoireSet(set); return; }
   const sh = target.closest('[data-share]');
@@ -359,12 +366,22 @@ function lireHistoire(choix?: Histoire): void {
   }), choix);
 }
 
+/** Partage d'un anniversaire : le lien ouvre le mood sur le morceau. */
+function partageAnniv(a: Anniversaire): void {
+  const i = items.findIndex((m) => m.id === a.mood), n = items[i].tracks.findIndex((t) => t.title === a.track), titre = tx('{0} fête ses {1} ans', a.nom, age(a));
+  openShareSheet($('app'), {
+    heading: tx('Partager l’anniversaire'), sub: titre, linkTitle: titre + ' · ' + a.track, url: moodUrl(i, n),
+    file: 'mood-box-anniversaire.png', kicker: tx('Anniversaire du jour'), title: titre.replace(/ (\d+)( |$)/, (_, n, f) => '\u00a0' + n + (f && '\u00a0')), mood: items[i],
+    anniv: { age: age(a), track: a.track, artist: items[i].tracks[n].artist }, note: tx('Pour le son, ajoute « {0} » avec le sticker Musique d’Instagram.', a.track),
+  });
+}
+
 /** Réglages des histoires : accueil, notification, nombre par jour. */
 async function onHistoireSet(b: Element): Promise<void> {
   const n = b.getAttribute('data-hj-n'), k = b.getAttribute('data-hj-set');
   let refus = false;
   if (n) regle({ n: +n });
-  else if (k === 'show') regle({ show: !hj.show });
+  else if (k === 'show' || k === 'annivShow') regle({ [k]: !hj[k] });
   else if (k !== 'notif' && k !== 'anniv') return;
   else if (hj[k]) regle({ [k]: false });
   else if (await askNotifs().catch(() => false)) regle({ [k]: true });
@@ -509,6 +526,7 @@ function openShared(): boolean {
     st.tab = 'mix';
   }
   render();
+  if (s.kind === 'mood' && s.titre) montre(s.titre);
   return true;
 }
 
@@ -516,8 +534,8 @@ function openShared(): boolean {
 function setPlatform(p: Platform): void {
   setPref('platform', p);
   render($('screen').scrollTop);
-  // Une histoire ouverte n'est pas redessinée : son lien d'écoute suit la nouvelle appli.
-  document.querySelectorAll<HTMLAnchorElement>('.hj-row a[data-listen]').forEach((a) => { const t = trackOf(+(a.dataset.listen ?? -1)); if (t) a.href = linkOn(p, t); });
+  // Une histoire ou la feuille des anniversaires, ouverte, n'est pas redessinée : ses liens suivent la nouvelle appli.
+  document.querySelectorAll<HTMLAnchorElement>('.hj-row a[data-listen],.an-l a[data-listen]').forEach((a) => { const t = trackOf(+(a.dataset.listen ?? -1)); if (t) a.href = linkOn(p, t); });
 }
 
 /** Balayage depuis le bord gauche = retour (comme sur iOS). */
@@ -603,14 +621,16 @@ export function start(): void {
     // La feuille précédente se retire d'abord : une seule histoire à la fois.
     setTimeout(() => lireHistoire(h), 350);
   });
-  let vue = histoireDuJour().id;
+  // Ce que montrent les cartes du jour : l'histoire, et la date pour les anniversaires.
+  const cartes = () => histoireDuJour().id + new Date().toDateString();
+  let vue = cartes();
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { vue = histoireDuJour().id; return; }
+    if (document.hidden) { vue = cartes(); return; }
     refresh();
     planHistoires();
     void majLiens();
-    // L'heure de la suivante est passée pendant l'absence.
-    if (histoireDuJour().id !== vue && st.tab === 'moods' && !document.querySelector('.hj-ov')) render($('screen').scrollTop);
+    // Nouvelle histoire ou nouveau jour pendant l'absence.
+    if (cartes() !== vue && st.tab === 'moods' && !document.querySelector('.hj-ov')) render($('screen').scrollTop);
   });
   addEventListener('hashchange', openShared);
   // Langue du téléphone changée app ouverte : on suit, sauf si un drapeau a été choisi.

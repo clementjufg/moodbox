@@ -17,11 +17,11 @@ const moodOf = (h: Histoire): number => items.findIndex((m) => m.id === h.mood);
 const typo = (s: string): string => esc(lang !== 'fr' ? s : s.replace(/« /g, '«\u00a0').replace(/ ([»:;?!])/g, '\u00a0$1').replace(/(\d) (?=\d|h\b|millions)/g, '$1\u00a0').replace(/\bh (?=\d)/g, 'h\u00a0').replace(/-Uni\b/g, '\u2011Uni'));
 const trackIn = (h: Histoire) => items[moodOf(h)]?.tracks.find((t) => t.title === h.track);
 
-/** Carte de l'accueil. */
-export function histoireCard(): string {
+/** Carte de l'accueil ; `court` : à côté de celle des anniversaires, sans la durée. */
+export function histoireCard(court = false): string {
   const h = histoireDuJour(), p = h.pages[0];
   return '<button type="button" class="hj-card" data-hj style="background:' + p.bg + ';color:' + p.ink + '"><canvas data-cover="' + moodOf(h) + '" data-pal="' + h.vignette + '" data-live></canvas>' +
-    '<span><small>' + tx('L’histoire du jour · 1 min') + '</small><b>' + esc(h.title) + '</b></span></button>';
+    '<span><small>' + (court ? tx('L’histoire du jour') : tx('L’histoire du jour · 1 min')) + '</small><b>' + esc(h.title) + '</b></span></button>';
 }
 
 const art = (a: Art, mood: number): string => '<div class="hj-art ' + a + '">' + (a === 'cover' ? '<canvas data-cover="' + mood + '" data-live></canvas>' : DESSINS[a].svg()) + '</div>';

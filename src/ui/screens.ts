@@ -11,12 +11,13 @@ import { LIMITS, netUrl, NETS, profile, type Net, type TextField } from '../core
 import { STYLES } from '../data/styles';
 import { heures, hj } from '../core/histoires';
 import { histoireCard } from './histoire';
+import { annivCard } from './anniversaires';
+import { SHARE_ICON } from './sheet';
 import { accountEmail, signedIn } from '../core/account';
 import { favLabel, favMoods, favTrackBtn, favTracks, HEART_ICON, isFavMood, played } from '../core/library';
 
 const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
 const SHUFFLE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.3 0 2.2-.4 3-1.2M14.2 8.2c.8-.8 1.7-1.2 3-1.2H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>';
-const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>';
 
 /** Ligne de titre : repère, titre, sous-titre, cœur, lecture. */
 function trackRow(t: Track, lead: string, sub: string): string {
@@ -39,7 +40,9 @@ function homeLink(tab: string, icon: string, title: string, sub: string): string
 }
 
 export function screenMoods(): string {
-  let h = (hj.show ? histoireCard() : '') + '<div class="rows" role="group" aria-label="' + tx('Univers') + '">';
+  // Les deux cartes du jour partagent une rangée ; seule, chacune prend toute la largeur.
+  const anniv = hj.annivShow ? annivCard() : '', duo = hj.show && !!anniv;
+  let h = (duo ? '<div class="hj-duo">' : '') + (hj.show ? histoireCard(duo) : '') + anniv + (duo ? '</div>' : '') + '<div class="rows" role="group" aria-label="' + tx('Univers') + '">';
   for (let r = 0; r < ROW_NAMES.length; r++) {
     h += '<button type="button" class="rowtab" data-row="' + r + '" aria-pressed="' + (st.row === r) + '">' + ROW_NAMES[r] + '</button>';
   }
@@ -220,12 +223,11 @@ function histoiresBlock(): string {
   return h;
 }
 
-/** Anniversaires : une notification seulement, donc dans l'app seulement. */
+/** Anniversaires : carte de l'accueil, et notification dans l'app seulement. */
 function annivBlock(): string {
-  if (!isNative()) return '';
-  return '<div class="st-h">' + tx('Anniversaires d’artistes') + '</div><div class="hj-set">' + toggle('anniv', tx('Me prévenir le jour J'), hj.anniv) + '</div><p class="st-note st-lead" id="anniv-note" role="status"></p>' +
-    (hj.anniv ? '<div class="hj-time"><label for="hj-at-anniv">' + tx('Heure de la notification') + '</label><input class="field" type="time" id="hj-at-anniv" data-hj-at="anniv" value="' + heure(hj.annivAt) + '"></div>' : '') +
-    '<p class="st-note st-lead">' + (profile.tastes.length ? tx('Une notification par jour au plus, pour les artistes de tes styles préférés.') : tx('Choisis tes styles dans ton Profil. Sans choix, tu reçois les anniversaires de tous les styles.')) + '</p>';
+  return '<div class="st-h">' + tx('Anniversaires d’artistes') + '</div><div class="hj-set">' + toggle('annivShow', tx('Afficher sur l’accueil'), hj.annivShow) + (isNative() ? toggle('anniv', tx('Me prévenir le jour J'), hj.anniv) : '') + '</div><p class="st-note st-lead" id="anniv-note" role="status"></p>' +
+    (!isNative() ? '' : (hj.anniv ? '<div class="hj-time"><label for="hj-at-anniv">' + tx('Heure de la notification') + '</label><input class="field" type="time" id="hj-at-anniv" data-hj-at="anniv" value="' + heure(hj.annivAt) + '"></div>' : '') +
+    '<p class="st-note st-lead">' + (profile.tastes.length ? tx('Une notification par jour au plus, pour les artistes de tes styles préférés.') : tx('Choisis tes styles dans ton Profil. Sans choix, tu reçois les anniversaires de tous les styles.')) + '</p>');
 }
 
 /** Drapeaux dessinés : Windows et certains Android n'ont pas les emojis. */

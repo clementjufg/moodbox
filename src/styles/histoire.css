@@ -5,6 +5,21 @@
 .hj-card canvas{flex:none;width:72px;height:72px;border-radius:4px}
 .hj-card small{display:block;font-size:13px;line-height:16px;font-weight:600}
 .hj-card b{display:block;margin-top:3px;font-size:17px;line-height:21px;text-wrap:balance}
+/* Anniversaires d'artistes : même carte, couleur fixe elle aussi. */
+.hj-card.anniv{background:#ffd23f;color:#1b1d1f}
+.vinyle{flex:none;display:block;width:64px;height:64px;font-family:'IBM Plex Sans',sans-serif}
+/* Les deux cartes du jour côte à côte : pochette et libellé en haut, titre dessous. */
+.hj-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.hj-duo .hj-card{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px 8px;align-content:start;margin:0;padding:8px}
+.hj-duo .hj-card>span{display:contents}
+.hj-duo .hj-card canvas,.hj-duo .vinyle{width:30px;height:30px}
+.hj-duo .hj-card small{align-self:center;font-size:12px;line-height:14px}
+.hj-duo .hj-card b{grid-column:1/-1;margin:0;font-size:14px;line-height:17px;text-wrap:pretty}
+.an-l{margin:0 0 4px;padding:0;list-style:none}
+.an-l li{height:62px;gap:12px}
+.an-l .vinyle{width:46px;height:46px}
+.an-l .x b{font-size:15px;line-height:20px}
+.an-l .x span{font-size:13px;line-height:17px}
 
 .hj-ov{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(12px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));font-family:'IBM Plex Sans',sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .hj-seg{display:flex;gap:5px;flex:none}

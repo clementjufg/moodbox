@@ -6,29 +6,30 @@ import { refOf } from './library';
 import { isNative, WEB_URL } from './native';
 
 // Liens partagés :
-//   #m/<id du mood>
+//   #m/<id du mood>, ou #m/<id du mood>/<rang du titre> pour l'ouvrir sur un morceau
 //   #x/<occasion>.<intensité>.<univers>.<découverte>.<titres>
 // Les titres d'un mix tiennent en 3 caractères chacun (base 36 de i*100+n) : le même mix,
 // dans le même ordre, s'ouvre chez la personne qui reçoit le lien.
 
 const base = (): string => (isNative() ? WEB_URL : location.origin + location.pathname);
 
-export const moodUrl = (i: number): string => base() + '#m/' + items[i].id;
+/** `n` : indice du titre à montrer. */
+export const moodUrl = (i: number, n = -1): string => base() + '#m/' + items[i].id + (n < 0 ? '' : '/' + (n + 1));
 
 export function mixUrl(ev: string, ans: MixAnswers, res: MixResult): string {
   const codes = res.tracks.map((x) => refOf(x.t)).filter((r) => r).map((r) => (r!.i * 100 + r!.n).toString(36).padStart(3, '0')).join('');
   return base() + '#x/' + [ev, ans.int || '0', (ans.univ || []).join(''), ans.disc || 'mix', codes].join('.');
 }
 
-export type Shared = { kind: 'univ'; r: number } | { kind: 'mood'; i: number } | { kind: 'mix'; ev: string; ans: MixAnswers; res: MixResult } | null;
+export type Shared = { kind: 'univ'; r: number } | { kind: 'mood'; i: number; titre?: string } | { kind: 'mix'; ev: string; ans: MixAnswers; res: MixResult } | null;
 
 export function parseHash(h: string): Shared {
   const u = h.match(/^#u\/([A-Ja-j])$/);
   if (u) return { kind: 'univ', r: u[1].toUpperCase().charCodeAt(0) - 65 };
-  const m = h.match(/^#m\/([\w-]+)$/);
+  const m = h.match(/^#m\/([\w-]+)(?:\/(\d{1,3}))?$/);
   if (m) {
     const i = items.findIndex((x) => x.id === m[1]);
-    return i >= 0 ? { kind: 'mood', i } : null;
+    return i >= 0 ? { kind: 'mood', i, titre: items[i].tracks[+(m[2] ?? 0) - 1]?.title } : null;
   }
   const x = h.match(/^#x\/([\w-]+)\.(-?\d)\.(\d*)\.(\w+)\.([0-9a-z]+)$/);
   if (!x) return null;
