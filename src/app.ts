@@ -213,6 +213,7 @@ function onMixClick(mb: Element): void {
   const a = mxClick(mxs, mb), note = document.getElementById('mx-note');
   const say = (s: string) => { if (note) note.textContent = s; };
   if (a === 'render') render();
+  else if (a === 'stay') render($('screen').scrollTop);
   else if (a === 'gen') startMixGeneration();
   else if (a === 'copy') {
     navigator.clipboard?.writeText(mxText(mxs)).then(() => say(tx('Liste copiée.')), () => say(tx('Copie impossible ici.'))) ?? say(tx('Copie impossible ici.'));

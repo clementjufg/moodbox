@@ -16,7 +16,6 @@ button.mx-pill{border:0;cursor:pointer;color:var(--ink)}
 @keyframes sl-back{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.screen.slide-in,.screen.slide-back{animation:none}}
 
-.app .mx-skip{display:flex;justify-content:flex-end;margin-top:10px;height:20px}
 .app .mx-gobar{position:sticky;bottom:-16px;margin:16px -14px -16px;padding:12px 14px 16px;background:var(--panel-bg);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
 .app .mx-gobar .btn{flex:1 1 100%;height:46px;font-size:12px}
 @media (prefers-reduced-motion:reduce){.app{transition:none}}

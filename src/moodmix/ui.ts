@@ -5,6 +5,7 @@ import { onLang, tx } from '../core/i18n';
 import { listenAttrs, onName } from '../core/platform';
 import { favTrackBtn, tid, trackById } from '../core/library';
 import { get, has, put, refs } from '../core/vault';
+import { genre, GENRES, GENRES_MAX } from './genres';
 import { MX_Q, mxBuild, mxEvent, mxLabel, mxResult, type MixAnswers, type MixResult, type MixTrack } from './engine';
 
 /** Catégories d'évènements affichées à l'étape 1. */
@@ -102,6 +103,8 @@ function mxNav(label: string, title: string): string {
     label + '</button><span class="nav-title">' + title + '</span></div>';
 }
 
+const bar = (attr: string, label: string): string => '<div class="mx-actions mx-gobar"><button type="button" class="btn play" ' + attr + '>' + label + '</button></div>';
+
 export interface MixRenderOpts { items: Mood[]; RS: number; saveLabel: string; recent: SavedMix[] | null }
 
 export function mxHtml(st: MixState, o: MixRenderOpts): string {
@@ -131,16 +134,23 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
     h = mxNav(qi === 0 ? tx('Occasions') : tx('Question {0}', qi), 'MoodMix · ' + tx(ev.name)) + h;
     h += '<div class="mx-evline"><span>' + E(tx(ev.name)) + '</span><button type="button" class="mx-link" data-mx-back>' + tx('Changer') + '</button></div>';
     h += '<div class="mx-qcount">' + tx('Question {0}', qi + 1) + ' / 3</div><h2 class="mx-title">' + E(tx(q.q)) + '</h2><p class="mx-sub">' +
-      (q.multi ? tx('Choisis jusqu’à 2 univers, ou aucun pour laisser faire la Mood Box.') : qi === 0 ? tx('Pour régler l’énergie du mix.') : tx('Pour doser tubes et pépites.')) + '</p>';
-    h += '<div class="mx-tiles' + (q.multi ? ' multi' : '') + '" role="group" aria-label="' + E(tx(q.q)) + '">' + q.opts.map((op, j) => {
-      const on = q.multi ? (st.ans.univ || []).indexOf(op[0]) >= 0 : String(st.ans[q.id]) === op[0];
-      const extra = q.multi ? ' style="--ec:' + MX_UCOL[+op[0]] + '"' : '';
-      const hint = q.id === 'int' ? [tx('Ça reste posé'), tx('Ni trop, ni trop peu'), tx('Ça monte fort')][j]
-        : q.id === 'disc' ? [tx('Des titres que tout le monde connaît'), tx('Classiques et découvertes'), tx('Des pépites à découvrir')][j] : '';
-      return '<button type="button" class="mx-tile" data-mx-ans="' + q.id + ':' + op[0] + '" aria-pressed="' + on + '"' + extra + '><b>' + E(tx(op[1])) + '</b>' + (hint ? '<span>' + hint + '</span>' : '') + '</button>';
-    }).join('') + '</div>';
-    if (q.multi) h += '<div class="mx-skip"><button type="button" class="mx-link" data-mx-next>' + tx('Question suivante ›') + '</button></div>';
-    h += '<div class="mx-actions mx-gobar"><button type="button" class="btn play" data-mx-go>' + tx('Générer le MoodMix') + '</button></div>';
+      (q.id === 'univ' ? tx('Choisis jusqu’à {0} styles, ou aucun pour laisser faire la Mood Box.', GENRES_MAX) : qi === 0 ? tx('Pour régler l’énergie du mix.') : tx('Pour doser tubes et pépites.')) + '</p>';
+    if (q.id === 'univ') {
+      const plein = st.ans.univ.length >= GENRES_MAX;
+      h += GENRES.map((f, n) => '<div class="mx-cat" id="mx-f' + n + '">' + tx(f.nom) + '</div><div class="mx-genres" role="group" aria-labelledby="mx-f' + n + '" style="--ec:' + f.col + '">' + f.l.map((g) => {
+        const on = st.ans.univ.includes(g.id);
+        return '<button type="button" class="rowtab" data-mx-ans="univ:' + g.id + '" aria-pressed="' + on + '"' + (plein && !on ? ' disabled' : '') + '>' + E(tx(g.nom)) + '</button>';
+      }).join('') + '</div>').join('');
+    } else {
+      h += '<div class="mx-tiles" role="group" aria-label="' + E(tx(q.q)) + '">' + q.opts.map((op, j) => {
+        const hint = q.id === 'int' ? [tx('Ça reste posé'), tx('Ni trop, ni trop peu'), tx('Ça monte fort')][j]
+          : [tx('Des titres que tout le monde connaît'), tx('Classiques et découvertes'), tx('Des pépites à découvrir')][j];
+        return '<button type="button" class="mx-tile" data-mx-ans="' + q.id + ':' + op[0] + '" aria-pressed="' + (st.ans[q.id] === op[0]) + '"><b>' + E(tx(op[1])) + '</b><span>' + hint + '</span></button>';
+      }).join('') + '</div>';
+    }
+    // Pas de mix avant la troisième réponse : les questions 1 et 3 avancent au toucher, la 2 attend « Question suivante ».
+    if (qi === 2 && st.ans.disc) h += bar('data-mx-go', tx('Générer le MoodMix'));
+    else if (qi === 1 || (qi === 0 && st.ans.int)) h += bar('data-mx-next', qi === 1 && !st.ans.univ.length ? tx('Laisser faire la Mood Box') : tx('Question suivante') + (qi === 1 ? ' · ' + st.ans.univ.length + '/' + GENRES_MAX : ''));
   } else if (st.step === 'gen') {
     h += '<div class="mx-gen"><canvas id="mx-gencv" aria-hidden="true"></canvas><b>' + tx('Mixage en cours…') + '</b><span>' + tx('Sélection de 100 titres pour « {0} »', E(tx(mxEvent(st.ev).name))) + '</span></div>';
   } else if (st.res) {
@@ -166,30 +176,39 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
   return h;
 }
 
-export type MixAction = '' | 'render' | 'gen' | 'copy' | 'save' | 'recent' | 'share';
+/** 'stay' : redessine sans remonter en haut de l'écran. */
+export type MixAction = '' | 'render' | 'stay' | 'gen' | 'copy' | 'save' | 'recent' | 'share';
+
+/** Revient aux questions depuis un résultat. Les univers des anciens mix ne sont plus proposés : on les retire. */
+function reprend(st: MixState, qi: number): MixAction {
+  st.ans.univ = st.ans.univ.filter((u) => genre(u));
+  st.step = 'quiz';
+  st.qi = qi;
+  return 'render';
+}
 
 /** Interprète un clic dans le MoodMix et met l'état à jour. */
 export function mxClick(st: MixState, t: Element): MixAction {
   if (t.hasAttribute('data-mx-go')) { st.step = 'gen'; return 'gen'; }
-  if (t.hasAttribute('data-mx-prev') && st.step === 'result') { st.step = 'quiz'; st.qi = 2; return 'render'; }
+  if (t.hasAttribute('data-mx-prev') && st.step === 'result') return reprend(st, 2);
   if (t.hasAttribute('data-mx-ev')) { st.ev = t.getAttribute('data-mx-ev'); st.ans = { int: '', univ: [], disc: '' }; st.step = 'quiz'; st.qi = 0; return 'render'; }
   if (t.hasAttribute('data-mx-ans')) {
     const [q, v] = (t.getAttribute('data-mx-ans') || '').split(':') as [keyof MixAnswers, string];
     if (q === 'univ') {
       const u = st.ans.univ || [], k = u.indexOf(v);
-      if (k >= 0) u.splice(k, 1); else { u.push(v); if (u.length > 2) u.shift(); }
+      if (k >= 0) u.splice(k, 1); else if (u.length < GENRES_MAX) u.push(v);
       st.ans.univ = u;
-      return 'render';
+      return 'stay';
     }
     (st.ans as unknown as Record<string, string>)[q] = v;
     if ((st.qi || 0) < 2) { st.qi = (st.qi || 0) + 1; return 'render'; }
     st.step = 'gen';
     return 'gen';
   }
-  if (t.hasAttribute('data-mx-next')) { if ((st.qi || 0) < 2) { st.qi++; return 'render'; } st.step = 'gen'; return 'gen'; }
+  if (t.hasAttribute('data-mx-next')) { st.qi = Math.min(2, st.qi + 1); return 'render'; }
   if (t.hasAttribute('data-mx-prev')) { if (st.qi > 0) { st.qi--; return 'render'; } st.step = 'event'; return 'render'; }
   if (t.hasAttribute('data-mx-back')) { st.step = 'event'; return 'render'; }
-  if (t.hasAttribute('data-mx-edit')) { st.step = 'quiz'; st.qi = 0; return 'render'; }
+  if (t.hasAttribute('data-mx-edit')) return reprend(st, 0);
   if (t.hasAttribute('data-mx-regen')) { st.step = 'gen'; return 'gen'; }
   if (t.hasAttribute('data-mx-copy')) return 'copy';
   if (t.hasAttribute('data-mx-share')) return 'share';
