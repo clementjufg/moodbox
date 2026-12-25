@@ -1,5 +1,6 @@
 import type { Mood, Platform, Track } from './types';
 import { prefs } from './state';
+import { tx } from './i18n';
 import { esc } from './utils';
 
 export const PLATFORMS: Record<Platform, string> = { apple: 'Apple Music', spotify: 'Spotify', deezer: 'Deezer' };
@@ -18,7 +19,7 @@ export function linkOn(p: Platform, t: Listenable): string {
 export const link = (t: Listenable): string => linkOn(prefs.platform || 'apple', t);
 
 /** « dans Spotify », ou rien si la plateforme n'est pas encore choisie. */
-export const onName = (): string => (prefs.platform ? ' dans ' + PLATFORMS[prefs.platform] : '');
+export const onName = (): string => (prefs.platform ? tx(' dans {0}', PLATFORMS[prefs.platform]) : '');
 
 // Les liens d'écoute portent un numéro qui renvoie au titre : au premier clic, sans plateforme
 // choisie, on demande laquelle puis on ouvre le bon lien.

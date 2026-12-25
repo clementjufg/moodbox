@@ -75,6 +75,8 @@
 /* Plateforme d'écoute */
 .pf-seg{display:flex;gap:8px;margin-bottom:16px}
 .pf-seg .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 3px 0 var(--accent-shadow)}
+/* Drapeaux des langues : un filet pour que le blanc se détache d'un bouton clair. */
+.lg .btn svg{width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.28)}
 .pf-ov{position:absolute;inset:0;z-index:70;display:flex;align-items:flex-end;background:color-mix(in srgb,#000 45%,transparent);animation:pf-dim .3s ease-out both}
 .pf-sheet{width:100%;background:var(--panel-bg);color:var(--ink);border-radius:calc(var(--radius) + 8px) calc(var(--radius) + 8px) 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.35);animation:pf-up .44s cubic-bezier(.32,.72,0,1) both}
 .pf-t{margin:0 0 4px;font-family:var(--display);font-style:var(--display-style);font-weight:var(--display-weight);text-transform:var(--display-tt);letter-spacing:var(--display-ls);font-size:22px}

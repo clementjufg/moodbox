@@ -1,4 +1,5 @@
 import { isNative } from './native';
+import { tx } from './i18n';
 import { applySettings, resetPrefs } from './state';
 import { onVaultEdit, resetVault, saveVault, vault, type Item } from './vault';
 
@@ -25,7 +26,7 @@ async function call<T>(method: string, path: string, body?: unknown, keepalive =
   return d as T;
 }
 
-const MESSAGES: Record<string, string> = {
+export const MESSAGES: Record<string, string> = {
   offline: 'Pas de connexion. Réessaie dans un instant.',
   bad_email: 'Cette adresse e-mail n’est pas valide.',
   bad_code: 'Ce code n’est pas le bon.',
@@ -34,7 +35,7 @@ const MESSAGES: Record<string, string> = {
   mail_failed: 'L’e-mail n’a pas pu partir. Réessaie plus tard.',
   signed_out: 'Ta session est terminée. Reconnecte-toi.',
 };
-export const messageOf = (e: unknown): string => MESSAGES[(e as ApiError)?.code] || 'Un problème est survenu. Réessaie plus tard.';
+export const messageOf = (e: unknown): string => tx(MESSAGES[(e as ApiError)?.code] || '') || tx('Un problème est survenu. Réessaie plus tard.');
 
 export const signedIn = (): boolean => !!vault.uid;
 export const accountEmail = (): string => vault.email || '';

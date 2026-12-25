@@ -1,5 +1,6 @@
 import type { Mood, Track } from '../core/types';
 import { shuffle } from '../core/utils';
+import { tx } from '../core/i18n';
 
 export type Curve = 'flat' | 'rise' | 'fall' | 'peak';
 
@@ -159,15 +160,18 @@ export function mxBuild(items: Mood[], RSZ: number, evId: string | null, ans: Mi
   return mxResult(evId, ans, out);
 }
 
+/** Nom d'un mix : occasion et intensité, dans la langue de l'app. */
+export const mxLabel = (evId: string, int: string): string =>
+  tx(mxEvent(evId).name) + ' · ' + tx(['Tout en douceur', 'Équilibrée', 'À fond'][+(int || 0) + 1] ?? 'Équilibrée');
+
 /** Résultat d'un mix à partir de sa liste de titres (tirage, ou mix reçu par lien). */
 export function mxResult(evId: string | null, ans: MixAnswers, tracks: MixTrack[]): MixResult {
   const ev = mxEvent(evId), shift = +(ans.int || 0);
   const comp: Record<number, number> = {};
   tracks.forEach((o) => { comp[o.i] = (comp[o.i] || 0) + 1; });
   const compList = Object.keys(comp).map((i) => ({ i: +i, n: comp[+i] })).sort((a, b) => b.n - a.n);
-  const lbl = ['Tout en douceur', 'Équilibrée', 'À fond'][shift + 1] ?? 'Équilibrée';
   return {
     ev, target: Math.max(1, Math.min(5, ev.e + shift)), tracks, comp: compList,
-    label: ev.name + ' · ' + lbl, dom: compList.length ? compList[0].i : 0,
+    label: mxLabel(ev.id, ans.int), dom: compList.length ? compList[0].i : 0,
   };
 }

@@ -1,3 +1,5 @@
+import { tx } from '../core/i18n';
+
 // Dessins animés des histoires du jour. svg() : image de départ, lisible sans mouvement.
 // move(el) : renvoie la fonction appelée à chaque image, t en secondes depuis l'ouverture de la page.
 
@@ -57,7 +59,7 @@ const PASSAGE = 1.1, FOULE = ['#7C8CFF', '#E8C547', '#FF8A3D', RED], VIDE = '#30
 /** La piste se vide, se remplit un peu plus à chaque passage, puis la salle saute. */
 const floor: Anim = {
   svg: () => wrap(346, 246, [[1, 0, 0], [2, 1, 1], [4, 3, 3], [8, 7, 8]].map((cols, i) => cols.map((n, j) => times(8, (y) => circle(14 + i * 91 + j * 24, 200 - y * 24, 8.5, y < n ? FOULE[i] : VIDE))).join('') +
-    '<text x="' + (38 + i * 91) + '" y="238" text-anchor="middle" fill="' + PAPER + '" font-size="15">' + ['1er', '2e', '3e', '4e'][i] + '</text>').join('')),
+    '<text x="' + (38 + i * 91) + '" y="238" text-anchor="middle" fill="' + PAPER + '" font-size="15">' + [tx('1er'), tx('2e'), tx('3e'), tx('4e')][i] + '</text>').join('')),
   move: (el) => {
     const dots = all(el, 'circle'), start = [6, 7, 5];
     return (t) => dots.forEach((d, n) => {

@@ -1,6 +1,7 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
 import type { Track } from './types';
 import { prefs } from './state';
+import { tx } from './i18n';
 import { linkOn } from './platform';
 
 // Lecture dans l'app iPhone avec l'abonnement Apple Music (ios/App/App/AppleMusicPlugin.swift).
@@ -117,7 +118,7 @@ export async function playHere(t: Playable, list: Playable[]): Promise<void> {
     const s = await music.play({ ids: queue.map((x) => x.am!), start: id });
     if (mine === turn) set(s.id ? fromState(s) : still(t, { playing: s.playing }));
   } catch {
-    if (mine === turn) set(still(t, { note: 'Ouvrir Apple Music ›' }));
+    if (mine === turn) set(still(t, { note: tx('Ouvrir Apple Music ›') }));
   }
 }
 

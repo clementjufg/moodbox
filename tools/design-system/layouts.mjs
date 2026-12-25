@@ -270,12 +270,20 @@ L.push({
   ],
 });
 
+/** Drapeaux de src/ui/screens.ts. */
+const LANGUES = [
+  ['Français', '<path fill="#fff" d="M0 0h24v16H0z"/><path fill="#23408f" d="M0 0h8v16H0z"/><path fill="#e1343f" d="M16 0h8v16h-8z"/>'],
+  ['English', '<path fill="#23356f" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="M0 0l24 16M24 0L0 16"/><path stroke="#d0283a" stroke-width="1.2" d="M0 0l24 16M24 0L0 16"/><path stroke="#fff" stroke-width="5.4" d="M12 0v16M0 8h24"/><path stroke="#d0283a" stroke-width="3.2" d="M12 0v16M0 8h24"/>'],
+  ['Español', '<path fill="#c8202f" d="M0 0h24v16H0z"/><path fill="#ffc72e" d="M0 4h24v8H0z"/>'],
+];
+
 L.push({
   id: 'LayoutSettings', title: 'Settings', subtitle: 'Page ouverte depuis le Profil',
-  summary: 'La page Settings, ouverte depuis l’onglet Profil : barre de retour, choix de la plateforme d’écoute, réglages de l’histoire du jour, grille des 10 interfaces d’univers en 2 colonnes, puis les interrupteurs d’affichage.',
-  lead: 'Quatre sections titrées en mono. L’interface suit l’univers exploré par défaut ; en choisir une la fige.',
+  summary: 'La page Settings, ouverte depuis l’onglet Profil : barre de retour, choix de la langue, puis de la plateforme d’écoute, réglages de l’histoire du jour, grille des 10 interfaces d’univers en 2 colonnes, puis les interrupteurs d’affichage.',
+  lead: 'Cinq sections titrées en mono. L’app suit la langue du téléphone tant qu’aucun drapeau n’a été touché. L’interface suit l’univers exploré par défaut ; en choisir une la fige.',
   phone: phone(
-    navbar('Profil', 'Settings') + gap(48) + b(28, 'Settings', 'txt') + gap(6) + b(16, 'Écouter sur', 'lab') + gap(6) +
+    navbar('Profil', 'Settings') + gap(48) + b(28, 'Settings', 'txt') + gap(6) + b(16, 'Langue', 'lab') + gap(6) +
+    `<div class="mb-r">${LANGUES.map(([n, d], i) => b(40, `<svg viewBox="0 0 24 16" width="21" height="14" style="border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.28);margin-right:6px;flex:none">${d}</svg>${n}`, i === 0 ? 'act' : 'sec')).join('')}</div>` + gap(14) + b(16, 'Écouter sur', 'lab') + gap(6) +
     `<div class="mb-r">${['Apple Music', 'Spotify', 'Deezer'].map((n, i) => b(40, n, i === 1 ? 'act' : 'sec')).join('')}</div>` + gap(14) +
     b(16, 'L’histoire du jour', 'lab') + gap(4) + `<div class="mb-b line" style="height:52px;justify-content:space-between;border-top:1px solid rgba(94,88,98,.3)"><span style="text-transform:none;font:14px Inter,sans-serif;color:var(--ink)">Afficher sur l’accueil</span><span style="width:50px;height:30px;border-radius:15px;background:var(--signal)"></span></div>` + `<div class="mb-b line" style="height:52px;justify-content:space-between;border-top:1px solid rgba(94,88,98,.3)"><span style="text-transform:none;font:14px Inter,sans-serif;color:var(--ink)">Recevoir une notification</span><span style="width:50px;height:30px;border-radius:15px;background:var(--signal)"></span></div>` + gap(8) + b(20, 'Histoires par jour', 'txt', 'font-size:14px') + gap(6) +
     `<div class="mb-r">${['1', '2', '3'].map((n, i) => b(40, n, i === 0 ? 'act' : 'sec')).join('')}</div>` + gap(12) +
@@ -286,6 +294,7 @@ L.push({
     { on: 'Profil' }),
   rows: [
     ['Section <code>.st-h</code>', 'Mono 10 px majuscules +0.12em, <code>ink-soft</code>, marge 4 / 8.'],
+    ['Langue <code>.pf-seg.lg</code>', '3 boutons <code>.btn</code>, drapeau dessiné 21 × 14 (rayon 2, filet noir à 28 %) et nom de la langue dans sa langue. Par défaut celle du téléphone, anglais si l’app ne la connaît pas. Changement immédiat ; prévoir 25 % de place en plus pour l’espagnol.'],
     ['Plateforme <code>.pf-seg</code>', '3 boutons <code>.btn</code> 40 px, gouttière 8 ; le choisi en <code>accent</code>.'],
     ['Histoires <code>.hj-set</code>', 'Deux interrupteurs : carte sur l’accueil, notification (app iPhone seulement). Refus d’iOS : l’interrupteur reste éteint et une note dit où l’autoriser.'],
     ['Rythme <code>.hj-time</code>', '1, 2 ou 3 histoires par jour (<code>.pf-seg</code>), puis une ligne par histoire : libellé 14 px, champ d’heure natif 112 × 40. Caché si tout est éteint.'],

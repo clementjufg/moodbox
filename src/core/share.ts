@@ -1,4 +1,5 @@
 import { items } from './constants';
+import { tx } from './i18n';
 import type { MixAnswers, MixResult, MixTrack } from '../moodmix/engine';
 import { mxResult } from '../moodmix/engine';
 import { refOf } from './library';
@@ -50,4 +51,4 @@ export async function shareLink(title: string, url: string): Promise<'shared' | 
 }
 
 export const shareNote = (r: Awaited<ReturnType<typeof shareLink>>): string =>
-  r === 'copied' ? 'Lien copié.' : r === 'fail' ? 'Partage impossible ici.' : '';
+  r === 'copied' ? tx('Lien copié.') : r === 'fail' ? tx('Partage impossible ici.') : '';

@@ -1,4 +1,5 @@
 import { items } from './constants';
+import { tx } from './i18n';
 import type { Track } from './types';
 import { esc } from './utils';
 import { drop, has, put, refs, trim } from './vault';
@@ -87,7 +88,7 @@ export const clearPlayed = (): void => refs('p').forEach((r) => drop('p', r));
 
 const HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>';
 
-export const favLabel = (on: boolean, name: string): string => (on ? 'Retirer ' : 'Ajouter ') + name + (on ? ' des favoris' : ' aux favoris');
+export const favLabel = (on: boolean, name: string): string => (on ? tx('Retirer {0} des favoris', name) : tx('Ajouter {0} aux favoris', name));
 
 /** Bouton cœur d'un titre (rien si le titre n'est pas dans les données). */
 export function favTrackBtn(t: Titled): string {

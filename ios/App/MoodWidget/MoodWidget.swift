@@ -29,17 +29,17 @@ struct MoodWidgetView: View {
         content
             .widgetURL(mood.url)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Mood du jour : \(mood.name). \(mood.desc)")
+            .accessibilityLabel("\(Mood.label): \(mood.title). \(mood.line)")
     }
 
     @ViewBuilder private var content: some View {
         switch family {
         case .accessoryInline:
-            Text("Mood : \(mood.name)")
+            Text("Mood: \(mood.title)")
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 1) {
-                Text("Mood du jour").font(.caption2).opacity(0.8)
-                Text(mood.name).font(.headline).lineLimit(2).minimumScaleFactor(0.8)
+                Text(Mood.label).font(.caption2).opacity(0.8)
+                Text(mood.title).font(.headline).lineLimit(2).minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .widgetBackground(.clear)
@@ -52,8 +52,8 @@ struct MoodWidgetView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     label
                     Spacer(minLength: 0)
-                    Text(mood.name).font(.system(size: 20, weight: .bold)).lineLimit(2).minimumScaleFactor(0.8)
-                    Text(mood.desc).font(.system(size: 12)).lineLimit(3)
+                    Text(mood.title).font(.system(size: 20, weight: .bold)).lineLimit(2).minimumScaleFactor(0.8)
+                    Text(mood.line).font(.system(size: 12)).lineLimit(3)
                 }
                 .foregroundStyle(mood.text)
                 .padding(.vertical, 16)
@@ -66,7 +66,7 @@ struct MoodWidgetView: View {
             VStack(alignment: .leading, spacing: 0) {
                 label.padding(.horizontal, 14).padding(.top, 14)
                 Cover(mood: mood)
-                Text(mood.name)
+                Text(mood.title)
                     .font(.system(size: 17, weight: .bold))
                     .lineLimit(2)
                     .minimumScaleFactor(0.8)
@@ -80,7 +80,7 @@ struct MoodWidgetView: View {
     }
 
     private var label: some View {
-        Text("Mood du jour").font(.system(size: 11, weight: .semibold)).foregroundStyle(mood.text)
+        Text(Mood.label).font(.system(size: 11, weight: .semibold)).foregroundStyle(mood.text)
     }
 }
 
@@ -94,8 +94,8 @@ private extension View {
 struct MoodWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "MoodDuJour", provider: MoodProvider()) { MoodWidgetView(mood: $0.mood) }
-            .configurationDisplayName("Mood du jour")
-            .description("Une humeur par jour, à lancer d’un toucher.")
+            .configurationDisplayName(Mood.label)
+            .description(Mood.text("Une humeur par jour, à lancer d’un toucher.", "One mood a day, one tap away.", "Un mood al día, a un toque."))
             .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryInline])
             .contentMarginsDisabled()
     }

@@ -1,5 +1,6 @@
 import type { Platform } from '../core/types';
 import { PLATFORMS } from '../core/platform';
+import { tx } from '../core/i18n';
 import { dragSheet, leaveSheet } from './sheet';
 
 /** Feuille « Tu écoutes sur… » : appelle onPick avec la plateforme, ou rien si on ferme. */
@@ -9,12 +10,12 @@ export function openPlatformSheet(host: HTMLElement, onPick: (p: Platform) => vo
   ov.className = 'pf-ov';
   ov.innerHTML =
     '<div class="pf-sheet" role="dialog" aria-modal="true" aria-labelledby="pf-t">' +
-    '<h2 class="pf-t" id="pf-t">Tu écoutes sur…</h2>' +
-    '<p class="pf-sub">Chaque titre s’ouvrira directement dans ton appli.</p>' +
+    '<h2 class="pf-t" id="pf-t">' + tx('Tu écoutes sur…') + '</h2>' +
+    '<p class="pf-sub">' + tx('Chaque titre s’ouvrira directement dans ton appli.') + '</p>' +
     '<div class="pf-list">' +
     (Object.keys(PLATFORMS) as Platform[]).map((p) => '<button type="button" class="btn pf-btn" data-pf="' + p + '">' + PLATFORMS[p] + '</button>').join('') +
-    '</div><button type="button" class="btn ghost pf-cancel" data-pf-x>Annuler</button>' +
-    '<p class="pf-note">Modifiable à tout moment dans Profil.</p></div>';
+    '</div><button type="button" class="btn ghost pf-cancel" data-pf-x>' + tx('Annuler') + '</button>' +
+    '<p class="pf-note">' + tx('Modifiable à tout moment dans Profil.') + '</p></div>';
   host.appendChild(ov);
 
   const close = (p?: Platform) => {

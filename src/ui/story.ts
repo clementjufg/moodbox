@@ -1,4 +1,5 @@
 import type { Mood } from '../core/types';
+import { lang } from '../core/i18n';
 import { ENERGY } from '../core/constants';
 import { paintCover } from './covers';
 
@@ -58,7 +59,7 @@ export async function storyImage(s: Story): Promise<Blob> {
   g.fillStyle = tint;
   g.font = '600 10px ' + MONO;
   spacing(g, '1.4px');
-  g.fillText(s.kicker.toLocaleUpperCase('fr'), X, 138);
+  g.fillText(s.kicker.toLocaleUpperCase(lang), X, 138);
 
   // Titre : 40 px, réduit tant qu'il déborde ou dépasse deux lignes.
   let size = 40, lines: string[] = [];
@@ -85,7 +86,7 @@ export async function storyImage(s: Story): Promise<Blob> {
   g.fillStyle = SOFT;
   g.font = '600 9px ' + MONO;
   spacing(g, '1.1px');
-  g.fillText((s.meta ?? (ENERGY[e] || '') + (s.mood.bpm ? ' · ' + s.mood.bpm + ' bpm' : '')).toLocaleUpperCase('fr'), X + 76, 487);
+  g.fillText((s.meta ?? (ENERGY[e] || '') + (s.mood.bpm ? ' · ' + s.mood.bpm + ' bpm' : '')).toLocaleUpperCase(lang), X + 76, 487);
 
   return new Promise((ok, ko) => cv.toBlob((b) => (b ? ok(b) : ko(new Error('image vide'))), 'image/png'));
 }

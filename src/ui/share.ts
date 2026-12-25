@@ -1,4 +1,5 @@
 import { canStory, isNative, openStory } from '../core/native';
+import { tx } from '../core/i18n';
 import { shareLink, shareNote } from '../core/share';
 import { esc } from '../core/utils';
 import { sheet } from './account';
@@ -26,14 +27,14 @@ export function openShareSheet(host: HTMLElement, it: ShareItem): void {
   let file: File | null = null, src = '', b64 = '';
   const s = sheet(host,
     '<h2 class="pf-t" id="ac-t">' + esc(it.heading) + '</h2><p class="pf-sub">' + esc(it.sub) + '</p>' +
-    '<div class="sh"><div class="sh-img"><img alt="Aperçu de l’image à partager" hidden></div><div class="sh-acts">' +
-    '<button type="button" class="btn play pf-btn" data-sh="image" disabled>Story Instagram</button>' +
-    '<button type="button" class="btn pf-btn" data-sh="link">Envoyer le lien</button>' +
-    '<button type="button" class="btn pf-btn" data-sh="save" disabled>Garder l’image</button>' +
-    '</div></div><div class="pf-seg sh-nets" role="group" aria-label="Partager le lien sur">' +
+    '<div class="sh"><div class="sh-img"><img alt="' + tx('Aperçu de l’image à partager') + '" hidden></div><div class="sh-acts">' +
+    '<button type="button" class="btn play pf-btn" data-sh="image" disabled>' + tx('Story Instagram') + '</button>' +
+    '<button type="button" class="btn pf-btn" data-sh="link">' + tx('Envoyer le lien') + '</button>' +
+    '<button type="button" class="btn pf-btn" data-sh="save" disabled>' + tx('Garder l’image') + '</button>' +
+    '</div></div><div class="pf-seg sh-nets" role="group" aria-label="' + tx('Partager le lien sur') + '">' +
     Object.entries(NETWORKS).map(([n, u]) => '<a class="btn" href="' + esc(u(it.linkTitle, it.url)) + '" target="_blank" rel="noopener">' + n + '</a>').join('') +
-    '</div><p class="sh-note" role="status">Story : choisis Instagram dans le menu. Le lien est copié, colle-le avec le sticker Lien.</p>' +
-    '<button type="button" class="btn ghost pf-cancel" data-x>Annuler</button>',
+    '</div><p class="sh-note" role="status">' + tx('Story : choisis Instagram dans le menu. Le lien est copié, colle-le avec le sticker Lien.') + '</p>' +
+    '<button type="button" class="btn ghost pf-cancel" data-x>' + tx('Annuler') + '</button>',
     () => { if (src) setTimeout(() => URL.revokeObjectURL(src), 1000); });
   const q = <T extends HTMLElement>(sel: string) => s.el.querySelector<T>(sel);
   const say = (t: string) => { q('.sh-note')!.textContent = t; };
@@ -48,19 +49,19 @@ export function openShareSheet(host: HTMLElement, it: ShareItem): void {
     const img = q<HTMLImageElement>('.sh-img img')!;
     img.src = src;
     img.hidden = false;
-    if (b64) say('Dans la story, ajoute le sticker Lien et colle. Rien à coller ? Reviens ici : le lien sera copié.');
+    if (b64) say(tx('Dans la story, ajoute le sticker Lien et colle. Rien à coller ? Reviens ici : le lien sera copié.'));
     if (b64 || navigator.canShare?.({ files: [file] })) image.disabled = false;
-    else { image.remove(); save.classList.add('play'); say('Ajoute l’image à ta story, avec le lien dans le sticker Lien d’Instagram.'); }
+    else { image.remove(); save.classList.add('play'); say(tx('Ajoute l’image à ta story, avec le lien dans le sticker Lien d’Instagram.')); }
     save.disabled = false;
   }).catch(() => { image.remove(); save.remove(); q('.sh-img')!.remove(); say(''); });
 
   image.addEventListener('click', () => {
     if (!file) return;
-    if (b64) { openStory(b64, it.url, () => say('Lien copié. Retourne dans Instagram et colle-le dans le sticker Lien.')).catch(() => { b64 = ''; say('Instagram ne s’est pas ouvert. Réessaie pour passer par le menu de l’iPhone.'); }); return; }
+    if (b64) { openStory(b64, it.url, () => say(tx('Lien copié. Retourne dans Instagram et colle-le dans le sticker Lien.'))).catch(() => { b64 = ''; say(tx('Instagram ne s’est pas ouvert. Réessaie pour passer par le menu de l’iPhone.')); }); return; }
     // Les deux appels partent dans le même geste, sans attendre : sinon iOS bloque le second.
     const copied = navigator.clipboard ? navigator.clipboard.writeText(it.url).then(() => true, () => false) : Promise.resolve(false);
-    navigator.share({ files: [file] }).then(() => true, (e: Error) => { if (e.name !== 'AbortError') say('Partage impossible ici.'); return false; })
-      .then(async (ok) => { if (ok) say(await copied ? 'Lien copié : colle-le avec le sticker Lien d’Instagram.' : 'Image partagée.'); });
+    navigator.share({ files: [file] }).then(() => true, (e: Error) => { if (e.name !== 'AbortError') say(tx('Partage impossible ici.')); return false; })
+      .then(async (ok) => { if (ok) say(await copied ? tx('Lien copié : colle-le avec le sticker Lien d’Instagram.') : tx('Image partagée.')); });
   });
   q('[data-sh="link"]')!.addEventListener('click', () => { void shareLink(it.linkTitle, it.url).then((r) => { if (r === 'shared') s.close(); else if (r !== 'cancel') say(shareNote(r)); }); });
   save.addEventListener('click', () => {
@@ -71,7 +72,7 @@ export function openShareSheet(host: HTMLElement, it: ShareItem): void {
     a.href = src;
     a.download = it.file;
     a.click();
-    say('Image enregistrée.');
+    say(tx('Image enregistrée.'));
   });
   dragSheet(s.el, s.close);
   q('[data-sh="link"]')!.focus({ preventScroll: true });

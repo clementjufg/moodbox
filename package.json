@@ -14,6 +14,7 @@
     "test:api": "npm run -s api:build && node api/test.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p api",
     "check:data": "node tools/check-playlists.mjs",
+    "check:lang": "node tools/check-lang.mjs",
     "links": "node tools/resolve-apple-links.mjs",
     "links:deezer": "node tools/resolve-deezer-links.mjs",
     "links:spotify": "node --env-file=.env tools/resolve-spotify-links.mjs",

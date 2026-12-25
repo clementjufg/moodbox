@@ -5,6 +5,8 @@ struct Mood: Decodable {
     let energy: Int
     /// Jours réservés (MM-JJ) d'un mood de saison ; vide pour les autres.
     let on: [String]
+    /// Nom et phrase en anglais et en espagnol.
+    let en, es: [String]
 
     static let all: [Mood] = {
         guard let url = Bundle.main.url(forResource: "moods", withExtension: "json"), let data = try? Data(contentsOf: url),
@@ -13,7 +15,7 @@ struct Mood: Decodable {
     }()
 
     static let fallback = Mood(id: "dimanche-lent", name: "Dimanche lent", desc: "Une humeur, une playlist.", row: "Calme & acoustique",
-                               bpm: "60–90", wave: "sine", bg: "#1f2b48", ink: "#9cc2ff", energy: 1, on: [])
+                               bpm: "60–90", wave: "sine", bg: "#1f2b48", ink: "#9cc2ff", energy: 1, on: [], en: ["Slow Sunday", "One mood, one playlist."], es: ["Domingo lento", "Un mood, una playlist."])
 
     /// Le même mood pour tout le monde un jour donné ; aucun retour avant 90 jours.
     static func of(_ date: Date) -> Mood {
@@ -29,6 +31,14 @@ struct Mood: Decodable {
         // 37 est premier avec 90 : on change d'univers chaque jour et on passe par tous les moods.
         return pool[((day * 37 + 11) % pool.count + pool.count) % pool.count]
     }
+
+    /// Le widget suit la langue de l'iPhone : le choix fait d'un drapeau dans l'app ne lui parvient pas.
+    static let lang = Bundle.main.preferredLocalizations.first?.prefix(2) ?? "en"
+    static func text(_ fr: String, _ en: String, _ es: String) -> String { lang == "fr" ? fr : lang == "es" ? es : en }
+    static let label = text("Mood du jour", "Mood of the day", "Mood del día")
+
+    var title: String { Self.text(name, en[0], es[0]) }
+    var line: String { Self.text(desc, en[1], es[1]) }
 
     var url: URL? { URL(string: "moodbox://m/\(id)") }
     var background: Color { Color(hex: bg) }

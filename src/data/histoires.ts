@@ -1,5 +1,7 @@
 import type { Dessin } from '../ui/dessins';
 import type { Style } from './styles';
+import { onLang, tx } from '../core/i18n';
+import { TRADUITES } from './histoires.lang';
 
 // Histoires du jour : une minute à lire, un morceau à écouter.
 // Règles : chaque fait recoupé dans les sources citées, un visuel animé par page, le texte d'un bloc et jamais deux pages de suite à la même place.
@@ -83,3 +85,11 @@ export const HISTOIRES: Histoire[] = [{
   ],
   sources: 'La Libre Belgique, Wikipédia',
 }];
+
+/* La traduction remplace le texte sur place : dessins, couleurs et morceau restent ceux de l'histoire. */
+const FR = HISTOIRES.map((h) => ({ title: h.title, pages: h.pages.map((p): [string, string] => [p.head, p.text]) }));
+onLang((l) => HISTOIRES.forEach((h, i) => {
+  const x = l === 'fr' ? null : TRADUITES[h.id]?.[l];
+  h.title = x?.title ?? FR[i].title;
+  h.pages.forEach((p, k) => { [p.head, p.text] = !x ? FR[i].pages[k] : k ? x.pages[k - 1] : [x.title, tx(SUITE)]; });
+}));

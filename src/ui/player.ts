@@ -1,6 +1,7 @@
 import { current, jumpTo, now, progress, seek, upNext } from '../core/player';
 import { favTrackBtn, refOf } from '../core/library';
 import { esc } from '../core/utils';
+import { tx } from '../core/i18n';
 import { reduceMotion } from '../core/constants';
 import { drawCovers } from './covers';
 import { dragSheet, EASE_OUT, leaveSheet } from './sheet';
@@ -20,11 +21,11 @@ export function renderPlayer(): void {
   else {
     if (el.hidden || leaving) showBar(el);
     const had = el.contains(document.activeElement) ? document.activeElement?.getAttribute('data-pl') : null;
-    el.innerHTML = '<button type="button" class="pl-t" data-pl="sheet" aria-haspopup="dialog" aria-label="' + esc(now.title) + ', ouvrir le lecteur"><b>' + esc(now.title) + '</b><span role="status">' +
-      esc(now.note || (now.loading ? 'Chargement…' : now.artist)) + '</span></button>' +
-      btn('previous', 'Titre précédent', PREV) + btn('toggle', now.playing ? 'Pause' : 'Lecture', now.playing ? PAUSE : PLAY) +
-      btn('next', 'Titre suivant', NEXT) +
-      '<i class="pl-bar" aria-hidden="true"></i><button type="button" class="pl-btn pl-x" data-pl="close" aria-label="Arrêter et fermer le lecteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    el.innerHTML = '<button type="button" class="pl-t" data-pl="sheet" aria-haspopup="dialog" aria-label="' + tx('{0}, ouvrir le lecteur', esc(now.title)) + '"><b>' + esc(now.title) + '</b><span role="status">' +
+      esc(now.note || (now.loading ? tx('Chargement…') : now.artist)) + '</span></button>' +
+      btn('previous', tx('Titre précédent'), PREV) + btn('toggle', now.playing ? tx('Pause') : tx('Lecture'), now.playing ? PAUSE : PLAY) +
+      btn('next', tx('Titre suivant'), NEXT) +
+      '<i class="pl-bar" aria-hidden="true"></i><button type="button" class="pl-btn pl-x" data-pl="close" aria-label="' + tx('Arrêter et fermer le lecteur') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     if (had) el.querySelector<HTMLElement>('[data-pl="' + had + '"]')?.focus();
   }
   markPlaying();
@@ -69,7 +70,7 @@ export function markPlaying(): void {
     a.querySelector('path')?.setAttribute('d', on && now!.playing ? PAUSE : PLAY);
     // L'histoire du jour couvre la barre du lecteur : son état s'affiche sous le titre.
     const sub = a.closest('.hj-row')?.querySelector<HTMLElement>('[data-hj-sub]');
-    if (sub) sub.textContent = on && now!.loading ? 'Chargement…' : on && now!.note ? 'Lecture impossible, réessaie' : sub.dataset.artist || '';
+    if (sub) sub.textContent = on && now!.loading ? tx('Chargement…') : on && now!.note ? tx('Lecture impossible, réessaie') : sub.dataset.artist || '';
   });
 }
 
@@ -94,7 +95,7 @@ function showTime(range: HTMLInputElement, t: number, d: number): void {
   range.disabled = !d;
   range.value = String(Math.round(t));
   range.style.setProperty('--p', (d ? (t / d) * 100 : 0) + '%');
-  range.setAttribute('aria-valuetext', mmss(t) + ' sur ' + mmss(d));
+  range.setAttribute('aria-valuetext', tx('{0} sur {1}', mmss(t), mmss(d)));
   document.getElementById('ps-t')!.textContent = mmss(t);
   document.getElementById('ps-d')!.textContent = d ? mmss(d) : '–:––';
 }
@@ -111,11 +112,11 @@ export function openPlayerSheet(host: HTMLElement, onMood: (i: number) => void):
   const ov = document.createElement('div');
   ov.className = 'pf-ov ps-ov';
   ov.innerHTML = '<div class="pf-sheet ps" role="dialog" aria-modal="true" aria-labelledby="ps-title">' +
-    '<button type="button" class="ps-x" data-ps-x aria-label="Réduire le lecteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>' +
+    '<button type="button" class="ps-x" data-ps-x aria-label="' + tx('Réduire le lecteur') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>' +
     '<div class="ps-head" id="ps-head"></div>' +
-    '<div class="ps-time"><input type="range" id="ps-range" min="0" max="1" step="1" value="0" aria-label="Position dans le titre"><div><span id="ps-t">0:00</span><span id="ps-d">–:––</span></div></div>' +
+    '<div class="ps-time"><input type="range" id="ps-range" min="0" max="1" step="1" value="0" aria-label="' + tx('Position dans le titre') + '"><div><span id="ps-t">0:00</span><span id="ps-d">–:––</span></div></div>' +
     '<div class="ps-ctl" id="ps-ctl"></div><div class="ps-act" id="ps-act"></div>' +
-    '<h3 class="res-h ps-h" id="ps-h">À suivre</h3><ol class="ps-next" id="ps-next" aria-labelledby="ps-h"></ol></div>';
+    '<h3 class="res-h ps-h" id="ps-h">' + tx('À suivre') + '</h3><ol class="ps-next" id="ps-next" aria-labelledby="ps-h"></ol></div>';
   host.appendChild(ov);
   sheet = ov;
   shown = '';
@@ -157,14 +158,14 @@ function drawSheet(): void {
     const t = current(), ref = t && refOf(t), next = upNext();
     set('ps-head', (ref ? '<div class="ps-cover"><canvas data-cover="' + ref.i + '"></canvas></div>' : '') +
       '<div class="ps-l"><div><h2 id="ps-title">' + esc(now.title) + '</h2><p role="status" id="ps-sub"></p></div>' + (t ? favTrackBtn(t) : '') + '</div>');
-    set('ps-act', (ref ? '<button type="button" class="btn" data-ps-mood="' + ref.i + '">Voir le mood</button>' : '') +
+    set('ps-act', (ref ? '<button type="button" class="btn" data-ps-mood="' + ref.i + '">' + tx('Voir le mood') + '</button>' : '') +
       '<button type="button" class="btn" data-pl="open">Apple Music</button>');
-    set('ps-next', next.slice(0, 30).map((x) => '<li><button type="button" data-ps-jump="' + esc(x.am) + '" aria-label="Lire ' + esc(x.title) + ' de ' + esc(x.artist) + '"><b>' +
+    set('ps-next', next.slice(0, 30).map((x) => '<li><button type="button" data-ps-jump="' + esc(x.am) + '" aria-label="' + tx('Lire {0} de {1}', esc(x.title), esc(x.artist)) + '"><b>' +
       esc(x.title) + '</b><span>' + esc(x.artist) + '</span></button></li>').join(''));
     document.getElementById('ps-h')!.hidden = !next.length;
     if (ref) drawCovers();
   }
-  document.getElementById('ps-sub')!.textContent = now.note || (now.loading ? 'Chargement…' : now.artist);
-  set('ps-ctl', btn('previous', 'Titre précédent', PREV) + btn('toggle', now.playing ? 'Pause' : 'Lecture', now.playing ? PAUSE : PLAY) + btn('next', 'Titre suivant', NEXT));
+  document.getElementById('ps-sub')!.textContent = now.note || (now.loading ? tx('Chargement…') : now.artist);
+  set('ps-ctl', btn('previous', tx('Titre précédent'), PREV) + btn('toggle', now.playing ? tx('Pause') : tx('Lecture'), now.playing ? PAUSE : PLAY) + btn('next', tx('Titre suivant'), NEXT));
   if (focus) sheet.querySelector<HTMLElement>('[data-pl="' + focus + '"]')?.focus();
 }

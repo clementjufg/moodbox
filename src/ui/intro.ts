@@ -2,6 +2,7 @@ import { syncStatusBar } from '../core/native';
 import { items, LETTERS, ROW_NAMES, ROW_SKINS, RS, SKINS, SW, reduceMotion } from '../core/constants';
 import { PLATFORMS } from '../core/platform';
 import { prefs, setPref } from '../core/state';
+import { lang, tx } from '../core/i18n';
 import type { Platform } from '../core/types';
 import { esc, totalTracks, waveOf, waveY } from '../core/utils';
 
@@ -23,21 +24,21 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
   ov.setAttribute('aria-modal', 'true');
   ov.setAttribute('aria-labelledby', 'i-title');
   ov.innerHTML = '<div class="intro-card">' +
-    '<button type="button" class="i-x" data-i-close aria-label="Fermer la présentation">×</button>' +
-    '<div class="i-kicker"><img class="i-logo" src="/logo.svg" alt="" width="16" height="16"><b class="i-brand">mood box</b> · le jukebox à humeurs</div>' +
-    '<h2 class="i-title" id="i-title">Une humeur, une playlist.</h2>' +
-    '<p class="i-sub"><b id="i-n1">0</b> moods · <b id="i-n2">0</b> titres · <b>' + ROW_SKINS.length + '</b> ambiances</p>' +
+    '<button type="button" class="i-x" data-i-close aria-label="' + tx('Fermer la présentation') + '">×</button>' +
+    '<div class="i-kicker"><img class="i-logo" src="/logo.svg" alt="" width="16" height="16"><b class="i-brand">mood box</b> · ' + tx('le jukebox à humeurs') + '</div>' +
+    '<h2 class="i-title" id="i-title">' + tx('Une humeur, une playlist.') + '</h2>' +
+    '<p class="i-sub"><b id="i-n1">0</b> moods · <b id="i-n2">0</b> ' + tx('titres') + ' · <b>' + ROW_SKINS.length + '</b> ' + tx('ambiances') + '</p>' +
     '<div class="i-scope" aria-hidden="true"><div class="i-lab"><span id="i-code"></span><span id="i-mood"></span></div><canvas id="i-cv"></canvas></div>' +
     '<div class="i-rows" aria-hidden="true">' + ROW_SKINS.map((_, r) => '<span data-r="' + r + '">' + LETTERS[r] + '</span>').join('') + '</div>' +
     '<ol class="i-steps">' +
-    '<li data-s="0"><span class="num">1</span><span><b>Entre dans la Mood Box</b><small>100 moods de 100 titres triés à la main.</small></span></li>' +
-    '<li data-s="1"><span class="num">2</span><span><b>Choisis ton univers</b><small>10 univers, chacun avec son look.</small></span></li>' +
-    '<li data-s="3"><span class="num">3</span><span><b>Choisis ton appli de musique</b><small>Apple Music, Spotify ou Deezer.</small></span></li>' +
+    '<li data-s="0"><span class="num">1</span><span><b>' + tx('Entre dans la Mood Box') + '</b><small>' + tx('100 moods de 100 titres triés à la main.') + '</small></span></li>' +
+    '<li data-s="1"><span class="num">2</span><span><b>' + tx('Choisis ton univers') + '</b><small>' + tx('10 univers, chacun avec son look.') + '</small></span></li>' +
+    '<li data-s="3"><span class="num">3</span><span><b>' + tx('Choisis ton appli de musique') + '</b><small>' + tx('Apple Music, Spotify ou Deezer.') + '</small></span></li>' +
     '</ol>' +
     '<div class="i-ticker" aria-hidden="true"><div>' + tick + '<i>✦</i>' + tick + '<i>✦</i></div></div>' +
-    '<div class="i-cta"><button type="button" class="btn play" data-i-enter>Entrer dans la Mood Box</button>' +
-    (opts.mix ? '<button type="button" class="btn" data-i-mix>Créer un MoodMix</button>' : '') +
-    (opts.surprise ? '<button type="button" class="btn ghost" data-i-surprise>Surprise</button>' : '') + '</div>' +
+    '<div class="i-cta"><button type="button" class="btn play" data-i-enter>' + tx('Entrer dans la Mood Box') + '</button>' +
+    (opts.mix ? '<button type="button" class="btn" data-i-mix>' + tx('Créer un MoodMix') + '</button>' : '') +
+    (opts.surprise ? '<button type="button" class="btn ghost" data-i-surprise>' + tx('Surprise') + '</button>' : '') + '</div>' +
     '</div>';
   host.appendChild(ov);
 
@@ -86,8 +87,8 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     const el = ov.querySelector(sel) as HTMLElement, s0 = performance.now();
     const f = (n: number) => {
       const p = Math.min(1, (n - s0) / ms);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('fr-FR');
-      if (p < 1 && !red) requestAnimationFrame(f); else el.textContent = to.toLocaleString('fr-FR');
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString(lang);
+      if (p < 1 && !red) requestAnimationFrame(f); else el.textContent = to.toLocaleString(lang);
     };
     f(s0);
   };
@@ -119,13 +120,13 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     document.documentElement.setAttribute('data-skin', prefs.skin === 'auto' ? ROW_SKINS[r] : prefs.skin);
     void syncStatusBar();
     card.classList.add('i-app');
-    card.innerHTML = '<button type="button" class="i-x" data-i-close aria-label="Fermer la présentation">×</button>' +
-      '<div class="i-kicker">' + esc(ROW_NAMES[r]) + ' · étape 3</div><h2 class="i-title" id="i-title">Tu écoutes sur…</h2>' +
-      '<p class="i-psub">C’est ton abonnement qui lance les titres. Modifiable à tout moment dans Profil.</p>' +
+    card.innerHTML = '<button type="button" class="i-x" data-i-close aria-label="' + tx('Fermer la présentation') + '">×</button>' +
+      '<div class="i-kicker">' + esc(ROW_NAMES[r]) + ' · ' + tx('étape {0}', 3) + '</div><h2 class="i-title" id="i-title">' + tx('Tu écoutes sur…') + '</h2>' +
+      '<p class="i-psub">' + tx('C’est ton abonnement qui lance les titres. Modifiable à tout moment dans Profil.') + '</p>' +
       '<div class="pf-list" role="group" aria-labelledby="i-title">' + (Object.keys(PLATFORMS) as Platform[]).map((p) =>
         '<button type="button" class="btn pf-btn" data-i-pf="' + p + '"' + (prefs.platform === p ? ' aria-current="true"' : '') + '>' + PLATFORMS[p] + '</button>').join('') + '</div>' +
-      '<div class="i-cta i-next"><button type="button" class="btn ghost" data-i-back>Changer d’univers</button>' +
-      '<button type="button" class="btn ghost" data-i-close>Plus tard</button></div>';
+      '<div class="i-cta i-next"><button type="button" class="btn ghost" data-i-back>' + tx('Changer d’univers') + '</button>' +
+      '<button type="button" class="btn ghost" data-i-close>' + tx('Plus tard') + '</button></div>';
     ov.scrollTop = 0;
     (card.querySelector('[aria-current],.pf-btn') as HTMLElement | null)?.focus();
   }
@@ -139,14 +140,15 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
     void syncStatusBar();
     card.classList.add('i-pick');
     card.classList.remove('i-app');
-    card.innerHTML = '<button type="button" class="i-x" data-i-close aria-label="Fermer la présentation">×</button>' +
-      '<div class="i-kicker">Mood Box · étape 2</div><h2 class="i-title" id="i-title">Choisis ton univers.</h2>' +
-      '<p class="i-psub">Chacun a son look. Tu pourras en changer à tout moment.</p>' +
+    card.innerHTML = '<button type="button" class="i-x" data-i-close aria-label="' + tx('Fermer la présentation') + '">×</button>' +
+      '<div class="i-kicker">Mood Box · ' + tx('étape {0}', 2) + '</div><h2 class="i-title" id="i-title">' + tx('Choisis ton univers.') + '</h2>' +
+      '<p class="i-psub">' + tx('Chacun a son look. Tu pourras en changer à tout moment.') + '</p>' +
       '<div class="i-univ" role="group" aria-labelledby="i-title">' + ROW_NAMES.map((n, r) =>
         '<button type="button" class="i-u" data-i-row="' + r + '"><span class="l">' + LETTERS[r] + '</span><span class="tx"><b>' + esc(n) +
-        '</b><small>Interface ' + SKINS[ROW_SKINS[r]] + ' · ' + RS + ' moods</small></span><span class="sw" aria-hidden="true">' +
+        '</b><small>' + tx('Interface {0}', SKINS[ROW_SKINS[r]]) + ' · ' + RS + ' moods</small></span><span class="sw" aria-hidden="true">' +
         SW[ROW_SKINS[r]].map((c) => '<i style="background:' + c + '"></i>').join('') + '</span></button>').join('') + '</div>';
-    (card.querySelector('.i-u') as HTMLElement | null)?.focus();
+    ov.scrollTop = card.scrollTop = 0;
+    (card.querySelector('.i-u') as HTMLElement | null)?.focus({ preventScroll: true });
   }
   document.addEventListener('keydown', kd);
   ov.addEventListener('click', (e) => {

@@ -1,7 +1,8 @@
 import type { Tab } from './core/types';
 import { ENERGY, items, ROW_NAMES, ROW_SKINS, RS, reduceMotion, type Skin } from './core/constants';
-import { loadPrefs, prefs, savePrefs, setPref, st, type Snapshot } from './core/state';
+import { loadPrefs, prefs, savePrefs, setPref, st, suitTelephone, type Snapshot } from './core/state';
 import { $, bpmRange } from './core/utils';
+import { onLang, tx, type Lang } from './core/i18n';
 import { drawCovers } from './ui/covers';
 import { openIntro, type IntroExit } from './ui/intro';
 import { openPlatformSheet } from './ui/platform';
@@ -51,7 +52,7 @@ function renderTop(): void {
     $('llab').textContent = 'MoodMix';
     $('lcode').textContent = '';
     $('lname').textContent = done ? mxs.res!.label : 'MoodMix';
-    $('lbpm').textContent = mxs.step === 'result' ? '100 titres' : '';
+    $('lbpm').textContent = mxs.step === 'result' ? tx('100 titres') : '';
     scopeTarget(items[done ? mxs.res!.dom : st.sel], false);
     return;
   }
@@ -59,13 +60,13 @@ function renderTop(): void {
   const lcd = (lab: string, mid: string, name: string, right: string) => {
     $('llab').textContent = lab; $('lcode').textContent = mid; $('lname').textContent = name; $('lbpm').textContent = right;
   };
-  if (sp) lcd('Surprise', '', m.tracks[sp.n].title, m.tracks[sp.n].artist);
+  if (sp) lcd(tx('Surprise'), '', m.tracks[sp.n].title, m.tracks[sp.n].artist);
   else if (st.tab === 'playlist') lcd('Mood', ENERGY[m.energy] || '', m.name, m.bpm ? m.bpm + ' BPM' : '');
   else {
     // Accueil, recherche, réglages : on affiche l'univers, pas une playlist au hasard.
     const list = items.slice(st.row * RS, st.row * RS + RS), es = list.map((x) => x.energy);
     const lo = ENERGY[Math.min(...es)], hi = ENERGY[Math.max(...es)];
-    lcd('Univers', lo === hi ? lo : lo + ' → ' + hi, ROW_NAMES[st.row], bpmRange(list) + ' BPM');
+    lcd(tx('Univers'), lo === hi ? lo : lo + ' → ' + hi, ROW_NAMES[st.row], bpmRange(list) + ' BPM');
   }
   scopeTarget(m);
 }
@@ -191,13 +192,13 @@ function onMixClick(mb: Element): void {
   if (a === 'render') render();
   else if (a === 'gen') startMixGeneration();
   else if (a === 'copy') {
-    navigator.clipboard?.writeText(mxText(mxs)).then(() => say('Liste copiée.'), () => say('Copie impossible ici.')) ?? say('Copie impossible ici.');
-  } else if (a === 'save') say({ ok: 'Mix gardé dans Ma sélection.', full: 'Tu as déjà 30 mixes : supprimes-en un dans Ma sélection.', fail: 'Impossible de garder le mix ici.' }[mxSave(mxs)]);
+    navigator.clipboard?.writeText(mxText(mxs)).then(() => say(tx('Liste copiée.')), () => say(tx('Copie impossible ici.'))) ?? say(tx('Copie impossible ici.'));
+  } else if (a === 'save') say({ ok: tx('Mix gardé dans Ma sélection.'), full: tx('Tu as déjà 30 mixes : supprimes-en un dans Ma sélection.'), fail: tx('Impossible de garder le mix ici.') }[mxSave(mxs)]);
   else if (a === 'share' && mxs.res && mxs.ev) {
-    const r = mxs.res, sub = r.tracks.length + ' titres · ' + r.comp.length + (r.comp.length > 1 ? ' moods' : ' mood');
+    const r = mxs.res, sub = tx('{0} titres', r.tracks.length) + ' · ' + r.comp.length + (r.comp.length > 1 ? ' moods' : ' mood');
     openShareSheet($('app'), {
-      heading: 'Partager ce mix', sub: r.label + ' · ' + r.tracks.length + ' titres', linkTitle: 'MoodMix · ' + r.label, url: mixUrl(mxs.ev, mxs.ans, r),
-      file: 'mood-box-moodmix.png', kicker: 'Mon MoodMix', title: r.label.replace(' · ', '\u00a0· '), // le point ne commence jamais une ligne
+      heading: tx('Partager ce mix'), sub: r.label + ' · ' + tx('{0} titres', r.tracks.length), linkTitle: 'MoodMix · ' + r.label, url: mixUrl(mxs.ev, mxs.ans, r),
+      file: 'mood-box-moodmix.png', kicker: tx('Mon MoodMix'), title: r.label.replace(' · ', '\u00a0· '), // le point ne commence jamais une ligne
       mood: items[r.dom], meta: sub,
     });
   } else if (a === 'recent' && mxRestore(mxs, mb.getAttribute('data-mx-recent') || '')) render();
@@ -247,8 +248,8 @@ function onClick(e: MouseEvent): void {
   if (sh) {
     const i = +(sh.getAttribute('data-share') || '').slice(2), m = items[i];
     openShareSheet($('app'), {
-      heading: 'Partager ce mood', sub: m.name + ' · ' + m.tracks.length + ' titres', linkTitle: m.name + ' · Mood Box', url: moodUrl(i),
-      file: 'mood-box-' + m.id + '.png', kicker: 'En ce moment, j’écoute', title: m.name, mood: m,
+      heading: tx('Partager ce mood'), sub: m.name + ' · ' + tx('{0} titres', m.tracks.length), linkTitle: m.name + ' · Mood Box', url: moodUrl(i),
+      file: 'mood-box-' + m.id + '.png', kicker: tx('En ce moment, j’écoute'), title: m.name, mood: m,
     });
     return;
   }
@@ -297,11 +298,12 @@ function onClick(e: MouseEvent): void {
   if (target.closest('[data-wish][aria-disabled="true"]')) { e.preventDefault(); document.querySelector<HTMLElement>('[data-pr="wish"]')?.focus(); return; }
   const taste = target.closest('[data-taste]');
   if (taste) { taste.setAttribute('aria-pressed', String(toggleTaste(taste.getAttribute('data-taste') || ''))); stylesChanges(); refreshWish(); return; }
-  const t = target.closest('[data-back],[data-tab],[data-row],[data-open],[data-again],button[data-skin],[data-anim],[data-platform]');
+  const t = target.closest('[data-back],[data-tab],[data-row],[data-open],[data-again],button[data-skin],[data-anim],[data-platform],[data-lang]');
   if (!t) return;
   if (t.hasAttribute('data-back')) { goBack(); return; }
   if (t.hasAttribute('data-again')) { st.sp = null; render(); return; }
   if (t.hasAttribute('data-skin')) { setPref('skin', t.getAttribute('data-skin') as Skin | 'auto'); render($('screen').scrollTop); return; }
+  if (t.hasAttribute('data-lang')) { setPref('lang', t.getAttribute('data-lang') as Lang); render($('screen').scrollTop); return; }
   if (t.hasAttribute('data-platform')) { setPlatform(t.getAttribute('data-platform') as Platform); return; }
   if (t.hasAttribute('data-anim')) { setPref('anim', !prefs.anim); if (!prefs.anim) frame(1.5, true); render($('screen').scrollTop); return; }
   if (t.hasAttribute('data-row')) {
@@ -335,8 +337,8 @@ function onClick(e: MouseEvent): void {
 /** Ouvre une histoire (celle du jour par défaut), avec sa feuille de partage. */
 function lireHistoire(choix?: Histoire): void {
   openHistoire($('app'), (h, i) => openShareSheet($('app'), {
-    heading: 'Partager l’histoire', sub: h.title, linkTitle: h.title + ' · Mood Box', url: moodUrl(i),
-    file: 'mood-box-histoire-' + h.id + '.png', kicker: 'L’histoire du jour', title: h.title, mood: items[i], meta: h.track + ' · ' + items[i].name,
+    heading: tx('Partager l’histoire'), sub: h.title, linkTitle: h.title + ' · Mood Box', url: moodUrl(i),
+    file: 'mood-box-histoire-' + h.id + '.png', kicker: tx('L’histoire du jour'), title: h.title, mood: items[i], meta: h.track + ' · ' + items[i].name,
   }), choix);
 }
 
@@ -351,7 +353,7 @@ async function onHistoireSet(b: Element): Promise<void> {
   else refus = true;
   if (st.tab !== 'style') return;
   render($('screen').scrollTop);
-  if (refus) $('hj-note').textContent = 'Les notifications sont bloquées. Autorise-les dans l’app Réglages de ton iPhone, rubrique Mood Box, puis réessaie.';
+  if (refus) $('hj-note').textContent = tx('Les notifications sont bloquées. Autorise-les dans l’app Réglages de ton iPhone, rubrique Mood Box, puis réessaie.');
 }
 
 /** Heure d'une histoire : gardée à chaque cran, sans redessiner pour ne pas fermer le sélecteur d'iOS. */
@@ -372,13 +374,21 @@ function onHistoireAtEnd(e: Event): void {
   });
 }
 
-/** Programme les 30 prochaines notifications ; regroupe les changements rapprochés. */
 let planT = 0;
+/** Textes posés dans index.html, et notifications déjà programmées : ils suivent la langue. */
+onLang((l) => {
+  document.documentElement.lang = l;
+  document.querySelectorAll<HTMLElement>('[data-tx]').forEach((el) => { el.textContent = tx(el.dataset.tx!); });
+  document.querySelectorAll<HTMLElement>('[data-tx-label]').forEach((el) => el.setAttribute('aria-label', tx(el.dataset.txLabel!)));
+  planHistoires();
+});
+
+/** Programme les 30 prochaines notifications ; regroupe les changements rapprochés. */
 function planHistoires(): void {
   if (!isNative()) return;
   clearTimeout(planT);
   planT = window.setTimeout(() => {
-    planNotifs(hj.notif ? programme(30).map(({ t, h }) => ({ t, id: h.id, title: 'L’histoire du jour · ' + h.style, body: h.title })) : []).then((ok) => {
+    planNotifs(hj.notif ? programme(30).map(({ t, h }) => ({ t, id: h.id, title: tx('L’histoire du jour') + ' · ' + tx(h.style), body: h.title })) : []).then((ok) => {
       if (ok || !hj.notif) return;
       // Autorisation retirée dans les Réglages de l'iPhone : l'interrupteur dit la vérité.
       regle({ notif: false });
@@ -579,6 +589,8 @@ export function start(): void {
     if (histoireDuJour().id !== vue && st.tab === 'moods' && !document.querySelector('.hj-ov')) render($('screen').scrollTop);
   });
   addEventListener('hashchange', openShared);
+  // Langue du téléphone changée app ouverte : on suit, sauf si un drapeau a été choisi.
+  addEventListener('languagechange', () => { suitTelephone(); render($('screen').scrollTop); });
   addEventListener('resize', () => { resizeScope(); drawCovers(); });
   document.fonts?.ready.then(drawCovers);
 }

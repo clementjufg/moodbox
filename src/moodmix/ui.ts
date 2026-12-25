@@ -1,13 +1,14 @@
 import type { Mood } from '../core/types';
 import { items, ROW_NAMES, reduceMotion } from '../core/constants';
 import { esc as E, hash } from '../core/utils';
+import { onLang, tx } from '../core/i18n';
 import { listenAttrs, onName } from '../core/platform';
 import { favTrackBtn, tid, trackById } from '../core/library';
 import { get, has, put, refs } from '../core/vault';
-import { MX_Q, mxBuild, mxEvent, mxResult, type MixAnswers, type MixResult, type MixTrack } from './engine';
+import { MX_Q, mxBuild, mxEvent, mxLabel, mxResult, type MixAnswers, type MixResult, type MixTrack } from './engine';
 
 /** Catégories d'évènements affichées à l'étape 1. */
-const MX_CATS: [string, string, string[]][] = [
+export const MX_CATS: [string, string, string[]][] = [
   ['fete', 'Faire la fête', ['anniversaire', 'dansante', 'mariage', 'reveillon', 'warmup', 'rock']],
   ['amis', 'Entre amis', ['apero', 'barbecue', 'jeux', 'afterwork', 'diner']],
   ['evasion', 'Évasion', ['roadtrip', 'plage', 'voyage']],
@@ -30,6 +31,8 @@ export interface MixState {
 
 export const mxs: MixState = { step: 'event', ev: null, qi: 0, ans: { int: '', univ: [], disc: '' }, res: null };
 
+onLang(() => { if (mxs.res) mxs.res.label = mxLabel(mxs.res.ev.id, mxs.ans.int); });
+
 /* ---------- Mix gardés ---------- */
 
 const MAX_MIXES = 30;
@@ -46,7 +49,10 @@ const parse = (ref: string): MixData | null => {
   } catch { return null; }
 };
 
-export const mxSaved = (): SavedMix[] => refs('x').map((ref) => ({ ref, label: parse(ref)?.l || '' })).filter((x) => x.label);
+/** Nom d'un mix gardé, dans la langue de l'app (l garde celui du jour de l'enregistrement). */
+const mixLabel = (d: MixData | null): string => (d ? mxLabel(d.e, String(d.a.int ?? '')) : '');
+
+export const mxSaved = (): SavedMix[] => refs('x').map((ref) => ({ ref, label: mixLabel(parse(ref)) })).filter((x) => x.label);
 
 /** Garde le mix courant. Le même mix gardé deux fois n'est enregistré qu'une fois. */
 export function mxSave(st: MixState): 'ok' | 'full' | 'fail' {
@@ -86,8 +92,8 @@ export function mxRestore(st: MixState, ref: string): boolean {
 
 function mxSteps(st: MixState): string {
   const n = st.step === 'event' ? 0 : st.step === 'quiz' ? 1 : 2;
-  return '<div class="mx-steps" aria-label="Étape ' + (n + 1) + ' sur 3">' +
-    ['Occasion', 'Toi', 'Ton mix'].map((l, i) => '<span class="' + (i < n ? 'done' : i === n ? 'on' : '') + '"><i>' + (i + 1) + '</i>' + l + '</span>').join('<b></b>') +
+  return '<div class="mx-steps" aria-label="' + tx('Étape {0} sur 3', n + 1) + '">' +
+    [tx('Occasion'), tx('Toi'), tx('Ton mix')].map((l, i) => '<span class="' + (i < n ? 'done' : i === n ? 'on' : '') + '"><i>' + (i + 1) + '</i>' + l + '</span>').join('<b></b>') +
     '</div>';
 }
 
@@ -102,13 +108,13 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
   const RSZ = o.RS || 10;
   let h = mxSteps(st);
   if (st.step === 'event') {
-    h += '<h2 class="mx-title">Pour quelle occasion ?</h2><p class="mx-sub">Choisis un moment : la Mood Box te compose un mix de 100 titres à partir de ses playlists.</p>';
+    h += '<h2 class="mx-title">' + tx('Pour quelle occasion ?') + '</h2><p class="mx-sub">' + tx('Choisis un moment : la Mood Box te compose un mix de 100 titres à partir de ses playlists.') + '</p>';
     if (o.recent && o.recent.length) {
-      h += '<div class="mx-cat">Tes mix</div><div class="mx-recent">' +
+      h += '<div class="mx-cat">' + tx('Tes mix') + '</div><div class="mx-recent">' +
         o.recent.map((r) => '<button type="button" class="chip" data-mx-recent="' + r.ref + '">' + E(r.label) + '</button>').join('') + '</div>';
     }
     MX_CATS.forEach((c) => {
-      h += '<div class="mx-cat">' + E(c[1]) + '</div><div class="mx-grid">' + c[2].map((id) => {
+      h += '<div class="mx-cat">' + E(tx(c[1])) + '</div><div class="mx-grid">' + c[2].map((id) => {
         const ev = mxEvent(id);
         let best: string | null = null, bw = 0;
         Object.keys(ev.w).forEach((k) => { if (ev.w[k] > bw) { bw = ev.w[k]; best = k; } });
@@ -116,45 +122,45 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
         for (let i = 0; i < o.items.length; i++) { if (o.items[i].id === best) { ui = Math.floor(i / RSZ); break; } }
         let bars = '';
         for (let k = 1; k <= 5; k++) bars += '<i class="' + (k <= ev.e ? 'on' : '') + '"></i>';
-        return '<button type="button" class="mx-ev" data-mx-ev="' + ev.id + '" style="--ec:' + MX_UCOL[ui] + '"><b>' + E(ev.name) + '</b><span>' + E(ev.desc) +
-          '</span><em class="mx-en" aria-label="Énergie ' + ev.e + ' sur 5">' + bars + '</em></button>';
+        return '<button type="button" class="mx-ev" data-mx-ev="' + ev.id + '" style="--ec:' + MX_UCOL[ui] + '"><b>' + E(tx(ev.name)) + '</b><span>' + E(tx(ev.desc)) +
+          '</span><em class="mx-en" aria-label="' + tx('Énergie {0} sur 5', ev.e) + '">' + bars + '</em></button>';
       }).join('') + '</div>';
     });
   } else if (st.step === 'quiz') {
     const ev = mxEvent(st.ev), qi = st.qi || 0, q = MX_Q[qi];
-    h = mxNav(qi === 0 ? 'Occasions' : 'Question ' + qi, 'MoodMix · ' + ev.name) + h;
-    h += '<div class="mx-evline"><span>' + E(ev.name) + '</span><button type="button" class="mx-link" data-mx-back>Changer</button></div>';
-    h += '<div class="mx-qcount">Question ' + (qi + 1) + ' / 3</div><h2 class="mx-title">' + E(q.q) + '</h2><p class="mx-sub">' +
-      (q.multi ? 'Choisis jusqu’à 2 univers, ou aucun pour laisser faire la Mood Box.' : qi === 0 ? 'Pour régler l’énergie du mix.' : 'Pour doser tubes et pépites.') + '</p>';
-    h += '<div class="mx-tiles' + (q.multi ? ' multi' : '') + '" role="group" aria-label="' + E(q.q) + '">' + q.opts.map((op, j) => {
+    h = mxNav(qi === 0 ? tx('Occasions') : tx('Question {0}', qi), 'MoodMix · ' + tx(ev.name)) + h;
+    h += '<div class="mx-evline"><span>' + E(tx(ev.name)) + '</span><button type="button" class="mx-link" data-mx-back>' + tx('Changer') + '</button></div>';
+    h += '<div class="mx-qcount">' + tx('Question {0}', qi + 1) + ' / 3</div><h2 class="mx-title">' + E(tx(q.q)) + '</h2><p class="mx-sub">' +
+      (q.multi ? tx('Choisis jusqu’à 2 univers, ou aucun pour laisser faire la Mood Box.') : qi === 0 ? tx('Pour régler l’énergie du mix.') : tx('Pour doser tubes et pépites.')) + '</p>';
+    h += '<div class="mx-tiles' + (q.multi ? ' multi' : '') + '" role="group" aria-label="' + E(tx(q.q)) + '">' + q.opts.map((op, j) => {
       const on = q.multi ? (st.ans.univ || []).indexOf(op[0]) >= 0 : String(st.ans[q.id]) === op[0];
       const extra = q.multi ? ' style="--ec:' + MX_UCOL[+op[0]] + '"' : '';
-      const hint = q.id === 'int' ? ['Ça reste posé', 'Ni trop, ni trop peu', 'Ça monte fort'][j]
-        : q.id === 'disc' ? ['Des titres que tout le monde connaît', 'Classiques et découvertes', 'Des pépites à découvrir'][j] : '';
-      return '<button type="button" class="mx-tile" data-mx-ans="' + q.id + ':' + op[0] + '" aria-pressed="' + on + '"' + extra + '><b>' + E(op[1]) + '</b>' + (hint ? '<span>' + hint + '</span>' : '') + '</button>';
+      const hint = q.id === 'int' ? [tx('Ça reste posé'), tx('Ni trop, ni trop peu'), tx('Ça monte fort')][j]
+        : q.id === 'disc' ? [tx('Des titres que tout le monde connaît'), tx('Classiques et découvertes'), tx('Des pépites à découvrir')][j] : '';
+      return '<button type="button" class="mx-tile" data-mx-ans="' + q.id + ':' + op[0] + '" aria-pressed="' + on + '"' + extra + '><b>' + E(tx(op[1])) + '</b>' + (hint ? '<span>' + hint + '</span>' : '') + '</button>';
     }).join('') + '</div>';
-    if (q.multi) h += '<div class="mx-skip"><button type="button" class="mx-link" data-mx-next>Question suivante ›</button></div>';
-    h += '<div class="mx-actions mx-gobar"><button type="button" class="btn play" data-mx-go>Générer le MoodMix</button></div>';
+    if (q.multi) h += '<div class="mx-skip"><button type="button" class="mx-link" data-mx-next>' + tx('Question suivante ›') + '</button></div>';
+    h += '<div class="mx-actions mx-gobar"><button type="button" class="btn play" data-mx-go>' + tx('Générer le MoodMix') + '</button></div>';
   } else if (st.step === 'gen') {
-    h += '<div class="mx-gen"><canvas id="mx-gencv" aria-hidden="true"></canvas><b>Mixage en cours…</b><span>Sélection de 100 titres pour « ' + E(mxEvent(st.ev).name) + ' »</span></div>';
+    h += '<div class="mx-gen"><canvas id="mx-gencv" aria-hidden="true"></canvas><b>' + tx('Mixage en cours…') + '</b><span>' + tx('Sélection de 100 titres pour « {0} »', E(tx(mxEvent(st.ev).name))) + '</span></div>';
   } else if (st.res) {
-    h = mxNav('Réponses', 'MoodMix · résultat') + h;
+    h = mxNav(tx('Réponses'), tx('MoodMix · résultat')) + h;
     const r = st.res, its = o.items, tot: Record<number, number> = {};
     const uOf = (i: number) => Math.min(MX_UCOL.length - 1, Math.floor(i / RSZ));
     r.tracks.forEach((x) => { const u = uOf(x.i); tot[u] = (tot[u] || 0) + 1; });
     const mins = r.tracks.length * 4, hh = Math.floor(mins / 60), mm = mins % 60;
     const us = Object.keys(tot).map(Number);
-    h += '<div class="mx-res"><div class="mx-rhead"><div><div class="mx-qcount">Ton MoodMix</div><h2 class="mx-title">' + E(r.label) + '</h2></div>' +
-      '<div class="mx-stats"><span><b>100</b>titres</span><span><b>≈ ' + hh + ' h ' + (mm < 10 ? '0' : '') + mm + '</b>de musique</span><span><b>' + r.comp.length + '</b>moods</span></div></div>' +
-      '<div class="mx-curve"><canvas id="mx-curve" aria-label="Courbe d’énergie du mix" role="img"></canvas><span class="mx-cl">Énergie au fil du mix</span></div>' +
+    h += '<div class="mx-res"><div class="mx-rhead"><div><div class="mx-qcount">' + tx('Ton MoodMix') + '</div><h2 class="mx-title">' + E(r.label) + '</h2></div>' +
+      '<div class="mx-stats"><span><b>100</b>' + tx('titres') + '</span><span><b>' + tx('≈ {0} h {1}', hh, String(mm).padStart(2, '0')) + '</b>' + tx('de musique') + '</span><span><b>' + r.comp.length + '</b>moods</span></div></div>' +
+      '<div class="mx-curve"><canvas id="mx-curve" aria-label="' + tx('Courbe d’énergie du mix') + '" role="img"></canvas><span class="mx-cl">' + tx('Énergie au fil du mix') + '</span></div>' +
       '<div class="mx-bar" aria-hidden="true">' + us.map((u) => '<i style="flex:' + tot[u] + ';background:' + MX_UCOL[u] + '"></i>').join('') + '</div>' +
       '<div class="mx-legend">' + us.map((u) => '<span><i style="background:' + MX_UCOL[u] + '"></i>' + ROW_NAMES[u] + ' ' + tot[u] + '</span>').join('') + '</div>' +
       '<div class="mx-comp">' + r.comp.slice(0, 6).map((c) => '<button type="button" class="mx-pill" data-open="' + c.i + '">' + E(its[c.i].name) + ' <i>' + c.n + '</i></button>').join('') +
       (r.comp.length > 6 ? '<span class="mx-pill">+' + (r.comp.length - 6) + ' moods</span>' : '') + '</div>' +
-      '<div class="mx-actions top"><button type="button" class="btn play" data-mx-share>Partager ce mix</button><button type="button" class="btn" data-mx-save>' + o.saveLabel + '</button><button type="button" class="btn" data-mx-regen>Autre tirage</button><button type="button" class="btn ghost" data-mx-edit>Modifier</button></div>' +
+      '<div class="mx-actions top"><button type="button" class="btn play" data-mx-share>' + tx('Partager ce mix') + '</button><button type="button" class="btn" data-mx-save>' + o.saveLabel + '</button><button type="button" class="btn" data-mx-regen>' + tx('Autre tirage') + '</button><button type="button" class="btn ghost" data-mx-edit>' + tx('Modifier') + '</button></div>' +
       '<p class="mx-note" id="mx-note" role="status"></p>' +
       '<ol class="mx-list">' + r.tracks.map((x, n) => '<li><span class="mx-num">' + (n + 1) + '</span><span class="mx-dot" style="background:' + MX_UCOL[uOf(x.i)] + '"></span><span class="mx-x"><b>' + E(x.t.title) +
-        '</b><span>' + E(x.t.artist) + ' · ' + E(its[x.i].name) + '</span></span>' + favTrackBtn(x.t) + '<a ' + listenAttrs(x.t) + ' aria-label="Écouter ' + E(x.t.title) +
+        '</b><span>' + E(x.t.artist) + ' · ' + E(its[x.i].name) + '</span></span>' + favTrackBtn(x.t) + '<a ' + listenAttrs(x.t) + ' aria-label="' + tx('Écouter {0}', E(x.t.title)) +
         onName() + '"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M7 4l13 8-13 8z"/></svg></a></li>').join('') + '</ol></div>';
   }
   return h;

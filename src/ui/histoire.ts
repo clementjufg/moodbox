@@ -2,6 +2,7 @@ import { items, reduceMotion } from '../core/constants';
 import { listenAttrs } from '../core/platform';
 import { setStatusBar, syncStatusBar } from '../core/native';
 import { esc } from '../core/utils';
+import { lang, tx } from '../core/i18n';
 import { histoireDuJour, lue } from '../core/histoires';
 import { HISTOIRES, type Art, type Histoire } from '../data/histoires';
 import { DESSINS } from './dessins';
@@ -13,14 +14,14 @@ const PAPER = '#f3eee6';
 
 const moodOf = (h: Histoire): number => items.findIndex((m) => m.id === h.mood);
 /** Espaces insécables : guillemets, ponctuation double et nombres ne se coupent pas en fin de ligne. */
-const typo = (s: string): string => esc(s.replace(/« /g, '«\u00a0').replace(/ ([»:;?!])/g, '\u00a0$1').replace(/(\d) (?=\d|h\b|millions)/g, '$1\u00a0').replace(/\bh (?=\d)/g, 'h\u00a0').replace(/-Uni\b/g, '\u2011Uni'));
+const typo = (s: string): string => esc(lang !== 'fr' ? s : s.replace(/« /g, '«\u00a0').replace(/ ([»:;?!])/g, '\u00a0$1').replace(/(\d) (?=\d|h\b|millions)/g, '$1\u00a0').replace(/\bh (?=\d)/g, 'h\u00a0').replace(/-Uni\b/g, '\u2011Uni'));
 const trackIn = (h: Histoire) => items[moodOf(h)]?.tracks.find((t) => t.title === h.track);
 
 /** Carte de l'accueil. */
 export function histoireCard(): string {
   const h = histoireDuJour(), p = h.pages[0];
   return '<button type="button" class="hj-card" data-hj style="background:' + p.bg + ';color:' + p.ink + '"><canvas data-cover="' + moodOf(h) + '" data-pal="' + h.vignette + '" data-live></canvas>' +
-    '<span><small>L’histoire du jour · 1 min</small><b>' + esc(h.title) + '</b></span></button>';
+    '<span><small>' + tx('L’histoire du jour · 1 min') + '</small><b>' + esc(h.title) + '</b></span></button>';
 }
 
 const art = (a: Art, mood: number): string => '<div class="hj-art ' + a + '">' + (a === 'cover' ? '<canvas data-cover="' + mood + '" data-live></canvas>' : DESSINS[a].svg()) + '</div>';
@@ -35,7 +36,7 @@ export function openHistoire(host: HTMLElement, onShare: (h: Histoire, mood: num
   ov.className = 'hj-ov';
   ov.setAttribute('role', 'dialog');
   ov.setAttribute('aria-modal', 'true');
-  ov.setAttribute('aria-label', 'L’histoire du jour');
+  ov.setAttribute('aria-label', tx('L’histoire du jour'));
   let at = 0, raf = 0;
 
   const draw = () => {
@@ -47,12 +48,12 @@ export function openHistoire(host: HTMLElement, onShare: (h: Histoire, mood: num
     const head = '<h2 class="' + (at ? 'hj-h' : 'hj-title') + (/^\d{4}$/.test(p.head) ? ' year' : '') + '" tabindex="-1">' + typo(p.head) + '</h2>';
     const text = '<p class="' + (at ? 'hj-p' : 'hj-small') + '">' + typo(p.text) + '</p>';
     const top = p.place === 'haut' ? '<div class="hj-end">' + head + text + '</div>' + art(p.art, mood) : p.place === 'partage' ? head + art(p.art, mood) + text : art(p.art, mood) + head + text;
-    ov.innerHTML = '<div class="hj-seg" role="img" aria-label="Page ' + (at + 1) + ' sur ' + (last + 1) + '">' + h.pages.map((_, i) => '<i' + (i <= at ? ' class="on"' : '') + '></i>').join('') + '</div>' +
-      '<div class="hj-top"><span>L’histoire du jour · ' + esc(h.style) + '</span><button type="button" data-hj-x aria-label="Fermer l’histoire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>' +
-      (at ? '<button type="button" class="hj-nav prev" data-hj-go="-1" aria-label="Page précédente"></button>' : '') + (end ? '' : '<button type="button" class="hj-nav next" data-hj-go="1" aria-label="Page suivante"></button>') +
+    ov.innerHTML = '<div class="hj-seg" role="img" aria-label="' + tx('Page {0} sur {1}', at + 1, last + 1) + '">' + h.pages.map((_, i) => '<i' + (i <= at ? ' class="on"' : '') + '></i>').join('') + '</div>' +
+      '<div class="hj-top"><span>' + tx('L’histoire du jour') + ' · ' + esc(tx(h.style)) + '</span><button type="button" data-hj-x aria-label="' + tx('Fermer l’histoire') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>' +
+      (at ? '<button type="button" class="hj-nav prev" data-hj-go="-1" aria-label="' + tx('Page précédente') + '"></button>' : '') + (end ? '' : '<button type="button" class="hj-nav next" data-hj-go="1" aria-label="' + tx('Page suivante') + '"></button>') +
       top +
-      (end && track ? '<div class="hj-row"><span><b>' + esc(track.title) + '</b><span data-hj-sub data-artist="' + esc(track.artist) + '" role="status">' + esc(track.artist) + '</span></span><a ' + listenAttrs(track) + ' aria-label="Écouter ' + esc(track.title) + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></a></div>' : '') +
-      (end ? '<div class="hj-act"><button type="button" class="btn" data-open="' + mood + '" aria-label="Voir le mood ' + esc(items[mood].name) + '">Voir le mood</button><button type="button" class="btn" data-hj-share>Partager</button></div><button type="button" class="hj-more" data-hj-more>Lire une autre histoire ›</button><p class="hj-small">Sources : ' + esc(h.sources) + '</p>' : '');
+      (end && track ? '<div class="hj-row"><span><b>' + esc(track.title) + '</b><span data-hj-sub data-artist="' + esc(track.artist) + '" role="status">' + esc(track.artist) + '</span></span><a ' + listenAttrs(track) + ' aria-label="' + tx('Écouter {0}', esc(track.title)) + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></a></div>' : '') +
+      (end ? '<div class="hj-act"><button type="button" class="btn" data-open="' + mood + '" aria-label="' + tx('Voir le mood {0}', esc(items[mood].name)) + '">' + tx('Voir le mood') + '</button><button type="button" class="btn" data-hj-share>' + tx('Partager') + '</button></div><button type="button" class="hj-more" data-hj-more>' + tx('Lire une autre histoire ›') + '</button><p class="hj-small">' + tx('Sources : {0}', esc(h.sources)) + '</p>' : '');
     drawCovers();
     markPlaying();
     // Chaque page a son mouvement ; il s'arrête dès qu'on la tourne ou qu'on ferme.
