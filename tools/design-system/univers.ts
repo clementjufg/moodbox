@@ -25,7 +25,7 @@ export function render(skin: Skin): void {
   const font = (n: string, label: string, sample: string, extra = '') => '<div class="u-f"><span>' + label + '<b>' + fam(n) + '</b></span><p style="font-family:var(--' + n + ');' + extra + '">' + sample + '</p></div>';
   document.body.className = 'u-body';
   document.getElementById('u')!.innerHTML =
-    '<div class="u-top3"><section>' + h('Écran') + '<div class="app u-app"><header class="top"><div class="brandline"><b class="brand">mood box</b></div>' +
+    '<div class="u-top3"><section>' + h('Écran') + '<div class="app u-app"><header class="top"><div class="brandline"><b class="brand"><img src="/logo.svg" alt="" width="20" height="20">mood box</b><button type="button" class="help-btn" aria-label="Revoir la présentation">?</button></div>' +
     '<div class="lcd"><div class="lcd-row"><span>Mood</span><b>' + ENERGY[m.energy] + '</b><span class="r">' + esc(m.bpm || '') + ' bpm</span></div><div class="lcd-name">' + esc(m.name) + '</div><div class="scope"><canvas data-scope></canvas></div></div></header>' +
     '<div class="screen"><div class="rows"><button type="button" class="rowtab" aria-pressed="true">' + esc(ROW_NAMES[r]) + '</button><button type="button" class="rowtab" aria-pressed="false">Autre univers</button></div>' +
     '<h2 class="rowtitle">' + esc(ROW_NAMES[r]) + '</h2><div class="grid u-grid">' + card(ms[0], r * RS) + card(ms[1], r * RS + 1) + '</div></div>' +

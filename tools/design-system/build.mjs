@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { site } from './site.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, '../..'), OUT = resolve(process.argv[2] || '');
 if (!process.argv[2]) { console.error('usage : node tools/design-system/build.mjs <dossier project/>'); process.exit(1); }
@@ -48,12 +49,70 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
 const hex = (s) => /^#([\da-f]{3}|[\da-f]{6})$/i.test(s || '');
 
 /* ---------- Feuille de style et script partagés ---------- */
-const order = [...read('src/main.ts').matchAll(/import '\.\/styles\/(\w+\.css)'/g)].map((x) => x[1]).filter((f) => f !== 'launch.css');
-put('univers/app.css', '/* Généré par tools/design-system/build.mjs : ' + order.join(', ') + ' */\n' + order.map((f) => read('src/styles/' + f)).join('\n').replace(/url\("\.\.\/assets\/([\w/-]+\.svg)"\)/g, (_, f) => 'url("data:image/svg+xml,' + encodeURIComponent(read('src/assets/' + f).trim()) + '")') + '\n' + readFileSync(join(HERE, 'univers.css'), 'utf8'));
+const order = [...read('src/main.ts').matchAll(/import '\.\/styles\/(\w+\.css)'/g)].map((x) => x[1]).filter((f) => f !== 'launch.css' && f !== 'ordinateur.css');
+const inline = (s) => s.replace(/url\("\.\.\/assets\/([\w/-]+\.svg)"\)/g, (_, f) => 'url("data:image/svg+xml,' + encodeURIComponent(read('src/assets/' + f).trim()) + '")');
+const app = inline(order.map((f) => read('src/styles/' + f)).join('\n'));
+put('univers/app.css', '/* Généré par tools/design-system/build.mjs : ' + order.join(', ') + ' */\n' + app + '\n' + readFileSync(join(HERE, 'univers.css'), 'utf8'));
+
+/* ---------- Vrais écrans de l'app, pour les fiches Layouts ---------- */
+/** Une fiche fait 1200 px de large : les règles du téléphone (375 × 667) ou de l'ordinateur (1440 × 900) sont appliquées d'office. */
+const fenetre = (s, w, h) => {
+  let out = '', i = 0;
+  for (const m of s.matchAll(/@media ?([^{]*)\{/g)) {
+    if (m.index < i) continue;
+    let n = 1, j = m.index + m[0].length;
+    while (n) { const c = s[j++]; if (c === '{') n++; else if (c === '}') n--; }
+    const corps = s.slice(m.index + m[0].length, j - 1), dims = [...m[1].matchAll(/\((min|max)-(width|height):(\d+)px\)/g)];
+    out += s.slice(i, m.index);
+    i = j;
+    if (!dims.length) { out += s.slice(m.index, j); continue; }
+    if (dims.some(([, b, d, v]) => { const x = d === 'width' ? w : h; return b === 'min' ? x < +v : x > +v; })) continue;
+    const reste = m[1].replace(/\((min|max)-(width|height):\d+px\)/g, '').replace(/\band\b/g, ' ').trim();
+    out += reste ? '@media ' + reste + '{' + corps + '}' : corps;
+  }
+  return (out + s.slice(i)).replace(/(-?[\d.]+)(vw|[sd]?vh)\b/g, (_, n, u) => +((n * (u === 'vw' ? w : h)) / 100).toFixed(2) + 'px');
+};
+const cadre = '\nhtml,body{height:auto}body{display:block;padding:0;margin:0}\n';
+put('univers/ecran.css', '/* Généré : l’app à 375 × 667 */\n' + fenetre(app, 375, 667) + '\n.uni{display:none}' + cadre);
+put('univers/ordinateur.css', '/* Généré : l’app à 1440 × 900 */\n' + fenetre(app + '\n' + inline(read('src/styles/ordinateur.css')), 1440, 900) + cadre);
+const JOUR = '-04-05';
+const faux = {
+  core: 'const n=()=>!!window.MB_NATIF;let q=[],i=0;const s=()=>{const t=q[i]||"";return{id:t,title:"",artist:"",playing:true,time:74,duration:228}};const music={access:async()=>({access:"ok"}),play:async(o)=>{q=o.ids;i=Math.max(0,q.indexOf(o.start));return s()},control:async()=>{},seek:async()=>{},status:async()=>s(),open:async()=>{},addListener:async()=>({remove(){}})};export const Capacitor={isNativePlatform:n,getPlatform:()=>n()?"ios":"web",isPluginAvailable:(p)=>n()&&p==="AppleMusic"};export const registerPlugin=()=>music;',
+  autres: 'const r=async()=>({display:"granted",notifications:[],remove(){}});const p=new Proxy({},{get:(_,k)=>k==="then"?undefined:r});export const StatusBar=p,SplashScreen=p,Haptics=p,LocalNotifications=p,Style={},ImpactStyle={};',
+};
+const cites = new Set([...(read('src/data/histoires.ts') + read('src/data/anniversaires.ts').split('\n').filter((l) => l.includes(JOUR)).join('\n')).matchAll(/track: (?:'((?:[^'\\]|\\.)*)'|"([^"]*)")/g)].map((x) => (x[1] ?? x[2]).replace(/\\/g, '')));
+await build({
+  entryPoints: [join(HERE, 'ecrans.ts')], bundle: true, minify: true, format: 'iife', charset: 'utf8', target: 'safari15', outfile: join(OUT, 'univers/ecrans.js'),
+  define: { 'import.meta.env.VITE_API_BASE': '"/hors-ligne"', COQUE: JSON.stringify(read('index.html').match(/<div class="app" id="app">[\s\S]*?<\/nav>\s*<\/div>/)[0]) },
+  plugins: [{ name: 'app', setup: (b) => {
+    b.onResolve({ filter: /^@capacitor\// }, (x) => ({ path: x.path, namespace: 'capacitor' }));
+    b.onLoad({ filter: /.*/, namespace: 'capacitor' }, (x) => ({ loader: 'js', contents: x.path.endsWith('/core') ? faux.core : faux.autres }));
+    // Les fiches n'embarquent qu'une douzaine de titres par mood : les totaux affichés restent les vrais.
+    b.onLoad({ filter: /src\/(app|ui\/intro|ui\/screens)\.ts$/ }, (x) => ({ loader: 'ts', contents: readFileSync(x.path, 'utf8').replaceAll('nombre(totalTracks(items))', 'nombre(10000)').replace("count('#i-n2', tot", "count('#i-n2', 10000").replaceAll("tx('{0} titres', m.tracks.length)", "tx('{0} titres', 100)") }));
+    b.onLoad({ filter: /ui\/launch\.ts$/ }, () => ({ loader: 'ts', contents: 'export const openLaunch = (f: () => void): void => f();' }));
+    b.onLoad({ filter: /moods\.lang\.json$/ }, () => ({ loader: 'json', contents: '{}' }));
+    b.onLoad({ filter: /data\/lang\.ts$/ }, () => ({ loader: 'ts', contents: 'export const DICO = {};' }));
+    b.onLoad({ filter: /data\/histoires\.lang\.ts$/ }, (f) => ({ loader: 'ts', contents: readFileSync(f.path, 'utf8').replace(/(export const \w+[^=]*= )\{[\s\S]*\n\};/, '$1{} as any;') }));
+    b.onLoad({ filter: /data\/anniversaires\.ts$/ }, (f) => ({ loader: 'ts', contents: readFileSync(f.path, 'utf8').split('\n').filter((l) => !/^\s*\{ nom:/.test(l) || l.includes(JOUR)).join('\n') }));
+    b.onLoad({ filter: /moods\.json$/ }, () => ({ loader: 'json', contents: JSON.stringify(moods.map(({ tags, tracks, ...m }) => ({ ...m, tags: [], tracks: tracks.filter((t, i) => i < 12 || cites.has(t.title)).map(({ title, artist, am }) => ({ title, artist, am })) }))) }));
+  } }],
+});
+
 await build({
   entryPoints: [join(HERE, 'univers.ts')], bundle: true, minify: true, format: 'iife', charset: 'utf8', target: 'safari15', outfile: join(OUT, 'univers/univers.js'),
-  plugins: [{ name: 'moods', setup: (b) => b.onLoad({ filter: /moods\.json$/ }, () => ({ loader: 'json', contents: JSON.stringify(moods.map(({ url, tags, sp, tracks, ...m }) => ({ ...m, tracks: tracks.slice(0, 2).map(({ title, artist }) => ({ title, artist })) }))) })) }],
+  plugins: [{ name: 'moods', setup: (b) => {
+    b.onLoad({ filter: /moods\.lang\.json$/ }, () => ({ loader: 'json', contents: '{}' })); // fiches en français : ni traductions ni histoires
+    b.onLoad({ filter: /data\/lang\.ts$/ }, () => ({ loader: 'ts', contents: 'export const DICO = {};' }));
+    b.onLoad({ filter: /moods\.json$/ }, () => ({ loader: 'json', contents: JSON.stringify(moods.map(({ url, tags, sp, tracks, ...m }) => ({ ...m, tags: [], tracks: tracks.slice(0, 2).map(({ title, artist }) => ({ title, artist })) }))) }));
+    b.onLoad({ filter: /data\/histoires(\.lang)?\.ts$/ }, (f) => ({ loader: 'ts', contents: readFileSync(f.path, 'utf8').replace(/(export const \w+[^=]*= )([[{])[\s\S]*\n[\]}];/, (_, d, o) => d + (o === '[' ? '[];' : '{};')) }));
+  } }],
 });
+
+// Le logo du code est à /logo.svg : absent du design system, il est posé dans les scripts.
+for (const n of ['ecrans', 'univers']) { const f = join(OUT, 'univers', n + '.js'); writeFileSync(f, readFileSync(f, 'utf8').replaceAll('/logo.svg', 'data:image/svg+xml,' + encodeURIComponent(read('public/logo.svg').trim()))); }
+
+// Obligatoire : sans ce fichier, la page du design system n'exécute aucun script et les fiches Univers et Site web restent vides.
+put('components/bundle.js', 'window.MoodBox = window.MoodBox || {};\n');
 
 /* ---------- Logos des univers ---------- */
 const LOGO = { veille: 'tasse fumante', lounge: 'vinyle', velours: 'lèvres', club: 'potard', overdrive: 'guitare en V', projection: 'clap', concert: 'piano', calendrier: 'confettis', chrome: 'cassette', block: 'boombox' };
@@ -83,6 +142,7 @@ T.type.fonts = [...(read('public/fonts/app.css') + read('public/fonts/pages.css'
   if (!seen.has(file)) { seen.add(file); mkdirSync(join(OUT, 'fonts'), { recursive: true }); copyFileSync(join(ROOT, 'public/fonts', file), join(OUT, 'fonts', file)); }
   return { family: g('font-family'), file: 'fonts/' + file, weight: g('font-weight'), style: g('font-style') || 'normal' };
 }).filter((f, i, all) => all.findIndex((x) => x.family + x.weight + x.style === f.family + f.weight + f.style) === i);
+site(ROOT, OUT, T, fenetre);
 put('tokens.json', JSON.stringify(T, null, 1) + '\n');
 execFileSync(process.execPath, [join(HERE, 'layouts.mjs'), OUT + '/'], { stdio: 'inherit' });
 console.log(ids.length + ' univers, ' + T.color.tokens.length + ' couleurs, ' + seen.size + ' polices');
