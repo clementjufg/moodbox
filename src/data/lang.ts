@@ -116,6 +116,8 @@ export const DICO: Record<string, [en: string, es: string]> = {
 
   /* Profil */
   'Langue, musique, histoires, interface': ['Language, music, stories, theme', 'Idioma, música, historias, interfaz'],
+  'L’app iPhone': ['The iPhone app', 'La app para iPhone'],
+  'Gratuite sur l’App Store': ['Free on the App Store', 'Gratis en el App Store'],
   'Tes goûts': ['Your tastes', 'Tus gustos'],
   'Pseudo': ['Nickname', 'Apodo'],
   'Comme tu veux': ['Anything you like', 'El que quieras'],

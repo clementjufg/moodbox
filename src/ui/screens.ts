@@ -1,4 +1,4 @@
-import { isNative, WEB_URL } from '../core/native';
+import { isNative, STORE_URL, WEB_URL } from '../core/native';
 import { LANGS, lang, nombre, tx, type Lang } from '../core/i18n';
 import type { Mood, Track } from '../core/types';
 import { ENERGY, items, moodWords, ROW_NAMES, RS, SKINS, SW, type Skin } from '../core/constants';
@@ -172,6 +172,7 @@ function accountBlock(): string {
     '<p class="st-note ac-links"><button type="button" class="mx-link" data-acc="export">' + tx('Exporter mes données') + '</button> · <button type="button" class="mx-link" data-acc="delete">' + tx('Supprimer mon compte') + '</button></p><p class="ac-err" id="ac-note" role="status"></p>';
 }
 
+const PHONE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
 const GEAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>';
 
 /** E-mail prérempli à l'équipe : la personne le relit et l'envoie elle-même. */
@@ -187,7 +188,8 @@ const field = (f: TextField, label: string, ph: string, attrs = ''): string =>
 export function screenProfile(): string {
   let h = '<h2 class="pname st-title">' + tx('Profil') + '</h2>' + accountBlock() +
     homeLink('library', HEART_ICON, tx('Ma sélection'), tx('Tes favoris, tes mixes et tes écoutes')) +
-    homeLink('style', GEAR_ICON, tx('Settings'), tx('Langue, musique, histoires, interface'));
+    homeLink('style', GEAR_ICON, tx('Settings'), tx('Langue, musique, histoires, interface')) +
+    (isNative() ? '' : '<a class="lib-link" href="' + STORE_URL + '" target="_blank" rel="noopener">' + PHONE_ICON + '<span><b>' + tx('L’app iPhone') + '</b><span>' + tx('Gratuite sur l’App Store') + '</span></span><i aria-hidden="true">›</i></a>');
   h += '<div class="pr-sec"><h3>' + tx('Tes goûts') + '</h3>' + field('name', tx('Pseudo'), tx('Comme tu veux'), 'autocomplete="nickname"') +
     '<div class="st-h" id="pr-t">' + tx('Tes styles de musique') + '</div><div class="tastes" role="group" aria-labelledby="pr-t">' +
     STYLES.map((s) => '<button type="button" class="rowtab" data-taste="' + esc(s) + '" aria-pressed="' + profile.tastes.includes(s) + '">' + esc(tx(s)) + '</button>').join('') + '</div>' +
