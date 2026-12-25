@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import { cle } from './src/core/cle';
 import type { Mood } from './src/core/types';
@@ -23,8 +23,31 @@ const liens = (): Plugin => ({
   },
 });
 
+/** Site : la vitrine (site/) devient la page d'accueil, le jukebox passe à /app. */
+const vitrine = (): Plugin => ({
+  name: 'vitrine',
+  apply: 'build',
+  enforce: 'post',
+  generateBundle: {
+    order: 'post',
+    handler(_, bundle) {
+      const jukebox = bundle['index.html'];
+      if (jukebox?.type !== 'asset') this.error('Page du jukebox introuvable.');
+      delete bundle['index.html'];
+      this.emitFile({ type: 'asset', fileName: 'app.html', source: jukebox.source });
+      const copie = (f: string) => this.emitFile({ type: 'asset', fileName: f, source: readFileSync('site/' + f) });
+      copie('index.html');
+      copie('moods.js');
+      for (const f of readdirSync('site/img')) if (f.endsWith('.jpg')) copie('img/' + f);
+    },
+  },
+});
+
+// Deux constructions : le site (dist/) et l'app iPhone et Android (dist-app/, le jukebox seul, lu par Capacitor).
+const app = process.env.CIBLE === 'app';
+
 export default defineConfig({
-  plugins: [liens()],
-  build: { target: 'es2020', chunkSizeWarningLimit: 1500 },
+  plugins: app ? [liens()] : [liens(), vitrine()],
+  build: { target: 'es2020', chunkSizeWarningLimit: 1500, outDir: app ? 'dist-app' : 'dist' },
   server: { host: true },
 });

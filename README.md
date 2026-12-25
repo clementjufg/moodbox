@@ -14,7 +14,8 @@ Le jukebox à humeurs : on choisit un univers, puis un mood, et on écoute une p
 ```bash
 npm install
 npm run dev        # serveur local (accessible depuis le téléphone sur le même Wi-Fi)
-npm run build      # vérification TypeScript + build dans dist/
+npm run build      # site dans dist/ : vitrine (site/) en page d'accueil, jukebox à /app
+npm run build:app  # app iPhone et Android dans dist-app/ : le jukebox seul, lu par Capacitor
 npm run preview    # sert le build
 npm run check:data # vérifie les règles des playlists
 ```

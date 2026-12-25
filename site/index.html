@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+// Les liens déjà partagés (moodboxapp.com/#m/…) et l'icône de l'écran d'accueil ouvrent toujours le jukebox.
+if (/^#[mxu]\//.test(location.hash) || matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace((location.pathname.startsWith('/site') ? '/' : '/app') + location.hash);
+</script>
+<title>Mood Box, le jukebox à humeurs</title>
+<meta name="description" content="Choisis ton humeur, Mood Box te sert la bonne musique : 100 moods, 10 000 titres choisis à la main, à écouter dans Apple Music, Spotify ou Deezer. Gratuit sur iPhone.">
+<meta name="apple-itunes-app" content="app-id=6851273778">
+<meta property="og:title" content="Mood Box, le jukebox à humeurs">
+<meta property="og:description" content="Une humeur, une playlist. 100 moods, 10 000 titres choisis à la main.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://moodboxapp.com/">
+<meta property="og:image" content="https://moodboxapp.com/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7C8CFF">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/app.css">
+<link rel="stylesheet" href="/fonts/pages.css">
+<style>
+:root{color-scheme:light;--ink:#17161B;--paper:#fff;--c:#7C8CFF;--g:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(46px,7.2vw,104px);letter-spacing:-.05em;line-height:.94}
+h2{font-size:clamp(34px,4.6vw,64px)}
+h3{font-size:clamp(24px,2.1vw,30px);line-height:1.1}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.lien{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px;text-decoration-thickness:2px}
+.tel{border-radius:46px;border:9px solid var(--ink);background:var(--ink);overflow:hidden;box-shadow:0 30px 60px -24px rgb(23 22 27/.55)}
+.tel img{width:100%;border-radius:37px}
+
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);padding:18px var(--g)}
+.marque{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 22px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;text-decoration:none}
+.marque img{width:38px;height:38px;border-radius:9px;background:var(--ink)}
+header nav{display:flex;gap:clamp(14px,2vw,28px)}header nav a{font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.langs{display:flex}.langs button{min-width:40px;height:44px;border:0;background:none;color:inherit;font:600 15px Inter,sans-serif;opacity:.62;cursor:pointer}
+.langs button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+#hero{position:relative;background:var(--c);transition:background-color .5s;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4vw;padding:104px var(--g) 0;height:min(100svh,900px);min-height:700px}
+#hero .txt{position:relative;z-index:2;align-self:center;padding-bottom:72px}
+#hero .txt>p{font-size:clamp(18px,1.5vw,22px);max-width:32em;margin-top:24px}
+.moods{margin-top:34px}.moods>span{display:block;font-weight:600;margin-bottom:10px}
+.moods div{display:flex;flex-wrap:wrap;gap:8px}
+.moods button{min-height:46px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}
+.moods button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:32px}
+#onde{position:absolute;left:0;bottom:13%;width:200%;height:46%;z-index:0;opacity:.2;animation:file 16s linear infinite}
+#onde path{fill:none;stroke:var(--ink);stroke-width:15;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@keyframes file{to{transform:translateX(-50%)}}
+#hero .tel{position:relative;z-index:1;width:min(100%,370px);justify-self:center;align-self:start;margin-top:16px;transform:rotate(4deg)}
+#hero .tel{margin-bottom:-60px}
+
+.tetiere{padding:clamp(64px,8vw,120px) var(--g) clamp(32px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 6vw;align-items:end}
+.tetiere p{font-size:18px;max-width:34em}
+#etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#etapes li{display:flex;flex-direction:column;padding:clamp(32px,3.4vw,52px) clamp(20px,3vw,48px) 0;overflow:hidden}
+#etapes p{margin:12px 0 36px;max-width:26em}
+#etapes .tel{width:min(100%,320px);margin:auto auto -90px}
+.e1{background:#E8C547}.e2{background:#4FB8B0}.e3{background:#EFA6FF}
+
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo>div{padding:clamp(48px,7vw,110px) var(--g)}
+.duo .txt{align-self:center}.duo .txt p{margin-top:20px;font-size:18px;max-width:32em}
+.duo .img{overflow:hidden;padding-bottom:0}.duo .img .tel{width:min(100%,360px);margin:0 auto -150px}
+#hist .img .tel{margin-bottom:-36px}#mix{background:#F28C28}#hist{background:#FF4021}
+#mix ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;max-width:34em}
+#mix li{border:2px solid var(--ink);border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+#mix li.on{background:var(--ink);color:#fff}
+
+#univ details{border:0;background:var(--f);color:var(--e)}
+#univ summary{font-weight:400;font-size:inherit;outline-offset:-5px;outline-color:currentColor;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:clamp(68px,6.6vw,96px);padding:8px var(--g);transition:padding .25s}
+#univ summary::after{content:none}
+#univ b{font-size:clamp(23px,3.5vw,48px);line-height:1.1;font-weight:inherit}
+#univ summary span{display:flex;align-items:center;gap:14px;font-size:15px;flex:none}
+#univ summary span::after{content:"+";font:700 28px/1 "Space Grotesk",sans-serif;width:18px;text-align:center}
+#univ [open] summary span::after{content:"–"}
+@media(hover:hover){#univ summary:hover{padding-left:calc(var(--g) + 24px)}}
+#univ ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 5vw;padding:8px var(--g) 40px}
+#univ li strong{display:block;font-weight:600;font-size:20px;line-height:1.3}
+#univ li p{padding:0;margin:4px 0 8px;font-size:16px;line-height:1.45}
+#univ li small{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.4}
+#univ li small i{display:flex;gap:3px}#univ li small i b{width:9px;height:9px;background:currentColor;opacity:.28}#univ li small i b.on{opacity:1}
+
+#ecoute{background:var(--ink);color:#fff}
+#ecoute .tetiere{padding-bottom:0}
+.serv{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px 4vw;padding:clamp(32px,4vw,56px) var(--g) clamp(64px,8vw,120px)}
+.serv p{margin-top:10px;color:#D5D1DA;max-width:32em}
+#faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 6vw;padding:clamp(64px,8vw,120px) var(--g)}
+details{border-bottom:2px solid var(--ink)}details:first-child{border-top:2px solid var(--ink)}
+summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font:700 26px/1 "Space Grotesk"}details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;max-width:60ch}
+#fin{background:#7C8CFF;padding:clamp(64px,8vw,120px) var(--g)}
+#fin p{margin-top:18px;font-size:18px;max-width:34em}
+footer{background:var(--ink);color:#fff;padding:36px var(--g) calc(36px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+footer a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}footer a:hover{text-decoration:underline}
+footer .marque img{background:none}
+
+@media(max-width:860px){
+ header nav{display:none}
+ #hero{grid-template-columns:minmax(0,1fr);padding-top:104px;gap:36px;height:auto;min-height:0}#hero .txt{padding-bottom:0}
+ #hero .tel{width:min(78%,320px);margin-bottom:-120px;transform:rotate(4deg)}
+ #onde{bottom:4%;height:34%}
+ .tetiere,.duo,#faq,.serv{grid-template-columns:minmax(0,1fr)}
+ .duo .img{padding-top:0}.duo .img .tel{width:min(80%,320px)}
+ #etapes{grid-template-columns:minmax(0,1fr)}#etapes .tel{width:min(76%,300px);margin-bottom:-180px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="marque" href="#hero"><img src="/logo.svg" alt="">mood box</a>
+  <nav aria-label="Navigation"><a href="#comment" data-t="nav1">Comment ça marche</a><a href="#univers" data-t="nav2">Les univers</a><a href="#faq" data-t="nav3">Questions</a></nav>
+  <div class="langs" role="group" aria-label="Langue"><button type="button" data-l="fr" lang="fr" aria-label="Français">FR</button><button type="button" data-l="en" lang="en" aria-label="English">EN</button><button type="button" data-l="es" lang="es" aria-label="Español">ES</button></div>
+</header>
+<main>
+<section id="hero">
+  <svg id="onde" viewBox="0 0 2000 400" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+  <div class="txt">
+    <h1 data-t="h1">Une humeur, une playlist.</h1>
+    <p data-t="sous">Dis à Mood Box comment tu te sens, elle te sert 100 titres choisis à la main. Tu les écoutes dans Apple Music, Spotify ou Deezer.</p>
+    <div class="moods"><span id="q" data-t="q">Tu te sens comment ?</span><div role="group" aria-labelledby="q" id="choix"></div></div>
+    <div class="cta"><a class="btn" data-store data-t="store">Télécharger sur l'App Store</a><a class="lien" data-app data-t="web">Essayer dans le navigateur</a></div>
+  </div>
+  <div class="tel"><img id="ecran" width="640" height="1322" alt=""></div>
+</section>
+
+<section id="comment">
+  <div class="tetiere"><h2 data-t="c0">Trois gestes, et ça joue.</h2><p data-t="c0p">Pas de compte à créer, pas de publicité. Tu ouvres, tu choisis, tu écoutes.</p></div>
+  <ol id="etapes">
+    <li class="e1"><h3 data-t="c1">1. Choisis ton univers</h3><p data-t="c1p">Il y en a dix, du piano au metal. Chacun a son propre look.</p><div class="tel"><img data-i="02-univers" loading="lazy" width="640" height="1391" alt="" data-a="a1"></div></li>
+    <li class="e2"><h3 data-t="c2">2. Touche un mood</h3><p data-t="c2p">Chaque carte montre l'énergie et le tempo : tu sais où tu mets les pieds.</p><div class="tel"><img data-i="06-calme" loading="lazy" width="640" height="1391" alt="" data-a="a2"></div></li>
+    <li class="e3"><h3 data-t="c3">3. Lance la musique</h3><p data-t="c3p">Prends un titre dans la liste, ou laisse le hasard décider. Le cœur garde tes préférés.</p><div class="tel"><img data-i="04-playlist" loading="lazy" width="640" height="1391" alt="" data-a="a3"></div></li>
+  </ol>
+</section>
+
+<section class="duo" id="mix">
+  <div class="txt"><h2 data-t="m">Un mix fait pour ta soirée.</h2><p data-t="mp">MoodMix te pose trois questions : l'occasion, tes styles, et ton goût pour la découverte. Il en sort 100 titres dans le bon ordre, à envoyer à tes amis d'un simple lien.</p><ul id="styles" aria-hidden="true"></ul></div>
+  <div class="img"><div class="tel"><img data-i="05-moodmix" loading="lazy" width="640" height="1391" alt="" data-a="a4"></div></div>
+</section>
+<section class="duo" id="hist">
+  <div class="txt"><h2 data-t="s">Une histoire par jour, lue en une minute.</h2><p data-t="sp">La machine ratée qui a inventé l'acid house, et d'autres anecdotes illustrées. Avec, chaque jour, les artistes qui fêtent leur anniversaire et un titre à écouter.</p></div>
+  <div class="img"><div class="tel"><img data-i="03-histoire" loading="lazy" width="640" height="1391" alt="" data-a="a5"></div></div>
+</section>
+
+<section id="univers">
+  <div class="tetiere"><h2 data-t="u">Dix univers, dix looks.</h2><p data-t="up">Dix moods par univers, cent en tout. Touche un univers pour les voir.</p></div>
+  <div id="univ"></div>
+</section>
+
+<section id="ecoute">
+  <div class="tetiere"><h2 data-t="e">Ta musique reste chez toi.</h2><p data-t="ep">Mood Box choisit, ton appli de musique joue.</p></div>
+  <div class="serv">
+    <div><h3>Apple Music</h3><p data-t="e1">Avec un abonnement, les titres jouent directement dans Mood Box, l'un après l'autre, même écran verrouillé.</p></div>
+    <div><h3>Spotify</h3><p data-t="e2">Les titres s'ouvrent dans l'app Spotify. Certains moods ont déjà leur playlist complète.</p></div>
+    <div><h3>Deezer</h3><p data-t="e3">Les titres s'ouvrent dans l'app Deezer.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 data-t="f">Bon à savoir</h2>
+  <div>
+    <details open><summary data-t="f1">C'est gratuit ?</summary><p data-t="f1p">Oui, et sans publicité. Pour écouter les titres en entier, ton service de musique peut demander un abonnement.</p></details>
+    <details><summary data-t="f2">Il faut créer un compte ?</summary><p data-t="f2p">Non. Un compte par e-mail sert seulement à retrouver tes favoris et tes mixes sur tous tes appareils.</p></details>
+    <details><summary data-t="f3">Et sur Android ou sur ordinateur ?</summary><p data-t="f3p">Mood Box marche aussi dans le navigateur, sans rien installer. L'app, elle, est réservée à l'iPhone.</p></details>
+    <details><summary data-t="f4">Que faites-vous de mes données ?</summary><p data-t="f4p">Pas de mesure d'audience, pas de traceur, rien n'est revendu. Sans compte, tout reste sur ton appareil.</p></details>
+  </div>
+</section>
+<section id="fin"><h2 data-t="z">Alors, quelle humeur aujourd'hui ?</h2><p data-t="zp">Un mood, une playlist ou une anecdote chaque semaine sur Instagram et Facebook.</p>
+  <div class="cta"><a class="btn" data-store data-t="store">Télécharger sur l'App Store</a><a class="lien" href="https://www.instagram.com/moodboxapp/">Instagram</a><a class="lien" href="https://www.facebook.com/profile.php?id=61597808948405">Facebook</a></div></section>
+</main>
+<footer><a class="marque" href="#hero"><img src="/logo.svg" alt="">mood box</a><a href="https://www.instagram.com/moodboxapp/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597808948405">Facebook</a><a href="/support" data-t="p1">Aide</a><a href="/confidentialite" data-t="p2">Confidentialité</a><a href="mailto:contact@moodboxapp.com">contact@moodboxapp.com</a></footer>
+<script src="moods.js?v=3"></script>
+<script>
+{
+const APP = location.pathname.startsWith('/site') ? '/' : '/app', IMG = location.pathname.startsWith('/site') ? '/site/img/' : '/img/';
+const ENERGIE = [['Très calme','Calme','Modéré','Énergique','Intense'],['Very calm','Calm','Moderate','Energetic','Intense'],['Muy tranquilo','Tranquilo','Moderado','Enérgico','Intenso']];
+const STORE = 'https://apps.apple.com/fr/app/mood-box-music/id6851273778';
+const $$ = (s) => [...document.querySelectorAll(s)];
+const FR = Object.fromEntries($$('[data-t]').map((e) => [e.dataset.t, e.textContent]));
+Object.assign(FR, { a0: 'Le mood {0} dans Mood Box', a1: 'La liste des dix univers', a2: 'Les moods calmes et leurs pochettes', a3: 'La liste des titres du mood Nostalgie 80s', a4: 'Le choix des styles de musique dans MoodMix', a5: 'La couverture de l’histoire du jour' });
+const T = {
+ en: { nav1:'How it works', nav2:'Worlds', nav3:'Questions', h1:'One mood, one playlist.', sous:'Tell Mood Box how you feel and it serves you 100 hand-picked tracks. Listen in Apple Music, Spotify or Deezer.', q:'How are you feeling?', store:'Download on the App Store', web:'Try it in your browser',
+  c0:'Three taps and it plays.', c0p:'No account to create, no ads. Open, choose, listen.', c1:'1. Choose your world', c1p:'There are ten, from piano to metal. Each has its own look.', c2:'2. Tap a mood', c2p:'Every card shows its energy and tempo, so you know what you’re getting into.', c3:'3. Play the music', c3p:'Pick a track from the list, or let chance decide. The heart keeps your favourites.',
+  m:'A mix made for your night.', mp:'MoodMix asks three questions: the occasion, your styles and how adventurous you feel. Out come 100 tracks in the right order, ready to send to friends with a simple link.', s:'One story a day, read in a minute.', sp:'The failed machine that invented acid house, and other illustrated tales. Plus, every day, the artists celebrating their birthday and a track to play.',
+  u:'Ten worlds, ten looks.', up:'Ten moods in each world, a hundred in all. Tap a world to see them.', e:'Your music stays where it is.', ep:'Mood Box chooses, your music app plays.', e1:'With a subscription, tracks play right inside Mood Box, one after another, even with the screen locked.', e2:'Tracks open in the Spotify app. Some moods already have their full playlist.', e3:'Tracks open in the Deezer app.',
+  f:'Good to know', f1:'Is it free?', f1p:'Yes, and there are no ads. To hear full tracks, your music service may require a subscription.', f2:'Do I need an account?', f2p:'No. An email account only helps you find your favourites and mixes on all your devices.', f3:'What about Android or a computer?', f3p:'Mood Box also works in the browser, with nothing to install. The app itself is for iPhone only.', f4:'What do you do with my data?', f4p:'No audience measurement, no trackers, nothing sold. Without an account, everything stays on your device.',
+  z:'So, what’s the mood today?', zp:'A mood, a playlist or a story every week on Instagram and Facebook.', p1:'Help (in French)', p2:'Privacy (in French)', a0:'The {0} mood in Mood Box', a1:'The list of ten worlds', a2:'Calm moods and their covers', a3:'The track list of the 80s nostalgia mood', a4:'Choosing music styles in MoodMix', a5:'The cover of the story of the day', title:'Mood Box, the mood jukebox' },
+ es: { nav1:'Cómo funciona', nav2:'Universos', nav3:'Preguntas', h1:'Un mood, una playlist.', sous:'Dile a Mood Box cómo te sientes y te pone 100 canciones elegidas a mano. Las escuchas en Apple Music, Spotify o Deezer.', q:'¿Cómo te sientes?', store:'Descargar en el App Store', web:'Probar en el navegador',
+  c0:'Tres toques y suena.', c0p:'Sin cuenta que crear y sin anuncios. Abres, eliges, escuchas.', c1:'1. Elige tu universo', c1p:'Hay diez, del piano al metal. Cada uno tiene su propio look.', c2:'2. Toca un mood', c2p:'Cada tarjeta muestra la energía y el tempo: ya sabes lo que te espera.', c3:'3. Pon la música', c3p:'Elige una canción de la lista o deja que decida el azar. El corazón guarda tus favoritas.',
+  m:'Un mix hecho para tu noche.', mp:'MoodMix te hace tres preguntas: la ocasión, tus estilos y tus ganas de descubrir. Salen 100 canciones en el orden justo, para enviar a tus amigos con un simple enlace.', s:'Una historia al día, leída en un minuto.', sp:'La máquina fallida que inventó el acid house y otras anécdotas ilustradas. Y cada día, los artistas que cumplen años y una canción para escuchar.',
+  u:'Diez universos, diez looks.', up:'Diez moods por universo, cien en total. Toca un universo para verlos.', e:'Tu música sigue en su sitio.', ep:'Mood Box elige, tu app de música suena.', e1:'Con una suscripción, las canciones suenan dentro de Mood Box, una tras otra, incluso con la pantalla bloqueada.', e2:'Las canciones se abren en la app de Spotify. Algunos moods ya tienen su playlist completa.', e3:'Las canciones se abren en la app de Deezer.',
+  f:'Conviene saber', f1:'¿Es gratis?', f1p:'Sí, y sin anuncios. Para escuchar las canciones enteras, tu servicio de música puede pedir una suscripción.', f2:'¿Hace falta una cuenta?', f2p:'No. Una cuenta por e-mail solo sirve para encontrar tus favoritos y tus mixes en todos tus dispositivos.', f3:'¿Y en Android o en el ordenador?', f3p:'Mood Box también funciona en el navegador, sin instalar nada. La app es solo para iPhone.', f4:'¿Qué hacéis con mis datos?', f4p:'Sin medición de audiencia, sin rastreadores, no se vende nada. Sin cuenta, todo se queda en tu dispositivo.',
+  z:'Entonces, ¿qué mood toca hoy?', zp:'Un mood, una playlist o una anécdota cada semana en Instagram y Facebook.', p1:'Ayuda (en francés)', p2:'Privacidad (en francés)', a0:'El mood {0} en Mood Box', a1:'La lista de los diez universos', a2:'Los moods tranquilos y sus portadas', a3:'La lista de canciones del mood de los 80', a4:'La elección de estilos de música en MoodMix', a5:'La portada de la historia del día', title:'Mood Box, el jukebox del ánimo' },
+};
+FR.title = document.title; T.fr = FR;
+// [id, couleur, onde, nom fr, en, es]
+const M = [
+ ['piano-solo','#7C8CFF','sinus','Au calme','Quiet','En calma','Piano solo','Solo piano','Piano solo'],
+ ['pluie','#4FB8B0','sinus2','Mélancolique','Wistful','Melancolía','Pluie dehors','Rain outside','Lluvia fuera'],
+ ['neo-soul','#EFA6FF','jazz','Tout doux','Smooth','Suave','Neo-soul velours','Velvet neo-soul','Neo-soul de terciopelo'],
+ ['french-touch','#F28C28','scie','Envie de danser','Ready to dance','Con ganas de bailar','French Touch','French Touch','French Touch'],
+ ['headbang','#FF5136','clip','À bloc','Full throttle','A tope','Headbang','Headbang','Headbang'],
+];
+// Fond, encre et police de chaque univers dans l'app.
+const U = [
+ ['#131a33','#c9d3ff',"italic 600 1em 'Cormorant Garamond'",'Calme & acoustique','Calm & acoustic','Calma y acústica'],
+ ['#e7d6b3','#4a2a16','700 1em Fraunces','Soul, hip-hop & racines','Soul, hip-hop & roots','Soul, hip-hop y raíces'],
+ ['#3a1420','#ecc9a4',"italic 600 1em 'Cormorant Garamond'",'Love making','Love making','Love making'],
+ ['#cdd0d2','#1b1d1f','400 .74em Michroma','Électronique','Electronic','Electrónica'],
+ ['#1d1a19','#d8b45a',"400 1.15em 'Pirata One'",'Rock','Rock','Rock'],
+ ['#f5c518','#0e0d10','700 .95em Oswald','Cinéma, séries & jeux vidéo','Films, series & video games','Cine, series y videojuegos'],
+ ['#fbf6e8','#8c1c24',"italic 700 .95em 'Playfair Display'",'Concert classique & grand jazz','Classical & great jazz','Clásica y gran jazz'],
+ ['#2a9d8f','#ffffff',"700 1em 'Baloo 2'",'Fêtes & saisons','Holidays & seasons','Fiestas y estaciones'],
+ ['#ff4f9a','#1d0a1c','400 .95em Righteous','Machine à remonter le temps','Time machine','Máquina del tiempo'],
+ ['#d7ff1f','#141414','400 .85em Bungee','Urbain','Urban','Urbano'],
+];
+const S = [['House',1],['French Touch',0],['Techno',0],['Trap',1],['Lo-fi',0],['Funk',1],['Disco',1],['Reggae',0],['Blues',0],['Metal',0],['Bossa nova',0]];
+const Y = { sinus:(f)=>Math.sin(6.2832*f), sinus2:(f)=>Math.sin(6.2832*f)*.7, jazz:(f)=>(Math.sin(6.2832*f)+.45*Math.sin(12.566*f+.8)+.25*Math.sin(18.85*f))/1.4, scie:(f)=>1-2*(f%1), clip:(f)=>Math.max(-.9,Math.min(.9,1.9*((1-2*(f%1))*.7+Math.sin(18.85*f)*.5+Math.sin(94.25*f)*.24))) };
+const N = { sinus:4, sinus2:8, jazz:6, scie:10, clip:8 };
+let l = 'fr', m = 0;
+const li = () => ['fr','en','es'].indexOf(l);
+function onde(k){ let d='M'; for(let x=0;x<=2000;x+=k==='clip'?5:4) d+=x+' '+(200-Y[k](x/2000*N[k])*170).toFixed(1)+'L'; document.querySelector('#onde path').setAttribute('d',d.slice(0,-1)); }
+function mood(i){ m=i; const x=M[i]; document.documentElement.style.setProperty('--c',x[1]); document.querySelector('meta[name=theme-color]').content=x[1]; onde(x[2]); const e=document.getElementById('ecran'); e.src=IMG+l+'-'+x[0]+'.jpg'; e.alt=T[l].a0.replace('{0}',x[6+li()]); $$('#choix button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i)); }
+function langue(x){ l=x; document.documentElement.lang=x; document.title=T[x].title;
+ $$('[data-t]').forEach((e)=>e.textContent=T[x][e.dataset.t]); $$('[data-l]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.l===x));
+ $$('[data-i]').forEach((e)=>{e.src=IMG+x+'-'+e.dataset.i+'.jpg';e.alt=T[x][e.dataset.a]});
+ document.getElementById('choix').innerHTML=M.map((y,i)=>'<button type="button" data-m="'+i+'">'+y[3+li()]+'</button>').join('');
+ const ouvert=$$('#univ details').findIndex((e)=>e.open), k=li(), H=(t)=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ document.getElementById('univ').innerHTML=U.map((u,i)=>'<details name="univers"'+(i===ouvert?' open':'')+' style="--f:'+u[0]+';--e:'+u[1]+'"><summary><b><i style="display:block;font:'+u[2]+',sans-serif;line-height:1.15">'+H(u[3+k])+'</i></b><span>10 moods</span></summary><ul>'+
+  MOODS.slice(i*10,i*10+10).map((y)=>'<li><strong>'+H(y[2+k*2])+'</strong><p>'+H(y[3+k*2])+'</p><small><i aria-hidden="true">'+[1,2,3,4,5].map((n)=>'<b'+(n<=y[0]?' class="on"':'')+'></b>').join('')+'</i>'+ENERGIE[k][y[0]-1]+' · '+y[1]+' bpm</small></li>').join('')+'</ul></details>').join('');
+ mood(m); }
+document.getElementById('styles').innerHTML=S.map((s)=>'<li'+(s[1]?' class="on"':'')+'>'+s[0]+'</li>').join('');
+$$('[data-store]').forEach((a)=>a.href=STORE); $$('[data-app]').forEach((a)=>a.href=APP);
+document.addEventListener('click',(e)=>{ const b=e.target.closest('[data-m],[data-l]'); if(!b)return; if(b.dataset.m)mood(+b.dataset.m); else { langue(b.dataset.l); try{localStorage.setItem('vitrine-langue',l)}catch{} } });
+let d; try{d=localStorage.getItem('vitrine-langue')}catch{}
+langue(d in T?d:(navigator.languages||[navigator.language]).map((x)=>x.slice(0,2)).find((x)=>T[x])||'en');
+}
+</script>
+</body>
+</html>

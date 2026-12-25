@@ -45,7 +45,7 @@ const cancel = (): string => '<button type="button" class="btn ghost pf-cancel" 
 /** Connexion en deux temps : e-mail, puis code reçu. */
 export function openSignIn(host: HTMLElement, onDone: () => void): void {
   // L'ancienne adresse ne peut pas ouvrir de session : on passe sur la bonne.
-  if (location.hostname.endsWith('.workers.dev')) { location.href = WEB_URL; return; }
+  if (location.hostname.endsWith('.workers.dev')) { location.href = WEB_URL + 'app'; return; }
   let email = '';
   const s = sheet(host, '');
   const box = s.el.querySelector<HTMLElement>('.pf-sheet')!;

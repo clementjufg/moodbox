@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && tsc --noEmit -p api && vite build",
+    "build": "node tools/site-moods.mjs && tsc --noEmit && tsc --noEmit -p api && vite build",
+    "build:app": "tsc --noEmit && CIBLE=app vite build",
     "preview": "vite preview",
     "dev:api": "node api/dev.ts",
     "api:build": "node api/build.mjs",
@@ -19,8 +20,8 @@
     "links:deezer": "node tools/resolve-deezer-links.mjs",
     "links:spotify": "node --env-file=.env tools/resolve-spotify-links.mjs",
     "playlists:spotify": "node --env-file=.env tools/spotify-playlists.mjs",
-    "ios": "node tools/widget-data.mjs && npm run build && npx cap sync ios && npx cap open ios",
-    "android": "npm run build && npx cap sync android && npx cap open android",
+    "ios": "node tools/widget-data.mjs && npm run build:app && npx cap sync ios && npx cap open ios",
+    "android": "npm run build:app && npx cap sync android && npx cap open android",
     "native:assets": "node tools/make-native-assets.mjs && npx capacitor-assets generate --iconBackgroundColor '#131116' --iconBackgroundColorDark '#131116' --splashBackgroundColor '#131116' --splashBackgroundColorDark '#131116' && git checkout -- public && rm -rf icons"
   },
   "devDependencies": {

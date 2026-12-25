@@ -1,0 +1,111 @@
+/* ---------- Tablette et ordinateur : plus de cadre de téléphone, l'app occupe la fenêtre ---------- */
+@media (min-width:521px){
+  body{padding:0;display:block;background:var(--bg)}
+  .phone{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none}
+  .notch,.status-bar{display:none}
+  .app{border-radius:0}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .app .intro-card{max-width:560px;margin:0 auto}
+  .app .i-ticker{margin-inline:0}
+  .pf-ov{align-items:center;justify-content:center}
+  .pf-sheet{width:min(460px,calc(100% - 32px));max-height:calc(100% - 32px);overflow-y:auto;border-radius:calc(var(--radius) + 8px);animation-name:or-in}
+  .hj-ov{inset:0;margin:auto;width:min(440px,100%);height:min(860px,100%);overflow:hidden;box-shadow:0 0 0 100vmax rgb(0 0 0/.62)}
+}
+@keyframes or-in{from{transform:translateY(24px);opacity:0}}
+
+.uni{display:none}
+/* Console : afficheur sur toute la largeur, univers toujours visibles à gauche, écran à droite. */
+@media (min-width:960px){
+  .app{display:grid;grid-template:"top top" auto "nav main" auto "uni main" minmax(0,1fr) "play play" auto/248px minmax(0,1fr)}
+  .top,.top.compact{grid-area:top;height:124px;display:grid;grid-template-columns:216px minmax(0,1fr);gap:16px;padding:16px 28px 16px 16px;align-items:stretch;transition:none}
+  .brandline{height:auto;margin:0;overflow:visible}
+  .brandline b.brand{font-size:23px;gap:9px}
+  .brandline b.brand img{width:28px;height:28px}
+  .brandline b.brand::after{width:24px;height:24px}
+  .brandline .help-btn{width:30px;height:30px;font-size:14px}
+  .top .lcd,.top.compact .lcd{height:92px;padding:0;display:grid;grid-template:"row scope" 1fr "name scope" 1fr/minmax(320px,30%) minmax(0,1fr);transition:none}
+  .lcd-row{grid-area:row;height:auto;align-self:end;padding-left:20px;gap:10px}
+  .lcd-row .r{margin-left:6px}
+  .lcd-name{grid-area:name;height:auto;line-height:1.25;padding-left:20px;font-size:calc(30px*var(--lcd-scale) + 2px*(1 - var(--lcd-scale)))}
+  .top .scope,.top.compact .scope{grid-area:scope;height:92px;margin:0;opacity:1;transition:none}
+
+  .tabbar{grid-area:nav;height:auto;flex-direction:column;justify-content:flex-start;gap:2px;padding:14px 12px;background:none;box-shadow:none}
+  .tabbar::before{display:none}
+  .tab{flex-direction:row;gap:12px;height:42px;padding:0 12px;border-radius:calc(var(--radius)*.5 + 2px);font-size:13px;letter-spacing:.04em}
+  .tab svg,.tab[data-tab="mix"] svg{width:22px;height:22px;margin:0}
+  .tab[data-tab="mix"] svg{border-radius:7px}
+  .tab[aria-current="page"]{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+  .uni{grid-area:uni;display:block;overflow-y:auto;padding:10px 12px 20px;margin-top:4px;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+  .uni button{display:flex;align-items:center;gap:12px;width:100%;min-height:38px;padding:6px 12px;border:0;border-radius:calc(var(--radius)*.5 + 2px);background:none;color:var(--ink);font:500 14px/17px var(--body);text-align:left;cursor:pointer}
+  .uni i{flex:none;display:flex;width:22px;height:22px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 35%,transparent)}
+  .uni i b{flex:1}
+  .uni button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .player{grid-area:play;height:68px;padding:0 20px}
+
+  /* L'écran : assez large pour dix moods d'un coup, jamais plus que 1400 px. */
+  .screen{grid-area:main;padding:24px max(32px,calc((100% - 1400px)/2)) 32px;border-left:1px solid color-mix(in srgb,var(--ink) 20%,transparent);scrollbar-gutter:stable}
+  .rows{display:none}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px!important}
+  .card .cv{aspect-ratio:5/4}
+  .card b{font-size:15px;line-height:19px;height:19px}
+  .card .t{height:auto;gap:3px}
+  .card span{font-size:11px}
+  [data-skin="velours"] .card b{height:24px;line-height:24px;margin-bottom:0}
+  .rowtitle{height:auto;font-size:calc(var(--display-size)*1.05);line-height:1.25;margin:2px 0 16px}
+  .hj-duo{gap:16px;margin-bottom:22px}
+  .hj-duo .hj-card{display:flex;padding:12px;gap:14px}
+  .hj-duo .hj-card>span{display:block}
+  .hj-duo .hj-card :is(canvas,.vinyle),.hj-duo .vinyle{width:56px;height:56px}
+  .hj-duo .hj-card small{font-size:13px}
+  .hj-duo .hj-card b{font-size:17px;line-height:21px;margin-top:3px}
+  .home-more{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+
+  /* Un mood : sa fiche reste en place, les titres défilent à côté. */
+  .screen:has(>.pl-tete){display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:44px;align-content:start}
+  .navbar{grid-area:1/1/3/2;align-self:start;position:sticky;top:0;height:34px;margin:0;padding:0;background:none!important;border:0!important}
+  .nav-title{text-align:left;font-size:13px}
+  .pl-tete{grid-area:1/1/3/2;position:sticky;top:52px;margin-top:52px;align-self:start}
+  .screen>.pl-tete~.tq-wrap{grid-area:1/2}.screen>.pl-tete~.tl{grid-area:2/2}
+  .hero{aspect-ratio:16/11}
+  .pl-tete .pname{height:auto;font-size:calc(var(--display-size)*1.15);line-height:1.12;margin:20px 0 8px}
+  .pl-tete .pdesc{height:auto;font-size:16px;line-height:23px;margin-bottom:12px;-webkit-line-clamp:4}
+  .pl-tete .pmeta{height:auto;font-size:12px;margin-bottom:18px}
+  .tl li{height:56px;gap:12px}
+  .tl .x b{font-size:15px;line-height:20px}
+  .tl .x span{font-size:13px;line-height:17px}
+  .tq-wrap.open+.tl{min-height:0}
+
+  /* Les écrans de lecture et de réglages gardent une colonne lisible. */
+  .screen:is([data-ecran="search"],[data-ecran="profile"],[data-ecran="style"],[data-ecran="library"],[data-ecran="mix"]){padding-inline:max(32px,calc((100% - 860px)/2))}
+  .skins{grid-template-columns:repeat(5,1fr)}
+  .sp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:20px 36px;align-items:center;max-width:1100px;margin:3vh auto 0}
+  .sp-card{grid-row:1/3}.sp-actions{align-self:end}.sp-hint{align-self:start;height:auto;font-size:14px}
+  .app .mx-title{height:auto;font-size:calc(var(--display-size)*1.05)}
+  .app .mx-sub{height:auto;font-size:15px;line-height:21px;margin-bottom:18px}
+  .app .mx-grid,.app .mx-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .app .mx-ev b{font-size:15px;line-height:19px}.app .mx-ev span{font-size:12px;line-height:16px}
+  .app .mx-ev{height:84px}
+  .app .mx-gobar{bottom:-32px;margin:20px 0 -32px;padding:14px 0 20px}
+  .app .mx-actions .btn{font-size:var(--mb-btn-size)}
+
+  .app .intro-card.i-pick{max-width:820px;align-self:center}
+  .i-univ{grid-template-columns:1fr 1fr;gap:10px}
+  .app .i-title{font-size:calc(var(--display-size)*1.1)}
+
+  /* Le glissé d'iPhone n'a pas de sens sur un grand écran : fondu court. */
+  html[data-vt]::view-transition-old(root){animation:.1s linear both vt-o!important;box-shadow:none!important}
+  html[data-vt]::view-transition-new(root){animation:.16s linear both vt-i!important;box-shadow:none!important}
+}
+@media (min-width:960px) and (hover:hover){
+  .tab:hover,.uni button:not([aria-pressed="true"]):hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+  .card .cv{transition:transform .16s ease}.card:hover .cv{transform:translateY(-4px)}
+  .tl li:hover,.mx-list li:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+}
+@media (prefers-reduced-motion:reduce){.card .cv,.pf-sheet{transition:none!important;animation:none!important}}
+/* Petits ordinateurs : quatre moods par rangée, l'afficheur donne plus de place au texte. */
+@media (min-width:960px) and (max-width:1199px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px!important}
+  [data-skin] .card b{white-space:normal;height:auto}
+  .top .lcd,.top.compact .lcd{grid-template-columns:55% minmax(0,1fr)}
+  .screen:has(>.pl-tete){grid-template-columns:300px minmax(0,1fr);column-gap:28px}
+}

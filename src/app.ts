@@ -11,7 +11,7 @@ import { loadLiens, majLiens } from './core/liens';
 import type { Platform, Track } from './core/types';
 import { frame, initScope, readScope, resizeScope, scopeTarget } from './ui/scope';
 import {
-  favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenProfile, screenSearch, screenStyle, screenSurprise, searchHtml, wishMail, tracksHtml,
+  favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenProfile, screenSearch, screenStyle, screenSurprise, searchHtml, wishMail, tracksHtml, univers,
 } from './ui/screens';
 import { clearPlayed, favLabel, pushPlayed, refOf, toggleFav } from './core/library';
 import { closePlayer, control, now, onPlayer, openNow, playHere, playsHere, refresh } from './core/player';
@@ -83,6 +83,7 @@ function renderTabs(): void {
     if (b.getAttribute('data-tab') === cur) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
+  $('uni').innerHTML = univers();
 }
 
 const SCREENS: Record<Tab, () => string> = {
@@ -117,6 +118,7 @@ function draw(scrollTo: number): void {
   renderTop();
   renderTabs();
   const sc = $('screen');
+  sc.dataset.ecran = st.tab;
   sc.innerHTML = SCREENS[st.tab]();
   sc.scrollTop = scrollTo;
   compactTop(sc.scrollTop > 40);
@@ -334,8 +336,9 @@ function onClick(e: MouseEvent): void {
   if (t.hasAttribute('data-row')) {
     st.row = +(t.getAttribute('data-row') ?? 0);
     st.sel = st.row * RS;
+    if (t.closest('#uni')) { st.tab = 'moods'; st.hist = []; }
     remember();
-    render($('screen').scrollTop, 'fade');
+    render(t.closest('#uni') ? 0 : $('screen').scrollTop, 'fade');
     return;
   }
   if (t.hasAttribute('data-open')) {

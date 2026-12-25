@@ -1,7 +1,7 @@
 import { isNative, STORE_URL, WEB_URL } from '../core/native';
 import { LANGS, lang, nombre, tx, type Lang } from '../core/i18n';
 import type { Mood, Track } from '../core/types';
-import { ENERGY, items, moodWords, ROW_NAMES, RS, SKINS, SW, type Skin } from '../core/constants';
+import { ENERGY, items, moodWords, ROW_NAMES, ROW_SKINS, RS, SKINS, SW, type Skin } from '../core/constants';
 import { prefs, st } from '../core/state';
 import { esc, meter, totalTracks, trackCount } from '../core/utils';
 import { listenAttrs, onName, PLATFORMS, playlistOn } from '../core/platform';
@@ -38,6 +38,10 @@ const BACK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function homeLink(tab: string, icon: string, title: string, sub: string): string {
   return '<button type="button" class="lib-link" data-tab="' + tab + '">' + icon + '<span><b>' + title + '</b><span>' + sub + '</span></span><i aria-hidden="true">›</i></button>';
 }
+
+/** Colonne des univers, sur ordinateur. */
+export const univers = (): string => ROW_NAMES.map((n, r) => '<button type="button" data-row="' + r + '" aria-pressed="' + (st.row === r) + '"><i aria-hidden="true">' +
+  SW[ROW_SKINS[r]].map((c) => '<b style="background:' + c + '"></b>').join('') + '</i>' + n + '</button>').join('');
 
 export function screenMoods(): string {
   // Les deux cartes du jour partagent une rangée ; seule, chacune prend toute la largeur.
@@ -101,7 +105,7 @@ export function screenPlaylist(): string {
   const rnd = m.tracks && m.tracks.length ? m.tracks[Math.floor(Math.random() * m.tracks.length)] : null;
   const pl = playlistBtn(m), open = st.tqOpen || !!st.tq;
   return '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + esc(backLabel()) + '</button><span class="nav-title">' + esc(ROW_NAMES[Math.floor(st.sel / RS)]) + '</span></div>' +
-    '<div class="hero"><canvas data-cover="' + st.sel + '"></canvas></div>' +
+    '<div class="pl-tete"><div class="hero"><canvas data-cover="' + st.sel + '"></canvas></div>' +
     '<h2 class="pname">' + esc(m.name) + '</h2><p class="pdesc">' + esc(m.desc) + '</p>' +
     '<div class="pmeta">' + meter(m.energy) + ENERGY[m.energy] + (m.bpm ? ' · ' + esc(m.bpm) + ' bpm' : '') + '</div>' +
     '<div class="pact">' + pl +
@@ -109,7 +113,7 @@ export function screenPlaylist(): string {
     favMoodBtn(st.sel) +
     '<button type="button" class="btn icon" data-share="m:' + st.sel + '" aria-label="' + tx('Partager ce mood') + '">' + SHARE_ICON + '</button>' +
     '<button type="button" class="btn icon" data-filter aria-label="' + tx('Filtrer les titres') + '" aria-expanded="' + open + '" aria-controls="tq-wrap">' + SEARCH_ICON + '</button>' +
-    '</div>' +
+    '</div></div>' +
     '<div class="tq-wrap' + (open ? ' open' : '') + '" id="tq-wrap"><input class="field" id="tq" type="search" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="' + tx('Filtrer : titre ou artiste') + '" value="' + esc(st.tq) + '" aria-label="' + tx('Filtrer la playlist') + '"></div>' +
     '<ol class="tl" id="tl">' + tracksHtml(filteredTracks()) + '</ol>';
 }

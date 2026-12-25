@@ -11,6 +11,7 @@ import './styles/motion.css';
 import './styles/histoire.css';
 import './styles/univers.css';
 import './styles/launch.css';
+import './styles/ordinateur.css';
 import { start } from './app';
 
 start();

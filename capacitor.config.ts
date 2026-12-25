@@ -5,7 +5,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 const config: CapacitorConfig = {
   appId: 'com.moodboxapp.app',
   appName: 'Mood Box',
-  webDir: 'dist',
+  webDir: 'dist-app', // npm run build:app ; dist/ est le site, avec la vitrine en page d'accueil
   backgroundColor: '#131116',
   ios: {
     contentInset: 'never',
