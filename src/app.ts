@@ -7,6 +7,7 @@ import { drawCovers } from './ui/covers';
 import { openIntro, type IntroExit } from './ui/intro';
 import { openPlatformSheet } from './ui/platform';
 import { linkOn, playlistOn, trackOf } from './core/platform';
+import { loadLiens, majLiens } from './core/liens';
 import type { Platform, Track } from './core/types';
 import { frame, initScope, readScope, resizeScope, scopeTarget } from './ui/scope';
 import {
@@ -22,6 +23,7 @@ import { mixUrl, moodUrl, parseHash } from './core/share';
 import { openShareSheet } from './ui/share';
 import { openHistoire } from './ui/histoire';
 import { askNotifs, isNative, onNotif, onWidgetMood, planNotifs, syncStatusBar, tap } from './core/native';
+import { ANNIV, annivAVenir } from './core/anniversaires';
 import { hj, histoire, histoireDuJour, loadHistoires, onHistoires, programme, regle, stylesChanges, trieHeures } from './core/histoires';
 import type { Histoire } from './data/histoires';
 import { drop } from './core/vault';
@@ -153,6 +155,21 @@ function openMood(i: number): void {
   prefs.recent = [i].concat((prefs.recent || []).filter((x) => x !== i)).slice(0, 8);
   remember();
   render(0, 'in');
+}
+
+/** Anniversaire touché : ouvre le mood de l'artiste, à la hauteur de son morceau. */
+function openAnniv(cle: string): boolean {
+  const k = cle.indexOf('/'), i = items.findIndex((m) => m.id === cle.slice(0, k));
+  if (i < 0) return false;
+  closeSheets();
+  openMood(i);
+  const morceau = cle.slice(k + 1);
+  setTimeout(() => {
+    const li = [...document.querySelectorAll<HTMLElement>('#screen li a[data-listen]')].find((a) => trackOf(+a.dataset.listen!)?.title === morceau)?.closest('li');
+    li?.classList.add('ici');
+    li?.scrollIntoView({ block: 'center' });
+  }, 400);
+  return true;
 }
 
 function goBack(): void {
@@ -348,12 +365,13 @@ async function onHistoireSet(b: Element): Promise<void> {
   let refus = false;
   if (n) regle({ n: +n });
   else if (k === 'show') regle({ show: !hj.show });
-  else if (hj.notif) regle({ notif: false });
-  else if (await askNotifs().catch(() => false)) regle({ notif: true });
+  else if (k !== 'notif' && k !== 'anniv') return;
+  else if (hj[k]) regle({ [k]: false });
+  else if (await askNotifs().catch(() => false)) regle({ [k]: true });
   else refus = true;
   if (st.tab !== 'style') return;
   render($('screen').scrollTop);
-  if (refus) $('hj-note').textContent = tx('Les notifications sont bloquées. Autorise-les dans l’app Réglages de ton iPhone, rubrique Mood Box, puis réessaie.');
+  if (refus) $(k === 'anniv' ? 'anniv-note' : 'hj-note').textContent = tx('Les notifications sont bloquées. Autorise-les dans l’app Réglages de ton iPhone, rubrique Mood Box, puis réessaie.');
 }
 
 /** Heure d'une histoire : gardée à chaque cran, sans redessiner pour ne pas fermer le sélecteur d'iOS. */
@@ -361,7 +379,8 @@ function onHistoireAt(e: Event): void {
   const el = e.target as HTMLInputElement, i = el.dataset?.hjAt;
   if (!i) return;
   const m = /^(\d\d):(\d\d)/.exec(el.value);
-  if (m) regle({ at: hj.at.map((v, j) => (j === +i ? +m[1] * 60 + +m[2] : v)) });
+  if (m && i === 'anniv') regle({ annivAt: +m[1] * 60 + +m[2] });
+  else if (m) regle({ at: hj.at.map((v, j) => (j === +i ? +m[1] * 60 + +m[2] : v)) });
 }
 
 /** Saisie finie : heures remises dans l'ordre, note de doublon à jour, champ vidé rempli à nouveau. */
@@ -383,15 +402,16 @@ onLang((l) => {
   planHistoires();
 });
 
-/** Programme les 30 prochaines notifications ; regroupe les changements rapprochés. */
+/** Programme les 30 prochaines histoires et 30 prochains anniversaires (iOS en garde 64) ; regroupe les changements rapprochés. */
 function planHistoires(): void {
   if (!isNative()) return;
   clearTimeout(planT);
   planT = window.setTimeout(() => {
-    planNotifs(hj.notif ? programme(30).map(({ t, h }) => ({ t, id: h.id, title: tx('L’histoire du jour') + ' · ' + tx(h.style), body: h.title })) : []).then((ok) => {
-      if (ok || !hj.notif) return;
+    const contes = hj.notif ? programme(30).map(({ t, h }) => ({ t, id: h.id, title: tx('L’histoire du jour') + ' · ' + tx(h.style), body: h.title })) : [];
+    planNotifs([...contes, ...(hj.anniv ? annivAVenir(hj.annivAt, 30) : [])]).then((ok) => {
+      if (ok || !(hj.notif || hj.anniv)) return;
       // Autorisation retirée dans les Réglages de l'iPhone : l'interrupteur dit la vérité.
-      regle({ notif: false });
+      regle({ notif: false, anniv: false });
       if (st.tab === 'style') render($('screen').scrollTop);
     }).catch(() => {});
   }, 400);
@@ -531,6 +551,7 @@ const closeSheets = (): void => document.querySelectorAll('.hj-ov [data-hj-x],.i
 
 export function start(): void {
   loadPrefs();
+  loadLiens();
   loadProfile();
   loadHistoires();
   onHistoires(planHistoires);
@@ -558,6 +579,7 @@ export function start(): void {
   onRemoteChange(onRemote);
   onPlayer(renderPlayer);
   startSync();
+  void majLiens();
   initScope(items[st.sel]);
   render();
   readScope();
@@ -573,6 +595,7 @@ export function start(): void {
     openMood(i);
   });
   onNotif((id) => {
+    if (id.startsWith(ANNIV)) { direct = openAnniv(id.slice(ANNIV.length)) || direct; return; }
     const h = histoire(id);
     if (!h) return;
     direct = true;
@@ -585,6 +608,7 @@ export function start(): void {
     if (document.hidden) { vue = histoireDuJour().id; return; }
     refresh();
     planHistoires();
+    void majLiens();
     // L'heure de la suivante est passée pendant l'absence.
     if (histoireDuJour().id !== vue && st.tab === 'moods' && !document.querySelector('.hj-ov')) render($('screen').scrollTop);
   });

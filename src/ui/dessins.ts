@@ -1,27 +1,9 @@
 import { tx } from '../core/i18n';
+import { type Anim, circle, clamp, ease, f1, GREY, INK, knob, LIGHT, ORANGE, PAPER, RED, TAU, YELLOW, all, one, rect, set, times, tr, wrap } from './dessins-outils';
+import { SUITE_A } from './dessins-a';
+import { SUITE_B } from './dessins-b';
 
-// Dessins animés des histoires du jour. svg() : image de départ, lisible sans mouvement.
-// move(el) : renvoie la fonction appelée à chaque image, t en secondes depuis l'ouverture de la page.
-
-const INK = '#1b1d1f', PAPER = '#f3eee6', RED = '#ff3d1a', ORANGE = '#f28c28', YELLOW = '#ffd23f', GREY = '#8b8f92', LIGHT = '#d3d6d8';
-const TAU = Math.PI * 2;
-
-interface Anim { svg: () => string; move: (el: SVGElement) => (t: number) => void }
-
-const wrap = (w: number, h: number, body: string, slice = false): string => '<svg viewBox="0 0 ' + w + ' ' + h + '"' + (slice ? ' preserveAspectRatio="xMidYMid slice"' : '') + ' aria-hidden="true">' + body + '</svg>';
-const times = (n: number, f: (i: number) => string): string => Array.from({ length: n }, (_, i) => f(i)).join('');
-const circle = (x: number, y: number, r: number, fill: string, cls = ''): string => '<circle' + (cls ? ' class="' + cls + '"' : '') + ' cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="' + fill + '"/>';
-const rect = (x: number, y: number, w: number, h: number, fill: string, rx = 0, cls = ''): string => '<rect' + (cls ? ' class="' + cls + '"' : '') + ' x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="' + fill + '"/>';
-const all = (el: SVGElement, s: string): SVGElement[] => [...el.querySelectorAll<SVGElement>(s)];
-const one = (el: SVGElement, s: string): SVGElement => el.querySelector<SVGElement>(s)!;
-/** N'écrit que ce qui change : ces dessins tournent à chaque image. */
-const set = (el: Element, k: string, v: string): void => { if (el.getAttribute(k) !== v) el.setAttribute(k, v); };
-const tr = (el: Element, v: string): void => set(el, 'transform', v);
-const clamp = (v: number): number => Math.min(1, Math.max(0, v));
-const ease = (v: number): number => { const x = clamp(v); return x * x * (3 - 2 * x); };
-const f1 = (n: number): string => n.toFixed(1);
-const knob = (x: number, y: number, r: number, a: number): string => '<g transform="translate(' + x + ' ' + y + ')"><circle r="' + r + '" fill="' + INK + '"/><rect class="k" transform="rotate(' + a + ')" x="' + -r * .07 +
-  '" y="' + -r * .92 + '" width="' + r * .14 + '" height="' + r * .55 + '" rx="' + r * .07 + '" fill="' + PAPER + '"/></g>';
+// Dessins animés des histoires du jour ; les outils et la règle du jeu sont dans dessins-outils.ts.
 
 /* ---------- Acid house ---------- */
 
@@ -331,5 +313,5 @@ const mars: Anim = {
   },
 };
 
-export const DESSINS = { tb303, knob: bouton, floor, pizza, voiture, carnet, scene, jet, micro, ampli, lame, hitparade, salle, pluie, clavier, piscine, nuit, mars } satisfies Record<string, Anim>;
+export const DESSINS = { tb303, knob: bouton, floor, pizza, voiture, carnet, scene, jet, micro, ampli, lame, hitparade, salle, pluie, clavier, piscine, nuit, mars, ...SUITE_A, ...SUITE_B } satisfies Record<string, Anim>;
 export type Dessin = keyof typeof DESSINS;

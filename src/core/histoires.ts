@@ -15,10 +15,13 @@ export interface Reglages {
   /** Heures, en minutes depuis minuit ; seules les n premières servent, dans l'ordre. */
   at: number[];
   notif: boolean;
+  /** Notification des anniversaires d'artistes, et son heure en minutes. */
+  anniv: boolean;
+  annivAt: number;
 }
 interface Etat { id: string; /** Moment de la dernière rotation. */ t: number; /** De la plus anciennement à la plus récemment vue. */ vues: string[] }
 
-const frais = (): Reglages => ({ show: true, n: 1, at: [540, 780, 1140], notif: false });
+const frais = (): Reglages => ({ show: true, n: 1, at: [540, 780, 1140], notif: false, anniv: false, annivAt: 600 });
 export const hj: Reglages = frais();
 let etat: Etat | null = null, onChange = (): void => {};
 
@@ -27,6 +30,7 @@ export const onHistoires = (f: () => void): void => { onChange = f; };
 
 const save = (): void => { try { localStorage.setItem(KEY, JSON.stringify({ ...hj, etat })); } catch { /* stockage indisponible */ } };
 const connue = (id: unknown): id is string => HISTOIRES.some((h) => h.id === id);
+const minute = (m: unknown): m is number => Number.isInteger(m) && (m as number) >= 0 && (m as number) < 1440;
 export const histoire = (id: string): Histoire | undefined => HISTOIRES.find((h) => h.id === id);
 
 export function loadHistoires(): void {
@@ -35,8 +39,10 @@ export function loadHistoires(): void {
     if (!p) return;
     hj.show = p.show !== false;
     hj.notif = p.notif === true;
+    hj.anniv = p.anniv === true;
+    if (minute(p.annivAt)) hj.annivAt = p.annivAt;
     if (Number.isInteger(p.n) && p.n >= 1 && p.n <= MAX) hj.n = p.n;
-    if (Array.isArray(p.at) && p.at.length === MAX && p.at.every((m: unknown) => Number.isInteger(m) && (m as number) >= 0 && (m as number) < 1440)) hj.at = p.at;
+    if (Array.isArray(p.at) && p.at.length === MAX && p.at.every(minute)) hj.at = p.at;
     if (connue(p.etat?.id) && Number.isFinite(p.etat.t) && Array.isArray(p.etat.vues)) etat = { id: p.etat.id, t: Math.min(p.etat.t, Date.now()), vues: p.etat.vues.filter(connue) };
   } catch { /* stockage indisponible */ }
 }

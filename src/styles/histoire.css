@@ -31,8 +31,8 @@
 .hj-art.floor{margin:20px 0}
 .hj-art.voiture,.hj-art.jet,.hj-art.micro,.hj-art.hitparade,.hj-art.clavier{margin-left:-12px;margin-right:-12px}
 /* Paysages : bord à bord. */
-.hj-art.pluie,.hj-art.piscine,.hj-art.nuit,.hj-art.mars{margin-left:-22px;margin-right:-22px;overflow:hidden}
-.haut .hj-art.piscine{margin-bottom:calc(-18px - env(safe-area-inset-bottom))}
+.hj-art:is(.pluie,.piscine,.nuit,.mars,.deluge,.feutre,.naufrage,.ruelle,.douche,.fumee,.lampadaire,.requin,.ronds,.train,.bouteille,.bateau){margin-left:-22px;margin-right:-22px;overflow:hidden}
+.haut .hj-art:is(.piscine,.naufrage,.requin,.train,.ruelle,.lampadaire,.fumee){margin-bottom:calc(-18px - env(safe-area-inset-bottom))}
 .hj-ov h2{margin:0;font-family:var(--mb-brand-font);font-weight:700;outline:none}
 .hj-title{font-size:39px;line-height:41px;letter-spacing:-.025em;text-wrap:balance}
 .hj-h{margin-bottom:8px!important;font-size:30px;line-height:34px;letter-spacing:-.02em}
@@ -69,3 +69,6 @@
 /* Petits iPhone */
 @media (max-height:740px){.hj-title{font-size:33px;line-height:35px}.hj-h{font-size:26px;line-height:30px}.hj-p{font-size:18px;line-height:25px}.hj-ov h2.year{font-size:88px;line-height:80px;margin-bottom:10px!important}.hj-ov.partage h2{font-size:46px;line-height:46px}}
 @media (prefers-reduced-motion:reduce){.hj-card{transition:none}}
+
+/* Morceau ouvert depuis une notification d'anniversaire */
+.tl li.ici{background:color-mix(in srgb,currentColor 14%,transparent);box-shadow:-8px 0 0 color-mix(in srgb,currentColor 14%,transparent),8px 0 0 color-mix(in srgb,currentColor 14%,transparent)}

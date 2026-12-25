@@ -220,6 +220,14 @@ function histoiresBlock(): string {
   return h;
 }
 
+/** Anniversaires : une notification seulement, donc dans l'app seulement. */
+function annivBlock(): string {
+  if (!isNative()) return '';
+  return '<div class="st-h">' + tx('Anniversaires d’artistes') + '</div><div class="hj-set">' + toggle('anniv', tx('Me prévenir le jour J'), hj.anniv) + '</div><p class="st-note st-lead" id="anniv-note" role="status"></p>' +
+    (hj.anniv ? '<div class="hj-time"><label for="hj-at-anniv">' + tx('Heure de la notification') + '</label><input class="field" type="time" id="hj-at-anniv" data-hj-at="anniv" value="' + heure(hj.annivAt) + '"></div>' : '') +
+    '<p class="st-note st-lead">' + (profile.tastes.length ? tx('Une notification par jour au plus, pour les artistes de tes styles préférés.') : tx('Choisis tes styles dans ton Profil. Sans choix, tu reçois les anniversaires de tous les styles.')) + '</p>';
+}
+
 /** Drapeaux dessinés : Windows et certains Android n'ont pas les emojis. */
 const DRAPEAUX: Record<Lang, string> = {
   fr: '<path fill="#fff" d="M0 0h24v16H0z"/><path fill="#23408f" d="M0 0h8v16H0z"/><path fill="#e1343f" d="M16 0h8v16h-8z"/>',
@@ -236,7 +244,7 @@ function languesBlock(): string {
 export function screenStyle(): string {
   let h = '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + tx('Profil') + '</button><span class="nav-title">' + tx('Settings') + '</span></div><h2 class="pname st-title">' + tx('Settings') + '</h2>' + languesBlock() + '<div class="st-h">' + tx('Écouter sur') + '</div><div class="pf-seg" role="group" aria-label="' + tx('Plateforme d’écoute') + '">' +
     (Object.keys(PLATFORMS) as Platform[]).map((p) => '<button type="button" class="btn" data-platform="' + p + '" aria-pressed="' + (prefs.platform === p) + '">' + PLATFORMS[p] + '</button>').join('') + '</div>';
-  h += histoiresBlock();
+  h += histoiresBlock() + annivBlock();
   h += '<div class="st-h">' + tx('Interface') + '</div><p class="st-note st-lead">' + tx('Par défaut, l’interface suit l’univers que tu explores.') + '</p><div class="skins" role="group" aria-label="' + tx('Interface') + '">';
   h += '<button type="button" class="skin" data-skin="auto" aria-pressed="' + (prefs.skin === 'auto') + '"><span class="sw"><i style="background:' + SW.veille[0] + '"></i><i style="background:' +
     SW.lounge[0] + '"></i><i style="background:' + SW.velours[2] + '"></i><i style="background:' + SW.club[2] + '"></i><i style="background:' + SW.overdrive[2] + '"></i></span><span class="nm">' + tx('Suit l’univers') + '</span></button>';
