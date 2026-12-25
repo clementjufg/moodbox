@@ -2,7 +2,7 @@ Mood Box is a music-discovery app in French, English and Spanish (it follows the
 
 Native features: Home Screen and Lock Screen widget ("mood of the day", opens that mood), haptic feedback on actions, status bar that adapts to each universe's theme, native share sheet to send a mood or a custom mix, MoodMix generator (questionnaire → personalised 100-track mix), random track picker.
 
-New in 1.2: a short illustrated music story of the day (written by us, stored in the app) with an optional local notification, off by default (Profile > Settings > Story of the day); an optional local notification for artists' birthdays in the user's favourite styles, off by default (Profile > Settings > Artist birthdays); an Instagram Story share of an image generated on the device; a Profile tab whose content (nickname, tastes, social handles) stays on the device and is never shown to other users.
+New in 1.2: a short illustrated music story of the day (written by us, stored in the app) with an optional local notification, off by default (Profile > Settings > Story of the day); a home-screen card listing the artists whose birthday it is today, with an optional local notification, off by default (Profile > Settings > Artist birthdays); a reworked MoodMix with 51 music styles; an Instagram Story share of an image generated on the device; a Profile tab whose content (nickname, tastes, social handles) stays on the device and is never shown to other users.
 
 No ads, no analytics, no tracking. The account is optional: every feature works without it. It only syncs favourites, saved mixes, recently opened tracks and settings across devices.
 
