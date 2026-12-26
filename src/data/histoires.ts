@@ -25,6 +25,38 @@ const ROUGE = '#ff3d1a', NOIR = '#1b1d1f', PAPIER = '#f3eee6', NUIT = '#1f2b48',
 const SUITE = '1 min de lecture. Touche pour continuer.';
 
 export const HISTOIRES: Histoire[] = [{
+  id: 'stayin-alive', style: 'Disco', title: 'Le batteur de « Stayin’ Alive » n’a jamais existé', mood: 'fete-maison', track: 'Stayin\' Alive', vignette: 4,
+  pages: [
+    { art: 'cover', place: 'bas', bg: '#efe2d6', ink: NOIR, head: 'Le batteur de « Stayin’ Alive » n’a jamais existé', text: SUITE },
+    { art: 'casque', place: 'haut', bg: '#9cc2ff', ink: NOIR, head: 'Plus de batteur', text: '1977. Les Bee Gees enregistrent près de Paris, au château d’Hérouville. Leur batteur, Dennis Bryon, a dû rejoindre sa famille. Ils essaient une boîte à rythmes. Personne n’est convaincu.' },
+    { art: 'studio', place: 'bas', bg: JAUNE, ink: NOIR, head: 'La boucle', text: 'L’équipe a une idée : reprendre un petit bout de batterie de « Night Fever », déjà enregistré, et coller la bande en boucle. Elle tourne pendant tout le morceau. Au retour de Bryon, on la garde.' },
+    { art: 'journal', place: 'partage', bg: NUIT, ink: PAPIER, head: 'Bernard Lupe', text: 'Pour rire, le groupe crédite un certain Bernard Lupe, clin d’œil au batteur Bernard Purdie. On raconte que des producteurs ont cherché à l’engager. Il était très demandé, et très absent.' },
+    { art: 'coeur', place: 'bas', bg: '#f7b6c8', ink: NOIR, head: '103 battements', text: 'Le morceau bat à environ 103 par minute. Un massage cardiaque en demande entre 100 et 120. L’American Heart Association en a donc fait la bande-son d’une campagne. Le titre était déjà trouvé.' },
+    { art: 'cover', place: 'haut', bg: '#efe2d6', ink: NOIR, head: 'Stayin’ Alive', text: 'En février 1978, il est numéro un aux États-Unis, pour quatre semaines. Écoute la batterie : c’est le même petit bout, du début à la fin.' },
+  ],
+  sources: 'Wikipédia, Mix, MusicRadar',
+}, {
+  id: 'bohemian-rhapsody', style: 'Rock', title: 'Trop longue pour la radio, elle y passe 14 fois en deux jours', mood: 'annees-70', track: 'Bohemian Rhapsody', vignette: 3,
+  pages: [
+    { art: 'cover', place: 'bas', bg: '#f28c28', ink: NOIR, head: 'Trop longue pour la radio, elle y passe 14 fois en deux jours', text: SUITE },
+    { art: 'studio', place: 'haut', bg: JAUNE, ink: NOIR, head: 'Trois semaines', text: '1975. Queen passe trois semaines sur une seule chanson. Pour la partie opéra, Freddie Mercury, Brian May et Roger Taylor chantent et rechantent, jusqu’à 180 prises superposées. À trois, ils font un chœur.' },
+    { art: 'telephone', place: 'bas', bg: '#9cc2ff', ink: NOIR, head: '5 minutes 55', text: 'Autour d’eux, on s’inquiète : bien trop long, aucune radio n’en voudra. On leur demande de couper. Freddie Mercury refuse. Ce sera la chanson entière, ou rien.' },
+    { art: 'radio', place: 'partage', bg: NUIT, ink: PAPIER, head: 'Promis, juré', text: 'Le groupe confie une bande à l’animateur Kenny Everett, à condition qu’il ne la passe pas. Il en diffuse des bouts, puis toute la chanson. Quatorze fois en deux jours, dit-on. Le public la réclame partout.' },
+    { art: 'tele', place: 'bas', bg: CREME, ink: NOIR, head: 'Quatre heures', text: 'Queen ne veut pas faire semblant de chanter un morceau pareil à la télévision. Le groupe tourne donc un clip, en quatre heures, pour 4 500 livres. Il a marqué l’histoire du genre.' },
+    { art: 'cover', place: 'haut', bg: '#f28c28', ink: NOIR, head: 'Bohemian Rhapsody', text: 'Neuf semaines numéro un au Royaume-Uni. Puis cinq de plus après la mort de Freddie Mercury, en 1991. Pas mal, pour une chanson trop longue.' },
+  ],
+  sources: 'Wikipédia, Official Charts, brianmay.com',
+}, {
+  id: 'blue-monday', style: 'Pop', title: 'Le maxi le plus vendu de l’histoire cache son nom', mood: 'nostalgie-80s', track: 'Blue Monday', vignette: 3,
+  pages: [
+    { art: 'cover', place: 'bas', bg: '#120a0e', ink: PAPIER, head: 'Le maxi le plus vendu de l’histoire cache son nom', text: SUITE },
+    { art: 'synthe', place: 'haut', bg: '#ff8a3d', ink: NOIR, head: 'L’erreur', text: 'Gillian Gilbert, de New Order, prépare la mélodie du synthé. Elle l’écrit à la main sur des feuilles collées bout à bout, sur la longueur du studio. Une petite erreur s’y glisse, et la mélodie se décale. Le groupe la garde.' },
+    { art: 'platine', place: 'bas', bg: '#9cc2ff', ink: NOIR, head: 'Mars 1983', text: 'Le disque sort dans une pochette en forme de disquette géante, avec de vraies découpes. Pas de titre, pas de nom de groupe. Le graphiste Peter Saville les a cachés dans un code de couleurs.' },
+    { art: 'disqueOr', place: 'partage', bg: NUIT, ink: PAPIER, head: 'Trop chère ?', text: 'On raconte que cette pochette coûtait plus qu’elle ne rapportait. Le batteur du groupe en doute. Une chose est sûre : pas de disque d’or officiel. Le label n’était pas membre de l’organisme qui les remet.' },
+    { art: 'cover', place: 'haut', bg: '#120a0e', ink: PAPIER, head: 'Blue Monday', text: 'C’est devenu le maxi 45 tours le plus vendu de l’histoire. Écoute bien le synthé contre la batterie : l’erreur est toujours là.' },
+  ],
+  sources: 'Wikipédia, Music Week, Radio X, MusicRadar',
+}, {
   id: 'acid-house', style: 'Acid house', title: 'La machine ratée qui a inventé l’acid house', mood: 'acid-a-fond', track: 'Acid Tracks', vignette: 0,
   pages: [
     { art: 'cover', place: 'bas', bg: ROUGE, ink: NOIR, head: 'La machine ratée qui a inventé l’acid house', text: SUITE },

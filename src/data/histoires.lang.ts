@@ -1,7 +1,53 @@
-/** Histoires du jour en anglais et en espagnol : titre, puis [titre, texte] des pages 2 à 5. Mêmes faits, mêmes sources. */
+/** Histoires du jour en anglais et en espagnol : titre, puis [titre, texte] des pages suivantes. Mêmes faits, mêmes sources. */
 export interface Texte { title: string; pages: [head: string, text: string][] }
 
 export const TRADUITES: Record<string, { en: Texte; es: Texte }> = {
+  'stayin-alive': {
+    en: { title: 'The drummer on “Stayin’ Alive” never existed', pages: [
+      ['No drummer', '1977. The Bee Gees are recording near Paris, at the Château d’Hérouville. Their drummer, Dennis Bryon, has had to go home to his family. They try a drum machine. No one is convinced.'],
+      ['The loop', 'The team has an idea: take a short piece of drumming from “Night Fever”, already recorded, and tape it into a loop. It runs through the whole song. When Bryon returns, they keep it.'],
+      ['Bernard Lupe', 'As a joke, the band credits one Bernard Lupe, a nod to drummer Bernard Purdie. The story goes that producers tried to hire him. He was in high demand, and very hard to find.'],
+      ['103 beats', 'The song runs at around 103 beats per minute. CPR calls for 100 to 120. So the American Heart Association made it the soundtrack of a campaign. The title was already taken care of.'],
+      ['Stayin’ Alive', 'In February 1978 it hits number one in the United States, for four weeks. Listen to the drums: it’s the same short piece, from start to finish.'],
+    ] },
+    es: { title: 'El batería de «Stayin’ Alive» nunca existió', pages: [
+      ['Sin batería', '1977. Los Bee Gees graban cerca de París, en el castillo de Hérouville. Su batería, Dennis Bryon, ha tenido que volver con su familia. Prueban una caja de ritmos. No convence a nadie.'],
+      ['El bucle', 'El equipo tiene una idea: tomar un trocito de batería de «Night Fever», ya grabada, y pegar la cinta en bucle. Gira durante toda la canción. Cuando Bryon vuelve, se queda.'],
+      ['Bernard Lupe', 'En broma, el grupo acredita a un tal Bernard Lupe, un guiño al batería Bernard Purdie. Cuentan que algunos productores quisieron contratarlo. Estaba muy solicitado, y muy ausente.'],
+      ['103 latidos', 'La canción va a unos 103 por minuto. Un masaje cardíaco pide entre 100 y 120. Así que la American Heart Association la convirtió en la banda sonora de una campaña. El título ya estaba puesto.'],
+      ['Stayin’ Alive', 'En febrero de 1978 llega al número uno en Estados Unidos, durante cuatro semanas. Escucha la batería: es el mismo trocito, de principio a fin.'],
+    ] },
+  },
+  'bohemian-rhapsody': {
+    en: { title: 'Too long for radio, it gets played 14 times in two days', pages: [
+      ['Three weeks', '1975. Queen spend three weeks on a single song. For the opera section, Freddie Mercury, Brian May and Roger Taylor sing it over and over, up to 180 layered takes. Three people, one whole choir.'],
+      ['5 minutes 55', 'People around them worry: far too long, no radio will want it. They’re asked to cut it. Freddie Mercury refuses. It’s the whole song, or nothing.'],
+      ['Cross my heart', 'The band gives a tape to DJ Kenny Everett, on condition that he doesn’t play it. He airs bits of it, then the whole song. Fourteen times in two days, they say. Listeners ask for it everywhere.'],
+      ['Four hours', 'Queen don’t want to mime a song like this on television. So the band shoots a video, in four hours, for £4,500. It made music video history.'],
+      ['Bohemian Rhapsody', 'Nine weeks at number one in the UK. Then five more after Freddie Mercury’s death, in 1991. Not bad for a song that’s too long.'],
+    ] },
+    es: { title: 'Demasiado larga para la radio, suena 14 veces en dos días', pages: [
+      ['Tres semanas', '1975. Queen dedica tres semanas a una sola canción. Para la parte de ópera, Freddie Mercury, Brian May y Roger Taylor cantan una y otra vez, hasta 180 tomas superpuestas. Son tres y suenan como un coro.'],
+      ['5 minutos 55', 'A su alrededor se preocupan: larguísima, ninguna radio la querrá. Les piden que la corten. Freddie Mercury se niega. Será la canción entera, o nada.'],
+      ['Prometido', 'El grupo le deja una cinta al locutor Kenny Everett, con la condición de que no la ponga. Él emite trozos, y luego la canción entera. Catorce veces en dos días, cuentan. El público la pide en todas partes.'],
+      ['Cuatro horas', 'Queen no quiere fingir que canta algo así en televisión. Así que el grupo rueda un videoclip, en cuatro horas, por 4500 libras. Marcó la historia del género.'],
+      ['Bohemian Rhapsody', 'Nueve semanas en el número uno en el Reino Unido. Y cinco más tras la muerte de Freddie Mercury, en 1991. No está mal para una canción demasiado larga.'],
+    ] },
+  },
+  'blue-monday': {
+    en: { title: 'The best-selling 12-inch in history hides its name', pages: [
+      ['The mistake', 'Gillian Gilbert, of New Order, prepares the synth melody. She writes it by hand on sheets taped end to end, the length of the studio. A small mistake slips in, and the melody drifts. The band keeps it.'],
+      ['March 1983', 'The record comes out in a sleeve shaped like a giant floppy disk, with real cut-outs. No title, no band name. Designer Peter Saville hid them in a colour code.'],
+      ['Too expensive?', 'The story goes that the sleeve cost more than it earned. The band’s drummer doubts it. One thing is certain: no official gold disc. The label wasn’t a member of the body that awards them.'],
+      ['Blue Monday', 'It became the best-selling 12-inch single in history. Listen closely to the synth against the drums: the mistake is still there.'],
+    ] },
+    es: { title: 'El maxi más vendido de la historia esconde su nombre', pages: [
+      ['El error', 'Gillian Gilbert, de New Order, prepara la melodía del sintetizador. La escribe a mano en hojas pegadas una tras otra, a lo largo del estudio. Se cuela un pequeño error y la melodía se desplaza. El grupo lo deja.'],
+      ['Marzo de 1983', 'El disco sale en una funda con forma de disquete gigante, con troqueles de verdad. Sin título, sin nombre del grupo. El diseñador Peter Saville los escondió en un código de colores.'],
+      ['¿Demasiado cara?', 'Cuentan que la funda costaba más de lo que daba. El batería del grupo lo duda. Una cosa es segura: no hay disco de oro oficial. El sello no era miembro del organismo que los entrega.'],
+      ['Blue Monday', 'Se convirtió en el maxi más vendido de la historia. Escucha bien el sintetizador contra la batería: el error sigue ahí.'],
+    ] },
+  },
   'acid-house': {
     en: { title: 'The failed machine that invented acid house', pages: [
       ['1981', 'Roland launches the TB-303, a little box meant to replace a bass player. Its flaw: it doesn’t sound like a bass. Roland drops it in 1984 and it ends up in second-hand shops.'],
