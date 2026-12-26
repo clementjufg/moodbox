@@ -161,7 +161,7 @@ L.push({
     ['Courbe <code>.mx-curve</code>', '84 px, arrondi 10. Libellé « Énergie au fil du mix ».'],
     ['Barre <code>.mx-bar</code>', '10 px, segments au prorata des univers, gouttière 2. Légende dessous, 18 px.'],
     ['Moods <code>.mx-comp</code>', 'Une seule rangée de pilules de 28 px, du mood le plus présent au moins présent. Ce qui ne tient pas est masqué. Chacune ouvre son mood.'],
-    ['Actions <code>.mx-actions</code>', 'Quatre boutons de 40 px sur deux rangées : « Partager ce mix » en <code>accent</code>, « Garder », « Autre tirage », « Modifier » sans fond.'],
+    ['Actions <code>.mx-actions</code>', 'Quatre boutons de 40 px sur deux rangées : « Partager ce mix » en <code>accent</code>, « Garder », « Autre tirage », « Modifier ». Tous de même largeur.'],
     ['Liste <code>.mx-list</code>', 'Lignes de 46 px : numéro, point de la couleur de l’univers, titre, artiste · mood, cœur, lecture 32 px.'],
   ],
 });

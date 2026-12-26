@@ -167,7 +167,7 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
       '<div class="mx-legend">' + us.map((u) => '<span><i style="background:' + MX_UCOL[u] + '"></i>' + ROW_NAMES[u] + ' ' + tot[u] + '</span>').join('') + '</div>' +
       '<div class="mx-comp">' + r.comp.slice(0, 6).map((c) => '<button type="button" class="mx-pill" data-open="' + c.i + '">' + E(its[c.i].name) + ' <i>' + c.n + '</i></button>').join('') +
       (r.comp.length > 6 ? '<span class="mx-pill">+' + (r.comp.length - 6) + ' moods</span>' : '') + '</div>' +
-      '<div class="mx-actions top"><button type="button" class="btn play" data-mx-share>' + tx('Partager ce mix') + '</button><button type="button" class="btn" data-mx-save>' + o.saveLabel + '</button><button type="button" class="btn" data-mx-regen>' + tx('Autre tirage') + '</button><button type="button" class="btn ghost" data-mx-edit>' + tx('Modifier') + '</button></div>' +
+      '<div class="mx-actions mx-do"><button type="button" class="btn play" data-mx-share>' + tx('Partager ce mix') + '</button><button type="button" class="btn" data-mx-save>' + o.saveLabel + '</button><button type="button" class="btn" data-mx-regen>' + tx('Autre tirage') + '</button><button type="button" class="btn ghost" data-mx-edit>' + tx('Modifier') + '</button></div>' +
       '<p class="mx-note" id="mx-note" role="status"></p>' +
       '<ol class="mx-list">' + r.tracks.map((x, n) => '<li><span class="mx-num">' + (n + 1) + '</span><span class="mx-dot" style="background:' + MX_UCOL[uOf(x.i)] + '"></span><span class="mx-x"><b>' + E(x.t.title) +
         '</b><span>' + E(x.t.artist) + ' · ' + E(its[x.i].name) + '</span></span>' + favTrackBtn(x.t) + '<a ' + listenAttrs(x.t) + ' aria-label="' + tx('Écouter {0}', E(x.t.title)) +
