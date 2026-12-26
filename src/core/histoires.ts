@@ -1,9 +1,10 @@
 /**
  * Réglages et rotation des histoires du jour, gardés sur l'appareil.
  * Une nouvelle histoire à chaque heure choisie : d'abord celles pas encore vues (tes styles en premier),
- * puis la plus anciennement vue. Le même calcul sert à la carte d'accueil et aux notifications programmées.
+ * chacun dans un ordre propre à l'appareil, puis la plus anciennement vue. Le même calcul sert à la carte d'accueil et aux notifications programmées.
  */
 import { HISTOIRES, type Histoire } from '../data/histoires';
+import { empreinte } from './cle';
 import { profile } from './profile';
 
 const KEY = 'moodbox-histoires', MAX = 3;
@@ -24,12 +25,14 @@ interface Etat { id: string; /** Moment de la dernière rotation. */ t: number; 
 
 const frais = (): Reglages => ({ show: true, n: 1, at: [540, 780, 1140], notif: false, annivShow: true, anniv: false, annivAt: 600 });
 export const hj: Reglages = frais();
-let etat: Etat | null = null, onChange = (): void => {};
+/** Tiré une fois par appareil : deux personnes aux mêmes goûts ne lisent pas la même histoire le même jour. */
+const tirage = (): string => Math.random().toString(36).slice(2, 10);
+let graine = tirage(), etat: Etat | null = null, onChange = (): void => {};
 
 /** Appelé quand la suite des histoires change : les notifications sont à reprogrammer. */
 export const onHistoires = (f: () => void): void => { onChange = f; };
 
-const save = (): void => { try { localStorage.setItem(KEY, JSON.stringify({ ...hj, etat })); } catch { /* stockage indisponible */ } };
+const save = (): void => { try { localStorage.setItem(KEY, JSON.stringify({ ...hj, etat, graine })); } catch { /* stockage indisponible */ } };
 const connue = (id: unknown): id is string => HISTOIRES.some((h) => h.id === id);
 const minute = (m: unknown): m is number => Number.isInteger(m) && (m as number) >= 0 && (m as number) < 1440;
 export const histoire = (id: string): Histoire | undefined => HISTOIRES.find((h) => h.id === id);
@@ -38,6 +41,7 @@ export function loadHistoires(): void {
   try {
     const p = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!p) return;
+    if (typeof p.graine === 'string' && p.graine) graine = p.graine;
     hj.show = p.show !== false;
     hj.notif = p.notif === true;
     hj.annivShow = p.annivShow !== false;
@@ -46,6 +50,7 @@ export function loadHistoires(): void {
     if (Number.isInteger(p.n) && p.n >= 1 && p.n <= MAX) hj.n = p.n;
     if (Array.isArray(p.at) && p.at.length === MAX && p.at.every(minute)) hj.at = p.at;
     if (connue(p.etat?.id) && Number.isFinite(p.etat.t) && Array.isArray(p.etat.vues)) etat = { id: p.etat.id, t: Math.min(p.etat.t, Date.now()), vues: p.etat.vues.filter(connue) };
+    if (p.graine !== graine) save(); // réglages d'avant le tirage
   } catch { /* stockage indisponible */ }
 }
 
@@ -78,9 +83,9 @@ export function rendezVous(from: number, max: number, to = Infinity): number[] {
 const aimee = (h: Histoire): boolean => profile.tastes.includes(h.style);
 const voir = (vues: string[], id: string): string[] => [...vues.filter((v) => v !== id), id];
 
-/** Prochaine histoire : jamais vue et aimée, jamais vue, puis la plus ancienne. */
+/** Prochaine histoire : jamais vue et aimée, jamais vue, puis la plus ancienne. Parmi les jamais vues, l'ordre dépend de l'appareil. */
 function suivante(vues: string[]): string {
-  const neuves = HISTOIRES.filter((h) => !vues.includes(h.id));
+  const rang = (h: Histoire): string => empreinte(graine + h.id), neuves = HISTOIRES.filter((h) => !vues.includes(h.id)).sort((a, b) => (rang(a) < rang(b) ? -1 : 1));
   return (neuves.find(aimee) ?? neuves[0])?.id ?? vues.find((v) => v !== vues[vues.length - 1]) ?? HISTOIRES[0].id;
 }
 
@@ -140,6 +145,7 @@ export function trieHeures(): void {
 export function resetHistoires(): void {
   Object.assign(hj, frais());
   etat = null;
+  graine = tirage();
   try { localStorage.removeItem(KEY); } catch { /* stockage indisponible */ }
   onChange();
 }

@@ -11,7 +11,7 @@ const lire = (f) => readFileSync('dist/' + f, 'utf8'), INDEX = JSON.parse(lire('
 const dir = mkdtempSync(join(tmpdir(), 'moodbox-contenus-')), out = join(dir, 'x.mjs');
 await build({
   stdin: { contents: `export * from './src/core/contenus'; export { empreinte } from './src/core/cle'; export { items } from './src/core/constants'; export { setLang } from './src/core/i18n';
-export { HISTOIRES } from './src/data/histoires'; export { ANNIVERSAIRES } from './src/data/anniversaires'; export * as H from './src/core/histoires';`, resolveDir: process.cwd(), loader: 'ts' },
+export { HISTOIRES } from './src/data/histoires'; export { ANNIVERSAIRES } from './src/data/anniversaires'; export * as H from './src/core/histoires'; export { profile } from './src/core/profile';`, resolveDir: process.cwd(), loader: 'ts' },
   bundle: true, format: 'esm', outfile: out, define: { __CONTENUS__: JSON.stringify(INDEX), 'import.meta.env.VITE_API_BASE': '""' },
   plugins: [{ name: 'natif', setup(b) { b.onLoad({ filter: /src\/core\/native\.ts$/ }, () => ({ contents: `export const isNative = () => true; export const WEB_URL = 'https://site/';`, loader: 'ts' })); } }],
 });
@@ -59,6 +59,21 @@ const essais = {
   },
   async 'artiste retiré des anniversaires'() {
     publie({ a: annivs.slice(1) }); const a = await app(); await a.majContenus(); assert.ok(!a.ANNIVERSAIRES.some((x) => x.nom === annivs[0].nom)); assert.equal(a.ANNIVERSAIRES.length, annivs.length - 1);
+  },
+  async 'histoires : un ordre par appareil, ses styles d’abord, stable après relance, carte et notifications d’accord'() {
+    const ordres = new Set(), premieres = new Set();
+    for (let i = 0; i < 40; i++) {
+      memoire.clear(); let a = await app(); a.profile.tastes = ['Rock', 'Disco'];
+      const une = a.H.histoireDuJour(), suite = a.H.programme(32).map((x) => x.h.id), aimees = a.HISTOIRES.filter((h) => a.profile.tastes.includes(h.style)).map((h) => h.id);
+      const tout = [une.id, ...suite]; assert.equal(new Set(tout).size, a.HISTOIRES.length);
+      assert.deepEqual(tout.slice(0, aimees.length).sort(), aimees.sort());
+      a = await app(); a.profile.tastes = ['Rock', 'Disco']; assert.equal(a.H.histoireDuJour().id, une.id); assert.deepEqual(a.H.programme(32).map((x) => x.h.id), suite);
+      const t = a.H.programme(1)[0].t + 1000; assert.equal(a.H.histoireDuJour(t).id, suite[0]);
+      ordres.add(tout.join()); memoire.clear(); a = await app(); a.profile.tastes = []; premieres.add(a.H.histoireDuJour().id);
+    }
+    assert.ok(ordres.size > 35 && premieres.size > 12, ordres.size + ' ordres, ' + premieres.size + ' premières');
+    memoire.clear(); memoire.set('moodbox-histoires', JSON.stringify({ n: 1, at: [540, 780, 1140], etat: { id: 'take-five', t: Date.now(), vues: ['take-five'] } }));
+    const a = await app(); assert.equal(a.H.histoireDuJour().id, 'take-five'); assert.ok(JSON.parse(memoire.get('moodbox-histoires')).graine); memoire.clear();
   },
   async 'mood modifié : au démarrage suivant, liens Spotify gardés, histoires et anniversaires intacts'() {
     const m = copie(funk); m.tracks.push(m.tracks.shift()); m.tracks[99] = { title: 'Titre neuf', artist: 'Essai' }; m.mots.fr[1] = 'Nouvelle phrase'; m.mots.en[1] = 'New line';
