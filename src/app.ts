@@ -7,6 +7,7 @@ import { drawCovers } from './ui/covers';
 import { openIntro, type IntroExit } from './ui/intro';
 import { openPlatformSheet } from './ui/platform';
 import { linkOn, playlistOn, trackOf } from './core/platform';
+import { loadContenus, majContenus } from './core/contenus';
 import { loadLiens, majLiens } from './core/liens';
 import type { Platform, Track } from './core/types';
 import { frame, initScope, readScope, resizeScope, scopeTarget } from './ui/scope';
@@ -26,7 +27,7 @@ import { openAnniversaires } from './ui/anniversaires';
 import { askNotifs, isNative, onNotif, onWidgetMood, planNotifs, syncStatusBar, tap } from './core/native';
 import { age, ANNIV, annivAVenir } from './core/anniversaires';
 import type { Anniversaire } from './data/anniversaires';
-import { hj, histoire, histoireDuJour, loadHistoires, onHistoires, programme, regle, stylesChanges, trieHeures } from './core/histoires';
+import { hj, histoire, histoireDuJour, histoiresChangees, loadHistoires, onHistoires, programme, regle, stylesChanges, trieHeures } from './core/histoires';
 import type { Histoire } from './data/histoires';
 import { drop } from './core/vault';
 import { isField, loadProfile, netUrl, NETS, profile, setField, toggleTaste, type Net } from './core/profile';
@@ -414,6 +415,16 @@ function onHistoireAtEnd(e: Event): void {
   });
 }
 
+/** Nouveautés du site : liens, histoires, anniversaires. L'accueil se redessine si rien n'est ouvert par-dessus. */
+function majSite(): void {
+  void majLiens();
+  void majContenus().then((change) => {
+    if (!change) return;
+    histoiresChangees();
+    if (st.tab === 'moods' && !document.querySelector('.hj-ov,.pf-ov')) render($('screen').scrollTop);
+  });
+}
+
 let planT = 0;
 /** Textes posés dans index.html, et notifications déjà programmées : ils suivent la langue. */
 onLang((l) => {
@@ -572,6 +583,7 @@ function clock(): void {
 const closeSheets = (): void => document.querySelectorAll('.hj-ov [data-hj-x],.intro-ov [data-i-close],.ps-ov [data-ps-x],.pf-ov [data-pf-x]').forEach((b) => (b as HTMLElement).click());
 
 export function start(): void {
+  loadContenus();
   loadPrefs();
   loadLiens();
   loadProfile();
@@ -601,7 +613,7 @@ export function start(): void {
   onRemoteChange(onRemote);
   onPlayer(renderPlayer);
   startSync();
-  void majLiens();
+  majSite();
   initScope(items[st.sel]);
   render();
   readScope();
@@ -632,7 +644,7 @@ export function start(): void {
     if (document.hidden) { vue = cartes(); return; }
     refresh();
     planHistoires();
-    void majLiens();
+    majSite();
     // Nouvelle histoire ou nouveau jour pendant l'absence.
     if (cartes() !== vue && st.tab === 'moods' && !document.querySelector('.hj-ov')) render($('screen').scrollTop);
   });

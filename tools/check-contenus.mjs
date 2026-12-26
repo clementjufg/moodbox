@@ -1,0 +1,104 @@
+// Vérifie les contenus envoyés à l'app sans nouvelle version (npm run check:contenus, après npm run build) :
+// l'app, simulée, lit dist/contenus.json et ses fichiers, puis des versions modifiées, abîmées, hostiles ou absentes.
+import { build } from 'esbuild';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import assert from 'node:assert/strict';
+
+const lire = (f) => readFileSync('dist/' + f, 'utf8'), INDEX = JSON.parse(lire('contenus.json'));
+const dir = mkdtempSync(join(tmpdir(), 'moodbox-contenus-')), out = join(dir, 'x.mjs');
+await build({
+  stdin: { contents: `export * from './src/core/contenus'; export { empreinte } from './src/core/cle'; export { items } from './src/core/constants'; export { setLang } from './src/core/i18n';
+export { HISTOIRES } from './src/data/histoires'; export { ANNIVERSAIRES } from './src/data/anniversaires'; export * as H from './src/core/histoires';`, resolveDir: process.cwd(), loader: 'ts' },
+  bundle: true, format: 'esm', outfile: out, define: { __CONTENUS__: JSON.stringify(INDEX), 'import.meta.env.VITE_API_BASE': '""' },
+  plugins: [{ name: 'natif', setup(b) { b.onLoad({ filter: /src\/core\/native\.ts$/ }, () => ({ contents: `export const isNative = () => true; export const WEB_URL = 'https://site/';`, loader: 'ts' })); } }],
+});
+
+let site = {}, demandes = [], n = 0;
+const memoire = new Map();
+globalThis.localStorage = { getItem: (k) => memoire.get(k) ?? null, setItem: (k, v) => { memoire.set(k, v); }, removeItem: (k) => { memoire.delete(k); } };
+globalThis.addEventListener = () => {};
+globalThis.document = { documentElement: {}, querySelectorAll: () => [] };
+globalThis.fetch = async (u) => { const f = u.replace('https://site/', ''); demandes.push(f); if (site === null) throw new Error('hors ligne'); return f in site ? new Response(site[f]) : new Response('', { status: 404 }); };
+/** Un démarrage de l'app : modules neufs, même stockage. */
+const app = async () => { const a = await import(pathToFileURL(out).href + '?' + ++n); a.loadContenus(); a.H.loadHistoires(); demandes = []; return a; };
+/** 13 h ont passé : l'app redemande. */
+const plusTard = () => { const g = JSON.parse(memoire.get('moodbox-contenus')); g.t -= 13 * 3600e3; memoire.set('moodbox-contenus', JSON.stringify(g)); };
+
+const e = (await app()).empreinte;
+const histoires = JSON.parse(lire('contenus/' + INDEX.h + '.json')), annivs = JSON.parse(lire('contenus/' + INDEX.a + '.json')), funk = JSON.parse(lire('contenus/' + INDEX.m.funk + '.json'));
+/** Site avec ces contenus à la place de ceux livrés. */
+const publie = ({ h, a, m = {}, v = 1 } = {}) => {
+  const x = { ...INDEX, v, m: { ...INDEX.m } }, s = {}, range = (o) => { const t = typeof o === 'string' ? o : JSON.stringify(o), k = e(t); s['contenus/' + k + '.json'] = t; return k; };
+  if (h) x.h = range(h);
+  if (a) x.a = range(a);
+  for (const [id, o] of Object.entries(m)) x.m[id] = range(o);
+  s['contenus.json'] = JSON.stringify(x);
+  site = s;
+};
+const copie = (x) => structuredClone(x), neuve = copie(histoires[0]);
+neuve.h.id = 'essai'; neuve.h.title = 'Essai'; neuve.h.pages[1].art = 'platine'; neuve.en.title = 'Test';
+
+const essais = {
+  async 'rien de nouveau : seul l’index est lu, puis plus rien pendant 12 h'() {
+    publie(); const a = await app();
+    assert.equal(await a.majContenus(), false); assert.deepEqual(demandes, ['contenus.json']);
+    await a.majContenus(); assert.equal(demandes.length, 1);
+  },
+  async 'histoire ajoutée : visible tout de suite, traduite, et au démarrage hors ligne'() {
+    publie({ h: [neuve, ...histoires] }); let a = await app();
+    assert.equal(await a.majContenus(), true); assert.equal(a.HISTOIRES.length, histoires.length + 1);
+    site = null; a = await app(); assert.equal(a.HISTOIRES[0].title, 'Essai'); a.setLang('en'); assert.equal(a.HISTOIRES[0].title, 'Test'); a.setLang('fr'); assert.equal(a.HISTOIRES[0].title, 'Essai');
+  },
+  async 'histoire retirée alors qu’elle est affichée : une autre prend sa place'() {
+    publie({ h: [neuve] }); let a = await app(); await a.majContenus(); a.H.histoiresChangees(); assert.equal(a.H.histoireDuJour().id, 'essai');
+    plusTard(); publie(); a = await app(); assert.equal(await a.majContenus(), true); a.H.histoiresChangees();
+    assert.equal(a.HISTOIRES.length, histoires.length); assert.ok(a.H.histoireDuJour().title); assert.ok(a.H.programme(30).every((x) => x.h));
+  },
+  async 'artiste retiré des anniversaires'() {
+    publie({ a: annivs.slice(1) }); const a = await app(); await a.majContenus(); assert.ok(!a.ANNIVERSAIRES.some((x) => x.nom === annivs[0].nom)); assert.equal(a.ANNIVERSAIRES.length, annivs.length - 1);
+  },
+  async 'mood modifié : au démarrage suivant, liens Spotify gardés, histoires et anniversaires intacts'() {
+    const m = copie(funk); m.tracks.push(m.tracks.shift()); m.tracks[99] = { title: 'Titre neuf', artist: 'Essai' }; m.mots.fr[1] = 'Nouvelle phrase'; m.mots.en[1] = 'New line';
+    publie({ m: { funk: m } }); let a = await app(); const avant = a.items.find((x) => x.id === 'funk').tracks[1];
+    await a.majContenus(); assert.equal(a.items.find((x) => x.id === 'funk').tracks[1], avant); assert.equal(demandes.length, 2);
+    a = await app(); const f = a.items.find((x) => x.id === 'funk'); assert.equal(f.tracks[99].title, 'Titre neuf'); assert.equal(f.desc, 'Nouvelle phrase'); assert.equal(f.tracks[0].sp, avant.sp); assert.equal(f.tracks.length, 100);
+    a.setLang('en'); assert.equal(f.desc, 'New line');
+    plusTard(); publie(); a = await app(); await a.majContenus(); a = await app(); assert.equal(a.items.find((x) => x.id === 'funk').desc, funk.mots.fr[1]);
+  },
+  async 'dessin, style ou morceau inconnu : seule cette histoire attend'() {
+    const l = ['art', 'style', 'track'].map((q) => { const x = copie(neuve); x.h.id = 'x-' + q; if (q === 'art') x.h.pages[1].art = 'constructor'; else x.h[q] = 'Inconnu'; return x; });
+    publie({ h: [...l, ...histoires] }); const a = await app(); await a.majContenus(); assert.equal(a.HISTOIRES.length, histoires.length);
+  },
+  async 'contenu hostile : balises, couleurs et adresses refusées'() {
+    const x = copie(neuve), y = copie(neuve), m = copie(funk); x.h.title = '<img src=x onerror=alert(1)>'; y.h.pages[0].bg = 'red;background:url(//x)'; m.url = 'javascript:alert(1)';
+    publie({ h: [x, y], a: [{ ...annivs[0], nom: '<b>x</b>' }], m: { funk: m } }); let a = await app(); await a.majContenus(); a = await app();
+    assert.equal(a.HISTOIRES.length, histoires.length); assert.equal(a.ANNIVERSAIRES.length, annivs.length); assert.equal(a.items.find((z) => z.id === 'funk').url, funk.url);
+  },
+  async 'fichier coupé, page d’erreur, format futur, hors ligne : l’app garde ses contenus et réessaie'() {
+    for (const casse of [
+      () => { publie({ h: [neuve] }); for (const k in site) if (k !== 'contenus.json') site[k] = site[k].slice(0, 200); },
+      () => { publie(); site['contenus.json'] = '<!doctype html>'; },
+      () => { publie({ h: [neuve], v: 2 }); }, () => { site = {}; }, () => { site = null; },
+      () => { publie({ h: [] }); }, () => { publie({ h: 'null', a: '{"a":1}' }); }]) {
+      memoire.clear(); casse(); const a = await app(); assert.equal(await a.majContenus(), false); assert.equal(a.HISTOIRES.length, histoires.length); assert.equal(a.ANNIVERSAIRES.length, annivs.length);
+    }
+    memoire.clear(); site = null; const a = await app(); await a.majContenus(); publie({ h: [neuve] }); assert.equal(await a.majContenus(), true);
+  },
+  async 'stockage abîmé ou d’une ancienne version de l’app : ignoré'() {
+    publie({ h: [neuve] }); let a = await app(); await a.majContenus(); const g = JSON.parse(memoire.get('moodbox-contenus'));
+    for (const x of [{ ...g, b: 'autre' }, { ...g, h: { ...g.h, s: g.h.s + ' ' } }, { ...g, m: null }, [], 'x']) { memoire.set('moodbox-contenus', JSON.stringify(x)); a = await app(); assert.equal(a.HISTOIRES.length, histoires.length); }
+    memoire.set('moodbox-contenus', '{'); a = await app(); assert.equal(a.HISTOIRES.length, histoires.length);
+  },
+};
+
+let ko = 0;
+for (const [nom, f] of Object.entries(essais)) {
+  memoire.clear();
+  try { await f(); console.log('✓ ' + nom); } catch (x) { ko++; console.log('✗ ' + nom + '\n  ' + (x.stack || x).split('\n').slice(0, 4).join('\n  ')); }
+}
+rmSync(dir, { recursive: true });
+console.log(ko ? ko + ' essai(s) raté(s)' : Object.keys(essais).length + '/' + Object.keys(essais).length + ' essais réussis');
+process.exit(ko ? 1 : 0);

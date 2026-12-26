@@ -2,6 +2,7 @@ import { tx } from '../core/i18n';
 import { type Anim, circle, clamp, ease, f1, GREY, INK, knob, LIGHT, ORANGE, PAPER, RED, TAU, YELLOW, all, one, rect, set, times, tr, wrap } from './dessins-outils';
 import { SUITE_A } from './dessins-a';
 import { SUITE_B } from './dessins-b';
+import { COMMUNS } from './dessins-communs';
 
 // Dessins animés des histoires du jour ; les outils et la règle du jeu sont dans dessins-outils.ts.
 
@@ -313,5 +314,5 @@ const mars: Anim = {
   },
 };
 
-export const DESSINS = { tb303, knob: bouton, floor, pizza, voiture, carnet, scene, jet, micro, ampli, lame, hitparade, salle, pluie, clavier, piscine, nuit, mars, ...SUITE_A, ...SUITE_B } satisfies Record<string, Anim>;
+export const DESSINS = { tb303, knob: bouton, floor, pizza, voiture, carnet, scene, jet, micro, ampli, lame, hitparade, salle, pluie, clavier, piscine, nuit, mars, ...SUITE_A, ...SUITE_B, ...COMMUNS } satisfies Record<string, Anim>;
 export type Dessin = keyof typeof DESSINS;

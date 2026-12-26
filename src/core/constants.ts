@@ -1,14 +1,17 @@
 import type { Mood } from './types';
 import moodsJson from '../data/moods.json';
 import traduits from '../data/moods.lang.json';
-import { onLang, suitLangue } from './i18n';
+import { lang, onLang, suitLangue, type Lang } from './i18n';
 
 export const items = moodsJson as Mood[];
 
 /* Nom, phrase et mots-clés des moods suivent la langue ; id, titres et liens ne changent jamais. */
-type Textes = [name: string, desc: string, ...tags: string[]];
+export type Textes = [name: string, desc: string, ...tags: string[]];
 const MOTS = items.map((m) => ({ fr: [m.name, m.desc, ...m.tags] as Textes, ...(traduits as unknown as Record<string, { en: Textes; es: Textes }>)[m.id] }));
-onLang((l) => items.forEach((m, i) => { [m.name, m.desc, ...m.tags] = MOTS[i][l] ?? MOTS[i].fr; }));
+const poseMots = (l: Lang, i: number): void => { const m = items[i]; [m.name, m.desc, ...m.tags] = MOTS[i][l] ?? MOTS[i].fr; };
+onLang((l) => items.forEach((_, i) => poseMots(l, i)));
+/** Nouveaux textes d'un mood, reçus du site (src/core/contenus.ts). */
+export function remplaceMots(i: number, mots: Record<Lang, Textes>): void { MOTS[i] = mots; poseMots(lang, i); }
 
 /** Mots cherchables d'un mood, dans les trois langues : on le trouve sous le nom qu'on lui connaît. */
 export const moodWords = (i: number): string => Object.values(MOTS[i]).flat().join(' ').toLowerCase();

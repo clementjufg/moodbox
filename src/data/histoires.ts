@@ -1,7 +1,7 @@
 import type { Dessin } from '../ui/dessins';
 import type { Style } from './styles';
-import { onLang, tx } from '../core/i18n';
-import { TRADUITES } from './histoires.lang';
+import { lang, onLang, tx, type Lang } from '../core/i18n';
+import { TRADUITES, type Texte } from './histoires.lang';
 
 // Histoires du jour : une minute à lire, un morceau à écouter.
 // Règles : chaque fait recoupé dans les sources citées, un visuel animé par page, le texte d'un bloc et jamais deux pages de suite à la même place.
@@ -326,10 +326,18 @@ export const HISTOIRES: Histoire[] = [{
   sources: 'Wikipédia, Tetris.com, Official Charts, Legends Revealed',
 }];
 
+/** Une histoire avec ses traductions, telle que le site l'envoie à l'app (src/core/contenus.ts). */
+export interface HistoireSource { h: Histoire; en: Texte; es: Texte }
+
 /* La traduction remplace le texte sur place : dessins, couleurs et morceau restent ceux de l'histoire. */
-const FR = HISTOIRES.map((h) => ({ title: h.title, pages: h.pages.map((p): [string, string] => [p.head, p.text]) }));
-onLang((l) => HISTOIRES.forEach((h, i) => {
-  const x = l === 'fr' ? null : TRADUITES[h.id]?.[l];
-  h.title = x?.title ?? FR[i].title;
-  h.pages.forEach((p, k) => { [p.head, p.text] = !x ? FR[i].pages[k] : k ? x.pages[k - 1] : [x.title, tx(SUITE)]; });
-}));
+let sources: HistoireSource[] = HISTOIRES.map((h) => ({ h: structuredClone(h), ...TRADUITES[h.id] }));
+const traduit = ({ h, en, es }: HistoireSource, l: Lang): Histoire => {
+  const x = l === 'fr' ? null : l === 'en' ? en : es;
+  return !x ? h : { ...h, title: x.title, pages: h.pages.map((p, k) => ({ ...p, head: k ? x.pages[k - 1][0] : x.title, text: k ? x.pages[k - 1][1] : tx(SUITE) })) };
+};
+const pose = (l: Lang): void => { HISTOIRES.splice(0, HISTOIRES.length, ...sources.map((s) => traduit(s, l))); };
+onLang(pose);
+
+export const sourcesHistoires = (): HistoireSource[] => sources;
+/** Remplace toutes les histoires par celles du site. */
+export function remplaceHistoires(l: HistoireSource[]): void { sources = l; pose(lang); }

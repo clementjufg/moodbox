@@ -99,7 +99,7 @@ export function openHistoire(host: HTMLElement, onShare: (h: Histoire, mood: num
     else if (t.closest('[data-hj-x]')) close(!e.isTrusted);
     else if (t.closest('[data-hj-share]')) onShare(h, mood);
     else if (t.closest('[data-hj-more]')) {
-      h = HISTOIRES[(HISTOIRES.indexOf(h) + 1) % HISTOIRES.length];
+      h = HISTOIRES[(HISTOIRES.findIndex((x) => x.id === h.id) + 1) % HISTOIRES.length];
       mood = moodOf(h); last = h.pages.length - 1; track = trackIn(h); at = 0;
       lue(h.id);
       draw();

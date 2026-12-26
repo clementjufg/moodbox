@@ -1,7 +1,14 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
-import { cle } from './src/core/cle';
+import { type Connu, FORMAT, type Index, litAnniversaires, litHistoires, litMood, sourceMood } from './src/core/contenus-format';
+import { cle, empreinte } from './src/core/cle';
+import type { Textes } from './src/core/constants';
 import type { Mood } from './src/core/types';
+import { ANNIVERSAIRES } from './src/data/anniversaires';
+import { sourcesHistoires } from './src/data/histoires';
+import { STYLES } from './src/data/styles';
+import { DESSINS } from './src/ui/dessins';
+import { COMMUNS } from './src/ui/dessins-communs';
 
 /** Écrit dist/liens.json : les liens Spotify à jour, que l'app iPhone relit sans nouvelle version (src/core/liens.ts). */
 const liens = (): Plugin => ({
@@ -20,6 +27,32 @@ const liens = (): Plugin => ({
       }
     }
     this.emitFile({ type: 'asset', fileName: 'liens.json', source: JSON.stringify({ m, t }) });
+  },
+});
+
+/** Histoires, anniversaires et moods, que l'app relit sans nouvelle version (src/core/contenus.ts) : l'index et les fichiers. */
+function contenus(): { index: Index; fichiers: Record<string, string> } {
+  const moods = JSON.parse(readFileSync('src/data/moods.json', 'utf8')) as Mood[];
+  const mots = JSON.parse(readFileSync('src/data/moods.lang.json', 'utf8')) as Record<string, { en: Textes; es: Textes }>;
+  const fichiers: Record<string, string> = {}, range = (x: unknown): string => { const s = JSON.stringify(x), k = empreinte(s); fichiers[k] = s; return k; };
+  const connu: Connu = { style: (s) => (STYLES as readonly string[]).includes(s), dessin: (s) => s in DESSINS, titre: (m, t) => !!moods.find((x) => x.id === m)?.tracks.some((y) => y.title === t) };
+  const h = range(sourcesHistoires()), a = range(ANNIVERSAIRES), m = Object.fromEntries(moods.map((x) => [x.id, range(sourceMood(x, mots[x.id]))]));
+  // Les dessins passe-partout sont tracés à l'encre : sur un fond noir, on n'en voit plus la moitié.
+  const noires = sourcesHistoires().filter((x) => x.h.pages.some((p) => p.art in COMMUNS && ['#1b1d1f', '#0b0b12'].includes(p.bg))).map((x) => x.h.id);
+  if (noires.length) throw new Error('Dessin passe-partout sur fond noir : ' + noires.join(', '));
+  // L'app écarterait en silence ce qui sort du format : la construction, elle, s'arrête.
+  const nh = litHistoires(fichiers[h], connu)?.length ?? 0, na = litAnniversaires(fichiers[a], connu)?.length ?? 0;
+  const perdues = sourcesHistoires().length - nh, perdus = ANNIVERSAIRES.length - na, moodsKo = moods.filter((x) => !litMood(fichiers[m[x.id]], x.id)).map((x) => x.id);
+  if (perdues || perdus || moodsKo.length) throw new Error('Contenus refusés par l’app : ' + perdues + ' histoire(s), ' + perdus + ' anniversaire(s), moods ' + (moodsKo.join(', ') || 'ok'));
+  return { index: { v: FORMAT, h, a, m }, fichiers };
+}
+const C = contenus();
+const contenusSite = (): Plugin => ({
+  name: 'contenus',
+  apply: 'build',
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'contenus.json', source: JSON.stringify(C.index) });
+    for (const [k, s] of Object.entries(C.fichiers)) this.emitFile({ type: 'asset', fileName: 'contenus/' + k + '.json', source: s });
   },
 });
 
@@ -47,7 +80,8 @@ const vitrine = (): Plugin => ({
 const app = process.env.CIBLE === 'app';
 
 export default defineConfig({
-  plugins: app ? [liens()] : [liens(), vitrine()],
+  plugins: app ? [liens()] : [liens(), contenusSite(), vitrine()],
+  define: { __CONTENUS__: JSON.stringify(C.index) },
   build: { target: 'es2020', chunkSizeWarningLimit: 1500, outDir: app ? 'dist-app' : 'dist' },
   server: { host: true },
 });

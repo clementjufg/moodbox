@@ -1,5 +1,5 @@
 /** Histoires du jour en anglais et en espagnol : titre, puis [titre, texte] des pages 2 à 5. Mêmes faits, mêmes sources. */
-interface Texte { title: string; pages: [head: string, text: string][] }
+export interface Texte { title: string; pages: [head: string, text: string][] }
 
 export const TRADUITES: Record<string, { en: Texte; es: Texte }> = {
   'acid-house': {

@@ -49,6 +49,16 @@ export function loadHistoires(): void {
   } catch { /* stockage indisponible */ }
 }
 
+/** La liste des histoires vient de changer : oublie celles qui n'existent plus. */
+export function histoiresChangees(): void {
+  if (etat) {
+    const vues = etat.vues.filter(connue), id = connue(etat.id) ? etat.id : suivante(vues);
+    etat = { ...etat, id, vues: connue(etat.id) ? vues : voir(vues, id) };
+    save();
+  }
+  onChange();
+}
+
 /** Heures utiles, triées et sans doublon. */
 export const heures = (): number[] => [...new Set(hj.at.slice(0, hj.n))].sort((a, b) => a - b);
 

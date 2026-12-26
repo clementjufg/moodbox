@@ -1,3 +1,7 @@
-# L'app iPhone (capacitor://localhost) lit ce fichier depuis une autre origine.
+# L'app iPhone (capacitor://localhost) lit ces fichiers depuis une autre origine.
 /liens.json
+  Access-Control-Allow-Origin: *
+/contenus.json
+  Access-Control-Allow-Origin: *
+/contenus/*
   Access-Control-Allow-Origin: *
