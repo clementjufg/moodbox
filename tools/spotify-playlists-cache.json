@@ -75,5 +75,41 @@
   "piano-solo": {
     "id": "4oHrR6izDM3ozPzFOzYUVn",
     "n": 96
+  },
+  "cosmique": {
+    "id": "6EQT98wf601QIhAjGR7byn",
+    "n": 94
+  },
+  "deep-work": {
+    "id": "1JYh7ZqSHJTawkGlYbsrwo",
+    "n": 100
+  },
+  "warehouse": {
+    "id": "4qgharxQQll9KBcvunEE4t",
+    "n": 90
+  },
+  "rave-90s": {
+    "id": "4SYfyEyRQZpbyClHvSJPZ0",
+    "n": 93
+  },
+  "tubes-ete": {
+    "id": "62gN3q1Ql9NrkxPyNZCFKE",
+    "n": 99
+  },
+  "automne": {
+    "id": "0tGxMYpGBE2TRCRkCkMK9t",
+    "n": 100
+  },
+  "annees-70": {
+    "id": "6iVEj3tbpAy2FuDKZ2taJB",
+    "n": 100
+  },
+  "annees-80": {
+    "id": "1n8pDZseX7vAdOKAbC2lcZ",
+    "n": 100
+  },
+  "annees-2000": {
+    "id": "1iBqLq1kXWXo438CvBZw1f",
+    "n": 100
   }
 }
