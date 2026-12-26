@@ -434,7 +434,8 @@
 				);
 				MARKETING_VERSION = 1.3;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
-				PRODUCT_BUNDLE_IDENTIFIER = com.moodboxapp.app;
+				MB_NOM = "Mood Box Test";
+				PRODUCT_BUNDLE_IDENTIFIER = com.moodboxapp.app.test;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_VERSION = 5.0;
@@ -456,6 +457,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.3;
+				MB_NOM = "Mood Box";
 				PRODUCT_BUNDLE_IDENTIFIER = com.moodboxapp.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
@@ -479,7 +481,8 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.3;
-				PRODUCT_BUNDLE_IDENTIFIER = com.moodboxapp.app.widget;
+				MB_NOM = "Mood Box Test";
+				PRODUCT_BUNDLE_IDENTIFIER = com.moodboxapp.app.test.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
@@ -502,6 +505,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.3;
+				MB_NOM = "Mood Box";
 				PRODUCT_BUNDLE_IDENTIFIER = com.moodboxapp.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

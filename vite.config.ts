@@ -56,6 +56,15 @@ const contenusSite = (): Plugin => ({
   },
 });
 
+/** App : jamais de zoom. iOS peut agrandir la page de quelques % (geste, champ touché) et l'app n'offre aucun moyen d'en sortir. Le site, lui, reste zoomable. */
+const sansZoom = (): Plugin => ({
+  name: 'sans-zoom',
+  transformIndexHtml(html) {
+    if (!html.includes('initial-scale=1,')) throw new Error('Balise viewport introuvable.');
+    return html.replace('initial-scale=1,', 'initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no,');
+  },
+});
+
 /** Site : la vitrine (site/) devient la page d'accueil, le jukebox passe à /app. */
 const vitrine = (): Plugin => ({
   name: 'vitrine',
@@ -80,7 +89,7 @@ const vitrine = (): Plugin => ({
 const app = process.env.CIBLE === 'app';
 
 export default defineConfig({
-  plugins: app ? [liens()] : [liens(), contenusSite(), vitrine()],
+  plugins: app ? [liens(), sansZoom()] : [liens(), contenusSite(), vitrine()],
   define: { __CONTENUS__: JSON.stringify(C.index) },
   build: { target: 'es2020', chunkSizeWarningLimit: 1500, outDir: app ? 'dist-app' : 'dist' },
   server: { host: true },
