@@ -43,17 +43,18 @@ const touche = (a: number): Up => (el, t) => {
   d.style.transform = `scale(${u < 0.45 ? 1.5 - 0.5 * out(u, 0.3) : 1 - 0.22 * Math.sin(Math.PI * clamp((u - 0.45) / 0.35))})`;
 };
 const HUMEURS: [string, string][] = [['pluie', '#7C8CFF'], ['fete-maison', '#E8413C'], ['deep-work', '#FF8A3D'], ['apero-soleil', '#E8C547'], ['jazz-club', '#EFE2D6'], ['noel', '#4FB8B0']];
+// Durées en secondes à 120 battements par minute : chaque coupe tombe sur un temps, l'appui sur « Playlist » lance le refrain.
 const cestquoi: Scene[] = [
   { d: 3, html: bgd('#7C8CFF', wave(byId('funk'), 330, '#7C8CFF', NUIT) + text('C’est quoi, Mood Box ?', 'L’app qui choisit ta musique selon ton humeur.', 54, NUIT)) },
-  { d: 3.6, html: bgd(PAPIER, text('Tu pars de ton humeur, pas d’un titre.', '', 38, NUIT) + `<div style="position:absolute;left:28px;right:28px;top:226px;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px">${HUMEURS.map(([id, c]) => `<div data-h><canvas data-m="${id}" data-pal="${PALS.push([c, NUIT]) - 1}" style="display:block;width:100%;height:66px;border-radius:12px"></canvas><p class="p" style="margin:4px 0 0;font-size:14px;font-weight:600;color:${NUIT}">${byId(id).name}</p></div>`).join('')}</div>`),
+  { d: 3, html: bgd(PAPIER, text('Tu pars de ton humeur, pas d’un titre.', '', 38, NUIT) + `<div style="position:absolute;left:28px;right:28px;top:226px;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px">${HUMEURS.map(([id, c]) => `<div data-h><canvas data-m="${id}" data-pal="${PALS.push([c, NUIT]) - 1}" style="display:block;width:100%;height:66px;border-radius:12px"></canvas><p class="p" style="margin:4px 0 0;font-size:14px;font-weight:600;color:${NUIT}">${byId(id).name}</p></div>`).join('')}</div>`),
     up: (el, t) => el.querySelectorAll<HTMLElement>('[data-h]').forEach((h, i) => { h.style.visibility = t > 0.35 + i * 0.16 ? 'visible' : 'hidden'; }) },
-  { d: 3.6, html: bgd('#4FB8B0', text('1. Choisis un univers', 'Il y en a 10, du calme au rock.', 32, NUIT) + demo(['etape-univers'], [50, 45])), up: touche(2.1) },
-  { d: 3.4, html: bgd('#F7B6C8', text('2. Choisis un mood', 'Il y en a 10 par univers, 100 en tout.', 32, NUIT) + demo(['etape-moods'], [26, 54])), up: touche(1.9) },
-  { d: 3.6, html: bgd('#E8C547', text('3. Lance la musique', '100 titres prêts pour ce mood.', 32, NUIT) + demo(['french-touch'], [18, 68.5])), up: touche(2) },
+  { d: 4, html: bgd('#4FB8B0', text('1. Choisis un univers', 'Il y en a 10, du calme au rock.', 32, NUIT) + demo(['etape-univers'], [50, 45])), up: touche(2.4) },
+  { d: 4, html: bgd('#F7B6C8', text('2. Choisis un mood', 'Il y en a 10 par univers, 100 en tout.', 32, NUIT) + demo(['etape-moods'], [26, 54])), up: touche(2.4) },
+  { d: 4, html: bgd('#E8C547', text('3. Lance la musique', '100 titres prêts pour ce mood.', 32, NUIT) + demo(['french-touch'], [18, 68.5])), up: touche(1.4) },
   { d: 3, html: bgd('#E8413C', wave(byId('french-touch'), 330, '#E8413C', NUIT) + text('Avec Apple Music, Spotify ou Deezer.', 'Garde l’appli de musique que tu as déjà.', 46, NUIT)) },
-  { d: 5.4, html: bgd('#FF8A3D', text('Une soirée à préparer ?', '3 questions, et tu as un mix de 100 titres.', 28, NUIT) + demo(['mix-styles', 'mix-resultat'])),
-    up: (el, t) => { rise(420, -2)(el, t); el.querySelector<HTMLElement>('[data-e="1"]')!.style.opacity = t > 2.6 ? '1' : '0'; } },
-  { ...FIN, d: 3.2, html: FIN.html.replace('Mood Box Music, gratuite sur l’App Store.', 'Gratuite et sans pub.<br>Sur l’App Store : Mood\u00a0Box\u00a0Music.') },
+  { d: 5, html: bgd('#FF8A3D', text('Une soirée à préparer ?', '3 questions, et tu as un mix de 100 titres.', 28, NUIT) + demo(['mix-styles', 'mix-resultat'])),
+    up: (el, t) => { rise(420, -2)(el, t); el.querySelector<HTMLElement>('[data-e="1"]')!.style.opacity = t > 3 ? '1' : '0'; } },
+  { ...FIN, d: 4, html: FIN.html.replace('Mood Box Music, gratuite sur l’App Store.', 'Gratuite et sans pub.<br>Sur l’App Store : Mood\u00a0Box\u00a0Music.') },
 ];
 
 /* ---------- 1. Dix univers, dix looks ---------- */
@@ -148,7 +149,8 @@ function seek(t: number): void {
 }
 
 const w = window as unknown as { seek: typeof seek; total: number; ready: boolean };
-w.seek = seek; w.total = total;
+const k = +(q.get('k') ?? 1); // étire toute la vidéo pour suivre un tempo voisin de 120
+w.seek = (t) => seek(t / k); w.total = total * k;
 await Promise.all([...document.images].map((i) => i.decode()));
 await Promise.all(['700 40px "Space Grotesk"', '500 16px Inter', '400 16px Inter'].map((x) => document.fonts.load(x)));
 seek(0); w.ready = true;
