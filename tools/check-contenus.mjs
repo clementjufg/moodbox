@@ -115,19 +115,32 @@ const essais = {
       publie(); let a = await app(); const vues = []; assert.equal(a.V.nbVinyles(), 0);
       for (; jours < 110; jours++) {
         a = await app(); assert.ok(!a.Q.quizFait());
-        const l = a.Q.questionsDuJour(); assert.equal(new Set(l.map((q) => q.h)).size, 3); if (jours < 20) vues.push(...l.map((q) => q.id));
-        if (jours < 10) assert.equal(l[0].h, a.H.histoireDuJour().id);
+        const l = a.Q.questionsDuJour(); assert.equal(new Set(l.map((q) => q.h)).size, 3); const duJour = a.H.histoireDuJour().id;
+        // Les deux questions de cette histoire ont pu déjà passer un autre jour.
+        if (jours < 10 && a.QUESTIONS.some((q) => q.h === duJour && !vues.includes(q.id))) assert.equal(l[0].h, duJour);
+        if (jours < 20) vues.push(...l.map((q) => q.id));
         a.Q.repond(jours % 2 ? l[0].r : (l[0].r + 1) % 3);
         a = await app(); assert.deepEqual(a.Q.questionsDuJour().map((q) => q.id), l.map((q) => q.id)); assert.equal(a.Q.reponses().length, 1); // app fermée en route
         a.Q.repond(l[1].r); a.Q.repond(l[2].r); a.Q.repond(0); assert.equal(a.Q.reponses().length, 3);
-        const g = a.Q.termine(true); assert.equal(g.bonnes, jours % 2 ? 3 : 2); assert.equal(g.dore, !!(jours % 2)); assert.equal(g.neuf, jours < 100); assert.equal(a.V.nbVinyles(), Math.min(100, jours + 1));
-        if (jours === 4) assert.deepEqual(g.lots.map((x) => x.lot.id), ['papier']);
-        if (jours === 99) assert.ok(g.lots.some((x) => x.lot.id === 'or'));
+        const g = a.Q.termine(); assert.equal(g.bonnes, jours % 2 ? 3 : 2); assert.equal(g.dore, !!(jours % 2)); assert.equal(g.neuf, jours < 60); assert.equal(a.V.nbVinyles(), Math.min(60, jours + 1)); assert.ok(g.mood >= 0);
+        if (jours === 2) assert.deepEqual(g.logos.map((x) => x.id), ['papier']); if (jours === 14) assert.deepEqual(g.logos.map((x) => x.id), ['veilleuse']);
+        if (jours === 59) assert.deepEqual(g.logos.map((x) => x.id), ['or']);
         assert.ok(a.Q.quizFait());
       }
       assert.ok(new Set(vues).size >= 58, new Set(vues).size + ' questions différentes sur 60');
-      assert.ok(a.V.LOGOS.every(a.V.estOuvert)); assert.equal(a.V.prochain(true), null); assert.equal(a.V.gagne(3).neuf, false);
-      a.V.choisitDisque('marbre'); assert.equal(a.V.disqueChoisi(), 'marbre');
+      assert.ok(a.V.LOGOS.every(a.V.estOuvert)); assert.equal(a.V.prochain(), null); assert.equal(a.V.gagne().neuf, false); assert.equal(a.V.gagneGeste('mood'), null);
+      a.V.choisitVinyle(42); assert.equal(a.V.vinyleChoisi(), 42);
+    } finally { globalThis.Date = Vraie; }
+  },
+  async 'partages : un vinyle par jour et par sorte, Instagram une seule fois, écouter ne rapporte rien'() {
+    const Vraie = Date; let jours = 0;
+    globalThis.Date = class extends Vraie { constructor(...x) { super(...(x.length ? x : [Vraie.now() + jours * 864e5])); } static now() { return Vraie.now() + jours * 864e5; } };
+    try {
+      publie(); let a = await app(); assert.equal(a.V.vinyleChoisi(), null);
+      const vus = ['histoire', 'anniv', 'mood', 'insta'].map((g) => { const x = a.V.gagneGeste(g); assert.ok(x.neuf && !x.dore); assert.equal(a.V.gagneGeste(g), null); return x.v; });
+      assert.equal(new Set(vus).size, 4); assert.equal(a.V.vinyleChoisi(), vus[3]); assert.equal(a.V.prochain().lot.id, 'signal');
+      jours = 1; a = await app(); assert.equal(a.V.nbVinyles(), 4); assert.ok(a.V.gagneGeste('mood')); assert.equal(a.V.gagneGeste('insta'), null); assert.equal(a.V.nbVinyles(), 5);
+      a.V.choisitVinyle(59); assert.notEqual(a.V.vinyleChoisi(), 59);
     } finally { globalThis.Date = Vraie; }
   },
   async 'stockage abîmé ou d’une ancienne version de l’app : ignoré'() {

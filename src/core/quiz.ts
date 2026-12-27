@@ -9,7 +9,8 @@ import { empreinte } from './cle';
 import { histoire, histoireDuJour } from './histoires';
 import { lang } from './i18n';
 import { aime } from './profile';
-import { aGagner, gagne, type Gain } from './vinyles';
+import { jour } from './utils';
+import { gagne, type Gain } from './vinyles';
 import { get, put } from './vault';
 
 const KEY = 'moodbox-quiz';
@@ -31,8 +32,6 @@ const save = (): void => { try { localStorage.setItem(KEY, JSON.stringify(etat))
 
 export const enonce = (q: Question): Enonce => q[lang];
 const moodDe = (h: Histoire): number => items.findIndex((m) => m.id === h.mood);
-
-const jour = (d = new Date()): string => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
 /** Vrai si le quiz d'aujourd'hui est fait, ici ou sur un autre appareil du compte. */
 export const quizFait = (): boolean => get('s', 'quiz') === jour();
@@ -60,17 +59,17 @@ export function questionsDuJour(): Question[] {
 export const reponses = (): readonly number[] => { questionsDuJour(); return etat.r; };
 export function repond(i: number): void { if (etat.r.length < etat.q.length) { etat.r = [...etat.r, i]; save(); } }
 
-export interface Resultat extends Gain { bonnes: number }
+/** mood : celui de la première question, pour l'image et le lien du score partagé. */
+export interface Resultat extends Gain { bonnes: number; mood: number }
 
 /** Fin du quiz : range le vinyle, doré sans aucune erreur. */
-export function termine(logos: boolean): Resultat {
-  const l = questionsDuJour(), bonnes = l.filter((q, i) => q.r === etat.r[i]).length, dore = bonnes === l.length;
-  const g = gagne(aGagner(l.map((q) => moodDe(histoire(q.h)!)), dore), dore, logos);
+export function termine(): Resultat {
+  const l = questionsDuJour(), bonnes = l.filter((q, i) => q.r === etat.r[i]).length, g = gagne(bonnes === l.length);
   put('s', 'quiz', etat.j);
   const ids = etat.q;
   etat = { ...etat, vues: [...etat.vues.filter((v) => !ids.includes(v)), ...ids] };
   save();
-  return { ...g, bonnes };
+  return { ...g, bonnes, mood: moodDe(histoire(l[0].h)!) };
 }
 
 /** Déconnexion ou suppression du compte. */

@@ -1,3 +1,4 @@
+import { vinyleIcone } from './collection';
 import { compte, quizCard } from './quiz';
 import { isNative, STORE_URL } from '../core/native';
 import { pageUrl } from '../core/pages';
@@ -45,8 +46,7 @@ export function homeLink(tab: string, icon: string, title: string, sub: string, 
 export const navbar = (titre: string): string =>
   '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + esc(backLabel()) + '</button><span class="nav-title">' + titre + '</span></div>';
 
-const DISC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="12" r="3"/></svg>';
-const collectionLink = (): string => homeLink('collection', DISC_ICON, tx('Ma collection'), compte());
+const collectionLink = (): string => homeLink('collection', vinyleIcone(), tx('Ma collection'), compte());
 
 /** Colonne des univers, sur ordinateur. */
 export const univers = (): string => ROW_NAMES.map((n, r) => '<button type="button" data-row="' + r + '" aria-pressed="' + (st.row === r) + '"><i aria-hidden="true">' +

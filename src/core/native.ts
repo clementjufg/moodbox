@@ -7,6 +7,7 @@ export const isNative = (): boolean => Capacitor.isNativePlatform();
 export const WEB_URL = 'https://moodboxapp.com/';
 
 // Garder « /fr/ » : sans pays, Apple redirige vers les États-Unis, où l'app n'est pas proposée (404).
+export const INSTAGRAM_URL = 'https://www.instagram.com/moodboxapp';
 export const STORE_URL = 'https://apps.apple.com/fr/app/mood-box-music/id6851273778';
 
 /** Barre d'état : texte clair sur les univers sombres, foncé sur les clairs. */

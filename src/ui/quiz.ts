@@ -1,29 +1,32 @@
-import { items, reduceMotion } from '../core/constants';
+import { reduceMotion } from '../core/constants';
 import { lang, tx } from '../core/i18n';
 import { histoire } from '../core/histoires';
-import { hasLogos, setStatusBar, syncStatusBar, tap } from '../core/native';
+import { setStatusBar, syncStatusBar, tap } from '../core/native';
 import { enonce, NB, questionsDuJour, quizFait, repond, reponses, termine, type Resultat } from '../core/quiz';
-import { disqueChoisi, nbVinyles, prochain, type Suite } from '../core/vinyles';
+import { NB_VINYLES, nbVinyles, nomVinyle, prochain, suivant, type Gain } from '../core/vinyles';
 import { esc } from '../core/utils';
-import { canMove, drawCovers } from './covers';
+import { canMove } from './covers';
 import { DESSINS } from './dessins';
-import { disque, pochette } from './disque';
+import { disque } from './disque';
 
 /** Carte de l'accueil ; le quiz fait, elle mène à la collection. */
 export function quizCard(): string {
   const fait = quizFait();
-  return '<button type="button" class="hj-card qz-card" ' + (fait ? 'data-tab="collection"' : 'data-quiz aria-haspopup="dialog"') + '>' + disque('#ffd23f', disqueChoisi(), 'qz-d') +
+  return '<button type="button" class="hj-card qz-card" ' + (fait ? 'data-tab="collection"' : 'data-quiz aria-haspopup="dialog"') + '>' + disque(suivant(), false, 'qz-d') +
     '<span><small>' + (fait ? tx('Quiz du jour fait') : tx('Le quiz du jour')) + '</small><b>' + (fait ? tx('Prochain quiz demain') : tx('3 questions, 1 vinyle à gagner')) + '</b></span></button>';
 }
 
-/** « Logo Papier », « Vinyle Marbré ». */
-export const nomLot = (s: Omit<Suite, 'reste'>): string => (s.type === 'logo' ? tx('Logo {0}', tx(s.lot.nom)) : tx('Design {0}', tx(s.lot.nom)));
-/** « 12 vinyles sur 100 ». */
-export const compte = (): string => { const n = nbVinyles(); return n === 1 ? tx('1 vinyle sur {0}', items.length) : tx('{0} vinyles sur {1}', n, items.length); };
-/** Ce qui reste avant le prochain palier ; vide quand tout est débloqué. */
+/** « 12 vinyles sur 60 ». */
+export const compte = (): string => { const n = nbVinyles(); return n === 1 ? tx('1 vinyle sur {0}', NB_VINYLES) : tx('{0} vinyles sur {1}', n, NB_VINYLES); };
+/** Ce qui reste avant le prochain logo ; vide quand tout est débloqué. */
 export function resteAvant(): string {
-  const p = prochain(hasLogos());
-  return !p ? '' : p.reste > 1 ? tx('{0} dans {1} vinyles', nomLot(p), p.reste) : tx('{0} au prochain vinyle', nomLot(p));
+  const p = prochain();
+  return !p ? '' : p.reste > 1 ? tx('{0} dans {1} vinyles', tx('Logo {0}', tx(p.lot.nom)), p.reste) : tx('{0} au prochain vinyle', tx('Logo {0}', tx(p.lot.nom)));
+}
+/** Après un gain : « 12 vinyles sur 60. Logo Cuir dans 3 vinyles. » */
+export function suite(g: Gain): string {
+  const l = g.logos.map((x) => tx('Logo {0}', tx(x.nom))).join(', ');
+  return compte() + '. ' + (l ? tx('Débloqué : {0}.', l) : resteAvant() && resteAvant() + '.');
 }
 
 const typo = (s: string): string => esc(lang !== 'fr' ? s : s.replace(/« /g, '«\u00a0').replace(/ ([»:;?!])/g, '\u00a0$1').replace(/(\d) (?=\d)/g, '$1\u00a0'));
@@ -74,13 +77,12 @@ export function openQuiz(host: HTMLElement, onDone: () => void, onShare: (r: Res
   };
 
   const gain = () => {
-    res ??= termine(hasLogos());
-    const r = res, lots = r.lots.map(nomLot);
+    res ??= termine();
+    const r = res;
     page(r.dore ? '#f3eee6' : '#9cc2ff', '<p class="hj-small qz-s">' + (r.bonnes > 1 ? tx('{0} bonnes réponses sur {1}', r.bonnes, NB) : tx('{0} bonne réponse sur {1}', r.bonnes, NB)) + '</p>' +
-      '<h2 class="hj-title" tabindex="-1">' + (r.dore ? tx('Vinyle doré gagné') : r.neuf ? tx('Vinyle gagné') : tx('Ta collection est complète')) + '</h2><div class="qz-w">' + pochette(r.mood) + '</div>' +
-      '<p class="hj-h qz-m">' + esc(items[r.mood].name) + '</p><p class="hj-small">' + compte() + '. ' + (lots.length ? tx('Débloqué : {0}.', lots.join(', ')) : resteAvant() && resteAvant() + '.') + '</p>' +
-      '<div class="hj-act"><button type="button" class="btn" data-tab="' + (lots.length ? 'rewards">' + tx('Récompenses') : 'collection">' + tx('Ma collection')) + '</button><button type="button" class="btn" data-qz-share>' + tx('Partager') + '</button></div>');
-    drawCovers();
+      '<h2 class="hj-title" tabindex="-1">' + (r.dore ? tx('Vinyle doré gagné') : r.neuf ? tx('Vinyle gagné') : tx('Ta collection est complète')) + '</h2><div class="qz-w">' + disque(r.v, r.dore) + '</div>' +
+      '<p class="hj-h qz-m">' + nomVinyle(r.v) + '</p><p class="hj-small">' + suite(r) + '</p>' +
+      '<div class="hj-act"><button type="button" class="btn" data-tab="' + (r.logos.length ? 'rewards">' + tx('Récompenses') : 'collection">' + tx('Ma collection')) + '</button><button type="button" class="btn" data-qz-share>' + tx('Partager') + '</button></div>');
     tap();
     onDone();
   };

@@ -2,10 +2,10 @@ import { current, jumpTo, now, progress, seek, upNext } from '../core/player';
 import { favTrackBtn, refOf } from '../core/library';
 import { esc } from '../core/utils';
 import { tx } from '../core/i18n';
-import { items, reduceMotion } from '../core/constants';
-import { aVinyle } from '../core/vinyles';
+import { reduceMotion } from '../core/constants';
+import { vinyleChoisi } from '../core/vinyles';
 import { drawCovers } from './covers';
-import { vinyleDe } from './disque';
+import { vinyle } from './disque';
 import { dragSheet, EASE_OUT, leaveSheet } from './sheet';
 
 const svg = (d: string): string => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + d + '"/></svg>';
@@ -157,8 +157,8 @@ function drawSheet(): void {
   const focus = sheet.contains(document.activeElement) ? document.activeElement?.getAttribute('data-pl') : null;
   if (shown !== now.id) {
     shown = now.id;
-    const t = current(), ref = t && refOf(t), next = upNext();
-    set('ps-head', (ref ? '<div class="ps-cover' + (aVinyle(items[ref.i].id) ? ' vy-on' : '') + '"><canvas data-cover="' + ref.i + '"></canvas>' + (aVinyle(items[ref.i].id) ? vinyleDe(ref.i) : '') + '</div>' : '') +
+    const t = current(), ref = t && refOf(t), next = upNext(), vy = vinyleChoisi();
+    set('ps-head', (ref ? '<div class="ps-cover' + (vy === null ? '' : ' vy-on') + '"><canvas data-cover="' + ref.i + '"></canvas>' + (vy === null ? '' : vinyle(vy)) + '</div>' : '') +
       '<div class="ps-l"><div><h2 id="ps-title">' + esc(now.title) + '</h2><p role="status" id="ps-sub"></p></div>' + (t ? favTrackBtn(t) : '') + '</div>');
     set('ps-act', (ref ? '<button type="button" class="btn" data-ps-mood="' + ref.i + '">' + tx('Voir le mood') + '</button>' : '') +
       '<button type="button" class="btn" data-pl="open">Apple Music</button>');

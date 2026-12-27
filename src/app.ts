@@ -23,12 +23,12 @@ import { exportData, openDelete, openSignIn, openSignOut } from './ui/account';
 import { mixUrl, moodUrl, parseHash } from './core/share';
 import { openShareSheet } from './ui/share';
 import { openHistoire } from './ui/histoire';
-import { nomLot, openQuiz } from './ui/quiz';
+import { openQuiz, suite } from './ui/quiz';
 import { screenCollection, screenRewards } from './ui/collection';
-import { choisitDisque, estOuvert, gagne, LOGOS } from './core/vinyles';
+import { choisitVinyle, estOuvert, gagneGeste, LOGOS, nomVinyle } from './core/vinyles';
 import { NB, type Resultat } from './core/quiz';
 import { openAnniversaires } from './ui/anniversaires';
-import { askNotifs, hasLogos, isNative, litLogo, logoActuel, onNotif, onWidgetMood, planNotifs, poseLogo, syncStatusBar, tap } from './core/native';
+import { askNotifs, isNative, litLogo, logoActuel, onNotif, onWidgetMood, planNotifs, poseLogo, syncStatusBar, tap } from './core/native';
 import { age, ANNIV, annivAVenir } from './core/anniversaires';
 import type { Anniversaire } from './data/anniversaires';
 import { hj, histoire, histoireDuJour, histoiresChangees, loadHistoires, onHistoires, programme, regle, stylesChanges, trieHeures } from './core/histoires';
@@ -229,7 +229,7 @@ function onMixClick(mb: Element): void {
     const r = mxs.res, sub = tx('{0} titres', r.tracks.length) + ' · ' + r.comp.length + (r.comp.length > 1 ? ' moods' : ' mood');
     openShareSheet($('app'), {
       heading: tx('Partager ce mix'), sub: r.label + ' · ' + tx('{0} titres', r.tracks.length), linkTitle: 'MoodMix · ' + r.label, url: mixUrl(mxs.ev, mxs.ans, r),
-      file: 'mood-box-moodmix.png', kicker: tx('Mon MoodMix'), title: r.label.replace(' · ', '\u00a0· '), // le point ne commence jamais une ligne
+      file: 'mood-box-moodmix.png', geste: 'mood', kicker: tx('Mon MoodMix'), title: r.label.replace(' · ', '\u00a0· '), // le point ne commence jamais une ligne
       mood: items[r.dom], meta: sub,
     });
   } else if (a === 'recent' && mxRestore(mxs, mb.getAttribute('data-mx-recent') || '')) render();
@@ -253,7 +253,7 @@ function onClick(e: MouseEvent): void {
   const listen = target.closest('a[data-listen]');
   if (listen) {
     const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
-    if (tr && prefs.platform) { pushPlayed(tr); if (st.tab === 'playlist' && listen.closest('#screen')) vinyleEcoute(st.sel); }
+    if (tr && prefs.platform) pushPlayed(tr);
     if (tr && playsHere(tr)) {
       e.preventDefault();
       if (now && !now.note && now.id === tr.am) control('toggle');
@@ -273,9 +273,14 @@ function onClick(e: MouseEvent): void {
   const fav = target.closest('[data-fav]');
   if (fav) { onFav(fav.getAttribute('data-fav') || ''); return; }
   if (target.closest('[data-hj]')) { lireHistoire(); return; }
-  if (target.closest('[data-quiz]')) { openQuiz($('app'), () => { if (st.tab === 'moods') render($('screen').scrollTop); }, partageQuiz); return; }
-  const dq = target.closest('[data-disque]');
-  if (dq) { choisitDisque(dq.getAttribute('data-disque') || ''); render($('screen').scrollTop); return; }
+  if (target.closest('[data-quiz]')) { openQuiz($('app'), () => { if (st.tab === 'moods' || st.tab === 'collection') render($('screen').scrollTop); }, partageQuiz); return; }
+  const dq = target.closest('[data-vinyle]');
+  if (dq) { choisitVinyle(+(dq.getAttribute('data-vinyle') ?? -1)); render($('screen').scrollTop); return; }
+  if (target.closest('[data-insta]')) { // le lien s'ouvre tout seul
+    const g = gagneGeste('insta');
+    if (g) { toast(tx('Vinyle gagné : {0}', nomVinyle(g.v)) + '. ' + suite(g)); render($('screen').scrollTop); }
+    return;
+  }
   const lg = target.closest('[data-logo]');
   if (lg) { void changeLogo(lg.getAttribute('data-logo') || ''); return; }
   if (target.closest('[data-anniv]')) { openAnniversaires($('app'), partageAnniv); return; }
@@ -286,7 +291,7 @@ function onClick(e: MouseEvent): void {
     const i = +(sh.getAttribute('data-share') || '').slice(2), m = items[i];
     openShareSheet($('app'), {
       heading: tx('Partager ce mood'), sub: m.name + ' · ' + tx('{0} titres', m.tracks.length), linkTitle: m.name + ' · Mood Box', url: moodUrl(i),
-      file: 'mood-box-' + m.id + '.png', kicker: tx('En ce moment, j’écoute'), title: m.name, mood: m,
+      file: 'mood-box-' + m.id + '.png', geste: 'mood', kicker: tx('En ce moment, j’écoute'), title: m.name, mood: m,
     });
     return;
   }
@@ -311,21 +316,19 @@ function onClick(e: MouseEvent): void {
       setPlatform(p);
       if (!tr) return;
       pushPlayed(tr);
-      if (st.tab === 'playlist' && listen.closest('#screen')) vinyleEcoute(st.sel);
       if (playsHere(tr)) void playHere(tr, queue);
       else window.open(linkOn(p, tr), '_blank', 'noopener');
     });
     return;
   }
   const pl = target.closest('a[data-playlist]');
-  if (pl && prefs.platform) vinyleEcoute(+(pl.getAttribute('data-playlist') ?? -1));
   if (pl && !prefs.platform) {
     e.preventDefault();
     const m = items[+(pl.getAttribute('data-playlist') ?? -1)];
     openPlatformSheet($('app'), (p) => {
       setPlatform(p);
       const href = m && playlistOn(p, m);
-      if (href) { vinyleEcoute(items.indexOf(m)); window.open(href, '_blank', 'noopener'); }
+      if (href) window.open(href, '_blank', 'noopener');
     });
     return;
   }
@@ -378,15 +381,8 @@ function onClick(e: MouseEvent): void {
 function lireHistoire(choix?: Histoire): void {
   openHistoire($('app'), (h, i) => openShareSheet($('app'), {
     heading: tx('Partager l’histoire'), sub: h.title, linkTitle: h.title + ' · Mood Box', url: moodUrl(i),
-    file: 'mood-box-histoire-' + h.id + '.png', kicker: tx('L’histoire du jour'), title: h.title, mood: items[i], meta: h.track + ' · ' + items[i].name,
+    file: 'mood-box-histoire-' + h.id + '.png', geste: 'histoire', kicker: tx('L’histoire du jour'), title: h.title, mood: items[i], meta: h.track + ' · ' + items[i].name,
   }), choix);
-}
-
-/** Playlist lancée : son vinyle rejoint la collection, une seule fois. */
-function vinyleEcoute(i: number): void {
-  if (!items[i]) return;
-  const g = gagne(i, false, hasLogos());
-  if (g.neuf) toast(tx('Vinyle ajouté : {0}', items[i].name) + (g.lots.length ? '. ' + tx('Débloqué : {0}.', g.lots.map(nomLot).join(', ')) : ''));
 }
 
 let toastT = 0;
@@ -408,12 +404,12 @@ async function changeLogo(id: string): Promise<void> {
   if (!ok) $('logo-note').textContent = tx('Le logo n’a pas pu changer. Réessaie dans un instant.');
 }
 
-/** Partage du score : le lien ouvre le mood du vinyle gagné. */
+/** Partage du score : le lien ouvre le mood de la première question. */
 function partageQuiz(r: Resultat): void {
   const m = items[r.mood], score = tx('{0} sur {1}', r.bonnes, NB);
   openShareSheet($('app'), {
-    heading: tx('Partager mon score'), sub: score + ' · ' + m.name, linkTitle: tx('Quiz du jour : {0}', score) + ' · Mood Box', url: moodUrl(r.mood),
-    file: 'mood-box-quiz.png', kicker: tx('Le quiz du jour'), title: score, mood: m, meta: (r.dore ? tx('Vinyle doré') : tx('Vinyle')) + ' · ' + m.name,
+    heading: tx('Partager mon score'), sub: score + ' · ' + nomVinyle(r.v), linkTitle: tx('Quiz du jour : {0}', score) + ' · Mood Box', url: moodUrl(r.mood),
+    file: 'mood-box-quiz.png', kicker: tx('Le quiz du jour'), title: score, mood: m, meta: (r.dore ? tx('Vinyle doré') : tx('Vinyle')) + ' · ' + nomVinyle(r.v),
   });
 }
 
@@ -422,7 +418,7 @@ function partageAnniv(a: Anniversaire): void {
   const i = items.findIndex((m) => m.id === a.mood), n = items[i].tracks.findIndex((t) => t.title === a.track), titre = tx('{0} fête ses {1} ans', a.nom, age(a));
   openShareSheet($('app'), {
     heading: tx('Partager l’anniversaire'), sub: titre, linkTitle: titre + ' · ' + a.track, url: moodUrl(i, n),
-    file: 'mood-box-anniversaire.png', kicker: tx('Anniversaire du jour'), title: titre.replace(/ (\d+)( |$)/, (_, n, f) => '\u00a0' + n + (f && '\u00a0')), mood: items[i],
+    file: 'mood-box-anniversaire.png', geste: 'anniv', kicker: tx('Anniversaire du jour'), title: titre.replace(/ (\d+)( |$)/, (_, n, f) => '\u00a0' + n + (f && '\u00a0')), mood: items[i],
     anniv: { age: age(a), track: a.track, artist: items[i].tracks[n].artist }, note: tx('Pour le son, ajoute « {0} » avec le sticker Musique d’Instagram.', a.track),
   });
 }
@@ -708,6 +704,7 @@ export function start(): void {
     if (cartes() !== vue && st.tab === 'moods' && !document.querySelector('.hj-ov')) render($('screen').scrollTop);
   });
   addEventListener('hashchange', openShared);
+  $('app').addEventListener('vinyle', () => { if (st.tab === 'collection') render($('screen').scrollTop); });
   // Langue du téléphone changée app ouverte : on suit, sauf si un drapeau a été choisi.
   addEventListener('languagechange', () => { suitTelephone(); render($('screen').scrollTop); });
   addEventListener('resize', () => { resizeScope(); drawCovers(); });

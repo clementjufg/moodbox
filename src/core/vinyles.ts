@@ -1,54 +1,71 @@
 /**
- * La collection : un vinyle par mood, gagné au quiz ou en lançant sa playlist. Rien ne se perd, rien ne s'achète.
+ * La collection : 60 vinyles à part, sans lien avec les moods. Un quiz terminé ou un partage en donne un ; leur nombre débloque les logos.
  * Rangée avec les réglages (type « s » du coffre) : elle suit le compte sans changer l'API.
  * Vinyle et version dorée ont chacun leur clé : deux appareils réunis gardent toujours le meilleur des deux.
  */
-import { items, ROW_NAMES, RS } from './constants';
+import { tx } from './i18n';
+import { jour } from './utils';
 import { get, has, put } from './vault';
 
-export const aVinyle = (id: string): boolean => has('s', 'v-' + id);
-export const estDore = (id: string): boolean => has('s', 'g-' + id);
-export const nbVinyles = (): number => items.filter((m) => aVinyle(m.id)).length;
-export const dansSerie = (r: number): number => items.slice(r * RS, r * RS + RS).filter((m) => aVinyle(m.id)).length;
-
-/** Ce qui se débloque : à partir de n vinyles, ou quand la série d'un univers est complète. */
-export interface Lot { id: string; nom: string; n?: number; serie?: number }
-/** Logos de l'app, iPhone seulement. Leurs dessins : src/ui/logos.ts. */
-export const LOGOS: Lot[] = [
-  { id: 'origine', nom: 'Origine', n: 0 }, { id: 'papier', nom: 'Papier', n: 5 }, { id: 'signal', nom: 'Signal', n: 15 }, { id: 'sillon', nom: 'Sillon', n: 30 }, { id: 'or', nom: 'Or', n: 100 },
-  { id: 'veilleuse', nom: 'Veilleuse', serie: 0 }, { id: 'cuir', nom: 'Cuir', serie: 1 }, { id: 'velours', nom: 'Velours', serie: 2 }, { id: 'neon', nom: 'Néon', serie: 3 }, { id: 'braise', nom: 'Braise', serie: 4 },
-  { id: 'projecteur', nom: 'Projecteur', serie: 5 }, { id: 'partition', nom: 'Partition', serie: 6 }, { id: 'guirlande', nom: 'Guirlande', serie: 7 }, { id: 'neon-rose', nom: 'Néon rose', serie: 8 }, { id: 'bitume', nom: 'Bitume', serie: 9 },
+/** Dix motifs, six pressages chacun. Leurs dessins : src/ui/disque.ts. Ne jamais renommer un id : il est rangé chez les gens. */
+export const SERIES = [
+  { id: 'uni', nom: 'Uni' }, { id: 'duo', nom: 'Duo' }, { id: 'rayons', nom: 'Rayons' }, { id: 'cible', nom: 'Cible' }, { id: 'eclats', nom: 'Éclats' },
+  { id: 'damier', nom: 'Damier' }, { id: 'spirale', nom: 'Spirale' }, { id: 'marbre', nom: 'Marbre' }, { id: 'vagues', nom: 'Vagues' }, { id: 'petales', nom: 'Pétales' },
 ];
-export const DISQUES: Lot[] = [{ id: 'noir', nom: 'Noir', n: 0 }, { id: 'clair', nom: 'Transparent', n: 10 }, { id: 'duo', nom: 'Bicolore', n: 25 }, { id: 'marbre', nom: 'Marbré', n: 50 }];
+export const PAR_SERIE = 6;
+export const NB_VINYLES = SERIES.length * PAR_SERIE;
 
-export const estOuvert = (l: Lot): boolean => (l.serie === undefined ? nbVinyles() >= l.n! : dansSerie(l.serie) === RS);
+/** Un vinyle : son rang dans la collection, de 0 à 59. */
+const serieDe = (v: number): number => Math.floor(v / PAR_SERIE);
+const ref = (v: number): string => SERIES[serieDe(v)].id + '-' + (v % PAR_SERIE + 1);
+const TOUS = Array.from({ length: NB_VINYLES }, (_, v) => v);
+/** Ordre des gains : un de chaque motif, puis le pressage suivant. Jamais au hasard. */
+export const ORDRE = TOUS.map((k) => (k % SERIES.length) * PAR_SERIE + Math.floor(k / SERIES.length));
 
-/** Design choisi pour les vinyles ; il suit le compte. */
-export const disqueChoisi = (): string => { const d = get('s', 'disque'); return DISQUES.some((x) => x.id === d) ? d! : 'noir'; };
-export function choisitDisque(id: string): void { const d = DISQUES.find((x) => x.id === id); if (d && estOuvert(d)) put('s', 'disque', id); }
+/** « Rayons n° 3 ». */
+export const nomVinyle = (v: number): string => tx('{0} n° {1}', tx(SERIES[serieDe(v)].nom), v % PAR_SERIE + 1);
+export const aVinyle = (v: number): boolean => has('s', 'dq-' + ref(v));
+export const estDore = (v: number): boolean => has('s', 'or-' + ref(v));
+export const nbVinyles = (): number => TOUS.filter(aVinyle).length;
 
-export interface Suite { type: 'logo' | 'disque'; lot: Lot; reste: number }
-const lots = (logos: boolean): Omit<Suite, 'reste'>[] => [...(logos ? LOGOS.map((lot) => ({ type: 'logo' as const, lot })) : []), ...DISQUES.map((lot) => ({ type: 'disque' as const, lot }))];
-
-/** Prochain palier ; `logos` : vrai dans l'app iPhone, le site n'a que les designs de vinyles. */
-export function prochain(logos: boolean): Suite | null {
-  const n = nbVinyles(), l = lots(logos).filter((x) => x.lot.n !== undefined && x.lot.n > n).sort((a, b) => a.lot.n! - b.lot.n!)[0];
-  return l ? { ...l, reste: l.lot.n! - n } : null;
+/** Logos de l'app, iPhone seulement ; n : vinyles qu'il faut. Leurs dessins : src/ui/logos.ts. */
+export interface Lot { id: string; nom: string; n: number }
+export const LOGOS: Lot[] = [
+  { id: 'origine', nom: 'Origine', n: 0 }, { id: 'papier', nom: 'Papier', n: 3 }, { id: 'signal', nom: 'Signal', n: 7 }, { id: 'sillon', nom: 'Sillon', n: 11 }, { id: 'veilleuse', nom: 'Veilleuse', n: 15 },
+  { id: 'cuir', nom: 'Cuir', n: 19 }, { id: 'velours', nom: 'Velours', n: 23 }, { id: 'neon', nom: 'Néon', n: 27 }, { id: 'braise', nom: 'Braise', n: 31 }, { id: 'projecteur', nom: 'Projecteur', n: 35 },
+  { id: 'partition', nom: 'Partition', n: 40 }, { id: 'guirlande', nom: 'Guirlande', n: 45 }, { id: 'neon-rose', nom: 'Néon rose', n: 50 }, { id: 'bitume', nom: 'Bitume', n: 55 }, { id: 'or', nom: 'Or', n: NB_VINYLES },
+];
+export const estOuvert = (l: Lot): boolean => nbVinyles() >= l.n;
+/** Prochain logo, et les vinyles qui manquent. */
+export function prochain(): { lot: Lot; reste: number } | null {
+  const n = nbVinyles(), lot = LOGOS.find((l) => l.n > n);
+  return lot ? { lot, reste: lot.n - n } : null;
 }
 
-export interface Gain { mood: number; neuf: boolean; dore: boolean; lots: Omit<Suite, 'reste'>[] }
+/** Vinyle montré dans le lecteur et sur les raccourcis : celui qu'on a choisi, sinon le dernier gagné. */
+export function vinyleChoisi(): number | null {
+  const c = get('s', 'platine'), pris = ORDRE.filter(aVinyle);
+  return pris.find((v) => ref(v) === c) ?? pris.at(-1) ?? null;
+}
+export function choisitVinyle(v: number): void { if (aVinyle(v)) put('s', 'platine', ref(v)); }
 
-/** Range le vinyle d'un mood ; dit s'il est nouveau et ce qu'il débloque. */
-export function gagne(mood: number, dore = false, logos = false): Gain {
-  const id = items[mood].id, neuf = !aVinyle(id), avant = new Set(lots(logos).filter((x) => estOuvert(x.lot)).map((x) => x.type + x.lot.id));
-  if (neuf) put('s', 'v-' + id);
-  if (dore && !estDore(id)) put('s', 'g-' + id);
-  return { mood, neuf, dore, lots: neuf ? lots(logos).filter((x) => estOuvert(x.lot) && !avant.has(x.type + x.lot.id)) : [] };
+/** Prochain vinyle à gagner ; collection complète : le prochain à dorer, sinon le premier. */
+export const suivant = (dore = false): number => ORDRE.find((v) => !aVinyle(v)) ?? (dore ? ORDRE.find((v) => !estDore(v)) : undefined) ?? 0;
+
+export interface Gain { v: number; neuf: boolean; dore: boolean; logos: Lot[] }
+export function gagne(dore = false): Gain {
+  const v = suivant(dore), neuf = !aVinyle(v), avant = nbVinyles();
+  if (neuf) put('s', 'dq-' + ref(v));
+  if (dore && !estDore(v)) put('s', 'or-' + ref(v));
+  return { v, neuf, dore, logos: neuf ? LOGOS.filter((l) => l.n > avant && l.n <= avant + 1) : [] };
 }
 
-/** Vinyle à gagner : celui d'une des histoires du quiz, sinon le prochain qui manque dans leurs univers, puis ailleurs. Jamais au hasard. */
-export function aGagner(moods: number[], dore: boolean): number {
-  const series = [...new Set([...moods.map((i) => Math.floor(i / RS)), ...ROW_NAMES.map((_, r) => r)])];
-  const ordre = [...moods, ...series.flatMap((r) => Array.from({ length: RS }, (_, j) => r * RS + j))].filter((i) => items[i]);
-  return ordre.find((i) => !aVinyle(items[i].id)) ?? (dore ? ordre.find((i) => !estDore(items[i].id)) : undefined) ?? ordre[0];
+/** Un vinyle par jour et par sorte de partage ; la visite du compte Instagram, une seule fois. Un like ne rapporte rien : Meta l'interdit. */
+export type Geste = 'histoire' | 'anniv' | 'mood' | 'insta';
+export const gesteFait = (g: Geste): boolean => (g === 'insta' ? has('s', 'pa-insta') : get('s', 'pa-' + g) === jour());
+export const peutGagner = (g: Geste): boolean => nbVinyles() < NB_VINYLES && !gesteFait(g);
+export function gagneGeste(g: Geste): Gain | null {
+  if (!peutGagner(g)) return null;
+  put('s', 'pa-' + g, jour());
+  return gagne();
 }

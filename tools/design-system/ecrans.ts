@@ -4,11 +4,11 @@ import './ecrans-avant';
 import { start } from '../../src/app';
 import { items } from '../../src/core/constants';
 import { NB, questionsDuJour } from '../../src/core/quiz';
-import { DISQUES, gagne, LOGOS } from '../../src/core/vinyles';
+import { gagne, LOGOS, SERIES } from '../../src/core/vinyles';
 import { drawCovers } from '../../src/ui/covers';
 import { DESSINS } from '../../src/ui/dessins';
 import { COMMUNS } from '../../src/ui/dessins-communs';
-import { disque, pochette } from '../../src/ui/disque';
+import { disque } from '../../src/ui/disque';
 import { logo } from '../../src/ui/logos';
 
 declare const COQUE: string; // <div class="app"> d'index.html
@@ -27,8 +27,8 @@ const bas = (s: string) => () => { const e = $(s), z = $('#screen')!; if (e) z.s
 const TETE: [string, string][] = [['.brandline', 'Marque'], ['.lcd', 'Afficheur'], ['.tabbar', 'Onglets']], NAV: [string, string][] = [...TETE, ['.navbar', 'Retour']];
 const ROW = (r: number) => '.rows [data-row="' + r + '"]', MIX = '.tabbar [data-tab="mix"]', PROFIL = '.tabbar [data-tab="profile"]';
 const QUIZ: Pas[] = [MIX, '[data-mx-ev="apero"]'];
-/** Collection d'exemple : 27 vinyles dont une série complète (Calme & acoustique) et deux dorés. */
-const collection = () => { [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 17, 22, 26, 30, 31, 34, 36, 37, 40, 42, 55, 61, 68, 77, 84, 90].forEach((i) => gagne(i, i === 31 || i === 36)); };
+/** Collection d'exemple : 27 vinyles, dont trois dorés. */
+const collection = () => { for (let i = 0; i < 27; i++) gagne(i % 9 === 3); };
 /** Répond à la question affichée ; juste : la bonne réponse. */
 const repond = (n: number, juste = true) => () => { const r = questionsDuJour()[n].r; $('[data-qz="' + (juste ? r : (r + 1) % 3) + '"]')!.click(); };
 const HAUTQ: [string, string][] = [['.hj-seg', ''], ['.hj-top', 'Titre, fermer']];
@@ -63,8 +63,8 @@ const E: Record<string, Ecran> = {
   LayoutArtistCard: { pas: ['[data-anniv]', '[data-an-fiche="0"]'], b: [['.fi-ov .pf-sheet', ''], ['.fi-top', 'Vinyle, nom, rôles'], ['.fi-p', 'Parcours'], ['.fi-l>div', 'Fait'], ['.fi-ov .mx-cat', 'Dans Mood Box'], ['.fi-ov .tl li', 'Titre'], ['.fi-s', 'Sources'], ['.fi-ov .pf-cancel', 'Retour']] },
   LayoutQuiz: { anime: true, pas: ['[data-quiz]'], b: [...HAUTQ, ['.hj-art', 'Dessin de l’histoire'], ['.hj-h', 'Question'], ['.qz-a button', 'Réponse'], ['.qz-e', 'Place de l’explication']] },
   LayoutQuizAnswer: { anime: true, pas: ['[data-quiz]', repond(0, false)], b: [...HAUTQ, ['.hj-art', 'Dessin de l’histoire'], ['.hj-h', 'Question'], ['.qz-a button', 'Réponse'], ['.qz-e', 'Explication'], ['.hj-act .btn', 'Bouton']] },
-  LayoutQuizResult: { anime: true, pas: [collection, '[data-quiz]', ...Array.from({ length: NB }, (_, n) => [repond(n), '[data-qz-go]']).flat()], b: [...HAUTQ, ['.qz-s', 'Score'], ['.hj-title', 'Titre'], ['.qz-w', 'Vinyle gagné'], ['.qz-m', 'Mood'], ['.qz-m+.hj-small', 'Avancement'], ['.hj-act .btn', 'Bouton']] },
-  LayoutCollection: { pas: [collection, ROW(3), COLL], b: [...NAV, ['.vy-t', 'Titre'], ['.vy-n', 'Compte, palier'], ['.vy-bar', ''], ['.vy-link', 'Récompenses'], ['.vy-aide', 'Aide'], ['.rows', 'Séries'], ['.vy', 'Vinyle']] },
+  LayoutQuizResult: { anime: true, pas: [collection, '[data-quiz]', ...Array.from({ length: NB }, (_, n) => [repond(n), '[data-qz-go]']).flat()], b: [...HAUTQ, ['.qz-s', 'Score'], ['.hj-title', 'Titre'], ['.qz-w', 'Vinyle gagné'], ['.qz-m', 'Nom du vinyle'], ['.qz-m+.hj-small', 'Avancement'], ['.hj-act .btn', 'Bouton']] },
+  LayoutCollection: { pas: [collection, ROW(3), COLL], b: [...NAV, ['.vy-t', 'Titre'], ['.vy-n', 'Compte, palier'], ['.vy-bar', ''], ['.vy-link', 'Récompenses'], ['.vy-m', 'Façon de gagner'], ['.vy-aide', 'Aide'], ['.vy', 'Vinyle']] },
   LayoutRewards: { natif: true, pas: [collection, ROW(3), COLL, '[data-tab="rewards"]'], b: [...NAV, ['.vy-t', 'Titre'], ['.vy-next', 'Prochain palier'], ['.st-h', 'Section'], ['.vy-l button', 'Récompense']] },
   LayoutBirthdayShare: { pas: ['[data-anniv]', '[data-an-share="0"]', 700], b: [['.pf-ov:last-child .pf-sheet', ''], ['.pf-ov:last-child .pf-t', 'Titre'], ['.pf-ov:last-child .pf-sub', 'Artiste, âge'], ['.sh-img', 'Story 9:16'], ['.sh-acts .btn', 'Action'], ['.sh-nets .btn', 'Réseau'], ['.sh-note', 'Mode d’emploi'], ['.pf-ov:last-child .pf-cancel', 'Annuler']] },
 };
@@ -73,7 +73,7 @@ const E: Record<string, Ecran> = {
 const COLONNE: [string, string][] = [['.brandline', 'Marque'], ['.lcd', 'Afficheur'], ['.tab', 'Menu'], ['#uni button', 'Univers']];
 for (const n of ['Intro', 'UniversePicker', 'PlatformPicker', 'MoodsGrid', 'MoodPage', 'MoodMixEvent', 'MoodMixTiles', 'MoodMixQuestion', 'MoodMixResult', 'Search', 'Surprise', 'Profile', 'Library', 'ShareSheet', 'Story', 'QuizAnswer', 'Collection', 'Rewards']) {
   const e = { ...E['Layout' + n], ...(n === 'Rewards' && { natif: undefined }) }, tete = TETE.every((t) => e.b.includes(t));
-  E['LayoutDesktop' + (n === 'MoodsGrid' ? 'Moods' : n)] = { ...e, b: tete ? [...COLONNE, ...e.b.filter((x) => !TETE.includes(x) && (n === 'Collection' || x[0] !== '.rows'))] : e.b };
+  E['LayoutDesktop' + (n === 'MoodsGrid' ? 'Moods' : n)] = { ...e, b: tete ? [...COLONNE, ...e.b.filter((x) => !TETE.includes(x) && x[0] !== '.rows')] : e.b };
 }
 // Sur le web, pas de notifications : Settings n'a pas les mêmes réglages que dans l'app iPhone.
 E.LayoutDesktopSettings = { pas: [PROFIL, '[data-tab="style"]'], b: [...COLONNE, ...E.LayoutSettings.b.filter((x) => !TETE.includes(x)), ['.skin', 'Interface']] };
@@ -117,12 +117,9 @@ function cotes(z: HTMLElement, l: [string, string][]): void {
 const bloc = (t: string, h: string) => '<section><h2>' + t + '</h2>' + h + '</section>';
 const w = window as unknown as Record<string, () => void>;
 w.MoodVinyles = () => {
-  collection();
-  const NOM: Record<string, string> = { dore: 'Doré' }, quand = (n: number) => (n ? n + ' vinyles' : 'Toujours là');
-  document.getElementById('u')!.innerHTML = bloc('Designs de vinyles', '<div class="g5">' + [...DISQUES.map((d) => [d.id, d.nom, quand(d.n!)]), ['dore', NOM.dore, 'Quiz sans erreur']].map(([id, n, c]) => '<div>' + disque('#ff6a2b', id) + '<b>' + n + '</b><small>' + c + '</small></div>').join('') + '</div>') +
-    bloc('Dans la collection', '<div class="g5">' + [[30, 'Gagné'], [31, 'Doré'], [32, 'À trouver']].map(([i, n]) => '<div class="' + (i === 32 ? 'no' : '') + '">' + pochette(i as number) + '<b>' + items[i as number].name + '</b><small>' + n + '</small></div>').join('') + '</div>') +
-    bloc('Logos de l’app', '<div class="g8">' + LOGOS.map((l) => '<div><span class="vy-i">' + logo(l.id) + '</span><b>' + l.nom + '</b><small>' + (l.serie === undefined ? quand(l.n!) : 'Série ' + (l.serie + 1)) + '</small></div>').join('') + '</div>');
-  drawCovers();
+  document.getElementById('u')!.innerHTML = bloc('Soixante vinyles, dix motifs', SERIES.map((x, r) => '<div class="g6 vs">' + Array.from({ length: 6 }, (_, k) => '<div>' + disque(r * 6 + k) + '<small>' + x.nom + ' n° ' + (k + 1) + '</small></div>').join('') + '</div>').join('')) +
+    bloc('États', '<div class="g6"><div>' + disque(12) + '<b>Gagné</b></div><div>' + disque(12, true) + '<b>Doré</b><small>Quiz sans erreur</small></div><div><span class="vy-vide" style="height:auto;aspect-ratio:1"></span><b>À trouver</b></div></div>') +
+    bloc('Logos de l’app', '<div class="g8">' + LOGOS.map((l) => '<div><span class="vy-i">' + logo(l.id) + '</span><b>' + l.nom + '</b><small>' + (l.n ? l.n + ' vinyles' : 'Toujours là') + '</small></div>').join('') + '</div>');
 };
 w.MoodDessins = () => {
   const c = new Set(Object.keys(COMMUNS)), g = (l: string[], fond: string) => '<div class="g6">' + l.map((k) => '<div><span class="ds" style="background:' + fond + '">' + DESSINS[k as keyof typeof DESSINS].svg() + '</span><small>' + k + '</small></div>').join('') + '</div>';

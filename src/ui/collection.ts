@@ -1,45 +1,54 @@
-import { items, ROW_NAMES, RS } from '../core/constants';
-import { tx } from '../core/i18n';
-import { hasLogos, logoActuel } from '../core/native';
-import { esc } from '../core/utils';
+import { nesAujourdhui } from '../core/anniversaires';
 import { signedIn } from '../core/account';
-import { st } from '../core/state';
-import { aVinyle, dansSerie, disqueChoisi, DISQUES, estDore, estOuvert, LOGOS, nbVinyles, prochain, type Lot } from '../core/vinyles';
-import { disque, pochette } from './disque';
+import { tx } from '../core/i18n';
+import { hasLogos, INSTAGRAM_URL, logoActuel, STORE_URL } from '../core/native';
+import { quizFait } from '../core/quiz';
+import { estDore, aVinyle, estOuvert, gesteFait, LOGOS, NB_VINYLES, nbVinyles, nomVinyle, ORDRE, prochain, suivant, vinyleChoisi, type Lot } from '../core/vinyles';
+import { disque, vinyle } from './disque';
 import { logo } from './logos';
-import { compte, nomLot, resteAvant } from './quiz';
+import { compte, resteAvant } from './quiz';
 import { homeLink, navbar } from './screens';
 
-const vignette = (type: 'logo' | 'disque', id: string): string => (type === 'logo' ? '<span class="vy-i">' + logo(id) + '</span>' : disque('#ff6a2b', id, 'vy-r'));
+const vignette = (id: string): string => '<span class="vy-i">' + logo(id) + '</span>';
+/** Le vinyle choisi, ou le premier à gagner. */
+export const vinyleIcone = (): string => { const v = vinyleChoisi(); return v === null ? disque(suivant(), false, 'vy-r') : vinyle(v, 'vy-r'); };
 
-export function screenCollection(): string {
-  const n = nbVinyles(), p = prochain(hasLogos());
-  let h = navbar(tx('Ma collection')) + '<h2 class="pname vy-t">' + tx('Ma collection') + '</h2><p class="vy-n"><b>' + compte() + '</b>' +
-    (p ? '<span>' + tx('{0} à {1}', nomLot(p), p.lot.n!) + '</span>' : '') + '</p><div class="vy-bar" aria-hidden="true"><i style="width:' + (100 * n) / items.length + '%"></i></div>' +
-    homeLink('rewards', p ? vignette(p.type, p.lot.id) : vignette('disque', 'dore'), tx('Récompenses'), hasLogos() ? tx('Logos de l’app et designs de vinyles') : tx('Designs de vinyles'), 'vy-link') +
-    '<p class="st-note vy-aide">' + tx('Un vinyle par mood : gagne-le au quiz du jour, ou lance la playlist du mood.') + '</p>';
-  h += '<div class="rows" role="group" aria-label="' + tx('Séries') + '">' + ROW_NAMES.map((x, r) => '<button type="button" class="rowtab" data-row="' + r + '" aria-pressed="' + (st.row === r) + '">' + x + ' ' + dansSerie(r) + '/' + RS + '</button>').join('') + '</div><div class="vy-g">';
-  for (let i = st.row * RS; i < st.row * RS + RS; i++) {
-    const m = items[i], a = aVinyle(m.id);
-    h += '<button type="button" class="vy' + (a ? '' : ' no') + '" data-open="' + i + '" aria-label="' + esc(m.name) + ', ' + (estDore(m.id) ? tx('vinyle doré') : a ? tx('dans ta collection') : tx('vinyle à trouver')) + '">' + pochette(i) + '<b>' + esc(m.name) + '</b></button>';
-  }
-  return h + '</div>';
+/** Une façon de gagner un vinyle ; faite, elle reste utilisable mais ne rapporte plus rien aujourd'hui. */
+function moyen(attrs: string, titre: string, fait: boolean, insta = false): string {
+  const t = insta ? 'a' : 'button';
+  return '<' + t + (insta ? '' : ' type="button"') + ' class="vy-m" ' + attrs + '><span><b>' + titre + '</b><small>' + (fait ? (insta ? tx('Vinyle déjà gagné') : tx('Gagné aujourd’hui')) : insta ? tx('1 vinyle, une seule fois') : tx('1 vinyle par jour')) + '</small></span>' +
+    (fait ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>' : '<i aria-hidden="true">›</i>') + '</' + t + '>';
 }
 
-const condition = (l: Lot): string => (l.n === 0 ? tx('Toujours là') : l.serie === undefined ? tx('{0} vinyles', l.n!) : tx('Série {0}', ROW_NAMES[l.serie]));
-
-function lots(type: 'logo' | 'disque', l: Lot[], choisi: string): string {
-  return '<div class="vy-l">' + l.map((x) => {
-    const o = estOuvert(x);
-    return '<button type="button" data-' + type + '="' + x.id + '" aria-pressed="' + (x.id === choisi) + '"' + (o ? '' : ' disabled') + '>' + vignette(type, x.id) + '<b>' + tx(x.nom) + '</b><small>' + condition(x) + (x.serie !== undefined && !o ? ' · ' + dansSerie(x.serie) + '/' + RS : '') + '</small></button>';
+export function screenCollection(): string {
+  const n = nbVinyles(), p = prochain(), choisi = vinyleChoisi();
+  let h = navbar(tx('Ma collection')) + '<h2 class="pname vy-t">' + tx('Ma collection') + '</h2><p class="vy-n"><b>' + compte() + '</b>' +
+    (p ? '<span>' + tx('{0} à {1}', tx('Logo {0}', tx(p.lot.nom)), p.lot.n) + '</span>' : '') + '</p><div class="vy-bar" aria-hidden="true"><i style="width:' + (100 * n) / NB_VINYLES + '%"></i></div>' +
+    homeLink('rewards', vignette(p ? p.lot.id : 'or'), tx('Récompenses'), tx('Les logos de l’app à débloquer'), 'vy-link');
+  if (n < NB_VINYLES) h += '<div class="st-h">' + tx('Gagner un vinyle') + '</div><div class="vy-ms">' +
+    moyen(quizFait() ? 'disabled' : 'data-quiz aria-haspopup="dialog"', tx('Finir le quiz du jour'), quizFait()) +
+    moyen('data-hj aria-haspopup="dialog"', tx('Partager une histoire'), gesteFait('histoire')) +
+    (nesAujourdhui().length ? moyen('data-anniv aria-haspopup="dialog"', tx('Partager un anniversaire'), gesteFait('anniv')) : '') +
+    moyen('data-tab="moods"', tx('Partager un mood ou un MoodMix'), gesteFait('mood')) +
+    moyen('data-insta href="' + INSTAGRAM_URL + '" target="_blank" rel="noopener"', tx('Voir Mood Box sur Instagram'), gesteFait('insta'), true) + '</div>';
+  h += '<div class="st-h">' + tx('Mes vinyles') + '</div><p class="st-note vy-aide">' + (choisi === null ? tx('Tes vinyles apparaîtront ici.') : tx('Touche ton préféré : il s’affichera sur l’accueil et dans le lecteur.')) + '</p>';
+  h += '<div class="vy-g">' + ORDRE.map((v) => {
+    const a = aVinyle(v);
+    return '<button type="button" class="vy" data-vinyle="' + v + '"' + (a ? ' aria-pressed="' + (v === choisi) + '"' : ' disabled') + ' aria-label="' + nomVinyle(v) + ', ' + (estDore(v) ? tx('vinyle doré') : a ? tx('dans ta collection') : tx('vinyle à trouver')) + '">' + vinyle(v) + '</button>';
   }).join('') + '</div>';
+  return h + '<p class="st-note">' + tx('Un quiz sans erreur donne un vinyle doré.') + ' ' + (signedIn() ? tx('Ta collection suit ton compte.') : tx('Ta collection est gardée sur cet appareil.')) + '</p>';
+}
+
+/** Sur le site, les logos se débloquent aussi, mais seul l'iPhone peut les poser. */
+function lot(l: Lot): string {
+  const o = estOuvert(l);
+  return '<button type="button" data-logo="' + l.id + '"' + (hasLogos() ? ' aria-pressed="' + (l.id === logoActuel()) + '"' : '') + (o ? '' : ' class="ferme"') + (o && hasLogos() ? '' : ' disabled') + '>' + vignette(l.id) + '<b>' + tx(l.nom) + '</b><small>' + (l.n ? tx('{0} vinyles', l.n) : tx('Toujours là')) + '</small></button>';
 }
 
 export function screenRewards(): string {
-  const p = prochain(hasLogos());
+  const p = prochain();
   return navbar(tx('Récompenses')) + '<h2 class="pname vy-t">' + tx('Récompenses') + '</h2>' +
-    (p ? '<div class="vy-next">' + vignette(p.type, p.lot.id) + '<b>' + resteAvant() + '</b></div>' : '') +
-    (hasLogos() ? '<div class="st-h">' + tx('Logo de l’app') + '</div>' + lots('logo', LOGOS, logoActuel()) + '<p class="st-note st-lead" id="logo-note" role="status"></p>' : '') +
-    '<div class="st-h">' + tx('Design des vinyles') + '</div>' + lots('disque', DISQUES, disqueChoisi()) +
-    '<p class="st-note">' + tx('Un quiz sans erreur donne un vinyle doré, quel que soit le design choisi.') + ' ' + (signedIn() ? tx('Ta collection suit ton compte.') : tx('Ta collection est gardée sur cet appareil.')) + '</p>';
+    (p ? '<div class="vy-next">' + vignette(p.lot.id) + '<b>' + resteAvant() + '</b></div>' : '') +
+    '<div class="st-h">' + tx('Logo de l’app') + '</div><div class="vy-l">' + LOGOS.map(lot).join('') + '</div><p class="st-note st-lead" id="logo-note" role="status"></p>' +
+    (hasLogos() ? '' : '<p class="st-note">' + tx('Le logo se change dans l’app iPhone, avec le même compte.') + ' <a href="' + STORE_URL + '" target="_blank" rel="noopener">' + tx('L’app iPhone') + '</a></p>');
 }

@@ -1,12 +1,15 @@
 import { canStory, isNative, openStory } from '../core/native';
 import { tx } from '../core/i18n';
 import { shareLink, shareNote } from '../core/share';
+import { gagneGeste, nomVinyle, peutGagner, suivant, type Geste } from '../core/vinyles';
 import { esc } from '../core/utils';
 import { sheet } from './account';
+import { disque, vinyle } from './disque';
+import { suite } from './quiz';
 import { dragSheet } from './sheet';
 import { storyImage, type Story } from './story';
 
-export interface ShareItem extends Story { heading: string; sub: string; linkTitle: string; url: string; file: string; /** Conseil en plus, sous le mode d'emploi. */ note?: string }
+export interface ShareItem extends Story { heading: string; sub: string; linkTitle: string; url: string; file: string; /** Conseil en plus, sous le mode d'emploi. */ note?: string; /** Ce partage peut donner un vinyle. */ geste?: Geste }
 
 /** Pages de partage officielles : la personne relit et publie elle-même. */
 const NETWORKS: Record<string, (title: string, url: string) => string> = {
@@ -27,6 +30,7 @@ export function openShareSheet(host: HTMLElement, it: ShareItem): void {
   let file: File | null = null, src = '', b64 = '';
   const s = sheet(host,
     '<h2 class="pf-t" id="ac-t">' + esc(it.heading) + '</h2><p class="pf-sub">' + esc(it.sub) + '</p>' +
+    (it.geste && peutGagner(it.geste) ? '<p class="sh-vy" role="status">' + disque(suivant(), false, 'vy-r') + '<span><b>' + tx('Partage et gagne un vinyle') + '</b></span></p>' : '') +
     '<div class="sh"><div class="sh-img"><img alt="' + tx('Aperçu de l’image à partager') + '" hidden></div><div class="sh-acts">' +
     '<button type="button" class="btn play pf-btn" data-sh="image" disabled>' + tx('Story Instagram') + '</button>' +
     '<button type="button" class="btn pf-btn" data-sh="link">' + tx('Envoyer le lien') + '</button>' +
@@ -37,6 +41,13 @@ export function openShareSheet(host: HTMLElement, it: ShareItem): void {
     '<button type="button" class="btn ghost pf-cancel" data-x>' + tx('Annuler') + '</button>',
     () => { if (src) setTimeout(() => URL.revokeObjectURL(src), 1000); });
   const q = <T extends HTMLElement>(sel: string) => s.el.querySelector<T>(sel);
+  // Un vinyle quand le partage part : l'app ne sait pas, et ne cherche pas à savoir, s'il est publié. Copier ou garder l'image ne compte pas.
+  const parti = (): boolean => {
+    const g = it.geste && gagneGeste(it.geste), el = q('.sh-vy');
+    if (g && el) el.innerHTML = vinyle(g.v, 'vy-r') + '<span><b>' + tx('Vinyle gagné : {0}', nomVinyle(g.v)) + '</b>' + suite(g) + '</span>';
+    if (g) host.dispatchEvent(new Event('vinyle'));
+    return !!g;
+  };
   const say = (t: string) => { q('.sh-note')!.textContent = t; };
   const image = q<HTMLButtonElement>('[data-sh="image"]')!, save = q<HTMLButtonElement>('[data-sh="save"]')!;
 
@@ -57,13 +68,14 @@ export function openShareSheet(host: HTMLElement, it: ShareItem): void {
 
   image.addEventListener('click', () => {
     if (!file) return;
-    if (b64) { openStory(b64, it.url, () => say(tx('Lien copié. Retourne dans Instagram et colle-le dans le sticker Lien.'))).catch(() => { b64 = ''; say(tx('Instagram ne s’est pas ouvert. Réessaie pour passer par le menu de l’iPhone.')); }); return; }
+    if (b64) { openStory(b64, it.url, () => say(tx('Lien copié. Retourne dans Instagram et colle-le dans le sticker Lien.'))).then(parti, () => { b64 = ''; say(tx('Instagram ne s’est pas ouvert. Réessaie pour passer par le menu de l’iPhone.')); }); return; }
     // Les deux appels partent dans le même geste, sans attendre : sinon iOS bloque le second.
     const copied = navigator.clipboard ? navigator.clipboard.writeText(it.url).then(() => true, () => false) : Promise.resolve(false);
     navigator.share({ files: [file] }).then(() => true, (e: Error) => { if (e.name !== 'AbortError') say(tx('Partage impossible ici.')); return false; })
-      .then(async (ok) => { if (ok) say(await copied ? tx('Lien copié : colle-le avec le sticker Lien d’Instagram.') : tx('Image partagée.')); });
+      .then(async (ok) => { if (!ok) return; parti(); say(await copied ? tx('Lien copié : colle-le avec le sticker Lien d’Instagram.') : tx('Image partagée.')); });
+  s.el.querySelectorAll('.sh-nets a').forEach((a) => a.addEventListener('click', parti));
   });
-  q('[data-sh="link"]')!.addEventListener('click', () => { void shareLink(it.linkTitle, it.url).then((r) => { if (r === 'shared') s.close(); else if (r !== 'cancel') say(shareNote(r)); }); });
+  q('[data-sh="link"]')!.addEventListener('click', () => { void shareLink(it.linkTitle, it.url).then((r) => { if (r === 'shared') { if (!parti()) s.close(); } else if (r !== 'cancel') say(shareNote(r)); }); });
   save.addEventListener('click', () => {
     if (!src || !file) return;
     // Dans l'app, un téléchargement ne mène nulle part : le menu d'iOS propose « Enregistrer l'image ».

@@ -276,7 +276,7 @@ L.push({
   rows: [
     ['Mini-lecteur <code>.player</code>', '56 px, au-dessus des onglets : titre 14/19, artiste 12/16, précédent, pause, suivant, fermer (44 px chacun). Filet de progression 2 px en haut.'],
     ['Feuille <code>.ps</code>', '92 % de la hauteur au plus. Monte en 0,44 s, <code>cubic-bezier(.32,.72,0,1)</code>.'],
-    ['Pochette <code>.ps-cover</code>', '16:9, celle du mood, jamais celle de l’album. Si son vinyle est gagné, elle passe à 74 % de la largeur et le disque dépasse : il tourne avec la musique (4 s par tour), s’arrête en pause.'],
+    ['Pochette <code>.ps-cover</code>', '16:9, celle du mood, jamais celle de l’album. Dès le premier vinyle gagné, elle passe à 74 % de la largeur et le vinyle choisi dépasse : il tourne avec la musique (4 s par tour), s’arrête en pause.'],
     ['Position <code>.ps-time</code>', 'Piste de 4 px, poignée 16 px, zone tactile 44 px. Temps en mono, chiffres tabulaires.'],
     ['Commandes <code>.ps-ctl</code>', 'Trois zones de 56 px, gouttière 24. Lecture 40 px, les autres 28 px.'],
     ['À suivre <code>.ps-next</code>', 'Lignes de 52 px, 30 titres au plus.'],
@@ -290,7 +290,7 @@ L.push({
   rows: [
     ['Barre <code>.player</code>', '56 px. Titre 14/19, artiste 12/16, puis précédent, pause, suivant, fermer : 44 px chacun.'],
     ['Avancement <code>.pl-bar</code>', 'Filet de 2 px en haut de la barre.'],
-    ['Vinyle ajouté <code>.toast</code>', 'Au premier titre lancé d’un mood : message sombre 15/20 au-dessus de la barre, annoncé par le lecteur d’écran, puis effacé.'],
+    ['Message <code>.toast</code>', 'Vinyle gagné en ouvrant le compte Instagram : message sombre 15/20 au-dessus de la barre, annoncé par le lecteur d’écran, puis effacé.'],
     ['Dans la liste', 'Le bouton du titre en cours devient une pause.'],
     ['Mouvement', 'Monte en 0,36 s, redescend en 0,32 s.'],
   ],
@@ -422,39 +422,38 @@ L.push({
 
 L.push({
   id: 'LayoutQuizResult', title: 'Quiz du jour · vinyle gagné', subtitle: 'Score, vinyle, prochain palier',
-  summary: 'La fin du quiz : le score, le vinyle gagné qui sort de sa pochette, le mood et ce qu’il débloque.',
+  summary: 'La fin du quiz : le score, le vinyle gagné, son nom et ce qu’il débloque.',
   lead: 'Finir le quiz donne toujours un vinyle, même sans bonne réponse. Trois sur trois : il est doré et le fond passe en Papier.',
   rows: [
     ['Titre <code>.hj-title</code>', '« Vinyle gagné », « Vinyle doré gagné » ou « Ta collection est complète ».'],
-    ['Vinyle <code>.qz-w</code>', 'La pochette monte et le disque sort en tournant, une fois, en 0,8 s. Fixe avec « Réduire les animations ».'],
-    ['Avancement', '« 27 vinyles sur 100 », puis ce qui vient d’être débloqué, ou le prochain palier.'],
+    ['Vinyle <code>.qz-w</code>', 'Le disque monte en tournant, une fois, en 0,9 s. Fixe avec « Réduire les animations ».'],
+    ['Avancement', '« 27 vinyles sur 60 », puis ce qui vient d’être débloqué, ou le prochain palier.'],
     ['Boutons <code>.hj-act</code>', '« Ma collection » (« Récompenses » si quelque chose est débloqué) et « Partager ».'],
-    ['Choix du vinyle', 'Un mood des histoires du jour, sinon le prochain qui manque. Jamais tiré au sort.'],
+    ['Choix du vinyle', 'Le prochain qui manque, dans le même ordre pour tout le monde. Jamais tiré au sort.'],
   ],
 });
 
 L.push({
-  id: 'LayoutCollection', title: 'Ma collection', subtitle: '100 vinyles, dix séries',
-  summary: 'La collection : un vinyle par mood, rangés en dix séries, une par univers.',
-  lead: 'On gagne un vinyle au quiz, ou en lançant la playlist d’un mood. Rien ne se perd, rien ne s’achète, aucun jour à tenir.',
+  id: 'LayoutCollection', title: 'Ma collection', subtitle: '60 vinyles à gagner',
+  summary: 'La collection : 60 vinyles sans lien avec les moods, gagnés au quiz et en partageant.',
+  lead: 'Écouter ne rapporte rien. Rien ne se perd, rien ne s’achète, aucune série de jours à tenir.',
   rows: [
-    ['Compte <code>.vy-n</code>', '« 27 vinyles sur 100 » à gauche, prochain palier à droite. Barre de 6 px dessous, en <code>accent</code>.'],
-    ['Récompenses <code>.vy-link</code>', 'Ligne vers l’écran Récompenses, avec la vignette du prochain lot.'],
-    ['Séries <code>.rows</code>', 'Les pilules des univers, avec leur compte : « Électronique 5/10 ». Changer de série change d’univers.'],
-    ['Vinyle <code>.vy</code>', '3 colonnes, gouttière 16 / 12. Pochette carrée et disque qui dépasse, nom 12/15. Ouvre le mood.'],
-    ['À trouver <code>.vy.no</code>', 'Pochette en pointillés, nom affiché : on sait toujours ce qui manque.'],
+    ['Compte <code>.vy-n</code>', '« 27 vinyles sur 60 » à gauche, prochain logo à droite. Barre de 6 px dessous, en <code>accent</code>.'],
+    ['Récompenses <code>.vy-link</code>', 'Ligne vers l’écran Récompenses, avec le prochain logo.'],
+    ['Façons de gagner <code>.vy-m</code>', 'Lignes de 52 px : quiz, histoire, anniversaire, mood, compte Instagram. Une fois faite : coche et « Gagné aujourd’hui ».'],
+    ['Vinyle <code>.vy</code>', '4 colonnes, gouttière 14 / 12. Les gagnés d’abord. Toucher le choisit : contour <code>accent</code> de 2,5 px.'],
+    ['À trouver <code>.vy-vide</code>', 'Rond en pointillés.'],
     ['Accès', 'Bas de l’accueil, Profil, et la carte du quiz une fois fait.'],
   ],
 });
 
 L.push({
-  id: 'LayoutRewards', title: 'Récompenses', subtitle: 'Logos de l’app et designs de vinyles',
-  summary: 'Ce que la collection débloque : 15 logos de l’app et 4 designs de vinyles, avec leur condition.',
+  id: 'LayoutRewards', title: 'Récompenses', subtitle: 'Logos de l’app à débloquer',
+  summary: 'Ce que la collection débloque : 15 logos de l’app, avec le nombre de vinyles qu’il faut.',
   lead: 'Tout est visible dès le départ, à 40 % d’opacité tant que c’est fermé. La condition est toujours écrite.',
   rows: [
     ['Prochain palier <code>.vy-next</code>', 'Bandeau #ffd23f, vignette 48 px : « Logo Sillon dans 3 vinyles ».'],
-    ['Logos', '4 colonnes, coins à 23 %. Paliers à 5, 15, 30 et 100 vinyles, et un logo par série complète. iPhone seulement ; iOS affiche un message à chaque changement.'],
-    ['Designs', 'Noir, Transparent (10), Bicolore (25), Marbré (50). Le doré vient d’un quiz sans erreur et ne se choisit pas.'],
+    ['Logos', '4 colonnes, coins à 23 %. De 3 à 60 vinyles, un nouveau logo tous les 4 environ. Seul l’iPhone peut les poser ; iOS affiche un message à chaque changement.'],
     ['Choisi', 'Contour de 2,5 px <code>accent</code>, décalé de 3 px.'],
     ['Alignement', 'Images alignées en haut : la condition peut prendre deux ou trois lignes.'],
   ],
@@ -564,14 +563,13 @@ D('QuizAnswer', 'Quiz du jour', 'Format vertical, au centre', 'Le quiz du jour s
   ['Cadre <code>.hj-ov</code>', '440 × 860 px au plus, centré, l’app assombrie autour.'],
   ['Réponses <code>.qz-a button</code>', '50 px, comme sur mobile.'],
 ]);
-D('Collection', 'Ma collection', 'Dix séries, cinq vinyles par rangée', 'La collection de vinyles sur ordinateur.', 'Les séries restent affichées ici : la colonne des univers, à gauche, mène aux moods.', [
+D('Collection', 'Ma collection', 'Six vinyles par rangée', 'La collection de vinyles sur ordinateur.', 'Même contenu que sur mobile, dans une colonne de 860 px.', [
   COL860,
-  ['Séries <code>.rows</code>', 'Pilules de 34 px, retour à la ligne, avec le compte de chaque série.'],
-  ['Grille <code>.vy-g</code>', '5 colonnes. Une série tient sur deux rangées.'],
+  ['Grille <code>.vy-g</code>', '6 colonnes, gouttière 20.'],
 ]);
-D('Rewards', 'Récompenses', 'Designs de vinyles seulement', 'Les récompenses sur le jukebox web.', 'Pas de logos de l’app ici : changer d’icône n’existe que sur iPhone.', [
+D('Rewards', 'Récompenses', 'Les logos, à poser sur iPhone', 'Les récompenses sur le jukebox web.', 'Les logos se débloquent ici aussi ; changer d’icône n’existe que sur iPhone, avec le même compte.', [
   COL860,
-  ['Designs <code>.vy-l</code>', '5 colonnes, gouttière 22 / 24. Nom 14/18, condition 12/16.'],
+  ['Logos <code>.vy-l</code>', '5 colonnes, gouttière 22 / 24. Nom 14/18, condition 12/16.'],
 ]);
 
 // ---- écriture
