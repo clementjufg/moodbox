@@ -5,6 +5,18 @@
       "size": "1024x1024",
       "filename": "icone.png",
       "platform": "ios"
+    },
+    {
+      "idiom": "universal",
+      "size": "1024x1024",
+      "filename": "icone.png",
+      "platform": "ios",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
     }
   ],
   "info": {
