@@ -553,6 +553,17 @@ function setPlatform(p: Platform): void {
   document.querySelectorAll<HTMLAnchorElement>('.hj-row a[data-listen],.an-l a[data-listen]').forEach((a) => { const t = trackOf(+(a.dataset.listen ?? -1)); if (t) a.href = linkOn(p, t); });
 }
 
+/** Faire défiler l'écran baisse le clavier, comme dans les apps d'iOS. Pas quand le doigt part du champ : on y déplace le curseur. */
+function bindClavier(app: HTMLElement): void {
+  let saisie: HTMLElement | null = null, ySaisie = 0;
+  app.addEventListener('touchstart', (e) => {
+    const a = document.activeElement;
+    saisie = a instanceof HTMLElement && a.matches('.screen .field:not([type="time"])') && !a.contains(e.target as Node) ? a : null;
+    ySaisie = e.touches[0].clientY;
+  }, { passive: true });
+  app.addEventListener('touchmove', (e) => { if (saisie && Math.abs(e.touches[0].clientY - ySaisie) > 8) { saisie.blur(); saisie = null; } }, { passive: true });
+}
+
 /** Balayage depuis le bord gauche = retour (comme sur iOS). */
 function bindSwipeBack(app: HTMLElement): void {
   let sx: number | null = null, sy = 0;
@@ -610,6 +621,7 @@ export function start(): void {
     else if (c && y < 8) compactTop(false);
   }, { passive: true });
   bindSwipeBack($('app'));
+  bindClavier($('app'));
   onRemoteChange(onRemote);
   onPlayer(renderPlayer);
   startSync();

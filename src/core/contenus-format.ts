@@ -3,7 +3,8 @@
  * Écrits par vite.config.ts, relus par src/core/contenus.ts avec les mêmes contrôles des deux côtés.
  * Rien n'est exécuté : ce ne sont que des textes et des identifiants, et tout ce qui sort du format est écarté.
  */
-import type { Anniversaire } from '../data/anniversaires';
+import type { Anniversaire, Fiche, Trois } from '../data/anniversaires';
+import { ROLES } from '../data/roles';
 import type { Histoire, HistoireSource, Page } from '../data/histoires';
 import type { Texte } from '../data/histoires.lang';
 import type { Textes } from './constants';
@@ -62,13 +63,28 @@ export const litHistoires = (s: string, c: Connu): HistoireSource[] | null => li
 
 /* ---------- Anniversaires ---------- */
 
+const trois = (x: unknown, max: number): x is Trois => Array.isArray(x) && x.length === 3 && x.every((s) => texte(s, max));
+const annee = (x: unknown): boolean => x === undefined || (Number.isInteger(x) && (x as number) > 1900 && (x as number) < 2100);
+
+/** Une fiche illisible est laissée de côté : l'anniversaire reste. */
+function litFiche(x: unknown): Fiche | undefined {
+  if (!objet(x) || !Array.isArray(x.roles) || !Array.isArray(x.groupes) || !annee(x.depuis)) return;
+  if (!x.groupes.every((g) => objet(g) && texte(g.nom, 80) && annee(g.de) && annee(g.a))) return;
+  return {
+    ...(trois(x.lieu, 120) && { lieu: x.lieu }), roles: x.roles.filter((r) => typeof r === 'string' && ROLES.includes(r)).slice(0, 6),
+    groupes: x.groupes.slice(0, 8).map(({ nom, de, a }) => ({ nom, ...(de && { de }), ...(a && { a }) })),
+    ...(x.depuis ? { depuis: x.depuis as number } : {}), ...(trois(x.parcours, 600) && { parcours: x.parcours }),
+  };
+}
+
 function litAnniversaire(x: unknown, c: Connu): Anniversaire | null {
   if (!objet(x)) return null;
   const { nom, groupe, ne, styles, mood, track } = x;
   if (!texte(nom, 80) || (groupe !== undefined && !texte(groupe, 80)) || typeof ne !== 'string' || !/^(19|20)\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(ne) ||
     !Array.isArray(styles) || !cleOk(mood) || !texte(track, 200) || !c.titre(mood, track)) return null;
   const st = styles.filter((s): s is Anniversaire['styles'][number] => typeof s === 'string' && c.style(s));
-  return st.length ? { nom, ...(groupe === undefined ? {} : { groupe }), ne, styles: st, mood, track } : null;
+  const fiche = litFiche(x.fiche);
+  return st.length ? { nom, ...(groupe === undefined ? {} : { groupe }), ne, styles: st, mood, track, ...(fiche && { fiche }) } : null;
 }
 export const litAnniversaires = (s: string, c: Connu): Anniversaire[] | null => liste(s, (x) => litAnniversaire(x, c), (x) => x.nom);
 

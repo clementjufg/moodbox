@@ -2,9 +2,15 @@
  * Artistes vivants au 25 décembre 2026, par jour de naissance (dates de Wikidata, recoupées avec Wikipédia).
  * À retirer dès qu'un artiste meurt. Le morceau existe dans le mood indiqué.
  */
+import FICHES from './fiches.json';
+import { PARCOURS } from './parcours';
 import type { Style } from './styles';
 
-export interface Anniversaire { nom: string; groupe?: string; ne: string; styles: Style[]; mood: string; track: string }
+/** Français, anglais, espagnol. */
+export type Trois = [fr: string, en: string, es: string];
+/** Fiche de l'artiste : faits de Wikidata (src/data/fiches.json) et parcours en deux ou trois phrases quand il est écrit (src/data/parcours.ts). */
+export interface Fiche { lieu?: Trois; roles: string[]; groupes: { nom: string; de?: number; a?: number }[]; depuis?: number; parcours?: Trois }
+export interface Anniversaire { nom: string; groupe?: string; ne: string; styles: Style[]; mood: string; track: string; fiche?: Fiche }
 export const ANNIVERSAIRES: Anniversaire[] = [
   { nom: 'Bombino', ne: '1980-01-01', styles: ['Blues'], mood: 'ailleurs', track: 'Akhar Zaman' },
   { nom: 'Grandmaster Flash', ne: '1958-01-01', styles: ['Hip-hop'], mood: 'electro-rap', track: 'The Adventures of Grandmaster Flash on the Wheels of Steel' },
@@ -519,3 +525,4 @@ export const ANNIVERSAIRES: Anniversaire[] = [
   { nom: 'Sister Bliss', groupe: 'Faithless', ne: '1970-12-30', styles: ['Trance'], mood: 'rave-90s', track: 'Insomnia' },
   { nom: 'Scott Ian', groupe: 'Anthrax', ne: '1963-12-31', styles: ['Metal'], mood: 'headbang', track: 'Caught in a Mosh' },
 ];
+for (const a of ANNIVERSAIRES) { const f = (FICHES as unknown as Record<string, Fiche>)[a.nom]; if (f) a.fiche = { ...f, ...(PARCOURS[a.nom] && { parcours: PARCOURS[a.nom] }) }; }

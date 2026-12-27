@@ -8,7 +8,7 @@ import { listenAttrs, onName, PLATFORMS, playlistOn } from '../core/platform';
 import type { Platform } from '../core/types';
 import { mxHtml, mxs, mxSaved } from '../moodmix/ui';
 import { LIMITS, netUrl, NETS, profile, type Net, type TextField } from '../core/profile';
-import { STYLES } from '../data/styles';
+import { GOUTS } from '../data/styles';
 import { heures, hj } from '../core/histoires';
 import { histoireCard } from './histoire';
 import { annivCard } from './anniversaires';
@@ -195,8 +195,8 @@ export function screenProfile(): string {
     homeLink('style', GEAR_ICON, tx('Settings'), tx('Langue, musique, histoires, interface')) +
     (isNative() ? '' : '<a class="lib-link" href="' + STORE_URL + '" target="_blank" rel="noopener">' + PHONE_ICON + '<span><b>' + tx('L’app iPhone') + '</b><span>' + tx('Gratuite sur l’App Store') + '</span></span><i aria-hidden="true">›</i></a>');
   h += '<div class="pr-sec"><h3>' + tx('Tes goûts') + '</h3>' + field('name', tx('Pseudo'), tx('Comme tu veux'), 'autocomplete="nickname"') +
-    '<div class="st-h" id="pr-t">' + tx('Tes styles de musique') + '</div><div class="tastes" role="group" aria-labelledby="pr-t">' +
-    STYLES.map((s) => '<button type="button" class="rowtab" data-taste="' + esc(s) + '" aria-pressed="' + profile.tastes.includes(s) + '">' + esc(tx(s)) + '</button>').join('') + '</div>' +
+    '<div class="st-h">' + tx('Tes styles de musique') + '</div>' + GOUTS.map(([famille, l], n) => '<div class="mx-cat" id="pr-t' + n + '">' + esc(tx(famille)) + '</div><div class="tastes" role="group" aria-labelledby="pr-t' + n + '">' +
+      l.map(([s]) => '<button type="button" class="rowtab" data-taste="' + esc(s) + '" aria-pressed="' + profile.tastes.includes(s) + '">' + esc(tx(s)) + '</button>').join('') + '</div>').join('') +
     field('artists', tx('Tes artistes du moment'), 'Sade, Daft Punk…') + '</div>';
   h += '<div class="pr-sec"><h3>' + tx('Tes réseaux') + '</h3><p class="st-note st-lead">' + tx('De simples liens. Mood Box ne se connecte pas à ces comptes.') + '</p>' + (Object.keys(NETS) as Net[]).map((n) => {
     const url = netUrl(n);

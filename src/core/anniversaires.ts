@@ -1,14 +1,14 @@
 /** Anniversaires d'artistes vivants : le même jour regroupé, styles du Profil d'abord (tous les styles si aucun n'est choisi). */
 import { ANNIVERSAIRES, type Anniversaire } from '../data/anniversaires';
 import { tx } from './i18n';
-import { profile } from './profile';
+import { aime, profile } from './profile';
 
 /** Pas plus loin : la liste programmée doit rester à jour, l'app la refait à chaque ouverture. */
 const JOURS = 60;
 /** Marque les notifications d'anniversaire parmi celles des histoires. */
 export const ANNIV = 'anniv:';
 
-const choisi = (a: Anniversaire): boolean => !profile.tastes.length || a.styles.some((s) => profile.tastes.includes(s));
+const choisi = (a: Anniversaire): boolean => !profile.tastes.length || aime(a.styles);
 const bissextile = (y: number): boolean => new Date(y, 1, 29).getMonth() === 1;
 
 /** Artistes nés ce jour, tous styles ; un 29 février se fête le 28 les autres années. */

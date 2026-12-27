@@ -2,7 +2,7 @@
  * Profil facultatif : goûts, réseaux et mot à l'équipe.
  * Purement déclaratif, gardé sur l'appareil : il n'est ni envoyé ni synchronisé avec le compte.
  */
-import { STYLES, type Style } from '../data/styles';
+import { estGout, stylesDe, type Style } from '../data/styles';
 
 export type Net = 'instagram' | 'facebook' | 'x' | 'tiktok';
 export const NETS: Record<Net, { name: string; url: string }> = {
@@ -26,7 +26,7 @@ export function loadProfile(): void {
     const p = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!p) return;
     for (const f of FIELDS) if (typeof p[f] === 'string') profile[f] = p[f].slice(0, LIMITS[f]);
-    if (Array.isArray(p.tastes)) profile.tastes = p.tastes.filter((t: unknown): t is Style => STYLES.includes(t as Style));
+    if (Array.isArray(p.tastes)) profile.tastes = p.tastes.filter(estGout);
   } catch { /* stockage indisponible */ }
 }
 
@@ -42,6 +42,9 @@ export function toggleTaste(style: string): boolean {
   save();
   return on;
 }
+
+/** Un contenu de ces styles répond-il aux goûts choisis ? */
+export function aime(styles: Style[]): boolean { const s = stylesDe(profile.tastes); return styles.some((x) => s.has(x)); }
 
 export function resetProfile(): void {
   Object.assign(profile, fresh());

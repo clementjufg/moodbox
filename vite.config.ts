@@ -80,7 +80,7 @@ const vitrine = (): Plugin => ({
       const copie = (f: string) => this.emitFile({ type: 'asset', fileName: f, source: readFileSync('site/' + f) });
       copie('index.html');
       copie('moods.js');
-      for (const f of readdirSync('site/img')) if (f.endsWith('.jpg')) copie('img/' + f);
+      for (const f of readdirSync('site/img')) if (/\.(jpg|svg)$/.test(f)) copie('img/' + f);
     },
   },
 });

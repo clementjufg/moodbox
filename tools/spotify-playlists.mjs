@@ -1,7 +1,7 @@
 // Crée (une fois) une playlist Spotify publique par mood sur le compte propriétaire de l'app,
 // avec les titres déjà liés (t.sp, voir resolve-spotify-links.mjs).
 //
-//   npm run playlists:spotify             crée ou complète les playlists (cache : tools/spotify-playlists-cache.json)
+//   npm run playlists:spotify -- --tout   crée ou complète les playlists (cache : tools/spotify-playlists-cache.json)
 //   npm run playlists:spotify -- --moods funk --prive   ces moods seulement, en playlists privées (test) ;
 //                                         les liens viennent du cache de recherche, moods.json n'est pas touché
 //                                         (constaté le 2026-12-24 : Spotify répond 200 mais laisse la playlist publique)
@@ -28,6 +28,13 @@ const DELAY = 300;
 
 const argv = process.argv.slice(2);
 const args = new Set(argv);
+// Ce script publie sur un vrai compte : rien ne part sans une option connue et des moods nommés (ou --tout).
+const inconnues = argv.filter((a, i) => !['--moods', '--prive', '--sync', '--apply', '--tout'].includes(a) && argv[i - 1] !== '--moods');
+const sansMoods = args.has('--moods') && (argv[argv.indexOf('--moods') + 1] ?? '--').startsWith('--');
+if (inconnues.length || sansMoods || !['--moods', '--tout', '--apply'].some((a) => args.has(a))) {
+  console.error((inconnues.length ? 'Option inconnue : ' + inconnues.join(' ') + '. ' : '') + 'Préciser --moods id1,id2, --tout ou --apply (voir le haut du fichier). Rien n\'a été envoyé.');
+  process.exit(1);
+}
 const ONLY = args.has('--moods') ? argv[argv.indexOf('--moods') + 1].split(',') : null;
 const PRIVATE = args.has('--prive');
 const CLIENT_ID = process.env.SPOTIFY_CLIENT_ID;

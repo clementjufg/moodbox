@@ -5,7 +5,7 @@
  */
 import { HISTOIRES, type Histoire } from '../data/histoires';
 import { empreinte } from './cle';
-import { profile } from './profile';
+import { aime } from './profile';
 
 const KEY = 'moodbox-histoires', MAX = 3;
 export interface Reglages {
@@ -80,7 +80,7 @@ export function rendezVous(from: number, max: number, to = Infinity): number[] {
   return out;
 }
 
-const aimee = (h: Histoire): boolean => profile.tastes.includes(h.style);
+const aimee = (h: Histoire): boolean => aime([h.style]);
 const voir = (vues: string[], id: string): string[] => [...vues.filter((v) => v !== id), id];
 
 /** Prochaine histoire : jamais vue et aimée, jamais vue, puis la plus ancienne. Parmi les jamais vues, l'ordre dépend de l'appareil. */

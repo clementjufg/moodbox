@@ -16,10 +16,10 @@ const load = async (code) => {
 globalThis.addEventListener = () => {};
 globalThis.document = { documentElement: {}, querySelectorAll: () => [] };
 const d = await load(`export { DICO } from './src/data/lang'; export { TRADUITES } from './src/data/histoires.lang'; export { HISTOIRES } from './src/data/histoires';
-export { STYLES } from './src/data/styles'; export { ENERGY, ROW_NAMES, SKINS } from './src/core/constants'; export { MX_EVENTS, MX_Q } from './src/moodmix/engine';
-export { MX_CATS } from './src/moodmix/ui'; export { GENRES } from './src/moodmix/genres'; export { MESSAGES } from './src/core/account';`);
+export { STYLES, GOUTS } from './src/data/styles'; export { ENERGY, ROW_NAMES, SKINS } from './src/core/constants'; export { MX_EVENTS, MX_Q } from './src/moodmix/engine';
+export { MX_CATS } from './src/moodmix/ui'; export { ROLES } from './src/data/roles'; export { GENRES } from './src/moodmix/genres'; export { MESSAGES } from './src/core/account';`);
 
-const err = [], used = new Set(['1 min de lecture. Touche pour continuer.', ...d.STYLES, ...d.ENERGY, ...d.ROW_NAMES, ...Object.values(d.SKINS), ...Object.values(d.MESSAGES),
+const err = [], used = new Set(['1 min de lecture. Touche pour continuer.', ...d.STYLES, ...d.ROLES, 'Groupe', 'Groupes', 'Sources : Wikipédia et Wikidata', 'Source : Wikidata', ...d.GOUTS.flatMap(([f, l]) => [f, ...l.map((g) => g[0])]), ...d.ENERGY, ...d.ROW_NAMES, ...Object.values(d.SKINS), ...Object.values(d.MESSAGES),
   ...d.MX_EVENTS.flatMap((e) => [e.name, e.desc]), ...d.MX_CATS.map((c) => c[1]), ...d.GENRES.flatMap((f) => [f.nom, ...f.l.map((g) => g.nom)]), ...d.MX_Q.flatMap((q) => [q.q, ...q.opts.map((o) => o[1])])]);
 used.delete('');
 const files = readdirSync('src', { recursive: true }).map(String).filter((f) => f.endsWith('.ts') && !f.startsWith('data/'));

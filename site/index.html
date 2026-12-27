@@ -35,8 +35,9 @@ h2{font-size:clamp(34px,4.6vw,64px)}
 h3{font-size:clamp(24px,2.1vw,30px);line-height:1.1}
 a{color:inherit}img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
-.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:transform .15s}
-.btn:active{transform:scale(.97)}
+.badge:active{transform:scale(.97)}
+.badge{display:block;transition:transform .15s}
+.badge img{display:block;width:auto;height:54px}
 .lien{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px;text-decoration-thickness:2px}
 .tel{border-radius:46px;border:9px solid var(--ink);background:var(--ink);overflow:hidden;box-shadow:0 30px 60px -24px rgb(23 22 27/.55)}
 .tel img{width:100%;border-radius:37px}
@@ -133,7 +134,7 @@ footer .marque img{background:none}
     <h1 data-t="h1">Une humeur, une playlist.</h1>
     <p data-t="sous">Dis à Mood Box comment tu te sens, elle te sert 100 titres choisis à la main. Tu les écoutes dans Apple Music, Spotify ou Deezer.</p>
     <div class="moods"><span id="q" data-t="q">Tu te sens comment ?</span><div role="group" aria-labelledby="q" id="choix"></div></div>
-    <div class="cta"><a class="btn" data-store data-t="store">Télécharger sur l'App Store</a><a class="lien" data-app data-t="web">Essayer dans le navigateur</a></div>
+    <div class="cta"><a class="badge" data-store><img data-badge src="/img/appstore-fr.svg" width="171" height="54" alt="Télécharger sur l'App Store"></a><a class="lien" data-app data-t="web">Essayer dans le navigateur</a></div>
   </div>
   <div class="tel"><img id="ecran" width="640" height="1322" alt=""></div>
 </section>
@@ -180,7 +181,7 @@ footer .marque img{background:none}
   </div>
 </section>
 <section id="fin"><h2 data-t="z">Alors, quelle humeur aujourd'hui ?</h2><p data-t="zp">Un mood, une playlist ou une anecdote chaque semaine sur Instagram et Facebook.</p>
-  <div class="cta"><a class="btn" data-store data-t="store">Télécharger sur l'App Store</a><a class="lien" href="https://www.instagram.com/moodboxapp/">Instagram</a><a class="lien" href="https://www.facebook.com/profile.php?id=61597808948405">Facebook</a></div></section>
+  <div class="cta"><a class="badge" data-store><img data-badge src="/img/appstore-fr.svg" width="171" height="54" alt="Télécharger sur l'App Store"></a><a class="lien" href="https://www.instagram.com/moodboxapp/">Instagram</a><a class="lien" href="https://www.facebook.com/profile.php?id=61597808948405">Facebook</a></div></section>
 </main>
 <footer><a class="marque" href="#hero"><img src="/logo.svg" alt="">mood box</a><a href="https://www.instagram.com/moodboxapp/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597808948405">Facebook</a><a href="/support" data-t="p1">Aide</a><a href="/confidentialite" data-t="p2">Confidentialité</a><a href="mailto:contact@moodboxapp.com">contact@moodboxapp.com</a></footer>
 <script src="moods.js?v=3"></script>
@@ -191,7 +192,7 @@ const ENERGIE = [['Très calme','Calme','Modéré','Énergique','Intense'],['Ver
 const STORE = 'https://apps.apple.com/fr/app/mood-box-music/id6851273778';
 const $$ = (s) => [...document.querySelectorAll(s)];
 const FR = Object.fromEntries($$('[data-t]').map((e) => [e.dataset.t, e.textContent]));
-Object.assign(FR, { a0: 'Le mood {0} dans Mood Box', a1: 'La liste des dix univers', a2: 'Les moods calmes et leurs pochettes', a3: 'La liste des titres du mood Nostalgie 80s', a4: 'Le choix des styles de musique dans MoodMix', a5: 'La couverture de l’histoire du jour' });
+Object.assign(FR, { store: 'Télécharger sur l’App Store', a0: 'Le mood {0} dans Mood Box', a1: 'La liste des dix univers', a2: 'Les moods calmes et leurs pochettes', a3: 'La liste des titres du mood Nostalgie 80s', a4: 'Le choix des styles de musique dans MoodMix', a5: 'La couverture de l’histoire du jour' });
 const T = {
  en: { nav1:'How it works', nav2:'Worlds', nav3:'Questions', h1:'One mood, one playlist.', sous:'Tell Mood Box how you feel and it serves you 100 hand-picked tracks. Listen in Apple Music, Spotify or Deezer.', q:'How are you feeling?', store:'Download on the App Store', web:'Try it in your browser',
   c0:'Three taps and it plays.', c0p:'No account to create, no ads. Open, choose, listen.', c1:'1. Choose your world', c1p:'There are ten, from piano to metal. Each has its own look.', c2:'2. Tap a mood', c2p:'Every card shows its energy and tempo, so you know what you’re getting into.', c3:'3. Play the music', c3p:'Pick a track from the list, or let chance decide. The heart keeps your favourites.',
@@ -238,6 +239,7 @@ function mood(i){ m=i; const x=M[i]; document.documentElement.style.setProperty(
 function langue(x){ l=x; document.documentElement.lang=x; document.title=T[x].title;
  $$('[data-t]').forEach((e)=>e.textContent=T[x][e.dataset.t]); $$('[data-l]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.l===x));
  $$('[data-i]').forEach((e)=>{e.src=IMG+x+'-'+e.dataset.i+'.jpg';e.alt=T[x][e.dataset.a]});
+ $$('[data-badge]').forEach((e)=>{e.src=IMG+'appstore-'+x+'.svg';e.alt=T[x].store});
  document.getElementById('choix').innerHTML=M.map((y,i)=>'<button type="button" data-m="'+i+'">'+y[3+li()]+'</button>').join('');
  const ouvert=$$('#univ details').findIndex((e)=>e.open), k=li(), H=(t)=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
  document.getElementById('univ').innerHTML=U.map((u,i)=>'<details name="univers"'+(i===ouvert?' open':'')+' style="--f:'+u[0]+';--e:'+u[1]+'"><summary><b><i style="display:block;font:'+u[2]+',sans-serif;line-height:1.15">'+H(u[3+k])+'</i></b><span>10 moods</span></summary><ul>'+
