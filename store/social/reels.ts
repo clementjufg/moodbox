@@ -33,14 +33,32 @@ const FIN: Scene = {
 };
 
 /* ---------- 0. C'est quoi, Mood Box ? (tout premier post) ---------- */
-/** Téléphone avec un ou deux écrans de l'app, et un doigt posé en (x, y) % de l'écran. */
-const demo = (ecrans: string[], doigt?: [number, number]) => `<div class="ph" style="top:186px;width:232px;margin-left:-123px;border-radius:35px">${ecrans.map((e, i) => `<img data-e="${i}" src="./ecrans/${e}.jpg" alt="" style="border-radius:28px${i ? ';position:absolute;left:7px;top:7px;width:232px;opacity:0' : ''}">`).join('')}<i style="z-index:1"></i>${doigt ? `<b data-d style="position:absolute;left:${doigt[0]}%;top:${doigt[1]}%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(19,17,22,.12);border:3px solid ${PAPIER};box-shadow:0 0 0 2px ${NUIT};opacity:0"></b>` : ''}</div>`;
-/** Le doigt arrive à `a`, appuie, puis relâche. */
-const touche = (a: number): Up => (el, t) => {
-  rise(420, -2)(el, t);
-  const d = el.querySelector<HTMLElement>('[data-d]')!, u = t - a;
-  d.style.opacity = String(clamp(u / 0.15));
-  d.style.transform = `scale(${u < 0.45 ? 1.5 - 0.5 * out(u, 0.3) : 1 - 0.22 * Math.sin(Math.PI * clamp((u - 0.45) / 0.35))})`;
+/** Téléphone avec un ou deux écrans de l'app superposés. */
+const demo = (ecrans: string[]) => `<div class="ph" style="top:186px;width:232px;margin-left:-123px;border-radius:35px">${ecrans.map((e, i) => `<img data-e="${i}" src="./ecrans/${e}.jpg" alt="" style="border-radius:28px${i ? ';position:absolute;left:7px;top:7px;width:232px;opacity:0' : ''}">`).join('')}<i style="z-index:1"></i></div>`;
+/** Zone touchée, en points d'un écran de 390 × 812 ; c : couleurs du fond juste au-dessus et juste en dessous. */
+interface Cible { ecran: string; x: number; y: number; w: number; h: number; r: number; z: number; c: [string, string]; touche?: boolean }
+const CIBLES: Record<'univers' | 'mood' | 'playlist', Cible> = {
+  univers: { ecran: 'hd-univers', x: 16, y: 347, w: 358, h: 50, r: 3, z: 1.9, c: ['#d0d3d5', '#cbced1'] },
+  mood: { ecran: 'hd-moods', x: 13, y: 351, w: 178, h: 179, r: 3, z: 1.9, c: ['#d0d3d5', '#c0c3c6'] },
+  playlist: { ecran: 'hd-mood', x: 14, y: 539, w: 102, h: 40, r: 7, z: 2.5, c: ['#bfc3c5', '#bbbfc1'], touche: true },
+};
+const U = 232 / 390; // largeur de l'écran dans le téléphone
+/** Téléphone filmé : l'élément touché est redécoupé dans la capture, pour pouvoir s'enfoncer. */
+const plan = (c: Cible) => `<div style="position:absolute;inset:178px 0 0;overflow:hidden"><div class="ph" style="top:0;left:0;margin:0;width:232px;border-radius:35px;transform-origin:0 0"><img src="./ecrans/${c.ecran}.jpg" alt="" style="border-radius:28px">` +
+  `<div data-fond style="position:absolute;visibility:hidden;left:${7 + (c.x - 0.7) * U}px;top:${7 + (c.y - 0.7) * U}px;width:${(c.w + 1.4) * U}px;height:${(c.h + 1.4) * U}px;background:linear-gradient(${c.c[0]},${c.touche ? c.c[0] : c.c[1]})"></div>` +
+  `<div data-p style="position:absolute;visibility:hidden;left:${7 + c.x * U}px;top:${7 + c.y * U}px;width:${c.w * U}px;height:${c.h * U}px;border-radius:${c.r * U}px;overflow:hidden"><img src="./ecrans/${c.ecran}.jpg" alt="" style="position:absolute;width:232px;max-width:none;left:${-c.x * U}px;top:${-c.y * U}px"></div><i style="z-index:1"></i></div></div>`;
+/** Le téléphone monte, la caméra s'approche à partir de `a` (0,8 s), l'élément s'enfonce à `b`. */
+const filme = (c: Cible, a: number, b: number): Up => (el, t) => {
+  const v = clamp((t - a) / 0.8), e = v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2, z = c.z ** e, f = (z - 1) / (c.z - 1);
+  const large = 232 * c.z, cx = (c.x + c.w / 2) * U, cy = (c.y + c.h / 2) * U;
+  const gauche = (c.w * U * c.z > 360 ? 0 : Math.min(0, Math.max(360 - large, 180 - cx * c.z))) - 7 * c.z, haut = 205 - cy * c.z - 7 * c.z;
+  const x = 57 + (gauche - 57) * f, y = 8 + (1 - out(t)) * 420 + (haut - 8) * f;
+  el.querySelector<HTMLElement>('.ph')!.style.transform = `translate(${x}px, ${y}px) rotate(${-2 * (1 - e)}deg) scale(${z})`;
+  // Descente franche, retour plus doux.
+  const u = t - b, n = u < 0 ? 0 : u < 0.07 ? u / 0.07 : 1 - out(u - 0.2, 0.3), p = el.querySelector<HTMLElement>('[data-p]')!;
+  p.style.visibility = el.querySelector<HTMLElement>('[data-fond]')!.style.visibility = n > 0 ? 'inherit' : 'hidden';
+  p.style.transform = c.touche ? `translateY(${n * 3 * U}px)` : `scale(${1 - n * 0.045})`;
+  p.style.filter = `brightness(${1 - n * 0.18})`;
 };
 const HUMEURS: [string, string][] = [['pluie', '#7C8CFF'], ['fete-maison', '#E8413C'], ['deep-work', '#FF8A3D'], ['apero-soleil', '#E8C547'], ['jazz-club', '#EFE2D6'], ['noel', '#4FB8B0']];
 // Durées en secondes à 120 battements par minute : chaque coupe tombe sur un temps, l'appui sur « Playlist » lance le refrain.
@@ -48,9 +66,9 @@ const cestquoi: Scene[] = [
   { d: 3, html: bgd('#7C8CFF', wave(byId('funk'), 330, '#7C8CFF', NUIT) + text('C’est quoi, Mood Box ?', 'L’app qui choisit ta musique selon ton humeur.', 54, NUIT)) },
   { d: 3, html: bgd(PAPIER, text('Tu pars de ton humeur, pas d’un titre.', '', 38, NUIT) + `<div style="position:absolute;left:28px;right:28px;top:226px;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px">${HUMEURS.map(([id, c]) => `<div data-h><canvas data-m="${id}" data-pal="${PALS.push([c, NUIT]) - 1}" style="display:block;width:100%;height:66px;border-radius:12px"></canvas><p class="p" style="margin:4px 0 0;font-size:14px;font-weight:600;color:${NUIT}">${byId(id).name}</p></div>`).join('')}</div>`),
     up: (el, t) => el.querySelectorAll<HTMLElement>('[data-h]').forEach((h, i) => { h.style.visibility = t > 0.35 + i * 0.16 ? 'visible' : 'hidden'; }) },
-  { d: 4, html: bgd('#4FB8B0', text('1. Choisis un univers', 'Il y en a 10, du calme au rock.', 32, NUIT) + demo(['etape-univers'], [50, 45])), up: touche(2.4) },
-  { d: 4, html: bgd('#F7B6C8', text('2. Choisis un mood', 'Il y en a 10 par univers, 100 en tout.', 32, NUIT) + demo(['etape-moods'], [26, 54])), up: touche(2.4) },
-  { d: 4, html: bgd('#E8C547', text('3. Lance la musique', '100 titres prêts pour ce mood.', 32, NUIT) + demo(['french-touch'], [18, 68.5])), up: touche(1.4) },
+  { d: 4, html: bgd('#4FB8B0', text('1. Choisis un univers', 'Il y en a 10, du calme au rock.', 32, NUIT) + plan(CIBLES.univers)), up: filme(CIBLES.univers, 1.4, 3) },
+  { d: 4, html: bgd('#F7B6C8', text('2. Choisis un mood', 'Il y en a 10 par univers, 100 en tout.', 32, NUIT) + plan(CIBLES.mood)), up: filme(CIBLES.mood, 1.4, 3) },
+  { d: 4, html: bgd('#E8C547', text('3. Lance la musique', '100 titres prêts pour ce mood.', 32, NUIT) + plan(CIBLES.playlist)), up: filme(CIBLES.playlist, 0.9, 2) },
   { d: 3, html: bgd('#E8413C', wave(byId('french-touch'), 330, '#E8413C', NUIT) + text('Avec Apple Music, Spotify ou Deezer.', 'Garde l’appli de musique que tu as déjà.', 46, NUIT)) },
   { d: 5, html: bgd('#FF8A3D', text('Une soirée à préparer ?', '3 questions, et tu as un mix de 100 titres.', 28, NUIT) + demo(['mix-styles', 'mix-resultat'])),
     up: (el, t) => { rise(420, -2)(el, t); el.querySelector<HTMLElement>('[data-e="1"]')!.style.opacity = t > 3 ? '1' : '0'; } },
