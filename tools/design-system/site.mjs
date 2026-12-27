@@ -13,6 +13,7 @@ export function site(ROOT, OUT, T, fenetre) {
   corps = change(corps, 'src="/logo.svg"', 'src="../../site/logo.svg"');
   corps = corps.replace(/href="\/(support|confidentialite)"/g, 'href="https://moodboxapp.com/$1"');
   js = js.replace(/const APP = .*\n/, "const APP = 'https://moodboxapp.com/app', IMG = '../../site/img/';\n");
+  js = change(js, 'e.href=PAGES[', "e.href='https://moodboxapp.com'+PAGES[");
   js = change(change(js, "IMG+l+'-'", "IMG+'fr-'"), "IMG+x+'-'", "IMG+'fr-'"); // seules les images françaises sont jointes
   js = js.replace(/let d; try[\s\S]*?\nlangue\([^\n]*\n/, "langue('fr');\n").replace(/ try\{localStorage[^}]*\}catch\{\}/, '');
   if (/localStorage/.test(js)) throw new Error('site/index.html a changé : langue');

@@ -1,7 +1,7 @@
 /**
  * API des comptes Mood Box, indépendante de l'hébergeur : reçoit une Request, rend une Response.
  *
- *   POST   /auth/start      { email }            envoie un code à 6 chiffres
+ *   POST   /auth/start      { email, lang }      envoie un code à 6 chiffres (fr, en, es)
  *   POST   /auth/verify     { email, code }      ouvre la session (crée le compte au besoin)
  *   POST   /auth/logout
  *   POST   /sync            { since, changes }   envoie et reçoit les modifications
@@ -77,15 +77,39 @@ const mailHtml = (body: string): string =>
   '<div style="background:#131116;padding:32px 16px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#F3EEE6"><div style="max-width:440px;margin:0 auto">' +
   '<p style="font-size:20px;font-weight:700;margin:0 0 24px">mood box</p>' + body + '</div></div>';
 
-const codeMail = (to: string, code: string): Mail => ({
-  to,
-  subject: code + ' : ton code Mood Box',
-  text: 'Ton code de connexion Mood Box : ' + code + '\n\nIl est valable 10 minutes. Si tu n’as rien demandé, ignore cet e-mail.',
-  html: mailHtml('<p style="font-size:16px;margin:0 0 16px">Ton code de connexion :</p><p style="font-size:36px;font-weight:700;letter-spacing:8px;margin:0 0 16px">' + code +
-    '</p><p style="font-size:14px;color:#A59EA8;margin:0">Il est valable 10 minutes. Si tu n’as rien demandé, ignore cet e-mail.</p>'),
-});
+type Lang = 'fr' | 'en' | 'es';
 
-const WARN = 'Tu n’as pas ouvert ton compte Mood Box depuis presque deux ans. Sans connexion de ta part, il sera supprimé dans 30 jours avec tes favoris et tes mixes. Pour le garder, connecte-toi sur https://moodboxapp.com/.';
+/** Sujet (le code d'abord : il se lit dans la notification), phrase d'introduction, suite. */
+const CODE: Record<Lang, [string, string, string]> = {
+  fr: ['ton code Mood Box', 'Ton code de connexion Mood Box :', 'Il est valable 10 minutes. Si tu n’as rien demandé, ignore cet e-mail.'],
+  en: ['your Mood Box code', 'Your Mood Box sign-in code:', 'It is valid for 10 minutes. If you didn’t ask for it, ignore this email.'],
+  es: ['tu código de Mood Box', 'Tu código de acceso a Mood Box:', 'Es válido durante 10 minutos. Si no lo has pedido, ignora este e-mail.'],
+};
+
+/** Langue de l'app si elle l'envoie, sinon première langue connue du navigateur (site ouvert depuis longtemps, app 1.2), sinon français. */
+function mailLang(v: unknown, accept: string | null): Lang {
+  const known = (x: unknown): x is Lang => x === 'fr' || x === 'en' || x === 'es';
+  return known(v) ? v : (accept || '').split(',').map((x) => x.trim().slice(0, 2).toLowerCase()).find(known) ?? 'fr';
+}
+
+const codeMail = (to: string, code: string, l: Lang): Mail => {
+  const [subject, intro, note] = CODE[l];
+  return {
+    to,
+    subject: code + (l === 'fr' ? ' : ' : ': ') + subject,
+    text: intro + ' ' + code + '\n\n' + note,
+    html: mailHtml('<div lang="' + l + '"><p style="font-size:16px;margin:0 0 16px">' + intro + '</p><p style="font-size:36px;font-weight:700;letter-spacing:8px;margin:0 0 16px">' + code +
+      '</p><p style="font-size:14px;color:#A59EA8;margin:0">' + note + '</p></div>'),
+  };
+};
+
+/** Rappel avant suppression, dans les trois langues : celle du compte n'est pas connue du serveur. */
+const WARN_SUBJECT = 'Mood Box : ton compte va être supprimé / your account will be deleted / tu cuenta se eliminará';
+const WARN: [Lang, string][] = [
+  ['fr', 'Tu n’as pas ouvert ton compte Mood Box depuis presque deux ans. Sans connexion de ta part, il sera supprimé dans 30 jours avec tes favoris et tes mixes. Pour le garder, connecte-toi sur https://moodboxapp.com/app.'],
+  ['en', 'You haven’t opened your Mood Box account for almost two years. If you don’t sign in, it will be deleted in 30 days, along with your favourites and mixes. To keep it, sign in at https://moodboxapp.com/app.'],
+  ['es', 'Hace casi dos años que no abres tu cuenta de Mood Box. Si no entras, se eliminará en 30 días, junto con tus favoritos y tus mixes. Para conservarla, entra en https://moodboxapp.com/app.'],
+];
 
 /* ---------- Éléments synchronisés ---------- */
 
@@ -154,7 +178,7 @@ export function createApp(cfg: Config): { fetch: (req: Request, ip: string) => P
   }
 
   async function start(req: Request, ip: string): Promise<Response> {
-    const email = readEmail((await readJson(req)).email);
+    const b = await readJson(req), email = readEmail(b.email);
     await limit('ip:' + ip, 10, HOUR);
     await limit('mail-min:' + email, 1, MIN);
     await limit('mail:' + email, 5, HOUR);
@@ -162,7 +186,7 @@ export function createApp(cfg: Config): { fetch: (req: Request, ip: string) => P
     const code = String(randomInt(1_000_000)).padStart(6, '0');
     await db.q('INSERT INTO login_codes (email, hash, expires, tries) VALUES ($1, $2, $3, 0) ON CONFLICT (email) DO UPDATE SET hash = EXCLUDED.hash, expires = EXCLUDED.expires, tries = 0',
       [email, hmac('code:' + email + ':' + code), clock() + CODE_TTL]);
-    try { await cfg.send(codeMail(email, code)); } catch (e) {
+    try { await cfg.send(codeMail(email, code, mailLang(b.lang, req.headers.get('Accept-Language')))); } catch (e) {
       console.error('envoi e-mail refusé', (e as Error).message); // jamais l'adresse dans les journaux
       throw new Fail(502, 'mail_failed');
     }
@@ -259,7 +283,7 @@ export function createApp(cfg: Config): { fetch: (req: Request, ip: string) => P
     for (const u of (await db.q('SELECT id FROM users WHERE warned > 0 AND warned < $1 LIMIT 100', [now - 30 * DAY])).rows) await wipe(u.id);
     for (const u of (await db.q('SELECT id, email FROM users WHERE warned = 0 AND seen < $1 LIMIT 20', [now - INACTIVE_WARN])).rows) {
       try {
-        await cfg.send({ to: u.email, subject: 'Ton compte Mood Box va être supprimé', text: WARN, html: mailHtml('<p style="font-size:16px;line-height:1.5;margin:0">' + WARN + '</p>') });
+        await cfg.send({ to: u.email, subject: WARN_SUBJECT, text: WARN.map((x) => x[1]).join('\n\n'), html: mailHtml(WARN.map(([l, t]) => '<p lang="' + l + '" style="font-size:16px;line-height:1.5;margin:0 0 20px">' + t + '</p>').join('')) });
         await db.q('UPDATE users SET warned = $1 WHERE id = $2', [now, u.id]);
       } catch { /* nouvel essai demain */ }
     }

@@ -1,4 +1,5 @@
-import { isNative, STORE_URL, WEB_URL } from '../core/native';
+import { isNative, STORE_URL } from '../core/native';
+import { pageUrl } from '../core/pages';
 import { LANGS, lang, nombre, tx, type Lang } from '../core/i18n';
 import type { Mood, Track } from '../core/types';
 import { ENERGY, items, moodWords, ROW_NAMES, ROW_SKINS, RS, SKINS, SW, type Skin } from '../core/constants';
@@ -263,7 +264,7 @@ export function screenStyle(): string {
   h += '</div>';
   h += '<div class="st-h">' + tx('Affichage') + '</div><div class="toggle"><span id="anim-l">' + tx('Oscilloscope animé') + '</span><button type="button" class="sw-btn" role="switch" aria-labelledby="anim-l" aria-checked="' +
     prefs.anim + '" data-anim="1"></button></div><p class="st-note">' + (signedIn() ? tx('Tes réglages suivent ton compte.') : tx('Tes réglages sont gardés sur cet appareil.')) + '</p>' +
-    '<p class="st-note st-links"><a href="' + WEB_URL + 'support" target="_blank" rel="noopener">' + tx('Aide') + '</a> · <a href="' + WEB_URL + 'confidentialite" target="_blank" rel="noopener">' + tx('Confidentialité') + '</a></p>';
+    '<p class="st-note st-links"><a href="' + pageUrl('aide') + '" target="_blank" rel="noopener">' + tx('Aide') + '</a> · <a href="' + pageUrl('confidentialite') + '" target="_blank" rel="noopener">' + tx('Confidentialité') + '</a></p>';
   return h;
 }
 

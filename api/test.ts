@@ -34,6 +34,12 @@ r = await call('OPTIONS', '/sync', undefined, NATIVE); ok('CORS de l’app sans 
 ok('sans session : 401', (await call('POST', '/sync', { since: 0, changes: [] })).s === 401);
 
 r = await call('POST', '/auth/start', { email: ' A@Test.fr ' }); ok('code demandé', r.s === 200 && mails.length === 1, r);
+ok('sans langue connue : e-mail en français', mails[0].subject.endsWith(' : ton code Mood Box') && /^\d{6} /.test(mails[0].subject), mails[0].subject);
+const sujet = async (to: string, lang?: unknown, h: Record<string, string> = {}) => { await call('POST', '/auth/start', { email: to, lang }, { ...SITE, ...h }, '4.4.4.4'); const m = mails.filter((x) => x.to === to).pop()!; return m.subject.slice(6) + '|' + m.text + '|' + m.html; };
+ok('langue de l’app : anglais', /^: your Mood Box code.*sign-in code: \d{6}[^]*10 minutes.*lang="en"/s.test(await sujet('en@test.fr', 'en', { 'Accept-Language': 'fr-FR' })));
+ok('langue de l’app : espagnol', /^: tu código de Mood Box.*lang="es"/s.test(await sujet('es@test.fr', 'es')));
+ok('app 1.2 (sans langue) : celle du téléphone', /your Mood Box code/.test(await sujet('nav@test.fr', undefined, { 'Accept-Language': 'de-DE, en-GB;q=0.8, fr;q=0.5' })));
+ok('langue inconnue ou piégée : français, rien n’est recopié', await sujet('x@test.fr', '<b>').then((x) => /ton code Mood Box/.test(x) && !x.includes('<b>')));
 ok('deuxième demande dans la minute refusée', (await call('POST', '/auth/start', { email: 'a@test.fr' })).s === 429);
 ok('panne d’envoi signalée', (await call('POST', '/auth/start', { email: 'panne@test.fr' })).b.error === 'mail_failed');
 const code = codeFor('a@test.fr');
@@ -82,6 +88,7 @@ const D = cookieOf((await login('d@test.fr', SITE, '3.3.3.3')).c), sent = mails.
 now += 690 * DAY; await call('POST', '/', {}, {}); ok('690 jours : pas encore de rappel', mails.length === sent + 0 || !mails.slice(sent).some((m) => m.to === 'd@test.fr'));
 ok('session périmée après 180 jours', (await call('POST', '/sync', { since: 0, changes: [] }, D)).s === 401);
 now += 11 * DAY; await call('POST', '/', {}, {}); await call('POST', '/', {}, {});
+ok('rappel dans les trois langues', ['compte Mood Box', 'account', 'cuenta'].every((x) => mails.filter((m) => m.to === 'd@test.fr').pop()!.text.includes(x)));
 ok('701 jours : un seul rappel', mails.slice(sent).filter((m) => m.to === 'd@test.fr').length === 1);
 now += 31 * DAY; await call('POST', '/', {}, {});
 ok('30 jours après le rappel : compte supprimé', !(await db.q("SELECT 1 FROM users WHERE email = 'd@test.fr'")).rows.length);

@@ -1,5 +1,6 @@
 import { accountEmail, askCode, deleteAccount, exportAccount, messageOf, signIn, signOut } from '../core/account';
 import { isNative, WEB_URL } from '../core/native';
+import { pageUrl } from '../core/pages';
 import { tx } from '../core/i18n';
 import { esc } from '../core/utils';
 import { leaveSheet } from './sheet';
@@ -73,7 +74,7 @@ export function openSignIn(host: HTMLElement, onDone: () => void): void {
     box.innerHTML = '<h2 class="pf-t" id="ac-t">' + tx('Retrouve tes favoris partout') + '</h2><p class="pf-sub">' + tx('Entre ton e-mail, on t’envoie un code. Pas de mot de passe.') + '</p>' +
       '<form novalidate><input class="field" id="ac-mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="' + tx('ton@email.fr') + '" aria-label="' + tx('Adresse e-mail') + '" aria-describedby="ac-err" value="' + esc(email) + '">' +
       '<p class="ac-err" id="ac-err" role="alert"></p><button type="submit" class="btn play pf-btn ac-go">' + tx('Recevoir le code') + '</button></form>' + cancel() +
-      '<p class="pf-note">' + tx('On garde ton e-mail, tes favoris, tes écoutes récentes, tes mixes et tes réglages. Rien n’est revendu. À partir de 15 ans.') + ' <a href="' + WEB_URL + 'confidentialite" target="_blank" rel="noopener">' + tx('Confidentialité') + '</a></p>';
+      '<p class="pf-note">' + tx('On garde ton e-mail, tes favoris, tes écoutes récentes, tes mixes et tes réglages. Rien n’est revendu. À partir de 15 ans.') + ' <a href="' + pageUrl('confidentialite') + '" target="_blank" rel="noopener">' + tx('Confidentialité') + '</a></p>';
     const { input } = bind(tx('Envoi…'), async () => { email = input.value.trim(); await askCode(email); stepCode(); });
   };
 

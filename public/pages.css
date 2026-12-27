@@ -1,0 +1,14 @@
+/* Aide et confidentialité, dans les trois langues. */
+:root{color-scheme:dark}
+body{margin:0;background:#131116;color:#F3EEE6;font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+main{max-width:680px;margin:0 auto;padding:48px 24px 80px}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;color:#F3EEE6;text-decoration:none}
+h1{font:700 36px/1.1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;margin:40px 0 8px}
+h2{font:700 20px/1.3 "Space Grotesk",system-ui,sans-serif;margin:36px 0 8px}
+p,li{color:#D9D2C8}
+.meta{color:#A59EA8;font-size:14px}
+a{color:#FF8A5C}
+.tete{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.langues{display:flex;margin:0 -8px;gap:4px;font-size:14px}
+.langues a{color:#D9D2C8;text-decoration:none;padding:8px}
+.langues a[aria-current]{color:#F3EEE6;text-decoration:underline;text-underline-offset:4px}

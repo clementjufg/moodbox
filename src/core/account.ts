@@ -1,5 +1,5 @@
 import { isNative } from './native';
-import { tx } from './i18n';
+import { lang, tx } from './i18n';
 import { applySettings, resetPrefs } from './state';
 import { onVaultEdit, resetVault, saveVault, vault, type Item } from './vault';
 
@@ -117,7 +117,7 @@ export function startSync(): void {
 
 /* ---------- Compte ---------- */
 
-export const askCode = (email: string): Promise<unknown> => call('POST', '/auth/start', { email });
+export const askCode = (email: string): Promise<unknown> => call('POST', '/auth/start', { email, lang });
 
 /** Vérifie le code, ouvre la session et réunit les favoris de l'appareil avec ceux du compte. */
 export async function signIn(email: string, code: string): Promise<void> {

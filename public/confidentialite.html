@@ -5,24 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Politique de confidentialité · Mood Box</title>
 <meta name="description" content="Ce que Mood Box fait (et ne fait pas) de tes données.">
+<link rel="canonical" href="https://moodboxapp.com/confidentialite">
+<link rel="alternate" hreflang="fr" href="https://moodboxapp.com/confidentialite">
+<link rel="alternate" hreflang="en" href="https://moodboxapp.com/en/privacy">
+<link rel="alternate" hreflang="es" href="https://moodboxapp.com/es/privacidad">
+<link rel="alternate" hreflang="x-default" href="https://moodboxapp.com/en/privacy">
+<script>
+// Sans choix explicite (?fr), la page suit la langue du navigateur : français, espagnol, sinon anglais.
+if (!/[?&]fr\b/.test(location.search)) {
+  var l = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map(function (x) { return x.slice(0, 2).toLowerCase(); }).filter(function (x) { return x === 'fr' || x === 'en' || x === 'es'; })[0] || 'en';
+  if (l !== 'fr') location.replace((l === 'es' ? '/es/privacidad' : '/en/privacy') + location.hash);
+}
+</script>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/pages.css">
-<style>
-:root{color-scheme:dark}
-body{margin:0;background:#131116;color:#F3EEE6;font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
-main{max-width:680px;margin:0 auto;padding:48px 24px 80px}
-.brand{display:flex;align-items:center;gap:10px;font:700 22px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;color:#F3EEE6;text-decoration:none}
-h1{font:700 36px/1.1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;margin:40px 0 8px}
-h2{font:700 20px/1.3 "Space Grotesk",system-ui,sans-serif;margin:36px 0 8px}
-p,li{color:#D9D2C8}
-.meta{color:#A59EA8;font-size:14px}
-a{color:#FF8A5C}
-</style>
+<link rel="stylesheet" href="/pages.css">
 </head>
 <body><main>
-<a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28">mood box</a>
+<div class="tete"><a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28">mood box</a><nav class="langues" aria-label="Langue"><a href="/confidentialite?fr" hreflang="fr" lang="fr" aria-current="page">Français</a><a href="/en/privacy" hreflang="en" lang="en">English</a><a href="/es/privacidad" hreflang="es" lang="es">Español</a></nav></div>
 <h1>Politique de confidentialité</h1>
-<p class="meta">En vigueur le 23 décembre 2026 · s'applique au site moodboxapp.com et aux apps Mood Box pour iPhone et Android.</p>
+<p class="meta">En vigueur le 23 décembre 2026, mise à jour le 27 décembre 2026 · s'applique au site moodboxapp.com et aux apps Mood Box pour iPhone et Android.</p>
 
 <h2>En bref</h2>
 <ul>
@@ -45,10 +47,11 @@ a{color:#FF8A5C}
 <ul>
 <li><strong>Ton adresse e-mail</strong> : pour t'envoyer un code de connexion et retrouver ton compte.</li>
 <li><strong>Ta sélection</strong> (moods et titres favoris, mixes gardés, 30 derniers titres lancés) : pour l'afficher sur tous tes appareils.</li>
-<li><strong>Tes réglages</strong> (plateforme d'écoute, interface, animation) : pour la même raison.</li>
+<li><strong>Tes réglages</strong> (plateforme d'écoute, interface, animation, langue) : pour la même raison.</li>
 <li><strong>Des dates techniques</strong> (création du compte, connexions, dernière activité) : pour gérer ta session et supprimer les comptes inactifs.</li>
 <li><strong>Une empreinte (code non lisible) de ton adresse IP et de ton e-mail</strong>, lors d'une demande de code : pour bloquer les abus.</li>
 </ul>
+<p>Quand tu demandes un code, l'app nous indique aussi ta langue, pour écrire l'e-mail en français, en anglais ou en espagnol. Nous ne l'enregistrons pas à ce moment-là.</p>
 <p>Il n'y a pas de mot de passe. Les codes et les jetons de connexion sont stockés sous une forme qui ne permet pas de les relire.</p>
 <p><strong>Bases légales.</strong> L'e-mail, la sélection, les réglages et les dates de connexion sont nécessaires au service que tu demandes en créant un compte (exécution du contrat). La lutte contre les abus et la suppression des comptes inactifs reposent sur notre intérêt légitime à protéger le service et à ne pas garder de données inutiles.</p>
 <p>Nous n'utilisons pas ces données pour te profiler, et aucune décision automatisée n'est prise à ton sujet. Nous n'envoyons pas de newsletter : seulement les codes que tu demandes et, le cas échéant, un rappel avant la suppression d'un compte inactif.</p>
