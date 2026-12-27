@@ -42,7 +42,7 @@ export function screenCollection(): string {
 /** Sur le site, les logos se débloquent aussi, mais seul l'iPhone peut les poser. */
 function lot(l: Lot): string {
   const o = estOuvert(l);
-  return '<button type="button" data-logo="' + l.id + '"' + (hasLogos() ? ' aria-pressed="' + (l.id === logoActuel()) + '"' : '') + (o ? '' : ' class="ferme"') + (o && hasLogos() ? '' : ' disabled') + '>' + vignette(l.id) + '<b>' + tx(l.nom) + '</b><small>' + (l.n ? tx('{0} vinyles', l.n) : tx('Toujours là')) + '</small></button>';
+  return '<button type="button" data-logo="' + l.id + '"' + (hasLogos() ? ' aria-pressed="' + (l.id === logoActuel()) + '"' : '') + (o ? '' : ' class="ferme"') + (o && hasLogos() ? '' : ' disabled') + '>' + vignette(l.id) + '<b>' + tx(l.nom) + '</b><small>' + (l.n ? tx('{0} vinyles', l.n) : l.id === 'origine' ? tx('Toujours là') : 'Essai') + '</small></button>';
 }
 
 export function screenRewards(): string {
