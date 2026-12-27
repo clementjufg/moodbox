@@ -68,7 +68,7 @@ export const canMove = (): boolean => prefs.anim && !reduceMotion();
 let running = false;
 
 /** L'onde défile, sa forme se déforme et les repères sautent en rythme. push (0…1) : le morceau joue, tout s'agite. */
-function paintLive(g: CanvasRenderingContext2D, w: number, h: number, m: Mood, t: number, push: number): void {
+export function paintLive(g: CanvasRenderingContext2D, w: number, h: number, m: Mood, t: number, push: number): void {
   const p = PALS[(m.pal | 0) % PALS.length], e = m.energy, wv = waveOf(m), beat = t * (parseInt(m.bpm) || 120) / 60;
   const hit = Math.exp(-(beat % 1) * 5), cyc = [1.2, 1.8, 2.6, 3.6, 5][e - 1];
   const amp = h * (0.13 + e * 0.02) * (0.9 + 0.12 * Math.sin(t * 0.9) + hit * (0.14 + push * 0.3));

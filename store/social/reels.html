@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- Reels Instagram et Facebook, dessinés image par image. reels.html?v=<id> les joue en boucle ; rendu MP4 : sh tools/social/reels.sh -->
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=360">
+<link rel="stylesheet" href="/fonts/app.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap">
+<style>
+:root{--nuit:#131116;--papier:#F3EEE6}
+html,body{margin:0;overflow:hidden;background:var(--nuit)}
+#f{position:relative;width:360px;height:640px;overflow:hidden;font-family:Inter,sans-serif}
+.s{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.g{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
+.p{margin:0;font-size:17px;line-height:1.35;font-weight:500;text-wrap:balance}
+.t{position:absolute;left:28px;right:28px;top:84px;z-index:2}
+.w{position:absolute;left:0;bottom:0}
+canvas,svg,img{display:block}
+.ph{position:absolute;left:50%;padding:7px;background:var(--nuit);box-shadow:0 22px 44px rgba(19,17,22,.35);transform-origin:50% 0}
+.ph img{width:100%}
+.ph i{position:absolute;top:14px;left:50%;width:66px;height:17px;margin-left:-33px;border-radius:9px;background:var(--nuit)}
+.art{position:absolute;left:0;right:0;display:grid;place-items:center}
+.art svg{width:100%;height:100%;overflow:visible}
+</style></head>
+<body><div id="f"></div><script type="module" src="./reels.ts"></script></body></html>
