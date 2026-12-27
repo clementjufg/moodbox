@@ -86,12 +86,12 @@ L.push({
   lead: 'Les cartes du jour d’abord, puis les onglets d’univers et 10 cartes en 2 colonnes. Les pochettes sont carrées ; le texte des cartes a une hauteur fixe pour aligner la grille.',
   rows: [
     ['Cartes du jour <code>.hj-duo</code>', 'Histoire à gauche, anniversaires à droite, gouttière 8. Vignette 30 px et libellé 12 px sur une ligne, titre 14 px dessous. Seule, une carte prend toute la largeur : vignette 72 px, titre 17 px. Couleurs propres à chaque carte, les mêmes dans tous les univers.'],
-    ['Quiz <code>.qz-card</code>', 'Pleine largeur sous les deux cartes, fond #7c8cff, vinyle 44 px. Une fois fait : « Prochain quiz demain », et la carte mène à la collection.'],
+    ['Quiz <code>.qz-card</code>', 'Pleine largeur sous les deux cartes, fond #7c8cff, prochain vinyle à gagner en 44 px. Une fois fait : « Prochain quiz demain », et la carte mène à la collection.'],
     ['Onglets <code>.rows</code>', '46 px, défilent à l’horizontale bord à bord. Pilule <code>pill-h</code> 34 px, actif = <code>accent</code>.'],
     ['Titre <code>.rowtitle</code>', '26 px, 20 px, une ligne : le nom de l’univers.'],
     ['Grille <code>.grid</code>', '2 colonnes égales, gouttière 10 px. 10 cartes par univers.'],
     ['Carte <code>.card</code>', 'Pochette carrée (canvas) + bloc texte fixe 56 px : nom 13 px une ligne, jauge d’énergie + bpm 9,5 px mono (« à venir » si vide). Arrondi <code>rec-radius</code> + 4.'],
-    ['Pied <code>.home-more</code>', 'Liens pleine largeur « Créer un MoodMix », « Ma sélection » et « Ma collection » : icône 18 px, titre + sous-titre, chevron.'],
+    ['Pied <code>.home-more</code>', 'Liens pleine largeur « Créer un MoodMix », « Ma sélection » et « Ma collection » : icône 18 px, titre + sous-titre, chevron. « Ma collection » montre le vinyle choisi, 34 px.'],
     ['Pression', 'Carte à 98 %, sans délai.'],
   ],
 });
@@ -249,7 +249,7 @@ L.push({
   summary: 'L’onglet Profil : compte, accès à Ma sélection, à Ma collection et aux Settings, puis goûts, réseaux sociaux et idées. Dans l’app iPhone à partir de la 1.2.',
   lead: 'Rien n’est obligatoire et rien n’est envoyé : le profil reste sur l’appareil. Les réseaux sont de simples liens, sans connexion.',
   rows: [
-    ['Lignes <code>.lib-link</code>', '56 px, icône 20 px, titre + sous-titre, chevron. « L’app iPhone » n’apparaît que sur le site.'],
+    ['Lignes <code>.lib-link</code>', '56 px, icône 20 px, titre + sous-titre, chevron. « Ma collection » montre le vinyle choisi, 34 px. « L’app iPhone » n’apparaît que sur le site.'],
     ['Section <code>.pr-sec</code>', 'Titre 17/22 en gras, marge haute 20.'],
     ['Goûts <code>.tastes</code>', 'Pilules <code>pill-h</code> 34 px à choix multiple, gouttière 8 : 62 styles de musique rangés par famille (<code>src/data/styles.ts</code>). Ils passent en premier dans l’histoire du jour et les anniversaires.'],
     ['Réseaux <code>.net</code>', 'Libellé 76 px, champ 40 px, lien « Voir » quand le pseudo est valide.'],
@@ -302,6 +302,8 @@ L.push({
   lead: 'La story d’abord : c’est l’action principale. Le lien est copié au même moment, à coller avec le sticker Lien.',
   rows: [
     ['Feuille <code>.pf-sheet</code>', 'Padding 20 / 16 / 16, coins hauts arrondis, monte en 0,44 s. Même base pour toutes les feuilles.'],
+    ['Vinyle à gagner <code>.sh-vy</code>', 'Vinyle 40 px et « Partage et gagne un vinyle », sous le titre. Le partage parti, la ligne devient « Vinyle gagné : Rayons n° 3 », avec le total et le prochain logo. Absente si le vinyle du jour est déjà pris, et pour un score de quiz.'],
+    ['Ce qui compte', 'Story, lien envoyé, réseau. Copier le lien ou garder l’image ne donne rien.'],
     ['Aperçu <code>.sh-img</code>', '104 px de large, 9:16 : la vraie image de la story.'],
     ['Actions <code>.sh-acts</code>', 'Trois boutons de 48 px, gouttière 12. « Story Instagram » en <code>accent</code>.'],
     ['Réseaux <code>.sh-nets</code>', 'Trois boutons de 40 px, gouttière 8. Ils partagent le lien.'],
@@ -464,6 +466,7 @@ L.push({
   summary: 'La feuille Partager ouverte depuis un anniversaire : la story montre le vinyle à bougie, l’âge, l’artiste et le morceau.',
   lead: 'La même feuille que pour un mood. Une phrase de plus explique comment ajouter le son.',
   rows: [
+    ['Vinyle à gagner <code>.sh-vy</code>', 'Un par jour pour les anniversaires, à part de celui des moods et des histoires.'],
     ['Story', 'Image 9:16 : vinyle à bougie, âge, nom de l’artiste, morceau, marque Mood Box.'],
     ['Lien', 'Ouvre le mood sur le morceau, surligné.'],
     ['Son', 'Instagram ne laisse pas l’app poser la musique : la note nomme le morceau à chercher avec le sticker Musique.'],
@@ -552,6 +555,7 @@ D('Library', 'Ma sélection', 'Moods, titres, mixes gardés', 'Ma sélection sur
 D('ShareSheet', 'Fenêtre Partager', 'Modèle de toutes les fenêtres', 'La feuille Partager devient une fenêtre au centre de l’écran.', 'Même modèle pour les anniversaires, la connexion et le choix de l’appli.', [
   ['Fenêtre <code>.pf-sheet</code>', 'Centrée, 460 px au plus, quatre coins arrondis. Défile si elle dépasse la hauteur.'],
   ['Entrée', 'Monte de 24 px en fondu, au lieu de glisser du bas.'],
+  ['Vinyle à gagner <code>.sh-vy</code>', 'Comme sur mobile. Quand le navigateur ne sait que copier le lien, seuls les réseaux donnent le vinyle.'],
   ['Actions', 'Selon le navigateur : « Story Instagram » demande le partage de fichiers.'],
 ]);
 D('Story', 'Histoire du jour', 'Format vertical, au centre', 'L’histoire du jour sur ordinateur : la même page verticale, posée au centre.', 'Le format ne s’étire pas : le texte et les visuels sont dessinés pour la hauteur.', [
