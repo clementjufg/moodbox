@@ -81,16 +81,17 @@ L.push({
 });
 
 L.push({
-  id: 'LayoutMoodsGrid', title: 'Moods (accueil)', subtitle: 'Cartes du jour, univers, grille 2 colonnes',
-  summary: 'L’écran d’accueil : cartes du jour (histoire et anniversaires), onglets d’univers qui défilent à l’horizontale, titre de l’univers, grille de 10 moods en 2 colonnes, liens vers MoodMix et Ma sélection.',
+  id: 'LayoutMoodsGrid', title: 'Moods (accueil)', subtitle: 'Cartes du jour, quiz, univers, grille 2 colonnes',
+  summary: 'L’écran d’accueil : cartes du jour (histoire, anniversaires, quiz), onglets d’univers qui défilent à l’horizontale, titre de l’univers, grille de 10 moods en 2 colonnes, liens vers MoodMix, Ma sélection et Ma collection.',
   lead: 'Les cartes du jour d’abord, puis les onglets d’univers et 10 cartes en 2 colonnes. Les pochettes sont carrées ; le texte des cartes a une hauteur fixe pour aligner la grille.',
   rows: [
     ['Cartes du jour <code>.hj-duo</code>', 'Histoire à gauche, anniversaires à droite, gouttière 8. Vignette 30 px et libellé 12 px sur une ligne, titre 14 px dessous. Seule, une carte prend toute la largeur : vignette 72 px, titre 17 px. Couleurs propres à chaque carte, les mêmes dans tous les univers.'],
+    ['Quiz <code>.qz-card</code>', 'Pleine largeur sous les deux cartes, fond #7c8cff, vinyle 44 px. Une fois fait : « Prochain quiz demain », et la carte mène à la collection.'],
     ['Onglets <code>.rows</code>', '46 px, défilent à l’horizontale bord à bord. Pilule <code>pill-h</code> 34 px, actif = <code>accent</code>.'],
     ['Titre <code>.rowtitle</code>', '26 px, 20 px, une ligne : le nom de l’univers.'],
     ['Grille <code>.grid</code>', '2 colonnes égales, gouttière 10 px. 10 cartes par univers.'],
     ['Carte <code>.card</code>', 'Pochette carrée (canvas) + bloc texte fixe 56 px : nom 13 px une ligne, jauge d’énergie + bpm 9,5 px mono (« à venir » si vide). Arrondi <code>rec-radius</code> + 4.'],
-    ['Pied <code>.home-more</code>', 'Liens pleine largeur « Créer un MoodMix » et « Ma sélection » : icône 18 px, titre + sous-titre, chevron.'],
+    ['Pied <code>.home-more</code>', 'Liens pleine largeur « Créer un MoodMix », « Ma sélection » et « Ma collection » : icône 18 px, titre + sous-titre, chevron.'],
     ['Pression', 'Carte à 98 %, sans délai.'],
   ],
 });
@@ -193,15 +194,15 @@ L.push({
 
 L.push({
   id: 'LayoutSettings', title: 'Settings', subtitle: 'Page ouverte depuis le Profil',
-  summary: 'La page Settings, ouverte depuis l’onglet Profil : langue, plateforme d’écoute, histoire du jour, anniversaires d’artistes, interfaces d’univers, puis affichage.',
-  lead: 'Six sections titrées en mono, dans cet ordre : Langue, Écouter sur, L’histoire du jour, Anniversaires d’artistes, Interface, Affichage. L’app suit la langue du téléphone tant qu’aucun drapeau n’a été touché. L’interface suit l’univers exploré par défaut ; en choisir une la fige.',
+  summary: 'La page Settings, ouverte depuis l’onglet Profil : langue, plateforme d’écoute, histoire du jour, anniversaires d’artistes, quiz, interfaces d’univers, puis affichage.',
+  lead: 'Sept sections titrées en mono, dans cet ordre : Langue, Écouter sur, L’histoire du jour, Anniversaires d’artistes, Le quiz du jour, Interface, Affichage. L’app suit la langue du téléphone tant qu’aucun drapeau n’a été touché. L’interface suit l’univers exploré par défaut ; en choisir une la fige.',
   rows: [
     ['Section <code>.st-h</code>', 'Mono 10 px majuscules +0.12em, <code>ink-soft</code>, marge 4 / 8.'],
     ['Langue <code>.pf-seg.lg</code>', '3 boutons <code>.btn</code>, drapeau dessiné 21 × 14 (rayon 2, filet noir à 28 %) et nom de la langue dans sa langue. Par défaut celle du téléphone, anglais si l’app ne la connaît pas. Changement immédiat ; prévoir 25 % de place en plus pour l’espagnol.'],
     ['Plateforme <code>.pf-seg</code>', '3 boutons <code>.btn</code> 40 px, gouttière 8 ; le choisi en <code>accent</code>.'],
     ['Interfaces <code>.skins</code>', '2 colonnes, gouttière 10. « Suit l’univers » d’abord, puis chaque interface. Tuile 86 px : nuancier en haut, nom 30 px mono. Choisie : bord 2 px <code>accent</code>.'],
     ['Interrupteur <code>.toggle</code>', 'Ligne de 52 px, filets haut et bas. <code>.sw-btn</code> 50 × 30, pastille 24.'],
-    ['Note <code>.st-note</code>', '12 px <code>ink-soft</code>. En pied : « Tes réglages sont gardés sur cet appareil » (ou « suivent ton compte » une fois connecté), liens Aide · Confidentialité.'],
+    ['Note <code>.st-note</code>', '12 px <code>ink-soft</code>. En pied : « Tes réglages sont gardés sur cet appareil » (ou « suivent ton compte » une fois connecté), liens Aide · Confidentialité, dans la langue de l’app.'],
   ],
 });
 
@@ -213,6 +214,7 @@ L.push({
     ['Histoires <code>.hj-set</code>', 'Deux interrupteurs : carte sur l’accueil, notification (app iPhone seulement). Refus d’iOS : l’interrupteur reste éteint et une note dit où l’autoriser.'],
     ['Rythme <code>.hj-time</code>', '1, 2 ou 3 histoires par jour (<code>.pf-seg</code>), puis une ligne par histoire : libellé 14 px, champ d’heure natif 112 × 40. Caché si tout est éteint.'],
     ['Anniversaires', '« Afficher sur l’accueil » et « Me prévenir le jour J », puis l’heure de la notification. Une par jour au plus, pour les styles choisis dans le Profil ; sans choix, tous les styles.'],
+    ['Quiz', 'Un seul interrupteur : « Afficher sur l’accueil ». Pas de notification.'],
     ['Au toucher', 'La notification d’anniversaire ouvre le mood sur le morceau cité, surligné. Celle de l’histoire ouvre l’histoire.'],
   ],
 });
@@ -244,24 +246,25 @@ L.push({
 
 L.push({
   id: 'LayoutProfile', title: 'Profil', subtitle: 'Compte, goûts, réseaux, idées',
-  summary: 'L’onglet Profil : compte, accès à Ma sélection et aux Settings, puis goûts, réseaux sociaux et idées. Dans l’app iPhone à partir de la 1.2.',
+  summary: 'L’onglet Profil : compte, accès à Ma sélection, à Ma collection et aux Settings, puis goûts, réseaux sociaux et idées. Dans l’app iPhone à partir de la 1.2.',
   lead: 'Rien n’est obligatoire et rien n’est envoyé : le profil reste sur l’appareil. Les réseaux sont de simples liens, sans connexion.',
   rows: [
     ['Lignes <code>.lib-link</code>', '56 px, icône 20 px, titre + sous-titre, chevron. « L’app iPhone » n’apparaît que sur le site.'],
     ['Section <code>.pr-sec</code>', 'Titre 17/22 en gras, marge haute 20.'],
-    ['Goûts <code>.tastes</code>', 'Pilules <code>pill-h</code> 34 px à choix multiple, gouttière 8 : 24 styles de musique (<code>src/data/styles.ts</code>). Ils passent en premier dans l’histoire du jour et les anniversaires.'],
+    ['Goûts <code>.tastes</code>', 'Pilules <code>pill-h</code> 34 px à choix multiple, gouttière 8 : 62 styles de musique rangés par famille (<code>src/data/styles.ts</code>). Ils passent en premier dans l’histoire du jour et les anniversaires.'],
     ['Réseaux <code>.net</code>', 'Libellé 76 px, champ 40 px, lien « Voir » quand le pseudo est valide.'],
     ['Idées', 'Zone de texte 112 px min, puis bouton 48 px « Envoyer par e-mail ». Le message s’ouvre dans l’appli e-mail.'],
   ],
 });
 
 L.push({
-  id: 'LayoutProfileTastes', title: 'Profil · styles de musique', subtitle: '24 styles, choix multiple',
-  summary: 'La suite du Profil : les 24 styles de musique en pilules, puis les artistes du moment.',
-  lead: 'Mêmes pilules que dans MoodMix, avec une liste plus courte et sans limite de nombre. Le choix est gardé aussitôt.',
+  id: 'LayoutProfileTastes', title: 'Profil · styles de musique', subtitle: '62 styles par famille, choix multiple',
+  summary: 'La suite du Profil : les 62 styles de musique en pilules, rangés par famille, puis les artistes du moment.',
+  lead: 'Mêmes pilules et mêmes familles que dans MoodMix, avec une liste plus longue et sans limite de nombre. Le choix est gardé aussitôt.',
   rows: [
     ['Styles <code>.tastes</code>', 'Pilules <code>.rowtab</code> de 34 px, gouttière 8, retour à la ligne. Choisi : <code>accent</code>.'],
-    ['Effet', 'Histoires et anniversaires de ces styles passent en premier ; les notifications d’anniversaire s’y limitent.'],
+    ['Famille <code>.mx-cat</code>', 'Libellé mono 11 px majuscules, marge 14 / 8.'],
+    ['Effet', 'Histoires, anniversaires et questions du quiz de ces styles passent en premier ; les notifications d’anniversaire s’y limitent.'],
     ['Artistes du moment', 'Champ libre de 40 px, 200 caractères.'],
   ],
 });
@@ -273,7 +276,7 @@ L.push({
   rows: [
     ['Mini-lecteur <code>.player</code>', '56 px, au-dessus des onglets : titre 14/19, artiste 12/16, précédent, pause, suivant, fermer (44 px chacun). Filet de progression 2 px en haut.'],
     ['Feuille <code>.ps</code>', '92 % de la hauteur au plus. Monte en 0,44 s, <code>cubic-bezier(.32,.72,0,1)</code>.'],
-    ['Pochette <code>.ps-cover</code>', '16:9, celle du mood, jamais celle de l’album.'],
+    ['Pochette <code>.ps-cover</code>', '16:9, celle du mood, jamais celle de l’album. Si son vinyle est gagné, elle passe à 74 % de la largeur et le disque dépasse : il tourne avec la musique (4 s par tour), s’arrête en pause.'],
     ['Position <code>.ps-time</code>', 'Piste de 4 px, poignée 16 px, zone tactile 44 px. Temps en mono, chiffres tabulaires.'],
     ['Commandes <code>.ps-ctl</code>', 'Trois zones de 56 px, gouttière 24. Lecture 40 px, les autres 28 px.'],
     ['À suivre <code>.ps-next</code>', 'Lignes de 52 px, 30 titres au plus.'],
@@ -287,6 +290,7 @@ L.push({
   rows: [
     ['Barre <code>.player</code>', '56 px. Titre 14/19, artiste 12/16, puis précédent, pause, suivant, fermer : 44 px chacun.'],
     ['Avancement <code>.pl-bar</code>', 'Filet de 2 px en haut de la barre.'],
+    ['Vinyle ajouté <code>.toast</code>', 'Au premier titre lancé d’un mood : message sombre 15/20 au-dessus de la barre, annoncé par le lecteur d’écran, puis effacé.'],
     ['Dans la liste', 'Le bouton du titre en cours devient une pause.'],
     ['Mouvement', 'Monte en 0,36 s, redescend en 0,32 s.'],
   ],
@@ -294,7 +298,7 @@ L.push({
 
 L.push({
   id: 'LayoutShareSheet', title: 'Feuille Partager', subtitle: 'Story, lien, réseaux',
-  summary: 'La feuille qui monte du bas pour partager un mood, un mix, une histoire ou un anniversaire : aperçu de la story, trois actions, puis Facebook, X et WhatsApp. Dans l’app à partir de la 1.2.',
+  summary: 'La feuille qui monte du bas pour partager un mood, un mix, une histoire, un anniversaire ou un score de quiz : aperçu de la story, trois actions, puis Facebook, X et WhatsApp. Dans l’app à partir de la 1.2.',
   lead: 'La story d’abord : c’est l’action principale. Le lien est copié au même moment, à coller avec le sticker Lien.',
   rows: [
     ['Feuille <code>.pf-sheet</code>', 'Padding 20 / 16 / 16, coins hauts arrondis, monte en 0,44 s. Même base pour toutes les feuilles.'],
@@ -317,7 +321,7 @@ L.push({
   ],
 });
 
-const HJ = ['Dans l’app', 'La carte de l’accueil est dans LayoutMoodsGrid, les réglages dans LayoutSettingsNotifs. 30 histoires, dans <code>src/data/histoires.ts</code>.'];
+const HJ = ['Dans l’app', 'La carte de l’accueil est dans LayoutMoodsGrid, les réglages dans LayoutSettingsNotifs. 33 histoires, dans <code>src/data/histoires.ts</code>.'];
 L.push({
   id: 'LayoutStory', title: 'Histoire du jour · ouverture', subtitle: 'Plein écran, une minute',
   summary: 'La première page de l’histoire du jour : plein écran, pochette vivante, titre de l’anecdote. Une minute de lecture, cinq pages.',
@@ -337,7 +341,7 @@ L.push({
   summary: 'Une page de l’histoire du jour : un seul visuel animé, une accroche et un paragraphe affiché d’un bloc.',
   lead: 'Le visuel bouge, le texte jamais. Le texte change de place d’une page à l’autre : en bas, en haut, ou de part et d’autre du visuel.',
   rows: [
-    ['Visuel <code>.hj-art</code>', 'Dessin SVG propre à la page (<code>src/ui/dessins.ts</code>). Un seul mouvement. Il peut déborder de l’écran.'],
+    ['Visuel <code>.hj-art</code>', 'Dessin SVG propre à la page (<code>src/ui/dessins.ts</code>), ou l’un des 12 passe-partout : voir Dessins. Un seul mouvement. Il peut déborder de l’écran.'],
     ['Accroche <code>.hj-h</code>', 'Space Grotesk 700, 30/34 (26/30 sur petit écran). Une année seule passe à 112 px (88 sur petit écran).'],
     ['Texte <code>.hj-p</code>', 'IBM Plex Sans 20/29 (18/25 sur petit écran). Tout le paragraphe d’un coup.'],
     ['Place', '<code>bas</code>, <code>haut</code> ou <code>partage</code>. Jamais deux pages de suite à la même place.'],
@@ -366,12 +370,93 @@ L.push({
   summary: 'La feuille des anniversaires : les artistes nés ce jour, leur âge sur l’étiquette d’un vinyle, et un morceau à lancer pour chacun.',
   lead: 'Ouverte depuis la carte jaune de l’accueil. Les jours sans anniversaire, la carte n’apparaît pas.',
   rows: [
-    ['Ligne <code>.an-l li</code>', '62 px : vinyle 46 px, nom 15/20, groupe · morceau 13/17, partager, lecture.'],
+    ['Ligne <code>.an-l li</code>', '62 px : vinyle 46 px, nom 15/20, groupe · morceau 13/17, partager, lecture. Le vinyle et le nom ouvrent la fiche de l’artiste ; le bouton lecture lance le morceau.'],
     ['Vinyle <code>.vinyle</code>', 'Bougie allumée, âge écrit sur l’étiquette. Cinq couleurs, dans l’ordre des lignes : #ff5a3d, #ffd23f, #9cc2ff, #8ef0d0, #f0a6ff.'],
     ['Ordre', 'Les styles du Profil d’abord, puis les autres.'],
     ['Carte de l’accueil <code>.hj-card.anniv</code>', 'Fond #ffd23f, encre #1b1d1f, vinyle sans âge. « … fête ses 76 ans, et 4 autres ».'],
     ['Données', 'Artistes vivants seulement (<code>src/data/anniversaires.ts</code>), à revérifier avant chaque version.'],
     ['Fermer', '40 px, sans fond, en dernier. La feuille se glisse aussi vers le bas.'],
+  ],
+});
+
+L.push({
+  id: 'LayoutArtistCard', title: 'Fiche d’un artiste', subtitle: 'Ouverte depuis les anniversaires',
+  summary: 'La fiche d’un artiste : son vinyle, ses rôles, son parcours en deux ou trois phrases, des faits datés et ses morceaux dans Mood Box. Dans l’app iPhone à partir de la 1.3.',
+  lead: 'Des faits sur la musique, rien sur la vie privée. Une ligne sans information n’apparaît pas : la fiche reste juste, même courte.',
+  rows: [
+    ['Haut <code>.fi-top</code>', 'Le vinyle de la ligne touchée, avec l’âge, puis le nom et les rôles.'],
+    ['Parcours <code>.fi-p</code>', 'Deux ou trois phrases, quand il est écrit. Ici, il ne l’est pas encore.'],
+    ['Faits <code>.fi-l</code>', 'Naissance, groupes, débuts, styles. Un groupe sans date de fin s’écrit « à partir de 1997 », jamais « depuis ».'],
+    ['Dans Mood Box', '4 titres au plus, avec leur bouton lecture. Le morceau du jour en premier.'],
+    ['Sources <code>.fi-s</code>', 'Wikidata, et Wikipédia quand il y a un parcours. Toujours affichées.'],
+    ['Superposition', 'S’ouvre par-dessus les anniversaires ; « Retour » y ramène.'],
+  ],
+});
+
+L.push({
+  id: 'LayoutQuiz', title: 'Quiz du jour · question', subtitle: 'Trois questions, une fois par jour',
+  summary: 'Une question du quiz du jour : le dessin animé d’une histoire, la question et trois réponses.',
+  lead: 'Même format que l’histoire du jour, dans les couleurs de l’histoire d’où vient la question. On peut quitter et reprendre au même endroit.',
+  rows: [
+    ['Progression <code>.hj-seg</code>', 'Trois traits de 3 px, un par question.'],
+    ['Dessin <code>.hj-art</code>', 'Prend la place qui reste, 110 px au moins. Il ne donne jamais la réponse.'],
+    ['Réponses <code>.qz-a button</code>', '50 px au moins, gouttière 8, IBM Plex Sans 600 17/22, fond blanc à 72 %.'],
+    ['Place gardée <code>.qz-e</code>', '76 px plus la hauteur du bouton : rien ne bouge quand l’explication arrive.'],
+    ['Questions', '66 questions, deux par histoire, en trois langues (<code>src/data/quiz.ts</code>). Une seule par histoire et par jour ; les styles du Profil d’abord.'],
+    ['Disponible', 'Sur le jukebox web, et dans l’app iPhone à partir de la 1.3.'],
+  ],
+});
+
+L.push({
+  id: 'LayoutQuizAnswer', title: 'Quiz du jour · réponse', subtitle: 'Bonne réponse et explication',
+  summary: 'La même question une fois répondue : la bonne réponse, celle choisie, et une phrase d’explication.',
+  lead: 'Se tromper apprend quelque chose : l’explication s’affiche dans tous les cas. Pas de rouge ni de vert.',
+  rows: [
+    ['Bonne réponse <code>.ok</code>', 'Fond encre, texte blanc, coche.'],
+    ['Erreur <code>.ko</code>', 'Contour encre de 2 px, croix. La forme et le signe portent le sens, pas la couleur.'],
+    ['Autre réponse <code>.nn</code>', 'Fond blanc à 35 %.'],
+    ['Explication <code>.qz-e</code>', '15/21, commence par « Bien vu. » ou « Raté. ». Annoncée par le lecteur d’écran.'],
+    ['Bouton', '« Question suivante », puis « Voir mon vinyle » à la troisième.'],
+  ],
+});
+
+L.push({
+  id: 'LayoutQuizResult', title: 'Quiz du jour · vinyle gagné', subtitle: 'Score, vinyle, prochain palier',
+  summary: 'La fin du quiz : le score, le vinyle gagné qui sort de sa pochette, le mood et ce qu’il débloque.',
+  lead: 'Finir le quiz donne toujours un vinyle, même sans bonne réponse. Trois sur trois : il est doré et le fond passe en Papier.',
+  rows: [
+    ['Titre <code>.hj-title</code>', '« Vinyle gagné », « Vinyle doré gagné » ou « Ta collection est complète ».'],
+    ['Vinyle <code>.qz-w</code>', 'La pochette monte et le disque sort en tournant, une fois, en 0,8 s. Fixe avec « Réduire les animations ».'],
+    ['Avancement', '« 27 vinyles sur 100 », puis ce qui vient d’être débloqué, ou le prochain palier.'],
+    ['Boutons <code>.hj-act</code>', '« Ma collection » (« Récompenses » si quelque chose est débloqué) et « Partager ».'],
+    ['Choix du vinyle', 'Un mood des histoires du jour, sinon le prochain qui manque. Jamais tiré au sort.'],
+  ],
+});
+
+L.push({
+  id: 'LayoutCollection', title: 'Ma collection', subtitle: '100 vinyles, dix séries',
+  summary: 'La collection : un vinyle par mood, rangés en dix séries, une par univers.',
+  lead: 'On gagne un vinyle au quiz, ou en lançant la playlist d’un mood. Rien ne se perd, rien ne s’achète, aucun jour à tenir.',
+  rows: [
+    ['Compte <code>.vy-n</code>', '« 27 vinyles sur 100 » à gauche, prochain palier à droite. Barre de 6 px dessous, en <code>accent</code>.'],
+    ['Récompenses <code>.vy-link</code>', 'Ligne vers l’écran Récompenses, avec la vignette du prochain lot.'],
+    ['Séries <code>.rows</code>', 'Les pilules des univers, avec leur compte : « Électronique 5/10 ». Changer de série change d’univers.'],
+    ['Vinyle <code>.vy</code>', '3 colonnes, gouttière 16 / 12. Pochette carrée et disque qui dépasse, nom 12/15. Ouvre le mood.'],
+    ['À trouver <code>.vy.no</code>', 'Pochette en pointillés, nom affiché : on sait toujours ce qui manque.'],
+    ['Accès', 'Bas de l’accueil, Profil, et la carte du quiz une fois fait.'],
+  ],
+});
+
+L.push({
+  id: 'LayoutRewards', title: 'Récompenses', subtitle: 'Logos de l’app et designs de vinyles',
+  summary: 'Ce que la collection débloque : 15 logos de l’app et 4 designs de vinyles, avec leur condition.',
+  lead: 'Tout est visible dès le départ, à 40 % d’opacité tant que c’est fermé. La condition est toujours écrite.',
+  rows: [
+    ['Prochain palier <code>.vy-next</code>', 'Bandeau #ffd23f, vignette 48 px : « Logo Sillon dans 3 vinyles ».'],
+    ['Logos', '4 colonnes, coins à 23 %. Paliers à 5, 15, 30 et 100 vinyles, et un logo par série complète. iPhone seulement ; iOS affiche un message à chaque changement.'],
+    ['Designs', 'Noir, Transparent (10), Bicolore (25), Marbré (50). Le doré vient d’un quiz sans erreur et ne se choisit pas.'],
+    ['Choisi', 'Contour de 2,5 px <code>accent</code>, décalé de 3 px.'],
+    ['Alignement', 'Images alignées en haut : la condition peut prendre deux ou trois lignes.'],
   ],
 });
 
@@ -453,7 +538,7 @@ D('Surprise', 'Surprise', 'Carte à gauche, actions à droite', 'Le titre tiré 
 D('Profile', 'Profil', 'Compte, goûts, réseaux, idées', 'Le Profil sur ordinateur.', 'Même ordre que sur mobile. La ligne « L’app iPhone » mène à l’App Store.', [
   COL860,
   ['Lignes <code>.lib-link</code>', '56 px, largeur de la colonne.'],
-  ['Styles <code>.tastes</code>', '24 pilules de 34 px, gouttière 8.'],
+  ['Styles <code>.tastes</code>', '62 pilules de 34 px par famille, gouttière 8.'],
 ]);
 D('Settings', 'Settings', 'Langue, musique, interface', 'Les réglages sur ordinateur.', 'Les notifications n’existent que dans l’app iPhone : elles n’apparaissent pas ici.', [
   COL860,
@@ -474,6 +559,19 @@ D('Story', 'Histoire du jour', 'Format vertical, au centre', 'L’histoire du jo
   ['Cadre <code>.hj-ov</code>', '440 × 860 px au plus, centré.'],
   ['Autour', 'L’app assombrie à 62 %.'],
   ['Navigation', 'Un clic sur le tiers gauche recule, le reste avance.'],
+]);
+D('QuizAnswer', 'Quiz du jour', 'Format vertical, au centre', 'Le quiz du jour sur ordinateur : la même page verticale que l’histoire du jour.', 'Même cadre et mêmes tailles que sur mobile. Tab circule entre les réponses, Échap ferme.', [
+  ['Cadre <code>.hj-ov</code>', '440 × 860 px au plus, centré, l’app assombrie autour.'],
+  ['Réponses <code>.qz-a button</code>', '50 px, comme sur mobile.'],
+]);
+D('Collection', 'Ma collection', 'Dix séries, cinq vinyles par rangée', 'La collection de vinyles sur ordinateur.', 'Les séries restent affichées ici : la colonne des univers, à gauche, mène aux moods.', [
+  COL860,
+  ['Séries <code>.rows</code>', 'Pilules de 34 px, retour à la ligne, avec le compte de chaque série.'],
+  ['Grille <code>.vy-g</code>', '5 colonnes. Une série tient sur deux rangées.'],
+]);
+D('Rewards', 'Récompenses', 'Designs de vinyles seulement', 'Les récompenses sur le jukebox web.', 'Pas de logos de l’app ici : changer d’icône n’existe que sur iPhone.', [
+  COL860,
+  ['Designs <code>.vy-l</code>', '5 colonnes, gouttière 22 / 24. Nom 14/18, condition 12/16.'],
 ]);
 
 // ---- écriture

@@ -11,6 +11,7 @@ export function site(ROOT, OUT, T, fenetre) {
   const css = page.match(/<style>([\s\S]*?)<\/style>/)[1].trim();
   let corps = page.match(/<body>([\s\S]*?)<script/)[1].trim(), js = page.match(/<script>\n(\{[\s\S]*?)<\/script>\s*<\/body>/)[1];
   corps = change(corps, 'src="/logo.svg"', 'src="../../site/logo.svg"');
+  corps = change(corps, 'src="/img/', 'src="../../site/img/');
   corps = corps.replace(/href="\/(support|confidentialite)"/g, 'href="https://moodboxapp.com/$1"');
   js = js.replace(/const APP = .*\n/, "const APP = 'https://moodboxapp.com/app', IMG = '../../site/img/';\n");
   js = change(js, 'e.href=PAGES[', "e.href='https://moodboxapp.com'+PAGES[");
@@ -21,6 +22,7 @@ export function site(ROOT, OUT, T, fenetre) {
   put('site/site.js', lis('site/moods.js') + js);
   copyFileSync(join(ROOT, 'public/logo.svg'), join(OUT, 'site/logo.svg'));
   mkdirSync(join(OUT, 'site/img'), { recursive: true });
+  copyFileSync(join(ROOT, 'site/img/appstore-fr.svg'), join(OUT, 'site/img/appstore-fr.svg'));
   const M = [...js.matchAll(/^ \['([\w-]+)','(#\w{6})','(\w+)','([^']+)'/gm)].map((x) => ({ id: x[1], c: x[2], onde: x[3], nom: x[4] }));
   for (const f of [...M.map((m) => m.id), ...[...corps.matchAll(/data-i="([\w-]+)"/g)].map((x) => x[1])]) copyFileSync(join(ROOT, 'site/img/fr-' + f + '.jpg'), join(OUT, 'site/img/fr-' + f + '.jpg'));
 
@@ -48,7 +50,7 @@ export function site(ROOT, OUT, T, fenetre) {
   page2('SitePage', 'Structure de la page, ordinateur', 3000, 'ordinateur.css', 1440, 0.42, [''],
     'La vitrine moodboxapp.com sur ordinateur, en entier : structure mesurée à gauche, vraie page à droite.',
     'La page explique l’app et mène à l’App Store. Le jukebox web est à part, sur moodboxapp.com/app : voir le groupe Site app.',
-    [['Fenêtre', '1440 × 900 px. Les hauteurs indiquées sont celles de la vraie page.'], ['Ordre', 'Accueil, trois gestes, MoodMix, histoire du jour, univers, services de musique, questions, appel final, pied de page.'], ['Fonds', 'Une couleur pleine par section, bord à bord. Blanc pour les respirations.'], ['Marge `--g`', '5 % de la largeur, 20 px au minimum.'], ['Têtières `.tetiere`', 'Titre et phrase sur deux colonnes, 1,3 / 1, alignés en bas.'], ['Images', 'Un vrai écran de l’app par idée, dans la langue de la page. Coupé par le bas de la section.'], ['Actions', 'Un seul bouton plein par section, vers l’App Store.']]);
+    [['Fenêtre', '1440 × 900 px. Les hauteurs indiquées sont celles de la vraie page.'], ['Ordre', 'Accueil, trois gestes, MoodMix, histoire du jour, univers, services de musique, questions, appel final, pied de page.'], ['Fonds', 'Une couleur pleine par section, bord à bord. Blanc pour les respirations.'], ['Marge `--g`', '5 % de la largeur, 20 px au minimum.'], ['Têtières `.tetiere`', 'Titre et phrase sur deux colonnes, 1,3 / 1, alignés en bas.'], ['Images', 'Un vrai écran de l’app par idée, dans la langue de la page. Coupé par le bas de la section.'], ['Actions', 'Un seul badge App Store par section.']]);
   page2('SitePageMobile', 'Structure de la page, mobile', 3060, 'mobile.css', 390, 0.7, ['', '#hist'],
     'La vitrine sur mobile, en entier : structure mesurée et vraie page, en deux morceaux.',
     'À 860 px et moins, tout passe sur une colonne. Le second morceau est la suite du premier.',
@@ -57,7 +59,7 @@ export function site(ROOT, OUT, T, fenetre) {
   fiche('SiteHero', section('Accueil : l’humeur change tout', 800, [['body>header', 'flex'], ['#hero', 'grid']], 'body>header{position:absolute}'),
     'L’accueil de la vitrine : une phrase, cinq humeurs, deux façons d’essayer. Toucher une humeur change la couleur, l’onde et l’écran du téléphone.',
     'C’est la seule animation de la page. Le texte ne bouge pas.',
-    [['Titre', '46 à 104 px selon la largeur, Space Grotesk 700, approche -0.05em.'], ['Humeurs', 'Cinq boutons de 46 px, bord 2 px. Choisie : fond `site-encre`, texte blanc.'], ['Couleurs', M.map((m) => m.nom + ' `' + m.c + '`').join(', ') + '.'], ['Onde', 'Trait de 15 px à 20 % d’opacité, défile en 16 s. Fixe avec « Réduire les animations ».'], ['Téléphone', '370 px au plus, incliné de 4°, coupé en bas par la section.'], ['Actions', '« Télécharger sur l’App Store » en bouton plein, « Essayer dans le navigateur » en lien vers /app.']]);
+    [['Titre', '46 à 104 px selon la largeur, Space Grotesk 700, approche -0.05em.'], ['Humeurs', 'Cinq boutons de 46 px, bord 2 px. Choisie : fond `site-encre`, texte blanc.'], ['Couleurs', M.map((m) => m.nom + ' `' + m.c + '`').join(', ') + '.'], ['Onde', 'Trait de 15 px à 20 % d’opacité, défile en 16 s. Fixe avec « Réduire les animations ».'], ['Téléphone', '370 px au plus, incliné de 4°, coupé en bas par la section.'], ['Actions', 'Badge App Store, « Essayer dans le navigateur » en lien vers /app.']]);
 
   fiche('SiteSections', section('Étapes, MoodMix, histoire du jour', 2540, [['#comment', 'block'], ['.duo', 'grid']]),
     'Les sections de présentation : trois étapes côte à côte, puis deux duos texte et écran.',
@@ -72,7 +74,7 @@ export function site(ROOT, OUT, T, fenetre) {
   const nu = (id, cls, html) => '<div id="' + id + '" class="' + cls + '" style="background:none;padding:0;display:block">' + html + '</div>';
   const sw = (c, n) => '<div style="display:flex;gap:12px;align-items:center"><i style="width:52px;height:52px;border-radius:10px;background:' + c + ';box-shadow:inset 0 0 0 1px rgba(23,22,27,.15)"></i><span>' + n + '<br><small style="font-size:14px">' + c + '</small></span></div>';
   fiche('SiteElements', tete('Boutons, liens, textes, couleurs', 900) + '<style>.k{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px;padding:40px}.k h2{' + H + '}.k footer{margin:0;padding:20px 24px;border-radius:14px}</style><div class="k">' +
-    '<div><h2>Actions</h2><div class="cta" style="margin:0"><a class="btn">Télécharger sur l’App Store</a><a class="lien" href="#">Essayer dans le navigateur</a></div></div>' +
+    '<div><h2>Actions</h2><div class="cta" style="margin:0"><a class="badge"><img src="../../site/img/appstore-fr.svg" width="171" height="54" alt="Télécharger sur l’App Store"></a><a class="lien" href="#">Essayer dans le navigateur</a></div></div>' +
     '<div><h2>Humeurs</h2><div class="moods" style="margin:0"><div><button type="button" aria-pressed="true">Au calme</button><button type="button" aria-pressed="false">Mélancolique</button><button type="button" aria-pressed="false">Tout doux</button></div></div></div>' +
     '<div><h2>Étiquettes de styles</h2>' + nu('mix', '', '<ul style="margin:0"><li class="on">House</li><li>Techno</li><li class="on">Funk</li><li>Blues</li></ul>') + '</div>' +
     '<div><h2>Langues</h2><div class="langs"><button type="button" aria-pressed="true">FR</button><button type="button" aria-pressed="false">EN</button><button type="button" aria-pressed="false">ES</button></div></div>' +
@@ -80,9 +82,9 @@ export function site(ROOT, OUT, T, fenetre) {
     '<div><h2>Pied de page</h2><footer><a class="marque" href="#"><img src="../../site/logo.svg" alt="">mood box</a><a href="#">Instagram</a><a href="#">Aide</a></footer></div>' +
     '<div><h2>Titres et texte</h2><p style="font:700 72px/.94 \'Space Grotesk\';letter-spacing:-.05em">Une humeur</p><p style="font:700 44px/1.02 \'Space Grotesk\';letter-spacing:-.035em;margin-top:18px">Trois gestes</p><p style="font:700 28px/1.1 \'Space Grotesk\';letter-spacing:-.035em;margin-top:18px">Choisis ton univers</p><p style="margin-top:18px">Texte courant en Inter 17 px, interligne 1,5.</p></div>' +
     '<div><h2>Couleurs</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">' + M.map((m) => sw(m.c, m.nom)).join('') + sw('#E8C547', 'Étape 1') + sw('#FF4021', 'Histoire du jour') + sw('#17161B', 'Encre') + '</div></div></div>\n',
-    'Les éléments de la vitrine : bouton plein, lien, humeurs, étiquettes, langues, questions, pied de page, textes et couleurs.',
-    'La vitrine a ses propres boutons, plus grands que ceux de l’app : Inter, sans majuscules, sans ombre. La règle « mêmes boutons partout » vaut pour l’app et le jukebox web.',
-    [['Bouton `.btn`', '54 px, arrondi `radius-site-btn`, Inter 600. Un seul par section.'], ['Lien `.lien`', '44 px de haut, souligné de 2 px.'], ['Humeur', '46 px, pilule, bord 2 px.'], ['Étiquette', '15 px, pilule, bord 2 px. Décorative, jamais cliquable.'], ['Question', '19 px, filet de 2 px, + et –.'], ['Focus', 'Contour de 3 px, décalé de 3 px.']]);
+    'Les éléments de la vitrine : badge App Store, lien, humeurs, étiquettes, langues, questions, pied de page, textes et couleurs.',
+    'La vitrine a ses propres actions : le badge officiel de l’App Store, puis un lien souligné. La règle « mêmes boutons partout » vaut pour l’app et le jukebox web.',
+    [['Badge `.badge`', 'Le badge officiel d’Apple, 171 × 54 px, dans la langue de la page. Jamais redessiné ni recoloré, un seul par section.'], ['Lien `.lien`', '44 px de haut, souligné de 2 px.'], ['Humeur', '46 px, pilule, bord 2 px.'], ['Étiquette', '15 px, pilule, bord 2 px. Décorative, jamais cliquable.'], ['Question', '19 px, filet de 2 px, + et –.'], ['Focus', 'Contour de 3 px, décalé de 3 px.']]);
 
   /* Jetons de la vitrine */
   const garde = (l) => l.filter((t) => !/^(radius-)?site-/.test(t.name));
@@ -92,7 +94,7 @@ export function site(ROOT, OUT, T, fenetre) {
     { name: 'site-etape-1', value: '#E8C547', usage: 'Vitrine : fond de la première étape.' },
     { name: 'site-histoire', value: '#FF4021', usage: 'Vitrine : fond de l’histoire du jour.' },
   ]);
-  T.radius.tokens = garde(T.radius.tokens).concat({ name: 'radius-site-btn', value: '14px', usage: 'Vitrine : bouton plein.' }, { name: 'radius-site-tel', value: '46px', usage: 'Vitrine : cadre des écrans de l’app.' });
+  T.radius.tokens = garde(T.radius.tokens).concat({ name: 'radius-site-tel', value: '46px', usage: 'Vitrine : cadre des écrans de l’app.' });
   const g = (name, fontSize, lineHeight, letterSpacing) => ({ name, fontSize, lineHeight, fontWeight: 700, letterSpacing });
   T.type.groups = T.type.groups.filter((x) => x.name !== 'Vitrine').concat({ name: 'Vitrine', family: 'brand', styles: [g('site-h1', '104px', '0.94', '-0.05em'), g('site-h2', '64px', '1.02', '-0.035em'), g('site-h3', '30px', '1.1', '-0.035em'), { name: 'site-texte', family: 'body', fontSize: '17px', lineHeight: '1.5', fontWeight: 400 }] });
 }

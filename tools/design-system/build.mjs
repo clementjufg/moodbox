@@ -77,13 +77,13 @@ put('univers/ecran.css', '/* Généré : l’app à 375 × 667 */\n' + fenetre(a
 put('univers/ordinateur.css', '/* Généré : l’app à 1440 × 900 */\n' + fenetre(app + '\n' + inline(read('src/styles/ordinateur.css')), 1440, 900) + cadre);
 const JOUR = '-04-05';
 const faux = {
-  core: 'const n=()=>!!window.MB_NATIF;let q=[],i=0;const s=()=>{const t=q[i]||"";return{id:t,title:"",artist:"",playing:true,time:74,duration:228}};const music={access:async()=>({access:"ok"}),play:async(o)=>{q=o.ids;i=Math.max(0,q.indexOf(o.start));return s()},control:async()=>{},seek:async()=>{},status:async()=>s(),open:async()=>{},addListener:async()=>({remove(){}})};export const Capacitor={isNativePlatform:n,getPlatform:()=>n()?"ios":"web",isPluginAvailable:(p)=>n()&&p==="AppleMusic"};export const registerPlugin=()=>music;',
+  core: 'const n=()=>!!window.MB_NATIF;let q=[],i=0;const s=()=>{const t=q[i]||"";return{id:t,title:"",artist:"",playing:true,time:74,duration:228}};const music={access:async()=>({access:"ok"}),play:async(o)=>{q=o.ids;i=Math.max(0,q.indexOf(o.start));return s()},control:async()=>{},seek:async()=>{},status:async()=>s(),open:async()=>{},addListener:async()=>({remove(){}})};export const Capacitor={isNativePlatform:n,getPlatform:()=>n()?"ios":"web",isPluginAvailable:(p)=>n()&&(p==="AppleMusic"||p==="AppLogo")};export const registerPlugin=(p)=>p==="AppLogo"?{get:async()=>({id:"origine"}),set:async()=>{}}:music;',
   autres: 'const r=async()=>({display:"granted",notifications:[],remove(){}});const p=new Proxy({},{get:(_,k)=>k==="then"?undefined:r});export const StatusBar=p,SplashScreen=p,Haptics=p,LocalNotifications=p,Style={},ImpactStyle={};',
 };
 const cites = new Set([...(read('src/data/histoires.ts') + read('src/data/anniversaires.ts').split('\n').filter((l) => l.includes(JOUR)).join('\n')).matchAll(/track: (?:'((?:[^'\\]|\\.)*)'|"([^"]*)")/g)].map((x) => (x[1] ?? x[2]).replace(/\\/g, '')));
 await build({
   entryPoints: [join(HERE, 'ecrans.ts')], bundle: true, minify: true, format: 'iife', charset: 'utf8', target: 'safari15', outfile: join(OUT, 'univers/ecrans.js'),
-  define: { 'import.meta.env.VITE_API_BASE': '"/hors-ligne"', COQUE: JSON.stringify(read('index.html').match(/<div class="app" id="app">[\s\S]*?<\/nav>\s*<\/div>/)[0]) },
+  define: { __CONTENUS__: '{"v":1,"h":"","a":"","q":"","m":{}}', 'import.meta.env.VITE_API_BASE': '"/hors-ligne"', COQUE: JSON.stringify(read('index.html').match(/<div class="app" id="app">[\s\S]*?<\/nav>\s*<\/div>/)[0]) },
   plugins: [{ name: 'app', setup: (b) => {
     b.onResolve({ filter: /^@capacitor\// }, (x) => ({ path: x.path, namespace: 'capacitor' }));
     b.onLoad({ filter: /.*/, namespace: 'capacitor' }, (x) => ({ loader: 'js', contents: x.path.endsWith('/core') ? faux.core : faux.autres }));
@@ -119,6 +119,22 @@ const LOGO = { veille: 'tasse fumante', lounge: 'vinyle', velours: 'lèvres', cl
 const GL = 'assets/Logos des univers/';
 for (const id of Object.keys(UNI)) put(GL + id + '.svg', read('src/assets/univers/' + id + '.svg'));
 put(GL + 'README.md', '# Logos des univers\n\nUn petit dessin par univers, à droite de « mood box » dans l’en-tête : 20 px, jamais seul ni à la place du vumètre.\n\n' + Object.keys(UNI).map((id, r) => '- `' + id + '.svg` : ' + LOGO[id] + ', ' + NAMES[r] + '.').join('\n') + '\n\nCopiés depuis `src/assets/univers/` du code. Grille de 64, aplats, trois ou quatre couleurs.\n');
+
+/* ---------- Logos de l'app à débloquer, dessinés par src/ui/logos.ts ---------- */
+const { logo } = await import('data:text/javascript;base64,' + Buffer.from((await build({ entryPoints: [join(ROOT, 'src/ui/logos.ts')], format: 'esm', write: false })).outputFiles[0].text).toString('base64'));
+const LOGOS = [...read('src/core/vinyles.ts').match(/LOGOS: Lot\[\] = \[([\s\S]*?)\n\];/)[1].matchAll(/id: '([^']+)', nom: '([^']+)', (n|serie): (\d+)/g)].map((x) => ({ id: x[1], nom: x[2], [x[3]]: +x[4] })), GA = 'assets/Logos à débloquer/';
+for (const l of LOGOS) put(GA + l.id + '.svg', logo(l.id).replace(' aria-hidden="true"', '') + '\n');
+put(GA + 'README.md', '# Logos à débloquer\n\nQuinze icônes pour l’app iPhone, à partir de la 1.3. L’égaliseur garde toujours sa forme : seules ses couleurs et sa matière changent.\n\n' +
+  LOGOS.map((l) => '- `' + l.id + '.svg` : ' + l.nom + ', ' + (l.n === 0 ? 'toujours disponible' : l.serie === undefined ? 'à ' + l.n + ' vinyles' : 'série ' + NAMES[l.serie] + ' complète') + '.').join('\n') +
+  '\n\nCe sont des récompenses, pas des variantes de la marque : communication, site et App Store gardent le logo Origine. Dessinés dans `src/ui/logos.ts`, exportés pour iOS par `tools/logos.mjs`.\n');
+
+/* ---------- Vinyles et dessins ---------- */
+const galerie = (id, h, sous, fn, readme) => {
+  put('components/' + id + '/preview.html', '<!-- @dsCard group="Collection et histoires" width=1200 height=' + h + ' subtitle="' + sous + '" -->\n<meta charset="utf-8">\n<link rel="stylesheet" href="../../univers/ecran.css">\n<style>body{background:#f3eee6;color:#131116;font-family:"IBM Plex Sans",sans-serif;padding:28px 32px}#u section{margin-bottom:34px}#u h2{margin:0 0 16px;font:700 20px/1.2 "Space Grotesk",sans-serif;letter-spacing:-.02em}#u [class^=g]{display:grid;gap:22px 24px}#u .g5{grid-template-columns:repeat(5,1fr)}#u .g6{grid-template-columns:repeat(6,1fr)}#u .g8{grid-template-columns:repeat(8,1fr)}#u b{display:block;margin-top:8px;font-size:14px;line-height:18px}#u small{display:block;font-size:12px;line-height:16px;color:#5e5862}#u .d:not(.vy-b .d){display:block;width:100%}#u .vy-i{width:100%;height:auto;aspect-ratio:1}#u .ds{display:flex;align-items:center;justify-content:center;height:150px;padding:10px;border-radius:8px;overflow:hidden}#u .ds svg{max-width:100%;max-height:130px;overflow:hidden}#u .no{--ink:#131116}</style>\n<div id="u"></div>\n<script src="../../univers/ecrans.js"></script>\n<script>' + fn + '()</script>\n');
+  put('components/' + id + '/README.md', readme);
+};
+galerie('Vinyles', 1070, 'Designs, états, logos à débloquer', 'MoodVinyles', '# Vinyles\n\nLe vinyle de la collection : cinq designs, trois états, et les quinze logos de l’app qu’il débloque.\n\nL’étiquette au centre prend la couleur la plus claire de la pochette du mood. Un liseré clair garde le disque noir lisible sur les univers sombres.\n\n| Design | Condition |\n| --- | --- |\n| Noir | Toujours là |\n| Transparent | 10 vinyles |\n| Bicolore | 25 vinyles |\n| Marbré | 50 vinyles |\n| Doré | Quiz sans erreur, pour ce mood seulement |\n\n- Le design choisi habille tous les vinyles, sauf les dorés, qui le restent.\n- Il s’affiche dans la collection, sur la carte du quiz et dans le lecteur.\n- À trouver : pochette en pointillés, jamais de cadenas.\n- Code : `disque()` et `pochette()` dans `src/ui/disque.ts`, `logo()` dans `src/ui/logos.ts`, paliers dans `src/core/vinyles.ts`.\n');
+galerie('Dessins', 3330, 'Visuels des histoires et du quiz', 'MoodDessins', '# Dessins\n\nLes visuels des histoires du jour et du quiz : des dessins propres à une histoire, et douze passe-partout pour les suivantes.\n\nIci à l’arrêt ; dans l’app, chacun a un seul mouvement.\n\n- Aplats francs, encre #1b1d1f, pas de dégradé.\n- Un passe-partout permet d’ajouter une histoire par le site, sans nouvelle version de l’app. Toujours sur un fond clair : à l’encre, il disparaît sur le noir.\n- Ne jamais renommer un dessin : les histoires déjà en ligne l’appellent par son nom.\n- Dans le quiz, le dessin ne doit pas donner la réponse.\n- Code : `src/ui/dessins.ts` et `src/ui/dessins-communs.ts`.\n');
 
 /* ---------- Une fiche par univers ---------- */
 const low = [];
