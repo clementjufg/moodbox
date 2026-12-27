@@ -34,7 +34,7 @@ const FIN: Scene = {
 
 /* ---------- 0. C'est quoi, Mood Box ? (tout premier post) ---------- */
 /** Téléphone avec un ou deux écrans de l'app, et un doigt posé en (x, y) % de l'écran. */
-const demo = (ecrans: string[], doigt?: [number, number]) => `<div class="ph" style="top:186px;width:232px;margin-left:-123px;border-radius:35px">${ecrans.map((e, i) => `<img data-e="${i}" src="./ecrans/${e}.jpg" alt="" style="border-radius:28px${i ? ';position:absolute;left:7px;top:7px;width:218px;opacity:0' : ''}">`).join('')}<i style="z-index:1"></i>${doigt ? `<b data-d style="position:absolute;left:${doigt[0]}%;top:${doigt[1]}%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(19,17,22,.12);border:3px solid ${PAPIER};box-shadow:0 0 0 2px ${NUIT};opacity:0"></b>` : ''}</div>`;
+const demo = (ecrans: string[], doigt?: [number, number]) => `<div class="ph" style="top:186px;width:232px;margin-left:-123px;border-radius:35px">${ecrans.map((e, i) => `<img data-e="${i}" src="./ecrans/${e}.jpg" alt="" style="border-radius:28px${i ? ';position:absolute;left:7px;top:7px;width:232px;opacity:0' : ''}">`).join('')}<i style="z-index:1"></i>${doigt ? `<b data-d style="position:absolute;left:${doigt[0]}%;top:${doigt[1]}%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(19,17,22,.12);border:3px solid ${PAPIER};box-shadow:0 0 0 2px ${NUIT};opacity:0"></b>` : ''}</div>`;
 /** Le doigt arrive à `a`, appuie, puis relâche. */
 const touche = (a: number): Up => (el, t) => {
   rise(420, -2)(el, t);
