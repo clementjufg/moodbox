@@ -68,7 +68,7 @@ const brand = (ink: string) => `<div style="display:flex;align-items:center;gap:
 const V: Record<string, () => string> = {};
 
 /** Téléphone avec l'écran du mood (store/social/ecrans), coupé par le bas de l'image. */
-const phone = (m: Mood, w: number, style = '') => `<div style="position:relative;flex:none;width:${w}px;height:${w * 2.1}px;padding:${w * 0.028}px;border-radius:${w * 0.15}px;background:#131116;box-shadow:0 22px 44px rgba(19,17,22,.35);transform:rotate(-3deg);transform-origin:50% 0;${style}"><img src="./ecrans/${m.id}.jpg" style="display:block;width:100%;border-radius:${w * 0.123}px" alt=""><i style="position:absolute;top:${w * 0.056}px;left:50%;width:${w * 0.26}px;height:${w * 0.067}px;margin-left:-${w * 0.13}px;border-radius:99px;background:#131116"></i></div>`;
+const phone = (m: Mood, w: number, style = '') => `<div style="position:relative;flex:none;width:${w}px;height:${w * 2.1}px;padding:${w * 0.028}px;border-radius:${w * 0.15}px;background:#131116;box-shadow:0 22px 44px rgba(19,17,22,.35);transform:rotate(-3deg);transform-origin:50% 0;${style}"><img src="./ecrans/${m.id}.jpg" style="display:block;width:100%;border-radius:${w * 0.123}px" alt=""><i style="position:absolute;top:${w * 0.045}px;left:50%;width:${w * 0.23}px;height:${w * 0.055}px;margin-left:-${w * 0.115}px;border-radius:99px;background:#131116"></i></div>`;
 const ptop = (n: number, ink: string) => `<span style="position:absolute;top:30px;right:28px;font-size:13px;font-weight:500;color:${ink}">${n}/7</span>`;
 
 // ---------- Ta semaine en moods ----------
@@ -111,7 +111,7 @@ items.forEach((m) => {
       ${vcv(m, 360, 400, 'position:absolute;left:0;bottom:0;opacity:.28')}
       <div style="position:relative">${brand(ink)}<h1 class="g" data-fit="34" style="font-size:44px;margin-top:20px">${m.name}</h1>
         <p class="p" style="margin-top:10px;font-size:14px;font-weight:500;text-wrap:balance;color:${ink}">100 titres à lancer dans Apple&nbsp;Music, Spotify ou Deezer</p></div>
-      <div style="position:relative;flex:none;align-self:center;margin-top:26px;width:252px;height:540px;padding:7px;border-radius:38px;background:#131116;box-shadow:0 22px 44px rgba(19,17,22,.35);transform:rotate(-3deg);transform-origin:50% 0"><img src="./ecrans/${m.id}.jpg" style="display:block;width:252px;border-radius:31px" alt=""><i style="position:absolute;top:14px;left:50%;width:66px;height:17px;margin-left:-33px;border-radius:9px;background:#131116"></i></div></div>`;
+      <div style="position:relative;flex:none;align-self:center;margin-top:26px;width:252px;height:540px;padding:7px;border-radius:38px;background:#131116;box-shadow:0 22px 44px rgba(19,17,22,.35);transform:rotate(-3deg);transform-origin:50% 0"><img src="./ecrans/${m.id}.jpg" style="display:block;width:252px;border-radius:31px" alt=""><i style="position:absolute;top:12px;left:50%;width:62px;height:15px;margin-left:-31px;border-radius:8px;background:#131116"></i></div></div>`;
   };
 });
 
