@@ -26,8 +26,9 @@ const rise = (from = 420, rot = -3): Up => (el, t) => {
 };
 const dessin = (a: Dessin, style: string) => `<div class="art" data-a="${a}" style="${style}">${DESSINS[a].svg()}</div>`;
 
+// Durées en secondes à 120 battements par minute (2 s = une mesure) : les coupes suivent les morceaux de tools/social/musique.mjs, rendu avec &k=….
 const FIN: Scene = {
-  d: 2.6,
+  d: 3,
   html: bgd('#E8C547', `<img data-i src="../media-kit/moodbox-icon-arrondie-1024.png" alt="" style="position:absolute;left:28px;top:150px;width:96px;height:96px">${text('Une humeur,<br>une playlist.', 'Mood Box Music, gratuite sur l’App Store.', 46, NUIT, 272)}`),
   up: (el, t) => { el.querySelector<HTMLElement>('[data-i]')!.style.transform = `scale(${0.7 + 0.3 * out(t, 0.4)})`; },
 };
@@ -83,60 +84,60 @@ const UNIVERS: [string, string, string, string][] = [
 ];
 const univers: Scene[] = [
   ...UNIVERS.map(([id, nom, bg, ink], i): Scene => ({
-    d: i ? 1.6 : 2.6,
+    d: i ? 1.5 : 2.5,
     html: bgd(bg, wave(byId(id), 300, bg, ink, 0.22) + text(i ? nom : '10 univers,<br>10 looks.', '', i ? 40 : 46, ink) + phone(byId(id), 232, 200)),
     up: i ? (el, t) => { el.querySelector<HTMLElement>('.ph')!.style.transform = `translateX(${(1 - out(t, 0.28)) * 90}px) rotate(${-3 + (1 - out(t, 0.3)) * 6}deg) scale(${1 + t * 0.025})`; } : rise(300),
   })),
-  { d: 2.8, html: bgd(NUIT, text('Et toi, c’est lequel ?', '', 50, PAPIER) + `<div style="position:absolute;left:28px;right:28px;top:226px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${UNIVERS.map(([id, , bg]) => `<canvas data-m="${id}" data-pal="${PALS.push([bg, NUIT]) - 1}" style="width:100%;height:50px;border-radius:12px"></canvas>`).join('')}</div>`) },
+  { d: 3, html: bgd(NUIT, text('Et toi, c’est lequel ?', '', 50, PAPIER) + `<div style="position:absolute;left:28px;right:28px;top:226px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${UNIVERS.map(([id, , bg]) => `<canvas data-m="${id}" data-pal="${PALS.push([bg, NUIT]) - 1}" style="width:100%;height:50px;border-radius:12px"></canvas>`).join('')}</div>`) },
   FIN,
 ];
 
 /* ---------- 2. Pour quand… ---------- */
 const quand = (sub: string, id: string, bg: string, d: number): Scene => ({ d, html: bgd(bg, wave(byId(id), 330, bg, NUIT, 0.3) + text(byId(id).name, sub, 42, NUIT) + phone(byId(id), 236, 236)), up: rise() });
-const pose = (h: string, id: string, bg: string, d = 2.2, sub = ''): Scene => ({ d, html: bgd(bg, wave(byId(id), 330, bg, NUIT) + text(h, sub, 50, NUIT)) });
+const pose = (h: string, id: string, bg: string, d = 2, sub = ''): Scene => ({ d, html: bgd(bg, wave(byId(id), 330, bg, NUIT) + text(h, sub, 50, NUIT)) });
 const situation: Scene[] = [
-  { d: 3.2, html: bgd('#E8413C', text('Tes invités arrivent dans 10 minutes.', '', 52, NUIT) + `<div data-c class="g" style="position:absolute;left:28px;bottom:128px;font-size:112px;letter-spacing:-.05em;color:${PAPIER};font-variant-numeric:tabular-nums"></div>`),
-    up: (el, t) => { const s = Math.max(0, 600 - Math.floor(t ** 2 * 55)); el.querySelector('[data-c]')!.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); } },
-  quand('100 titres, prêts à lancer.', 'fete-maison', '#4FB8B0', 3.8),
+  { d: 4, html: bgd('#E8413C', text('Tes invités arrivent dans 10 minutes.', '', 52, NUIT) + `<div data-c class="g" style="position:absolute;left:28px;bottom:128px;font-size:112px;letter-spacing:-.05em;color:${PAPIER};font-variant-numeric:tabular-nums"></div>`),
+    up: (el, t) => { const s = Math.max(0, 600 - Math.floor(t ** 2 * 42)); el.querySelector('[data-c]')!.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); } },
+  quand('100 titres, prêts à lancer.', 'fete-maison', '#4FB8B0', 4),
   pose('C’est dimanche et il pleut.', 'pluie', '#7C8CFF'),
-  quand('100 titres, prêts à lancer.', 'pluie', '#F7B6C8', 3.2),
+  quand('100 titres, prêts à lancer.', 'pluie', '#F7B6C8', 3),
   pose('Le dossier est pour demain matin.', 'deep-work', '#FF8A3D'),
-  quand('100 titres, prêts à lancer.', 'deep-work', '#4FB8B0', 3.2),
-  pose('Il y a un mood pour ça.', 'funk', '#E8C547', 2.4, 'Il y en a même 100 dans l’appli.'),
+  quand('100 titres, prêts à lancer.', 'deep-work', '#4FB8B0', 3),
+  pose('Il y a un mood pour ça.', 'funk', '#E8C547', 2, 'Il y en a même 100 dans l’appli.'),
   FIN,
 ];
 
 /* ---------- 3. Ton vendredi en 5 moods ---------- */
 const JOUR: [string, string, string][] = [['9 h', 'nostalgie-80s', '#7C8CFF'], ['15 h', 'french-touch', '#4FB8B0'], ['19 h', 'apero-soleil', '#E8C547'], ['23 h', 'rave-90s', '#FF8A3D'], ['4 h', 'warehouse', '#E8413C']];
 const vendredi: Scene[] = [
-  { d: 2.4, html: bgd('#E8C547', wave(byId('apero-soleil'), 330, '#E8C547', NUIT) + text('Ton vendredi<br>en 5 moods.', '', 50, NUIT)) },
+  { d: 3, html: bgd('#E8C547', wave(byId('apero-soleil'), 330, '#E8C547', NUIT) + text('Ton vendredi<br>en 5 moods.', '', 50, NUIT)) },
   ...JOUR.map(([h, id, bg]): Scene => ({ d: 3, html: bgd(bg, wave(byId(id), 300, bg, NUIT, 0.25) + `<div class="t" style="color:${NUIT}"><div class="g" style="font-size:78px">${h}</div><h2 class="g" style="font-size:29px;margin-top:8px;white-space:nowrap">${nb(byId(id).name)}</h2></div>` + phone(byId(id), 232, 226)), up: rise(260) })),
-  { d: 2.6, html: bgd('#F7B6C8', wave(byId('piano-solo'), 330, '#F7B6C8', NUIT) + text('Et toi, il ressemble à quoi, ton vendredi ?', '', 46, NUIT)) },
+  { d: 3, html: bgd('#F7B6C8', wave(byId('piano-solo'), 330, '#F7B6C8', NUIT) + text('Et toi, il ressemble à quoi, ton vendredi ?', '', 46, NUIT)) },
   FIN,
 ];
 
 /* ---------- 4. Devine le mood ---------- */
-const TEMPS4 = 3.2;
+const TEMPS4 = 3;
 const m4 = byId('french-touch');
 const INDICES = ['Paris, fin des années 90.', 'Des boucles de disco, passées au filtre.', 'Entre 115 et 128 battements par minute.'];
 const FONDS = ['#7C8CFF', '#FF8A3D', '#F7B6C8'];
 const compte = `<svg data-r viewBox="0 0 120 120" style="position:absolute;left:28px;bottom:128px;width:120px;height:120px"><circle cx="60" cy="60" r="50" fill="none" stroke="${NUIT}" stroke-opacity=".18" stroke-width="14"/><circle class="a" cx="60" cy="60" r="50" fill="none" stroke="${NUIT}" stroke-width="14" pathLength="1" stroke-dasharray="1 1" transform="rotate(-90 60 60)"/></svg>`;
 const devine: Scene[] = [
-  { d: 2.4, html: bgd('#E8C547', wave(m4, 330, '#E8C547', NUIT) + text('Devine le mood en 3 indices.', '', 50, NUIT)) },
+  { d: 3, html: bgd('#E8C547', wave(m4, 330, '#E8C547', NUIT) + text('Devine le mood en 3 indices.', '', 50, NUIT)) },
   ...INDICES.map((x, i): Scene => ({ d: TEMPS4, html: bgd(FONDS[i], `<div class="g" style="position:absolute;right:20px;bottom:104px;font-size:210px;color:${NUIT};opacity:.14">${i + 1}</div>` + compte + text(x, '', 44, NUIT)),
     up: (el, t) => { el.querySelector('.a')!.setAttribute('stroke-dashoffset', String((i + t / TEMPS4) / 3)); } })),
-  { d: 1.8, html: bgd('#E8413C', wave(m4, 330, '#E8413C', NUIT) + text('Alors, tu as trouvé ?', '', 52, NUIT)) },
-  { d: 4.4, html: bgd('#4FB8B0', wave(m4, 330, '#4FB8B0', NUIT, 0.3) + text(m4.name, 'Tu l’avais au combientième indice ?', 46, NUIT) + phone(m4, 236, 236)), up: rise() },
+  { d: 2, html: bgd('#E8413C', wave(m4, 330, '#E8413C', NUIT) + text('Alors, tu as trouvé ?', '', 52, NUIT)) },
+  { d: 4, html: bgd('#4FB8B0', wave(m4, 330, '#4FB8B0', NUIT, 0.3) + text(m4.name, 'Tu l’avais au combientième indice ?', 46, NUIT) + phone(m4, 236, 236)), up: rise() },
   FIN,
 ];
 
 /* ---------- 5. L'histoire du jour ---------- */
 const m5 = byId('acid-a-fond');
 const histoire: Scene[] = [
-  { d: 3.2, html: bgd('#E8413C', wave(m5, 330, '#E8413C', NUIT) + text('La machine ratée qui a inventé l’acid house.', '', 44, NUIT)) },
-  { d: 5.2, html: bgd('#F28C28', text('1981', 'Cette boîte doit remplacer un bassiste. Elle ne sonne pas du tout comme une basse.', 62, NUIT) + dessin('tb303', 'top:262px;height:270px;margin:0 -30px 0 10px;transform:rotate(-6deg)')) },
-  { d: 5.2, html: bgd('#D3D6D8', text('Chicago, 1985', 'Trois amis en trouvent une d’occasion. Ils jouent avec les boutons. Elle se met à hurler.', 44, NUIT) + dessin('knob', 'top:270px;height:270px;margin:0 -90px 0 20px')) },
-  { d: 5.4, html: bgd('#1B1D1F', text('Quatre fois', 'Un DJ passe leur morceau. La piste se vide. Au quatrième passage, la salle devient folle.', 46, PAPIER) + dessin('floor', 'top:270px;height:230px;left:28px;right:28px')) },
+  { d: 4, html: bgd('#E8413C', wave(m5, 330, '#E8413C', NUIT) + text('La machine ratée qui a inventé l’acid house.', '', 44, NUIT)) },
+  { d: 5, html: bgd('#F28C28', text('1981', 'Cette boîte doit remplacer un bassiste. Elle ne sonne pas du tout comme une basse.', 62, NUIT) + dessin('tb303', 'top:262px;height:270px;margin:0 -30px 0 10px;transform:rotate(-6deg)')) },
+  { d: 5, html: bgd('#D3D6D8', text('Chicago, 1985', 'Trois amis en trouvent une d’occasion. Ils jouent avec les boutons. Elle se met à hurler.', 44, NUIT) + dessin('knob', 'top:270px;height:270px;margin:0 -90px 0 20px')) },
+  { d: 6, html: bgd('#1B1D1F', text('Quatre fois', 'Un DJ passe leur morceau. La piste se vide. Au quatrième passage, la salle devient folle.', 46, PAPIER) + dessin('floor', 'top:270px;height:230px;left:28px;right:28px')) },
   { d: 4, html: bgd('#F28C28', wave(m5, 330, '#F28C28', NUIT) + text('1987', 'Le disque sort enfin. L’acid house est lancée.', 62, NUIT)) },
   { d: 3, html: bgd('#4FB8B0', wave(m5, 330, '#4FB8B0', NUIT) + text('Une histoire comme ça, chaque jour.', 'Dans l’appli, avec le morceau à écouter.', 44, NUIT)) },
   FIN,
