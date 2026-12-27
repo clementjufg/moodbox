@@ -4,6 +4,7 @@ import { get, put } from './vault';
 import { isLang, phoneLang, setLang, type Lang } from './i18n';
 import { resetHistoires } from './histoires';
 import { resetProfile } from './profile';
+import { resetQuiz } from './quiz';
 
 export interface SurprisePick { i: number; n: number }
 
@@ -72,6 +73,7 @@ export function resetPrefs(): void {
   savePrefs();
   resetProfile();
   resetHistoires();
+  resetQuiz();
   suitTelephone();
 }
 

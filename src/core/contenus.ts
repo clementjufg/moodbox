@@ -1,15 +1,16 @@
 /**
  * Contenus mis à jour sans nouvelle version de l'app : deux fois par jour au plus, elle lit moodboxapp.com/contenus.json
  * et ne télécharge que ce qui a changé. Hors ligne, ou si un fichier est abîmé, elle garde ce qu'elle a.
- * Histoires et anniversaires changent tout de suite ; les moods au prochain démarrage, pour ne pas bouger sous le doigt.
+ * Histoires, anniversaires et questions du quiz changent tout de suite ; les moods au prochain démarrage, pour ne pas bouger sous le doigt.
  */
 import { DESSINS } from '../ui/dessins';
 import { ANNIVERSAIRES } from '../data/anniversaires';
 import { remplaceHistoires, sourcesHistoires } from '../data/histoires';
+import { QUESTIONS } from '../data/quiz';
 import { STYLES } from '../data/styles';
 import { cle, empreinte } from './cle';
 import { items, remplaceMots } from './constants';
-import { type Connu, type Index, litAnniversaires, litHistoires, litIndex, litMood, type MoodSource, objet } from './contenus-format';
+import { type Connu, type Index, litAnniversaires, litHistoires, litIndex, litMood, litQuestions, type MoodSource, objet } from './contenus-format';
 import { isNative, WEB_URL } from './native';
 
 /** Empreintes du contenu livré dans cette version, posées à la construction (vite.config.ts). */
@@ -19,12 +20,12 @@ const KEY = 'moodbox-contenus', DELAI = 12 * 3600e3, MAX = 1e6;
 
 interface Bloc { k: string; s: string }
 /** b : version de l'app qui a rangé ces contenus ; une app mise à jour repart des siens. */
-interface Garde { b: string; t: number; h?: Bloc; a?: Bloc; m: Record<string, Bloc> }
+interface Garde { b: string; t: number; h?: Bloc; a?: Bloc; q?: Bloc; m: Record<string, Bloc> }
 
 const livre = (): string => empreinte(JSON.stringify(__CONTENUS__));
 let garde: Garde = { b: '', t: 0, m: {} };
-/** Histoires et anniversaires livrés avec l'app, pour y revenir si le site y revient. */
-let origine = { h: '', a: '' };
+/** Histoires, anniversaires et questions livrés avec l'app, pour y revenir si le site y revient. */
+let origine = { h: '', a: '', q: '' };
 
 const connu: Connu = {
   style: (s) => (STYLES as readonly string[]).includes(s),
@@ -42,13 +43,14 @@ function poseMood(x: MoodSource): void {
 }
 function poseHistoires(s: string): boolean { const l = litHistoires(s, connu); if (l) remplaceHistoires(l); return !!l; }
 function poseAnniversaires(s: string): boolean { const l = litAnniversaires(s, connu); if (l) ANNIVERSAIRES.splice(0, ANNIVERSAIRES.length, ...l); return !!l; }
+function poseQuestions(s: string): boolean { const l = litQuestions(s, connu); if (l) QUESTIONS.splice(0, QUESTIONS.length, ...l); return !!l; }
 
 const bloc = (x: unknown): x is Bloc => objet(x) && typeof x.k === 'string' && typeof x.s === 'string' && empreinte(x.s) === x.k;
 
 /** Au démarrage, avant tout le reste : les contenus reçus la dernière fois. */
 export function loadContenus(): void {
   if (!isNative()) return;
-  origine = { h: JSON.stringify(sourcesHistoires()), a: JSON.stringify(ANNIVERSAIRES) };
+  origine = { h: JSON.stringify(sourcesHistoires()), a: JSON.stringify(ANNIVERSAIRES), q: JSON.stringify(QUESTIONS) };
   garde = { b: livre(), t: 0, m: {} };
   try {
     const g = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -57,6 +59,7 @@ export function loadContenus(): void {
     for (const [id, x] of Object.entries(g.m)) { const m = bloc(x) && litMood(x.s, id); if (m) { poseMood(m); garde.m[id] = x; } }
     if (bloc(g.h) && poseHistoires(g.h.s)) garde.h = g.h;
     if (bloc(g.a) && poseAnniversaires(g.a.s)) garde.a = g.a;
+    if (bloc(g.q) && poseQuestions(g.q.s)) garde.q = g.q;
     if (typeof g.t === 'number' && g.t <= Date.now()) garde.t = g.t;
   } catch { /* stockage indisponible ou illisible */ }
 }
@@ -77,7 +80,7 @@ async function contenu(k: string): Promise<Bloc> {
 
 let enCours = false;
 
-/** Demande les nouveautés au site, sans rien envoyer ni bloquer l'affichage. Vrai si les histoires ou les anniversaires ont changé. */
+/** Demande les nouveautés au site, sans rien envoyer ni bloquer l'affichage. Vrai si les histoires, les anniversaires ou les questions ont changé. */
 export async function majContenus(): Promise<boolean> {
   if (!isNative() || enCours || Date.now() - garde.t < DELAI) return false;
   enCours = true;
@@ -93,7 +96,7 @@ export async function majContenus(): Promise<boolean> {
       if (litMood(b.s, id)) m[id] = b;
     }
     garde.m = m;
-    for (const [q, pose] of [['h', poseHistoires], ['a', poseAnniversaires]] as const) {
+    for (const [q, pose] of [['h', poseHistoires], ['a', poseAnniversaires], ['q', poseQuestions]] as const) {
       if ((garde[q]?.k ?? ici[q]) === x[q]) continue;
       const b = x[q] === ici[q] ? undefined : await contenu(x[q]);
       if (pose(b?.s ?? origine[q])) { garde[q] = b; change = true; }

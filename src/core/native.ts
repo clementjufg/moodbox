@@ -77,6 +77,17 @@ export async function openStory(image: string, link: string, onBack: () => void)
   await instagram.share({ image, link }).catch((e) => { void l.remove(); throw e; });
 }
 
+interface AppLogo { get(): Promise<{ id: string }>; set(o: { id: string }): Promise<void> }
+const appLogo = registerPlugin<AppLogo>('AppLogo');
+/** Vrai dans l'app iPhone : elle seule peut changer de logo. */
+export const hasLogos = (): boolean => Capacitor.getPlatform() === 'ios' && Capacitor.isPluginAvailable('AppLogo');
+let logoPose = 'origine';
+/** Logo affiché sur l'écran d'accueil de l'iPhone (src/core/vinyles.ts). */
+export const logoActuel = (): string => logoPose;
+export async function litLogo(): Promise<void> { if (hasLogos()) logoPose = (await appLogo.get()).id; }
+/** iOS confirme lui-même le changement par un petit message. */
+export async function poseLogo(id: string): Promise<void> { await appLogo.set({ id }); logoPose = id; }
+
 /** Retire l'écran de lancement natif, une fois la page dessinée dessous. */
 export async function hideSplash(): Promise<void> {
   if (!isNative()) return;

@@ -1,3 +1,4 @@
+import { compte, quizCard } from './quiz';
 import { isNative, STORE_URL } from '../core/native';
 import { pageUrl } from '../core/pages';
 import { LANGS, lang, nombre, tx, type Lang } from '../core/i18n';
@@ -36,9 +37,16 @@ const BACK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 /* ---------- Moods ---------- */
 
 /** Raccourci compact en bas de l'accueil. */
-function homeLink(tab: string, icon: string, title: string, sub: string): string {
-  return '<button type="button" class="lib-link" data-tab="' + tab + '">' + icon + '<span><b>' + title + '</b><span>' + sub + '</span></span><i aria-hidden="true">›</i></button>';
+export function homeLink(tab: string, icon: string, title: string, sub: string, cls = ''): string {
+  return '<button type="button" class="lib-link' + (cls && ' ' + cls) + '" data-tab="' + tab + '">' + icon + '<span><b>' + title + '</b><span>' + sub + '</span></span><i aria-hidden="true">›</i></button>';
 }
+
+/** Barre de retour des écrans ouverts depuis un autre. */
+export const navbar = (titre: string): string =>
+  '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + esc(backLabel()) + '</button><span class="nav-title">' + titre + '</span></div>';
+
+const DISC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="12" r="3"/></svg>';
+const collectionLink = (): string => homeLink('collection', DISC_ICON, tx('Ma collection'), compte());
 
 /** Colonne des univers, sur ordinateur. */
 export const univers = (): string => ROW_NAMES.map((n, r) => '<button type="button" data-row="' + r + '" aria-pressed="' + (st.row === r) + '"><i aria-hidden="true">' +
@@ -47,7 +55,7 @@ export const univers = (): string => ROW_NAMES.map((n, r) => '<button type="butt
 export function screenMoods(): string {
   // Les deux cartes du jour partagent une rangée ; seule, chacune prend toute la largeur.
   const anniv = hj.annivShow ? annivCard() : '', duo = hj.show && !!anniv;
-  let h = (duo ? '<div class="hj-duo">' : '') + (hj.show ? histoireCard(duo) : '') + anniv + (duo ? '</div>' : '') + '<div class="rows" role="group" aria-label="' + tx('Univers') + '">';
+  let h = (duo ? '<div class="hj-duo">' : '') + (hj.show ? histoireCard(duo) : '') + anniv + (duo ? '</div>' : '') + (hj.quizShow ? quizCard() : '') + '<div class="rows" role="group" aria-label="' + tx('Univers') + '">';
   for (let r = 0; r < ROW_NAMES.length; r++) {
     h += '<button type="button" class="rowtab" data-row="' + r + '" aria-pressed="' + (st.row === r) + '">' + ROW_NAMES[r] + '</button>';
   }
@@ -58,7 +66,7 @@ export function screenMoods(): string {
       (n ? (m.bpm ? esc(m.bpm) + ' bpm' : tx('{0} titres', n)) : tx('à venir')) + '</span></div></button>';
   }
   h += '</div><div class="home-more">' + homeLink('mix', MIX_ICON, tx('Créer un MoodMix'), tx('100 titres pour ton évènement, en 3 questions'));
-  h += homeLink('library', HEART_ICON, tx('Ma sélection'), tx('Tes favoris, tes mixes et tes écoutes'));
+  h += homeLink('library', HEART_ICON, tx('Ma sélection'), tx('Tes favoris, tes mixes et tes écoutes')) + collectionLink();
   return h + '</div>';
 }
 
@@ -66,9 +74,9 @@ export function screenMoods(): string {
 
 export function backLabel(): string {
   const p = st.hist[st.hist.length - 1];
-  if (!p) return 'Moods';
+  if (!p) return st.tab === 'rewards' ? tx('Ma collection') : 'Moods';
   return p.tab === 'moods' ? 'Moods' : p.tab === 'search' ? tx('Recherche') : p.tab === 'surprise' ? tx('Surprise')
-    : p.tab === 'mix' ? 'MoodMix' : p.tab === 'library' ? tx('Ma sélection') : p.tab === 'profile' ? tx('Profil') : p.tab === 'playlist' ? items[p.sel].name : tx('Retour');
+    : p.tab === 'mix' ? 'MoodMix' : p.tab === 'library' ? tx('Ma sélection') : p.tab === 'collection' ? tx('Ma collection') : p.tab === 'profile' ? tx('Profil') : p.tab === 'playlist' ? items[p.sel].name : tx('Retour');
 }
 
 interface Row { t: Track; n: number }
@@ -192,7 +200,7 @@ const field = (f: TextField, label: string, ph: string, attrs = ''): string =>
 
 export function screenProfile(): string {
   let h = '<h2 class="pname st-title">' + tx('Profil') + '</h2>' + accountBlock() +
-    homeLink('library', HEART_ICON, tx('Ma sélection'), tx('Tes favoris, tes mixes et tes écoutes')) +
+    homeLink('library', HEART_ICON, tx('Ma sélection'), tx('Tes favoris, tes mixes et tes écoutes')) + collectionLink() +
     homeLink('style', GEAR_ICON, tx('Settings'), tx('Langue, musique, histoires, interface')) +
     (isNative() ? '' : '<a class="lib-link" href="' + STORE_URL + '" target="_blank" rel="noopener">' + PHONE_ICON + '<span><b>' + tx('L’app iPhone') + '</b><span>' + tx('Gratuite sur l’App Store') + '</span></span><i aria-hidden="true">›</i></a>');
   h += '<div class="pr-sec"><h3>' + tx('Tes goûts') + '</h3>' + field('name', tx('Pseudo'), tx('Comme tu veux'), 'autocomplete="nickname"') +
@@ -237,6 +245,9 @@ function annivBlock(): string {
     '<p class="st-note st-lead">' + (profile.tastes.length ? tx('Une notification par jour au plus, pour les artistes de tes styles préférés.') : tx('Choisis tes styles dans ton Profil. Sans choix, tu reçois les anniversaires de tous les styles.')) + '</p>');
 }
 
+/** Quiz : seulement la carte de l'accueil. */
+const quizBlock = (): string => '<div class="st-h">' + tx('Le quiz du jour') + '</div><div class="hj-set">' + toggle('quizShow', tx('Afficher sur l’accueil'), hj.quizShow) + '</div>';
+
 /** Drapeaux dessinés : Windows et certains Android n'ont pas les emojis. */
 const DRAPEAUX: Record<Lang, string> = {
   fr: '<path fill="#fff" d="M0 0h24v16H0z"/><path fill="#23408f" d="M0 0h8v16H0z"/><path fill="#e1343f" d="M16 0h8v16h-8z"/>',
@@ -253,7 +264,7 @@ function languesBlock(): string {
 export function screenStyle(): string {
   let h = '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + tx('Profil') + '</button><span class="nav-title">' + tx('Settings') + '</span></div><h2 class="pname st-title">' + tx('Settings') + '</h2>' + languesBlock() + '<div class="st-h">' + tx('Écouter sur') + '</div><div class="pf-seg" role="group" aria-label="' + tx('Plateforme d’écoute') + '">' +
     (Object.keys(PLATFORMS) as Platform[]).map((p) => '<button type="button" class="btn" data-platform="' + p + '" aria-pressed="' + (prefs.platform === p) + '">' + PLATFORMS[p] + '</button>').join('') + '</div>';
-  h += histoiresBlock() + annivBlock();
+  h += histoiresBlock() + annivBlock() + quizBlock();
   h += '<div class="st-h">' + tx('Interface') + '</div><p class="st-note st-lead">' + tx('Par défaut, l’interface suit l’univers que tu explores.') + '</p><div class="skins" role="group" aria-label="' + tx('Interface') + '">';
   h += '<button type="button" class="skin" data-skin="auto" aria-pressed="' + (prefs.skin === 'auto') + '"><span class="sw"><i style="background:' + SW.veille[0] + '"></i><i style="background:' +
     SW.lounge[0] + '"></i><i style="background:' + SW.velours[2] + '"></i><i style="background:' + SW.club[2] + '"></i><i style="background:' + SW.overdrive[2] + '"></i></span><span class="nm">' + tx('Suit l’univers') + '</span></button>';
@@ -292,7 +303,7 @@ function mixRows(): string {
 
 export function screenLibrary(): string {
   const fm = favMoods(), ft = favTracks(), pl = played(), mx = mixRows();
-  let h = '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + esc(backLabel()) + '</button><span class="nav-title">' + tx('Ma sélection') + '</span></div>';
+  let h = navbar(tx('Ma sélection'));
   h += '<h2 class="pname">' + tx('Ma sélection') + '</h2>' + (signedIn() ? '<p class="pdesc">' + tx('Enregistrée dans ton compte, sur tous tes appareils.') + '</p>'
     : '<p class="pdesc">' + tx('Gardée sur cet appareil seulement.') + '</p>' + accountLink());
   h += '<div class="res-h">' + tx('Moods favoris') + '</div>' + (fm.length ? moodRows(fm) : '<p class="empty">' + tx('Touche le cœur sur la page d’un mood pour le retrouver ici.') + '</p>');

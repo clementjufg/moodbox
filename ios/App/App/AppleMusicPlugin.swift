@@ -167,5 +167,6 @@ class MoodBoxViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(AppleMusicPlugin())
         bridge?.registerPluginInstance(WidgetLinkPlugin.shared)
         bridge?.registerPluginInstance(InstagramStoryPlugin())
+        bridge?.registerPluginInstance(AppLogoPlugin())
     }
 }

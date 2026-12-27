@@ -20,10 +20,12 @@ export interface Reglages {
   annivShow: boolean;
   anniv: boolean;
   annivAt: number;
+  /** Carte du quiz sur l'accueil. */
+  quizShow: boolean;
 }
 interface Etat { id: string; /** Moment de la dernière rotation. */ t: number; /** De la plus anciennement à la plus récemment vue. */ vues: string[] }
 
-const frais = (): Reglages => ({ show: true, n: 1, at: [540, 780, 1140], notif: false, annivShow: true, anniv: false, annivAt: 600 });
+const frais = (): Reglages => ({ show: true, n: 1, at: [540, 780, 1140], notif: false, annivShow: true, anniv: false, annivAt: 600, quizShow: true });
 export const hj: Reglages = frais();
 /** Tiré une fois par appareil : deux personnes aux mêmes goûts ne lisent pas la même histoire le même jour. */
 const tirage = (): string => Math.random().toString(36).slice(2, 10);
@@ -46,6 +48,7 @@ export function loadHistoires(): void {
     hj.notif = p.notif === true;
     hj.annivShow = p.annivShow !== false;
     hj.anniv = p.anniv === true;
+    hj.quizShow = p.quizShow !== false;
     if (minute(p.annivAt)) hj.annivAt = p.annivAt;
     if (Number.isInteger(p.n) && p.n >= 1 && p.n <= MAX) hj.n = p.n;
     if (Array.isArray(p.at) && p.at.length === MAX && p.at.every(minute)) hj.at = p.at;

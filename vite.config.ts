@@ -1,11 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
-import { type Connu, FORMAT, type Index, litAnniversaires, litHistoires, litMood, sourceMood } from './src/core/contenus-format';
+import { type Connu, FORMAT, type Index, litAnniversaires, litHistoires, litMood, litQuestions, sourceMood } from './src/core/contenus-format';
 import { cle, empreinte } from './src/core/cle';
 import type { Textes } from './src/core/constants';
 import type { Mood } from './src/core/types';
 import { ANNIVERSAIRES } from './src/data/anniversaires';
 import { sourcesHistoires } from './src/data/histoires';
+import { QUESTIONS } from './src/data/quiz';
 import { STYLES } from './src/data/styles';
 import { DESSINS } from './src/ui/dessins';
 import { COMMUNS } from './src/ui/dessins-communs';
@@ -36,15 +37,19 @@ function contenus(): { index: Index; fichiers: Record<string, string> } {
   const mots = JSON.parse(readFileSync('src/data/moods.lang.json', 'utf8')) as Record<string, { en: Textes; es: Textes }>;
   const fichiers: Record<string, string> = {}, range = (x: unknown): string => { const s = JSON.stringify(x), k = empreinte(s); fichiers[k] = s; return k; };
   const connu: Connu = { style: (s) => (STYLES as readonly string[]).includes(s), dessin: (s) => s in DESSINS, titre: (m, t) => !!moods.find((x) => x.id === m)?.tracks.some((y) => y.title === t) };
-  const h = range(sourcesHistoires()), a = range(ANNIVERSAIRES), m = Object.fromEntries(moods.map((x) => [x.id, range(sourceMood(x, mots[x.id]))]));
+  const h = range(sourcesHistoires()), a = range(ANNIVERSAIRES), q = range(QUESTIONS), m = Object.fromEntries(moods.map((x) => [x.id, range(sourceMood(x, mots[x.id]))]));
   // Les dessins passe-partout sont tracés à l'encre : sur un fond noir, on n'en voit plus la moitié.
   const noires = sourcesHistoires().filter((x) => x.h.pages.some((p) => p.art in COMMUNS && ['#1b1d1f', '#0b0b12'].includes(p.bg))).map((x) => x.h.id);
   if (noires.length) throw new Error('Dessin passe-partout sur fond noir : ' + noires.join(', '));
   // L'app écarterait en silence ce qui sort du format : la construction, elle, s'arrête.
   const nh = litHistoires(fichiers[h], connu)?.length ?? 0, na = litAnniversaires(fichiers[a], connu)?.length ?? 0;
+  const nq = litQuestions(fichiers[q], connu)?.length ?? 0, perdu = QUESTIONS.length - nq;
+  // Une question suit une histoire connue, avec un dessin de cette histoire tracé à l'encre sombre : elle en reprend la couleur.
+  const orphelines = QUESTIONS.filter((x) => !sourcesHistoires().find((y) => y.h.id === x.h)?.h.pages.some((p) => p.art === x.art && p.ink === '#1b1d1f')).map((x) => x.id);
+  if (orphelines.length) throw new Error('Questions sans histoire ou sans dessin clair : ' + orphelines.join(', '));
   const perdues = sourcesHistoires().length - nh, perdus = ANNIVERSAIRES.length - na, moodsKo = moods.filter((x) => !litMood(fichiers[m[x.id]], x.id)).map((x) => x.id);
-  if (perdues || perdus || moodsKo.length) throw new Error('Contenus refusés par l’app : ' + perdues + ' histoire(s), ' + perdus + ' anniversaire(s), moods ' + (moodsKo.join(', ') || 'ok'));
-  return { index: { v: FORMAT, h, a, m }, fichiers };
+  if (perdues || perdus || perdu || moodsKo.length) throw new Error('Contenus refusés par l’app : ' + perdues + ' histoire(s), ' + perdus + ' anniversaire(s), ' + perdu + ' question(s), moods ' + (moodsKo.join(', ') || 'ok'));
+  return { index: { v: FORMAT, h, a, q, m }, fichiers };
 }
 const C = contenus();
 const contenusSite = (): Plugin => ({

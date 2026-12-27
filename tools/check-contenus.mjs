@@ -11,7 +11,7 @@ const lire = (f) => readFileSync('dist/' + f, 'utf8'), INDEX = JSON.parse(lire('
 const dir = mkdtempSync(join(tmpdir(), 'moodbox-contenus-')), out = join(dir, 'x.mjs');
 await build({
   stdin: { contents: `export * from './src/core/contenus'; export { empreinte } from './src/core/cle'; export { items } from './src/core/constants'; export { setLang } from './src/core/i18n';
-export { HISTOIRES } from './src/data/histoires'; export { ANNIVERSAIRES } from './src/data/anniversaires'; export * as H from './src/core/histoires'; export { profile } from './src/core/profile';`, resolveDir: process.cwd(), loader: 'ts' },
+export { HISTOIRES } from './src/data/histoires'; export { ANNIVERSAIRES } from './src/data/anniversaires'; export { QUESTIONS } from './src/data/quiz'; export * as Q from './src/core/quiz'; export * as V from './src/core/vinyles'; export * as H from './src/core/histoires'; export { profile } from './src/core/profile';`, resolveDir: process.cwd(), loader: 'ts' },
   bundle: true, format: 'esm', outfile: out, define: { __CONTENUS__: JSON.stringify(INDEX), 'import.meta.env.VITE_API_BASE': '""' },
   plugins: [{ name: 'natif', setup(b) { b.onLoad({ filter: /src\/core\/native\.ts$/ }, () => ({ contents: `export const isNative = () => true; export const WEB_URL = 'https://site/';`, loader: 'ts' })); } }],
 });
@@ -28,12 +28,13 @@ const app = async () => { const a = await import(pathToFileURL(out).href + '?' +
 const plusTard = () => { const g = JSON.parse(memoire.get('moodbox-contenus')); g.t -= 13 * 3600e3; memoire.set('moodbox-contenus', JSON.stringify(g)); };
 
 const e = (await app()).empreinte;
-const histoires = JSON.parse(lire('contenus/' + INDEX.h + '.json')), annivs = JSON.parse(lire('contenus/' + INDEX.a + '.json')), funk = JSON.parse(lire('contenus/' + INDEX.m.funk + '.json'));
+const histoires = JSON.parse(lire('contenus/' + INDEX.h + '.json')), annivs = JSON.parse(lire('contenus/' + INDEX.a + '.json')), questions = JSON.parse(lire('contenus/' + INDEX.q + '.json')), funk = JSON.parse(lire('contenus/' + INDEX.m.funk + '.json'));
 /** Site avec ces contenus à la place de ceux livrés. */
-const publie = ({ h, a, m = {}, v = 1 } = {}) => {
+const publie = ({ h, a, q, m = {}, v = 1 } = {}) => {
   const x = { ...INDEX, v, m: { ...INDEX.m } }, s = {}, range = (o) => { const t = typeof o === 'string' ? o : JSON.stringify(o), k = e(t); s['contenus/' + k + '.json'] = t; return k; };
   if (h) x.h = range(h);
   if (a) x.a = range(a);
+  if (q) x.q = range(q);
   for (const [id, o] of Object.entries(m)) x.m[id] = range(o);
   s['contenus.json'] = JSON.stringify(x);
   site = s;
@@ -101,6 +102,33 @@ const essais = {
       memoire.clear(); casse(); const a = await app(); assert.equal(await a.majContenus(), false); assert.equal(a.HISTOIRES.length, histoires.length); assert.equal(a.ANNIVERSAIRES.length, annivs.length);
     }
     memoire.clear(); site = null; const a = await app(); await a.majContenus(); publie({ h: [neuve] }); assert.equal(await a.majContenus(), true);
+  },
+  async 'question ajoutée, traduite ; hostile ou au dessin inconnu : écartée'() {
+    const x = copie(questions[0]), y = copie(x), z = copie(x), w = copie(x); x.id = 'essai'; x.fr[0] = 'Question neuve ?'; y.id = 'y'; y.en[1] = '<b>x</b>'; z.id = 'z'; z.art = 'inconnu'; w.id = 'w'; w.r = 3;
+    publie({ q: [x, y, z, w, ...questions] }); let a = await app(); assert.equal(await a.majContenus(), true); assert.equal(a.QUESTIONS.length, questions.length + 1);
+    site = null; a = await app(); assert.equal(a.QUESTIONS[0].fr[0], 'Question neuve ?'); assert.equal(a.QUESTIONS.length, questions.length + 1);
+  },
+  async 'quiz : trois histoires différentes, aucune question revue avant la fin, reprise en route, un vinyle par jour'() {
+    const Vraie = Date; let jours = 0; const heure = () => Vraie.now() + jours * 864e5;
+    globalThis.Date = class extends Vraie { constructor(...x) { super(...(x.length ? x : [heure()])); } static now() { return heure(); } };
+    try {
+      publie(); let a = await app(); const vues = []; assert.equal(a.V.nbVinyles(), 0);
+      for (; jours < 110; jours++) {
+        a = await app(); assert.ok(!a.Q.quizFait());
+        const l = a.Q.questionsDuJour(); assert.equal(new Set(l.map((q) => q.h)).size, 3); if (jours < 20) vues.push(...l.map((q) => q.id));
+        if (jours < 10) assert.equal(l[0].h, a.H.histoireDuJour().id);
+        a.Q.repond(jours % 2 ? l[0].r : (l[0].r + 1) % 3);
+        a = await app(); assert.deepEqual(a.Q.questionsDuJour().map((q) => q.id), l.map((q) => q.id)); assert.equal(a.Q.reponses().length, 1); // app fermée en route
+        a.Q.repond(l[1].r); a.Q.repond(l[2].r); a.Q.repond(0); assert.equal(a.Q.reponses().length, 3);
+        const g = a.Q.termine(true); assert.equal(g.bonnes, jours % 2 ? 3 : 2); assert.equal(g.dore, !!(jours % 2)); assert.equal(g.neuf, jours < 100); assert.equal(a.V.nbVinyles(), Math.min(100, jours + 1));
+        if (jours === 4) assert.deepEqual(g.lots.map((x) => x.lot.id), ['papier']);
+        if (jours === 99) assert.ok(g.lots.some((x) => x.lot.id === 'or'));
+        assert.ok(a.Q.quizFait());
+      }
+      assert.ok(new Set(vues).size >= 58, new Set(vues).size + ' questions différentes sur 60');
+      assert.ok(a.V.LOGOS.every(a.V.estOuvert)); assert.equal(a.V.prochain(true), null); assert.equal(a.V.gagne(3).neuf, false);
+      a.V.choisitDisque('marbre'); assert.equal(a.V.disqueChoisi(), 'marbre');
+    } finally { globalThis.Date = Vraie; }
   },
   async 'stockage abîmé ou d’une ancienne version de l’app : ignoré'() {
     publie({ h: [neuve] }); let a = await app(); await a.majContenus(); const g = JSON.parse(memoire.get('moodbox-contenus'));

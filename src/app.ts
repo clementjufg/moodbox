@@ -23,8 +23,12 @@ import { exportData, openDelete, openSignIn, openSignOut } from './ui/account';
 import { mixUrl, moodUrl, parseHash } from './core/share';
 import { openShareSheet } from './ui/share';
 import { openHistoire } from './ui/histoire';
+import { nomLot, openQuiz } from './ui/quiz';
+import { screenCollection, screenRewards } from './ui/collection';
+import { choisitDisque, estOuvert, gagne, LOGOS } from './core/vinyles';
+import { NB, type Resultat } from './core/quiz';
 import { openAnniversaires } from './ui/anniversaires';
-import { askNotifs, isNative, onNotif, onWidgetMood, planNotifs, syncStatusBar, tap } from './core/native';
+import { askNotifs, hasLogos, isNative, litLogo, logoActuel, onNotif, onWidgetMood, planNotifs, poseLogo, syncStatusBar, tap } from './core/native';
 import { age, ANNIV, annivAVenir } from './core/anniversaires';
 import type { Anniversaire } from './data/anniversaires';
 import { hj, histoire, histoireDuJour, histoiresChangees, loadHistoires, onHistoires, programme, regle, stylesChanges, trieHeures } from './core/histoires';
@@ -39,7 +43,7 @@ import { mxAfter, mxClick, mxGenerate, mxRestore, mxs, mxSave, mxText } from './
 function skinFor(): Skin {
   if (prefs.skin !== 'auto') return prefs.skin;
   if (st.tab === 'mix' && mxs.step === 'result' && mxs.res) return ROW_SKINS[Math.floor(mxs.res.dom / RS)];
-  return ROW_SKINS[st.tab === 'moods' ? st.row : Math.floor(st.sel / RS)];
+  return ROW_SKINS[['moods', 'collection', 'rewards'].includes(st.tab) ? st.row : Math.floor(st.sel / RS)];
 }
 
 function applySkin(): void {
@@ -79,7 +83,7 @@ function renderTop(): void {
 function renderTabs(): void {
   // Une page de mood ou Ma sélection s'ouvrent depuis Moods ou Profil : l'onglet de départ reste allumé.
   const own = st.tab === 'style' || st.hist[0]?.tab === 'profile';
-  const cur = own ? 'profile' : st.tab === 'playlist' || st.tab === 'library' ? 'moods' : st.tab;
+  const cur = own ? 'profile' : ['playlist', 'library', 'collection', 'rewards'].includes(st.tab) ? 'moods' : st.tab;
   document.querySelectorAll('.tabbar [data-tab]').forEach((b) => {
     if (b.getAttribute('data-tab') === cur) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
@@ -88,7 +92,7 @@ function renderTabs(): void {
 }
 
 const SCREENS: Record<Tab, () => string> = {
-  moods: screenMoods, playlist: screenPlaylist, mix: screenMix, search: screenSearch, surprise: screenSurprise, profile: screenProfile, style: screenStyle, library: screenLibrary,
+  moods: screenMoods, playlist: screenPlaylist, mix: screenMix, search: screenSearch, surprise: screenSurprise, profile: screenProfile, style: screenStyle, library: screenLibrary, collection: screenCollection, rewards: screenRewards,
 };
 
 export type Anim = 'in' | 'back' | 'fade';
@@ -145,7 +149,7 @@ function snap(): Snapshot {
 
 /** Mémorise le dernier écran pour le retrouver à la prochaine ouverture. */
 function remember(): void {
-  prefs.last = { tab: st.tab === 'mix' || st.tab === 'surprise' ? 'moods' : st.tab === 'style' ? 'profile' : st.tab, row: st.row, sel: st.sel };
+  prefs.last = { tab: ['mix', 'surprise', 'collection', 'rewards'].includes(st.tab) ? 'moods' : st.tab === 'style' ? 'profile' : st.tab, row: st.row, sel: st.sel };
   savePrefs();
 }
 
@@ -183,7 +187,7 @@ function openAnniv(cle: string): boolean {
 
 function goBack(): void {
   const p = st.hist.pop();
-  if (!p) { st.tab = st.tab === 'style' ? 'profile' : 'moods'; st.row = Math.floor(st.sel / RS); render(0, 'back'); return; }
+  if (!p) { st.tab = st.tab === 'style' ? 'profile' : st.tab === 'rewards' ? 'collection' : 'moods'; st.row = Math.floor(st.sel / RS); render(0, 'back'); return; }
   Object.assign(st, { tab: p.tab, row: p.row, sel: p.sel, q: p.q, tq: p.tq, sp: p.sp });
   render(p.scroll, 'back');
 }
@@ -249,7 +253,7 @@ function onClick(e: MouseEvent): void {
   const listen = target.closest('a[data-listen]');
   if (listen) {
     const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
-    if (tr && prefs.platform) pushPlayed(tr);
+    if (tr && prefs.platform) { pushPlayed(tr); if (st.tab === 'playlist' && listen.closest('#screen')) vinyleEcoute(st.sel); }
     if (tr && playsHere(tr)) {
       e.preventDefault();
       if (now && !now.note && now.id === tr.am) control('toggle');
@@ -269,6 +273,11 @@ function onClick(e: MouseEvent): void {
   const fav = target.closest('[data-fav]');
   if (fav) { onFav(fav.getAttribute('data-fav') || ''); return; }
   if (target.closest('[data-hj]')) { lireHistoire(); return; }
+  if (target.closest('[data-quiz]')) { openQuiz($('app'), () => { if (st.tab === 'moods') render($('screen').scrollTop); }, partageQuiz); return; }
+  const dq = target.closest('[data-disque]');
+  if (dq) { choisitDisque(dq.getAttribute('data-disque') || ''); render($('screen').scrollTop); return; }
+  const lg = target.closest('[data-logo]');
+  if (lg) { void changeLogo(lg.getAttribute('data-logo') || ''); return; }
   if (target.closest('[data-anniv]')) { openAnniversaires($('app'), partageAnniv); return; }
   const set = target.closest('[data-hj-set],[data-hj-n]');
   if (set) { void onHistoireSet(set); return; }
@@ -302,19 +311,21 @@ function onClick(e: MouseEvent): void {
       setPlatform(p);
       if (!tr) return;
       pushPlayed(tr);
+      if (st.tab === 'playlist' && listen.closest('#screen')) vinyleEcoute(st.sel);
       if (playsHere(tr)) void playHere(tr, queue);
       else window.open(linkOn(p, tr), '_blank', 'noopener');
     });
     return;
   }
   const pl = target.closest('a[data-playlist]');
+  if (pl && prefs.platform) vinyleEcoute(+(pl.getAttribute('data-playlist') ?? -1));
   if (pl && !prefs.platform) {
     e.preventDefault();
     const m = items[+(pl.getAttribute('data-playlist') ?? -1)];
     openPlatformSheet($('app'), (p) => {
       setPlatform(p);
       const href = m && playlistOn(p, m);
-      if (href) window.open(href, '_blank', 'noopener');
+      if (href) { vinyleEcoute(items.indexOf(m)); window.open(href, '_blank', 'noopener'); }
     });
     return;
   }
@@ -354,8 +365,8 @@ function onClick(e: MouseEvent): void {
     $('screen').scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
-  // Depuis Profil, Settings et Ma sélection s'empilent : « retour » y ramène.
-  if (!inTabBar && st.tab === 'profile') { st.hist.push(snap()); st.tab = tab; remember(); render(0, 'in'); return; }
+  // Depuis Profil et Ma collection, les écrans ouverts s'empilent : « retour » y ramène.
+  if (!inTabBar && (st.tab === 'profile' || st.tab === 'collection')) { st.hist.push(snap()); st.tab = tab; remember(); render(0, 'in'); return; }
   st.hist = [];
   if (tab === 'surprise') { st.sp = null; st.tab = 'surprise'; render(0, 'fade'); return; }
   st.tab = tab;
@@ -369,6 +380,41 @@ function lireHistoire(choix?: Histoire): void {
     heading: tx('Partager l’histoire'), sub: h.title, linkTitle: h.title + ' · Mood Box', url: moodUrl(i),
     file: 'mood-box-histoire-' + h.id + '.png', kicker: tx('L’histoire du jour'), title: h.title, mood: items[i], meta: h.track + ' · ' + items[i].name,
   }), choix);
+}
+
+/** Playlist lancée : son vinyle rejoint la collection, une seule fois. */
+function vinyleEcoute(i: number): void {
+  if (!items[i]) return;
+  const g = gagne(i, false, hasLogos());
+  if (g.neuf) toast(tx('Vinyle ajouté : {0}', items[i].name) + (g.lots.length ? '. ' + tx('Débloqué : {0}.', g.lots.map(nomLot).join(', ')) : ''));
+}
+
+let toastT = 0;
+/** Petit message au-dessus des onglets, lu aussi par VoiceOver ; il part tout seul. */
+function toast(s: string): void {
+  const el = $('toast');
+  clearTimeout(toastT);
+  el.textContent = s;
+  el.classList.add('on');
+  toastT = window.setTimeout(() => { el.classList.remove('on'); el.textContent = ''; }, 4500);
+}
+
+async function changeLogo(id: string): Promise<void> {
+  const l = LOGOS.find((x) => x.id === id);
+  if (!l || !estOuvert(l) || id === logoActuel()) return;
+  const ok = await poseLogo(id).then(() => true, () => false);
+  if (st.tab !== 'rewards') return;
+  render($('screen').scrollTop);
+  if (!ok) $('logo-note').textContent = tx('Le logo n’a pas pu changer. Réessaie dans un instant.');
+}
+
+/** Partage du score : le lien ouvre le mood du vinyle gagné. */
+function partageQuiz(r: Resultat): void {
+  const m = items[r.mood], score = tx('{0} sur {1}', r.bonnes, NB);
+  openShareSheet($('app'), {
+    heading: tx('Partager mon score'), sub: score + ' · ' + m.name, linkTitle: tx('Quiz du jour : {0}', score) + ' · Mood Box', url: moodUrl(r.mood),
+    file: 'mood-box-quiz.png', kicker: tx('Le quiz du jour'), title: score, mood: m, meta: (r.dore ? tx('Vinyle doré') : tx('Vinyle')) + ' · ' + m.name,
+  });
 }
 
 /** Partage d'un anniversaire : le lien ouvre le mood sur le morceau. */
@@ -386,7 +432,7 @@ async function onHistoireSet(b: Element): Promise<void> {
   const n = b.getAttribute('data-hj-n'), k = b.getAttribute('data-hj-set');
   let refus = false;
   if (n) regle({ n: +n });
-  else if (k === 'show' || k === 'annivShow') regle({ [k]: !hj[k] });
+  else if (k === 'show' || k === 'annivShow' || k === 'quizShow') regle({ [k]: !hj[k] });
   else if (k !== 'notif' && k !== 'anniv') return;
   else if (hj[k]) regle({ [k]: false });
   else if (await askNotifs().catch(() => false)) regle({ [k]: true });
@@ -569,7 +615,7 @@ function bindSwipeBack(app: HTMLElement): void {
   let sx: number | null = null, sy = 0;
   app.addEventListener('touchstart', (e) => {
     const r = app.getBoundingClientRect(), t = e.touches[0];
-    const can = st.tab === 'playlist' || st.tab === 'library' || st.tab === 'style' || (st.tab === 'mix' && mxs.step !== 'event' && mxs.step !== 'gen');
+    const can = st.tab === 'playlist' || ['library', 'style', 'collection', 'rewards'].includes(st.tab) || (st.tab === 'mix' && mxs.step !== 'event' && mxs.step !== 'gen');
     sx = t.clientX - r.left < 28 && can ? t.clientX : null;
     sy = t.clientY;
   }, { passive: true });
@@ -620,6 +666,7 @@ export function start(): void {
     if (!c && y > 40) compactTop(true);
     else if (c && y < 8) compactTop(false);
   }, { passive: true });
+  void litLogo().catch(() => {});
   bindSwipeBack($('app'));
   bindClavier($('app'));
   onRemoteChange(onRemote);

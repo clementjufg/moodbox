@@ -1,9 +1,10 @@
 /**
- * Format des contenus que l'app relit sur moodboxapp.com sans nouvelle version : histoires, anniversaires, moods.
+ * Format des contenus que l'app relit sur moodboxapp.com sans nouvelle version : histoires, anniversaires, questions du quiz, moods.
  * Écrits par vite.config.ts, relus par src/core/contenus.ts avec les mêmes contrôles des deux côtés.
  * Rien n'est exécuté : ce ne sont que des textes et des identifiants, et tout ce qui sort du format est écarté.
  */
 import type { Anniversaire, Fiche, Trois } from '../data/anniversaires';
+import type { Enonce, Question } from '../data/quiz';
 import { ROLES } from '../data/roles';
 import type { Histoire, HistoireSource, Page } from '../data/histoires';
 import type { Texte } from '../data/histoires.lang';
@@ -15,7 +16,7 @@ import type { Mood, Track } from './types';
 export const FORMAT = 1;
 
 /** contenus.json : l'empreinte de chaque contenu, qui est aussi le nom de son fichier (contenus/<empreinte>.json). */
-export interface Index { v: number; h: string; a: string; m: Record<string, string> }
+export interface Index { v: number; h: string; a: string; q: string; m: Record<string, string> }
 export interface MoodSource { id: string; energy: number; bpm: string; url: string; mots: Record<Lang, Textes>; tracks: Track[] }
 
 /** Ce que cette version de l'app sait afficher. */
@@ -30,7 +31,7 @@ const empreinteOk = (x: unknown): x is string => typeof x === 'string' && /^[a-z
 const json = (s: string): unknown => { try { return JSON.parse(s); } catch { return null; } };
 
 export function litIndex(x: unknown): Index | null {
-  if (!objet(x) || x.v !== FORMAT || !empreinteOk(x.h) || !empreinteOk(x.a) || !objet(x.m)) return null;
+  if (!objet(x) || x.v !== FORMAT || !empreinteOk(x.h) || !empreinteOk(x.a) || !empreinteOk(x.q) || !objet(x.m)) return null;
   return Object.entries(x.m).every(([id, k]) => cleOk(id) && empreinteOk(k)) ? (x as unknown as Index) : null;
 }
 
@@ -87,6 +88,18 @@ function litAnniversaire(x: unknown, c: Connu): Anniversaire | null {
   return st.length ? { nom, ...(groupe === undefined ? {} : { groupe }), ne, styles: st, mood, track, ...(fiche && { fiche }) } : null;
 }
 export const litAnniversaires = (s: string, c: Connu): Anniversaire[] | null => liste(s, (x) => litAnniversaire(x, c), (x) => x.nom);
+
+/* ---------- Quiz ---------- */
+
+const enonce = (x: unknown): x is Enonce => Array.isArray(x) && x.length === 5 && x.every((s) => texte(s, 240));
+
+function litQuestion(x: unknown, c: Connu): Question | null {
+  if (!objet(x)) return null;
+  const { id, h, art, r, fr, en, es } = x;
+  if (!cleOk(id) || !cleOk(h) || typeof art !== 'string' || !c.dessin(art) || ![0, 1, 2].includes(r as number) || !enonce(fr) || !enonce(en) || !enonce(es)) return null;
+  return { id, h, art: art as Question['art'], r: r as Question['r'], fr, en, es };
+}
+export const litQuestions = (s: string, c: Connu): Question[] | null => liste(s, (x) => litQuestion(x, c), (x) => x.id);
 
 /* ---------- Moods ---------- */
 

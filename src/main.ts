@@ -9,6 +9,7 @@ import './styles/club.css';
 import './styles/velours.css';
 import './styles/motion.css';
 import './styles/histoire.css';
+import './styles/vinyles.css';
 import './styles/univers.css';
 import './styles/launch.css';
 import './styles/ordinateur.css';

@@ -17,9 +17,9 @@ globalThis.addEventListener = () => {};
 globalThis.document = { documentElement: {}, querySelectorAll: () => [] };
 const d = await load(`export { DICO } from './src/data/lang'; export { TRADUITES } from './src/data/histoires.lang'; export { HISTOIRES } from './src/data/histoires';
 export { STYLES, GOUTS } from './src/data/styles'; export { ENERGY, ROW_NAMES, SKINS } from './src/core/constants'; export { MX_EVENTS, MX_Q } from './src/moodmix/engine';
-export { MX_CATS } from './src/moodmix/ui'; export { ROLES } from './src/data/roles'; export { GENRES } from './src/moodmix/genres'; export { MESSAGES } from './src/core/account';`);
+export { MX_CATS } from './src/moodmix/ui'; export { ROLES } from './src/data/roles'; export { LOGOS, DISQUES } from './src/core/vinyles'; export { QUESTIONS } from './src/data/quiz'; export { GENRES } from './src/moodmix/genres'; export { MESSAGES } from './src/core/account';`);
 
-const err = [], used = new Set(['1 min de lecture. Touche pour continuer.', ...d.STYLES, ...d.ROLES, 'Groupe', 'Groupes', 'Sources : Wikipédia et Wikidata', 'Source : Wikidata', ...d.GOUTS.flatMap(([f, l]) => [f, ...l.map((g) => g[0])]), ...d.ENERGY, ...d.ROW_NAMES, ...Object.values(d.SKINS), ...Object.values(d.MESSAGES),
+const err = [], used = new Set(['1 min de lecture. Touche pour continuer.', ...d.STYLES, ...d.ROLES, ...d.LOGOS.map((l) => l.nom), ...d.DISQUES.map((l) => l.nom), 'Groupe', 'Groupes', 'Sources : Wikipédia et Wikidata', 'Source : Wikidata', ...d.GOUTS.flatMap(([f, l]) => [f, ...l.map((g) => g[0])]), ...d.ENERGY, ...d.ROW_NAMES, ...Object.values(d.SKINS), ...Object.values(d.MESSAGES),
   ...d.MX_EVENTS.flatMap((e) => [e.name, e.desc]), ...d.MX_CATS.map((c) => c[1]), ...d.GENRES.flatMap((f) => [f.nom, ...f.l.map((g) => g.nom)]), ...d.MX_Q.flatMap((q) => [q.q, ...q.opts.map((o) => o[1])])]);
 used.delete('');
 const files = readdirSync('src', { recursive: true }).map(String).filter((f) => f.endsWith('.ts') && !f.startsWith('data/'));
@@ -42,6 +42,10 @@ const moods = JSON.parse(readFileSync('src/data/moods.json', 'utf8')), tr = JSON
 for (const m of moods) for (const l of ['en', 'es']) if (!(tr[m.id]?.[l]?.length >= 3 && tr[m.id][l].every((x) => x.trim()))) err.push('mood ' + m.id + ' (' + l + ')');
 for (const id of Object.keys(tr)) if (!moods.some((m) => m.id === id)) err.push('mood inconnu : ' + id);
 for (const h of d.HISTOIRES) for (const l of ['en', 'es']) { const x = d.TRADUITES[h.id]?.[l]; if (!x?.title || x.pages.length !== h.pages.length - 1 || x.pages.some((p) => !p[0] || !p[1])) err.push('histoire ' + h.id + ' (' + l + ')'); }
+for (const q of d.QUESTIONS) {
+  for (const l of ['fr', 'en', 'es']) if (q[l].length !== 5 || q[l].some((x) => !x.trim()) || new Set(q[l].slice(1, 4)).size !== 3) err.push('question ' + q.id + ' (' + l + ')');
+  if (/ [?!:»]|« /.test(q.en.join()) || / [?!:»]|« /.test(q.es.join())) err.push('question ' + q.id + ' : ponctuation française en anglais ou en espagnol');
+}
 
-console.log(err.join('\n') || used.size + ' textes, ' + moods.length + ' moods et ' + d.HISTOIRES.length + ' histoires en anglais et en espagnol. Rien ne manque.');
+console.log(err.join('\n') || used.size + ' textes, ' + moods.length + ' moods, ' + d.HISTOIRES.length + ' histoires et ' + d.QUESTIONS.length + ' questions en anglais et en espagnol. Rien ne manque.');
 process.exit(err.length ? 1 : 0);
