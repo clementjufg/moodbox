@@ -1,9 +1,9 @@
-• Story of the day: a music anecdote to read in one minute, with a reminder at the time you choose if you turn it on.
-• Artist birthdays: every day on the home screen, plus a reminder for your favourite styles if you turn it on.
-• MoodMix: 51 music styles to choose from and mixes closer to your tastes.
-• Mood Box now speaks English and Spanish. The app follows your iPhone's language, and you can change it in Settings.
-• New Profile tab: your tastes, music styles, favourites and settings in one place.
-• Share a mood to your Instagram story, or send it on Facebook, X and WhatsApp.
-• Clearer start: step in, choose your world, then your music app.
-• Spotify: the first moods open straight on their playlist, and many more tracks start without going through search.
-• Every world now has its own logo.
+• Quiz of the day: a few questions taken from our music stories, with a new round every day.
+• Your collection: 60 vinyl records to gather by playing the quiz and sharing your finds.
+• New app icons: they unlock as your collection grows.
+• Artist cards: tap an artist whose birthday it is to discover their career and bands.
+• Music profile: 62 styles to choose from.
+• Stories, birthdays and moods now refresh on their own, without waiting for a new version.
+• Spotify: many more moods open straight on their playlist.
+• Help, privacy policy and sign-in email are available in English, French and Spanish.
+• The keyboard closes when you scroll through search results.
