@@ -7,6 +7,11 @@ const HAUTEURS = [2, 4, 5, 3, 2], COULEURS = ['#7C8CFF', '#4FB8B0', '#E8C547', '
 const points = (c: string | string[], s = 0.8, o = 12): string => '<g transform="translate(' + o + ' ' + o + ') scale(' + s + ')">' + HAUTEURS.map((n, i) =>
   Array.from({ length: n }, (_, j) => '<circle cx="' + (24 + i * 18) + '" cy="' + (92 - j * 16) + '" r="6" fill="' + (typeof c === 'string' ? c : c[i]) + '"/>').join('')).join('') + '</g>';
 const pastilles = (hs: number[], c: string): string => hs.map((h, i) => Array.from({ length: h }, (_, j) => '<circle cx="' + (26 + i * 17) + '" cy="' + (94 - j * 17) + '" r="7" fill="' + c + '"/>').join('')).join('');
+/** Potard entouré des couleurs des cinq énergies : n points, de la plus calme à la plus intense. */
+const potard = (n: number, r: number, bouton: string, trait: string): string => Array.from({ length: n }, (_, i) => {
+  const a = (135 + i * 270 / (n - 1)) * Math.PI / 180;
+  return '<circle cx="' + (60 + 46 * Math.cos(a)).toFixed(1) + '" cy="' + (62 + 46 * Math.sin(a)).toFixed(1) + '" r="' + r + '" fill="' + COULEURS[Math.round(i * 4 / (n - 1))] + '"/>';
+}).join('') + '<circle cx="60" cy="62" r="' + (n > 5 ? 33 : 31) + '" fill="' + bouton + '"/><path d="M65.200 51.700L71.100 40" stroke="' + trait + '" stroke-width="6" stroke-linecap="round"/>';
 /** Dégradé d'or, aussi celui des vinyles dorés. */
 export const degradeOr = (id: string): string => '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbe7a1"/><stop offset=".45" stop-color="#d4a437"/><stop offset=".6" stop-color="#f6d97c"/><stop offset="1" stop-color="#8f6416"/></linearGradient>';
 
@@ -39,6 +44,9 @@ const DESSIN: Record<string, (id: string) => [fond: string, points: string, mili
   platine: () => ['#ff8a3d', '<circle cx="92" cy="92" r="80" fill="#131116"/>' + [68, 57, 46].map((r) => '<circle cx="92" cy="92" r="' + r + '" fill="none" stroke="#45404b" stroke-width="2"/>').join('') + '<circle cx="92" cy="92" r="33" fill="#e8c547"/><circle cx="92" cy="92" r="5" fill="#131116"/>'],
   casque: () => ['#4fb8b0', '<path d="M22 72V60a38 38 0 0 1 76 0v12" fill="none" stroke="#131116" stroke-width="8"/><rect x="14" y="62" width="18" height="34" rx="8" fill="#131116"/><rect x="88" y="62" width="18" height="34" rx="8" fill="#131116"/>' + points('#f3eee6', 0.5, 30)],
   potard: () => ['#dcd8cf', Array.from({ length: 11 }, (_, i) => { const a = (135 + i * 27) * Math.PI / 180; return '<circle cx="' + (60 + 46 * Math.cos(a)).toFixed(1) + '" cy="' + (62 + 46 * Math.sin(a)).toFixed(1) + '" r="4.400" fill="' + (i < 7 ? '#ff6a2b' : '#a8a398') + '"/>'; }).join('') + '<circle cx="60" cy="62" r="33" fill="#1b191e"/><path d="M69.500 43.400L77 28.600" transform="translate(-4 8)" stroke="#ff6a2b" stroke-width="6" stroke-linecap="round"/>'],
+  'potard-energies': () => ['#f3eee6', potard(11, 4.8, '#131116', '#f3eee6')],
+  'potard-cinq': () => ['#f3eee6', potard(5, 8, '#131116', '#f3eee6')],
+  'potard-nuit': () => ['#131116', potard(11, 4.8, '#f3eee6', '#131116')],
   onde: () => ['#0f4a36', [1, 3, 5, 2, 4, 2, 1].map((h, i) => { const l = h * 13 + 3; return '<rect x="' + (15 + i * 13.500) + '" y="' + (60 - l / 2) + '" width="9" height="' + l + '" rx="4.500" fill="#f6dfae"/>'; }).join('')],
   pixel: () => ['#9bbc0f', HAUTEURS.map((h, i) => Array.from({ length: h }, (_, j) => '<rect x="' + (20 + i * 17) + '" y="' + (86 - j * 14) + '" width="13" height="11" fill="' + (j === h - 1 ? '#306230' : '#0f380f') + '"/>').join('')).join('')],
   ombre: () => ['#17161a', points('#514d5c')],
