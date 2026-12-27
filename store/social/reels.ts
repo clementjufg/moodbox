@@ -32,6 +32,30 @@ const FIN: Scene = {
   up: (el, t) => { el.querySelector<HTMLElement>('[data-i]')!.style.transform = `scale(${0.7 + 0.3 * out(t, 0.4)})`; },
 };
 
+/* ---------- 0. C'est quoi, Mood Box ? (tout premier post) ---------- */
+/** Téléphone avec un ou deux écrans de l'app, et un doigt posé en (x, y) % de l'écran. */
+const demo = (ecrans: string[], doigt?: [number, number]) => `<div class="ph" style="top:186px;width:232px;margin-left:-123px;border-radius:35px">${ecrans.map((e, i) => `<img data-e="${i}" src="./ecrans/${e}.jpg" alt="" style="border-radius:28px${i ? ';position:absolute;left:7px;top:7px;width:218px;opacity:0' : ''}">`).join('')}<i style="z-index:1"></i>${doigt ? `<b data-d style="position:absolute;left:${doigt[0]}%;top:${doigt[1]}%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(19,17,22,.12);border:3px solid ${PAPIER};box-shadow:0 0 0 2px ${NUIT};opacity:0"></b>` : ''}</div>`;
+/** Le doigt arrive à `a`, appuie, puis relâche. */
+const touche = (a: number): Up => (el, t) => {
+  rise(420, -2)(el, t);
+  const d = el.querySelector<HTMLElement>('[data-d]')!, u = t - a;
+  d.style.opacity = String(clamp(u / 0.15));
+  d.style.transform = `scale(${u < 0.45 ? 1.5 - 0.5 * out(u, 0.3) : 1 - 0.22 * Math.sin(Math.PI * clamp((u - 0.45) / 0.35))})`;
+};
+const HUMEURS: [string, string][] = [['pluie', '#7C8CFF'], ['fete-maison', '#E8413C'], ['deep-work', '#FF8A3D'], ['apero-soleil', '#E8C547'], ['jazz-club', '#EFE2D6'], ['noel', '#4FB8B0']];
+const cestquoi: Scene[] = [
+  { d: 3, html: bgd('#7C8CFF', wave(byId('funk'), 330, '#7C8CFF', NUIT) + text('C’est quoi, Mood Box ?', 'L’app qui choisit ta musique selon ton humeur.', 54, NUIT)) },
+  { d: 3.6, html: bgd(PAPIER, text('Tu pars de ton humeur, pas d’un titre.', '', 38, NUIT) + `<div style="position:absolute;left:28px;right:28px;top:226px;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px">${HUMEURS.map(([id, c]) => `<div data-h><canvas data-m="${id}" data-pal="${PALS.push([c, NUIT]) - 1}" style="display:block;width:100%;height:66px;border-radius:12px"></canvas><p class="p" style="margin:4px 0 0;font-size:14px;font-weight:600;color:${NUIT}">${byId(id).name}</p></div>`).join('')}</div>`),
+    up: (el, t) => el.querySelectorAll<HTMLElement>('[data-h]').forEach((h, i) => { h.style.visibility = t > 0.35 + i * 0.16 ? 'visible' : 'hidden'; }) },
+  { d: 3.6, html: bgd('#4FB8B0', text('1. Choisis un univers', 'Il y en a 10, du calme au rock.', 32, NUIT) + demo(['etape-univers'], [50, 45])), up: touche(2.1) },
+  { d: 3.4, html: bgd('#F7B6C8', text('2. Choisis un mood', 'Il y en a 10 par univers, 100 en tout.', 32, NUIT) + demo(['etape-moods'], [26, 54])), up: touche(1.9) },
+  { d: 3.6, html: bgd('#E8C547', text('3. Lance la musique', '100 titres prêts pour ce mood.', 32, NUIT) + demo(['french-touch'], [18, 68.5])), up: touche(2) },
+  { d: 3, html: bgd('#E8413C', wave(byId('french-touch'), 330, '#E8413C', NUIT) + text('Avec Apple Music, Spotify ou Deezer.', 'Garde l’appli de musique que tu as déjà.', 46, NUIT)) },
+  { d: 5.4, html: bgd('#FF8A3D', text('Une soirée à préparer ?', '3 questions, et tu as un mix de 100 titres.', 28, NUIT) + demo(['mix-styles', 'mix-resultat'])),
+    up: (el, t) => { rise(420, -2)(el, t); el.querySelector<HTMLElement>('[data-e="1"]')!.style.opacity = t > 2.6 ? '1' : '0'; } },
+  { ...FIN, d: 3.2, html: FIN.html.replace('Mood Box Music, gratuite sur l’App Store.', 'Gratuite et sans pub.<br>Sur l’App Store : Mood\u00a0Box\u00a0Music.') },
+];
+
 /* ---------- 1. Dix univers, dix looks ---------- */
 const UNIVERS: [string, string, string, string][] = [
   ['reveil', 'Calme', '#7C8CFF', NUIT], ['funk', 'Soul et funk', '#E8C547', NUIT], ['apero-soleil', 'Love making', '#F7B6C8', NUIT], ['french-touch', 'Électronique', '#FF8A3D', NUIT],
@@ -99,7 +123,7 @@ const histoire: Scene[] = [
   FIN,
 ];
 
-export const REELS: Record<string, Scene[]> = { univers, situation, vendredi, devine, histoire };
+export const REELS: Record<string, Scene[]> = { cestquoi, univers, situation, vendredi, devine, histoire };
 
 const q = new URLSearchParams(location.search), sc = REELS[q.get('v') ?? 'univers'], f = document.getElementById('f')!;
 f.innerHTML = sc.map((s) => `<section class="s">${s.html}</section>`).join('');

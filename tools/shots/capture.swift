@@ -25,7 +25,9 @@ class Shot: NSObject, WKNavigationDelegate {
   }
   func webView(_ w: WKWebView, didFinish n: WKNavigation!) {
     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-      w.evaluateJavaScript("(async()=>{const s=ms=>new Promise(r=>setTimeout(r,ms));\(js);await s(1200);return 1})()") { _, _ in
+      // callAsyncJavaScript attend la fin du script ; evaluateJavaScript rendait la main tout de suite.
+      w.callAsyncJavaScript("const s=ms=>new Promise(r=>setTimeout(r,ms));\(js);await s(1200);return 1", arguments: [:], in: nil, in: .page) { r in
+        if case .failure(let e) = r { print("script :", e) }
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) { self.snap() }
       }
     }
