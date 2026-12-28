@@ -16,6 +16,7 @@ import {
   favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenProfile, screenSearch, screenStyle, screenSurprise, searchHtml, wishMail, tracksHtml, univers,
 } from './ui/screens';
 import { clearPlayed, favLabel, pushPlayed, refOf, toggleFav } from './core/library';
+import { compteApple, deconnecteApple } from './core/apple-web';
 import { closePlayer, control, enEntier, now, onPlayer, openNow, playHere, playsHere, refresh } from './core/player';
 import { markPlaying, openPlayerSheet, renderPlayer } from './ui/player';
 import { openLaunch } from './ui/launch';
@@ -278,6 +279,12 @@ function onClick(e: MouseEvent): void {
     return;
   }
   if (target.closest('[data-sp-x]')) { fermeLecteur(); return; }
+  if (target.closest('[data-apple-compte]')) {
+    const redessine = () => render($('screen').scrollTop);
+    if (!compteApple()) openConnexion('apple', $('app'), redessine);
+    else { if (now) closePlayer(); deconnecteApple().then(() => { redessine(); toast(tx('Apple Music est déconnecté.')); }, () => toast(tx('Apple Music ne répond pas. Réessaie plus tard.'))); }
+    return;
+  }
   const pb = target.closest('[data-pl]');
   if (pb) {
     const a = pb.getAttribute('data-pl');
@@ -366,7 +373,7 @@ function onClick(e: MouseEvent): void {
   if (t.hasAttribute('data-again')) { st.sp = null; render(); return; }
   if (t.hasAttribute('data-skin')) { setPref('skin', t.getAttribute('data-skin') as Skin | 'auto'); render($('screen').scrollTop); return; }
   if (t.hasAttribute('data-lang')) { setPref('lang', t.getAttribute('data-lang') as Lang); render($('screen').scrollTop); return; }
-  if (t.hasAttribute('data-platform')) { const p = t.getAttribute('data-platform') as Platform; setPlatform(p); openConnexion(p, $('app')); return; }
+  if (t.hasAttribute('data-platform')) { const p = t.getAttribute('data-platform') as Platform; setPlatform(p); openConnexion(p, $('app'), () => render($('screen').scrollTop)); return; }
   if (t.hasAttribute('data-anim')) { setPref('anim', !prefs.anim); if (!prefs.anim) frame(1.5, true); render($('screen').scrollTop); return; }
   if (t.hasAttribute('data-row')) {
     st.row = +(t.getAttribute('data-row') ?? 0);

@@ -15,6 +15,7 @@ interface Kit {
   continuous: boolean;
   api: { music(path: string, q: Record<string, string>): Promise<{ data: { data?: Item[]; meta?: { filters?: { equivalents?: Record<string, { id: string }[]> } } } }> };
   authorize(): Promise<string | void>;
+  unauthorize(): Promise<void>;
   setQueue(o: { songs: string[] }): Promise<unknown>;
   changeToMediaAtIndex(i: number): Promise<void>;
   play(): Promise<void>; pause(): void; stop(): Promise<void>;
@@ -27,8 +28,15 @@ interface MusicKitGlobal {
   PlaybackStates: Record<string, number>;
 }
 
-/** Essai : seulement sur le serveur de développement, qui signe le jeton (vite.config.ts). */
-export const APPLE_WEB: boolean = !!import.meta.env?.DEV;
+/** Jeton public signé par tools/jeton-apple.mjs, mis dans la page par vite.config.ts ; absent de l'app et des outils. */
+declare const __JETON_APPLE__: string;
+const JETON = typeof __JETON_APPLE__ === 'string' ? __JETON_APPLE__ : '';
+
+/** Jeton absent ou périmé : les titres s'ouvrent chez Apple Music, comme avant. */
+function valable(): boolean {
+  try { return JSON.parse(atob(JETON.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp * 1000 > Date.now(); } catch { return false; }
+}
+export const APPLE_WEB: boolean = !!JETON && !isNative() && valable();
 
 const SRC = 'https://js-cdn.music.apple.com/musickit/v3/musickit.js';
 const mk = (): MusicKitGlobal | undefined => (window as Window & { MusicKit?: MusicKitGlobal }).MusicKit;
@@ -46,9 +54,8 @@ const script = (): Promise<void> => new Promise((ok, ko) => {
 
 function kit(): Promise<Kit> {
   return pret ??= (async () => {
-    const [r] = await Promise.all([fetch('/jeton-apple'), script()]);
-    if (!r.ok) throw new Error('Jeton Apple : ' + r.status);
-    return mk()!.configure({ developerToken: (await r.text()).trim(), app: { name: 'Mood Box', build: '1' } });
+    await script();
+    return mk()!.configure({ developerToken: JETON, app: { name: 'Mood Box', build: '1' } });
   })().catch((e) => { pret = null; throw e; });
 }
 
@@ -120,11 +127,12 @@ export const appleWeb: AppleMusic = {
   async connecte() { const m = await kit(); await m.authorize(); return m.isAuthorized; },
 };
 
-/** Vrai si la page peut proposer la connexion : navigateur, et pas encore de compte gardé par MusicKit. */
-export function aConnecter(): boolean {
-  if (!APPLE_WEB || isNative()) return false;
-  try { return !Object.keys(localStorage).some((k) => k.endsWith('.media-user-token')); } catch { return true; }
+/** Compte Apple Music gardé par MusicKit dans ce navigateur. */
+export function compteApple(): boolean {
+  try { return Object.keys(localStorage).some((k) => k.endsWith('.media-user-token')); } catch { return false; }
 }
+
+export const deconnecteApple = async (): Promise<void> => { await (await kit()).unauthorize(); };
 
 /** Charge le lecteur d'Apple à l'avance : la fenêtre de connexion doit s'ouvrir au moment même du clic. Vrai si déjà connecté. */
 export const prepareApple = async (): Promise<boolean> => (await kit()).isAuthorized;

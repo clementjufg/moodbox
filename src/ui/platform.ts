@@ -1,6 +1,6 @@
 import type { Platform } from '../core/types';
 import { PLATFORMS } from '../core/platform';
-import { aConnecter, appleWeb, prepareApple } from '../core/apple-web';
+import { APPLE_WEB, appleWeb, compteApple, prepareApple } from '../core/apple-web';
 import { tx } from '../core/i18n';
 import { isNative } from '../core/native';
 import { dragSheet, leaveSheet } from './sheet';
@@ -71,7 +71,7 @@ function feuille(host: HTMLElement, titre: string, sub: string, action: string, 
 
 /** Apple Music : le compte se connecte dans une fenêtre d'Apple, et la page sait quand c'est fait. */
 function connexionApple(host: HTMLElement, then: () => void): void {
-  if (!aConnecter()) { then(); return; }
+  if (!APPLE_WEB || compteApple()) { then(); return; }
   const { ov, note, close } = feuille(host, tx('Connecte Apple Music'), tx('Avec ton abonnement, les titres jouent en entier, ici. Sans connexion, ce sont des extraits.'),
     '<button type="button" class="btn play pf-btn" aria-disabled="true">' + tx('Chargement…') + '</button>',
     tx('La connexion se fait dans une fenêtre d’Apple. Mood Box ne voit pas ton mot de passe.'), then);

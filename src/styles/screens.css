@@ -147,6 +147,7 @@
 .pl-ent{flex:none;margin:0 6px}
 /* Téléphone : « En entier » prend la place de « précédent », qui reste dans le grand lecteur. */
 @media (max-width:480px){.pl-ent~[data-pl="previous"]{display:none}}
+.st-apple{margin:10px 0 18px}
 .pl-x{color:var(--ink-soft)}
 .pl-x svg{width:16px;height:16px}
 .pl-bar{position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}

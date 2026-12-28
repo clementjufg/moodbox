@@ -83,7 +83,7 @@ const faux = {
 const cites = new Set([...(read('src/data/histoires.ts') + read('src/data/anniversaires.ts').split('\n').filter((l) => l.includes(JOUR)).join('\n')).matchAll(/track: (?:'((?:[^'\\]|\\.)*)'|"([^"]*)")/g)].map((x) => (x[1] ?? x[2]).replace(/\\/g, '')));
 await build({
   entryPoints: [join(HERE, 'ecrans.ts')], bundle: true, minify: true, format: 'iife', charset: 'utf8', target: 'safari15', outfile: join(OUT, 'univers/ecrans.js'),
-  define: { __CONTENUS__: '{"v":1,"h":"","a":"","q":"","m":{}}', 'import.meta.env.VITE_API_BASE': '"/hors-ligne"', COQUE: JSON.stringify(read('index.html').match(/<div class="app" id="app">[\s\S]*?<\/nav>\s*<\/div>/)[0]) },
+  define: { __JETON_APPLE__: '""', __CONTENUS__: '{"v":1,"h":"","a":"","q":"","m":{}}', 'import.meta.env.VITE_API_BASE': '"/hors-ligne"', COQUE: JSON.stringify(read('index.html').match(/<div class="app" id="app">[\s\S]*?<\/nav>\s*<\/div>/)[0]) },
   plugins: [{ name: 'app', setup: (b) => {
     b.onResolve({ filter: /^@capacitor\// }, (x) => ({ path: x.path, namespace: 'capacitor' }));
     b.onLoad({ filter: /.*/, namespace: 'capacitor' }, (x) => ({ loader: 'js', contents: x.path.endsWith('/core') ? faux.core : faux.autres }));

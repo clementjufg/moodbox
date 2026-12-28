@@ -1,5 +1,4 @@
-import { sign } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import { type Connu, FORMAT, type Index, litAnniversaires, litHistoires, litMood, litQuestions, sourceMood } from './src/core/contenus-format';
 import { cle, empreinte } from './src/core/cle';
@@ -11,6 +10,7 @@ import { QUESTIONS } from './src/data/quiz';
 import { STYLES } from './src/data/styles';
 import { DESSINS } from './src/ui/dessins';
 import { COMMUNS } from './src/ui/dessins-communs';
+import { finDe, LOCAL, signe } from './tools/jeton-apple.mjs';
 
 /** Écrit dist/liens.json : les liens Spotify à jour, que l'app iPhone relit sans nouvelle version (src/core/liens.ts). */
 const liens = (): Plugin => ({
@@ -91,28 +91,21 @@ const vitrine = (): Plugin => ({
   },
 });
 
-/** Essai Apple Music : le serveur de développement signe un jeton de 12 h, valable sur cet ordinateur seulement. La clé reste dans prive/. */
-const jetonApple = (): Plugin => ({
-  name: 'jeton-apple',
-  apply: 'serve',
-  configureServer(s) {
-    s.middlewares.use('/jeton-apple', (_, r) => {
-      const kid = 'M4DUU48HS2', f = 'prive/cles/AuthKey_' + kid + '.p8';
-      if (!existsSync(f)) { r.statusCode = 404; r.end(); return; }
-      const b = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url'), t = Math.floor(Date.now() / 1000);
-      const corps = b({ alg: 'ES256', kid }) + '.' + b({ iss: '7689S9Z33Q', iat: t - 60, exp: t + 43200, origin: ['http://localhost:5173'] });
-      r.setHeader('Cache-Control', 'no-store');
-      r.end(corps + '.' + sign('sha256', Buffer.from(corps), { key: readFileSync(f), dsaEncoding: 'ieee-p1363' }).toString('base64url'));
-    });
-  },
-});
+/** Apple Music sur le site : le jeton public (npm run jeton:apple). Sur cet ordinateur, un jeton d'un jour valable en local seulement. */
+function jetonApple(serve: boolean): string {
+  if (app) return '';
+  if (serve || process.env.JETON_LOCAL) return signe(LOCAL, 86400);
+  const j = readFileSync('src/data/jeton-apple.txt', 'utf8').trim(), jours = Math.floor((finDe(j) - Date.now()) / 86400000);
+  if (jours < 30) console.warn('\n⚠️  Jeton Apple Music : ' + jours + ' jour(s) restants. Lancer « npm run jeton:apple ».\n');
+  return j;
+}
 
 // Deux constructions : le site (dist/) et l'app iPhone et Android (dist-app/, le jukebox seul, lu par Capacitor).
 const app = process.env.CIBLE === 'app';
 
-export default defineConfig({
-  plugins: app ? [liens(), sansZoom()] : [liens(), contenusSite(), vitrine(), jetonApple()],
-  define: { __CONTENUS__: JSON.stringify(C.index) },
+export default defineConfig(({ command, isPreview }) => ({
+  plugins: app ? [liens(), sansZoom()] : [liens(), contenusSite(), vitrine()],
+  define: { __CONTENUS__: JSON.stringify(C.index), __JETON_APPLE__: JSON.stringify(jetonApple(command === 'serve' && !isPreview)) },
   build: { target: 'es2020', chunkSizeWarningLimit: 1500, outDir: app ? 'dist-app' : 'dist' },
   server: { host: true },
-});
+}));
