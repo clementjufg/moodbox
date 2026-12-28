@@ -20,8 +20,14 @@ interface Api { createController(el: HTMLElement, o: { uri: string; width: strin
 const SRC = 'https://open.spotify.com/embed/iframe-api/v1';
 let api: Promise<Api> | null = null, pilote: Pilote | null = null, file: Track[] = [], pres = false, tour = 0;
 
+/** Essai dans l'app de test seulement : VITE_LECTEUR_APP=1 au build. */
+const DANS_APP = import.meta.env?.VITE_LECTEUR_APP === '1';
+const permis = (): boolean => (DANS_APP || !isNative()) && (!prefs.platform || prefs.platform === 'spotify');
+
 /** Proposé si la playlist Spotify existe, sauf à qui écoute sur une autre plateforme. */
-export const ecouteIci = (m: Mood): boolean => !isNative() && !!m.sp && (!prefs.platform || prefs.platform === 'spotify');
+export const ecouteIci = (m: Mood): boolean => permis() && !!m.sp;
+/** Pour un MoodMix : dès qu'un titre est relié à Spotify. */
+export const mixIci = (l: Track[]): boolean => permis() && l.some((t) => t.sp);
 export const lecteurOuvert = (): boolean => !!pilote;
 
 function charge(): Promise<Api> {
@@ -71,6 +77,9 @@ export function joueMood(m: Mood): void { file = []; void ouvre('spotify:playlis
 
 /** Titre choisi dans la liste, puis les suivants. */
 export function joueTitre(t: Track, suite: Track[]): void { file = suite.filter((x) => x.sp); void ouvre('spotify:track:' + t.sp); }
+
+/** Le mix exact, dans l'ordre, sans les titres pas encore reliés à Spotify. */
+export function joueMix(l: Track[]): void { const [t, ...suite] = l.filter((x) => x.sp); if (t) joueTitre(t, suite); }
 
 export function fermeLecteur(): void {
   tour++;

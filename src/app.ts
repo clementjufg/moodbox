@@ -4,7 +4,7 @@ import { loadPrefs, prefs, savePrefs, setPref, st, suitTelephone, type Snapshot 
 import { $, bpmRange } from './core/utils';
 import { onLang, tx, type Lang } from './core/i18n';
 import { drawCovers } from './ui/covers';
-import { fermeLecteur, joueMood, joueTitre, lecteurOuvert } from './ui/lecteur-web';
+import { fermeLecteur, joueMix, joueMood, joueTitre, lecteurOuvert } from './ui/lecteur-web';
 import { openIntro, type IntroExit } from './ui/intro';
 import { openPlatformSheet } from './ui/platform';
 import { linkOn, playlistOn, trackOf } from './core/platform';
@@ -258,7 +258,7 @@ function onClick(e: MouseEvent): void {
     if (tr?.sp && lecteurOuvert()) { // le lecteur de la page est ouvert : le titre y joue, sans nouvel onglet
       e.preventDefault();
       if (!prefs.platform) pushPlayed(tr);
-      const l = items[st.sel].tracks, k = st.tab === 'playlist' ? l.findIndex((x) => x === tr) : -1;
+      const l = st.tab === 'mix' ? (mxs.res?.tracks ?? []).map((x) => x.t) : st.tab === 'playlist' ? items[st.sel].tracks : [], k = l.findIndex((x) => x === tr);
       joueTitre(tr as Track, k < 0 ? [] : l.slice(k + 1));
       return;
     }
@@ -271,6 +271,7 @@ function onClick(e: MouseEvent): void {
   }
   const ici = target.closest('[data-ici]');
   if (ici) { joueMood(items[+(ici.getAttribute('data-ici') ?? 0)]); return; }
+  if (target.closest('[data-ici-mix]')) { joueMix((mxs.res?.tracks ?? []).map((x) => x.t)); return; }
   if (target.closest('[data-sp-x]')) { fermeLecteur(); return; }
   const pb = target.closest('[data-pl]');
   if (pb) {

@@ -3,6 +3,7 @@ import { items, ROW_NAMES, reduceMotion } from '../core/constants';
 import { esc as E, hash } from '../core/utils';
 import { onLang, tx } from '../core/i18n';
 import { listenAttrs, onName } from '../core/platform';
+import { mixIci } from '../ui/lecteur-web';
 import { favTrackBtn, tid, trackById } from '../core/library';
 import { get, has, put, refs } from '../core/vault';
 import { genre, GENRES, GENRES_MAX } from './genres';
@@ -168,6 +169,7 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
       '<div class="mx-comp">' + r.comp.slice(0, 6).map((c) => '<button type="button" class="mx-pill" data-open="' + c.i + '">' + E(its[c.i].name) + ' <i>' + c.n + '</i></button>').join('') +
       (r.comp.length > 6 ? '<span class="mx-pill">+' + (r.comp.length - 6) + ' moods</span>' : '') + '</div>' +
       '<div class="mx-actions mx-do"><button type="button" class="btn play" data-mx-share>' + tx('Partager ce mix') + '</button><button type="button" class="btn" data-mx-save>' + o.saveLabel + '</button><button type="button" class="btn" data-mx-regen>' + tx('Autre tirage') + '</button><button type="button" class="btn ghost" data-mx-edit>' + tx('Modifier') + '</button></div>' +
+      (mixIci(r.tracks.map((x) => x.t)) ? '<div class="ici"><button type="button" class="btn" data-ici-mix><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + tx('Écouter ici') + '</button><p>' + tx('Lecteur Spotify, avec ses cookies. Il se charge seulement si tu cliques.') + '</p></div>' : '') +
       '<p class="mx-note" id="mx-note" role="status"></p>' +
       '<ol class="mx-list">' + r.tracks.map((x, n) => '<li><span class="mx-num">' + (n + 1) + '</span><span class="mx-dot" style="background:' + MX_UCOL[uOf(x.i)] + '"></span><span class="mx-x"><b>' + E(x.t.title) +
         '</b><span>' + E(x.t.artist) + ' · ' + E(its[x.i].name) + '</span></span>' + favTrackBtn(x.t) + '<a ' + listenAttrs(x.t) + ' aria-label="' + tx('Écouter {0}', E(x.t.title)) +
