@@ -13,3 +13,6 @@ tools/.spotify-user-token.json
 
 # Outil officiel Spotify pour iPhone (essai) : github.com/spotify/ios-sdk v5.0.1, à recopier ici (Package.swift + SpotifyiOS.xcframework)
 ios/App/SpotifySDK/
+
+# Clés privées Apple : jamais dans le dépôt
+*.p8
