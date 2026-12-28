@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
+		A1B2C3D42F40000300000001 /* SpotifyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D42F40000300000002 /* SpotifyiOS */; };
+		A1B2C3D42F40000300000012 /* SpotifyPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F40000300000011 /* SpotifyPlugin.swift */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
@@ -72,6 +74,7 @@
 		A1B2C3D42F20000100000011 /* WidgetLinkPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetLinkPlugin.swift; sourceTree = "<group>"; };
 		A1B2C3D42F30000100000011 /* InstagramStoryPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramStoryPlugin.swift; sourceTree = "<group>"; };
 		A1B2C3D42F30000200000011 /* AppLogoPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogoPlugin.swift; sourceTree = "<group>"; };
+		A1B2C3D42F40000300000011 /* SpotifyPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotifyPlugin.swift; sourceTree = "<group>"; };
 		A1B2C3D42F20000100000007 /* moods.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = moods.json; sourceTree = "<group>"; };
 		A1B2C3D42F20000100000009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A1B2C3D42F20000100000013 /* MoodWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MoodWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -86,6 +89,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */,
+				A1B2C3D42F40000300000001 /* SpotifyiOS in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -128,6 +132,7 @@
 				A1B2C3D42F20000100000011 /* WidgetLinkPlugin.swift */,
 				A1B2C3D42F30000100000011 /* InstagramStoryPlugin.swift */,
 				A1B2C3D42F30000200000011 /* AppLogoPlugin.swift */,
+				A1B2C3D42F40000300000011 /* SpotifyPlugin.swift */,
 				9575E848302683D5004C1ED7 /* SceneDelegate.swift */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -171,6 +176,7 @@
 			name = App;
 			packageProductDependencies = (
 				4D22ABE82AF431CB00220026 /* CapApp-SPM */,
+				A1B2C3D42F40000300000002 /* SpotifyiOS */,
 			);
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
@@ -222,6 +228,7 @@
 			mainGroup = 504EC2FB1FED79650016851F;
 			packageReferences = (
 				D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */,
+				A1B2C3D42F40000300000003 /* XCLocalSwiftPackageReference "SpotifySDK" */,
 			);
 			productRefGroup = 504EC3051FED79650016851F /* Products */;
 			projectDirPath = "";
@@ -268,6 +275,7 @@
 				A1B2C3D42F20000100000012 /* WidgetLinkPlugin.swift in Sources */,
 				A1B2C3D42F30000100000012 /* InstagramStoryPlugin.swift in Sources */,
 				A1B2C3D42F30000200000012 /* AppLogoPlugin.swift in Sources */,
+				A1B2C3D42F40000300000012 /* SpotifyPlugin.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
 			);
@@ -440,6 +448,7 @@
 				MARKETING_VERSION = 1.3;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				MB_NOM = "Mood Box Test";
+				OTHER_LDFLAGS = "$(inherited) -ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = com.moodboxapp.app.test;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -557,6 +566,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "CapApp-SPM";
 		};
+		A1B2C3D42F40000300000003 /* XCLocalSwiftPackageReference "SpotifySDK" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = SpotifySDK;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -564,6 +577,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */;
 			productName = "CapApp-SPM";
+		};
+		A1B2C3D42F40000300000002 /* SpotifyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1B2C3D42F40000300000003 /* XCLocalSwiftPackageReference "SpotifySDK" */;
+			productName = SpotifyiOS;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

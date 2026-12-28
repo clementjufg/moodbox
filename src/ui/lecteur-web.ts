@@ -5,6 +5,7 @@
  */
 import type { Mood, Track } from '../core/types';
 import { isNative } from '../core/native';
+import { telecommande } from '../core/player';
 import { tx } from '../core/i18n';
 import { prefs } from '../core/state';
 
@@ -20,14 +21,14 @@ interface Api { createController(el: HTMLElement, o: { uri: string; width: strin
 const SRC = 'https://open.spotify.com/embed/iframe-api/v1';
 let api: Promise<Api> | null = null, pilote: Pilote | null = null, file: Track[] = [], pres = false, tour = 0;
 
-/** Essai dans l'app de test seulement : VITE_LECTEUR_APP=1 au build. */
-const DANS_APP = import.meta.env?.VITE_LECTEUR_APP === '1';
-const permis = (): boolean => (DANS_APP || !isNative()) && (!prefs.platform || prefs.platform === 'spotify');
+const permis = (): boolean => isNative() ? telecommande() : !prefs.platform || prefs.platform === 'spotify';
 
 /** Proposé si la playlist Spotify existe, sauf à qui écoute sur une autre plateforme. */
 export const ecouteIci = (m: Mood): boolean => permis() && !!m.sp;
 /** Pour un MoodMix : dès qu'un titre est relié à Spotify. */
 export const mixIci = (l: Track[]): boolean => permis() && l.some((t) => t.sp);
+/** Phrase à côté du bouton « Écouter ici ». */
+export const noteIci = (): string => isNative() ? 'Essai : joue dans l’app Spotify, avec Premium.' : tx('Lecteur Spotify, avec ses cookies. Il se charge seulement si tu cliques.');
 export const lecteurOuvert = (): boolean => !!pilote;
 
 function charge(): Promise<Api> {

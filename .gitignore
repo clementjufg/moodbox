@@ -10,3 +10,6 @@ __pycache__/
 
 # Jeton utilisateur Spotify (tools/spotify-playlists.mjs)
 tools/.spotify-user-token.json
+
+# Outil officiel Spotify pour iPhone (essai) : github.com/spotify/ios-sdk v5.0.1, à recopier ici (Package.swift + SpotifyiOS.xcframework)
+ios/App/SpotifySDK/

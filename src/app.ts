@@ -16,7 +16,7 @@ import {
   favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenProfile, screenSearch, screenStyle, screenSurprise, searchHtml, wishMail, tracksHtml, univers,
 } from './ui/screens';
 import { clearPlayed, favLabel, pushPlayed, refOf, toggleFav } from './core/library';
-import { closePlayer, control, now, onPlayer, openNow, playHere, playsHere, refresh } from './core/player';
+import { closePlayer, control, now, onPlayer, openNow, pid, playHere, playsHere, refresh, telecommande } from './core/player';
 import { markPlaying, openPlayerSheet, renderPlayer } from './ui/player';
 import { openLaunch } from './ui/launch';
 import { onRemoteChange, startSync } from './core/account';
@@ -264,12 +264,17 @@ function onClick(e: MouseEvent): void {
     }
     if (tr && playsHere(tr)) {
       e.preventDefault();
-      if (now && !now.note && now.id === tr.am) control('toggle');
+      if (now && !now.note && now.id === pid(tr)) control('toggle');
       else void playHere(tr, queueFor(listen, tr));
       return;
     }
   }
   const ici = target.closest('[data-ici]');
+  if (telecommande() && (ici || target.closest('[data-ici-mix]'))) {
+    const l = (ici ? items[+(ici.getAttribute('data-ici') ?? 0)].tracks : (mxs.res?.tracks ?? []).map((x) => x.t)).filter((x) => x.sp);
+    if (l[0]) void playHere(l[0], l);
+    return;
+  }
   if (ici) { joueMood(items[+(ici.getAttribute('data-ici') ?? 0)]); return; }
   if (target.closest('[data-ici-mix]')) { joueMix((mxs.res?.tracks ?? []).map((x) => x.t)); return; }
   if (target.closest('[data-sp-x]')) { fermeLecteur(); return; }

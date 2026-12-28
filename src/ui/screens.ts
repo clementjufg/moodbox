@@ -1,7 +1,7 @@
 import { vinyleIcone } from './collection';
 import { compte, quizCard } from './quiz';
 import { isNative, STORE_URL } from '../core/native';
-import { ecouteIci } from './lecteur-web';
+import { ecouteIci, noteIci } from './lecteur-web';
 import { pageUrl } from '../core/pages';
 import { LANGS, lang, nombre, tx, type Lang } from '../core/i18n';
 import type { Mood, Track } from '../core/types';
@@ -112,7 +112,7 @@ function playlistBtn(m: Mood): string {
 
 /** Lecteur Spotify dans la page (navigateur seulement), chargé au clic. */
 const iciBtn = (m: Mood): string => (ecouteIci(m)
-  ? '<div class="ici"><button type="button" class="btn" data-ici="' + st.sel + '">' + PLAY_ICON + tx('Écouter ici') + '</button><p>' + tx('Lecteur Spotify, avec ses cookies. Il se charge seulement si tu cliques.') + '</p></div>' : '');
+  ? '<div class="ici"><button type="button" class="btn" data-ici="' + st.sel + '">' + PLAY_ICON + tx('Écouter ici') + '</button><p>' + noteIci() + '</p></div>' : '');
 
 export function screenPlaylist(): string {
   const m = items[st.sel];

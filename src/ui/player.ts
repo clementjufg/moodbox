@@ -1,4 +1,4 @@
-import { current, jumpTo, now, progress, seek, upNext } from '../core/player';
+import { current, jumpTo, now, pid, progress, seek, sp, upNext } from '../core/player';
 import { favTrackBtn, refOf } from '../core/library';
 import { esc } from '../core/utils';
 import { tx } from '../core/i18n';
@@ -161,8 +161,8 @@ function drawSheet(): void {
     set('ps-head', (ref ? '<div class="ps-cover' + (vy === null ? '' : ' vy-on') + '"><canvas data-cover="' + ref.i + '"></canvas>' + (vy === null ? '' : vinyle(vy)) + '</div>' : '') +
       '<div class="ps-l"><div><h2 id="ps-title">' + esc(now.title) + '</h2><p role="status" id="ps-sub"></p></div>' + (t ? favTrackBtn(t) : '') + '</div>');
     set('ps-act', (ref ? '<button type="button" class="btn" data-ps-mood="' + ref.i + '">' + tx('Voir le mood') + '</button>' : '') +
-      '<button type="button" class="btn" data-pl="open">Apple Music</button>');
-    set('ps-next', next.slice(0, 30).map((x) => '<li><button type="button" data-ps-jump="' + esc(x.am) + '" aria-label="' + tx('Lire {0} de {1}', esc(x.title), esc(x.artist)) + '"><b>' +
+      '<button type="button" class="btn" data-pl="open">' + (sp ? 'Spotify' : 'Apple Music') + '</button>');
+    set('ps-next', next.slice(0, 30).map((x) => '<li><button type="button" data-ps-jump="' + esc(pid(x)) + '" aria-label="' + tx('Lire {0} de {1}', esc(x.title), esc(x.artist)) + '"><b>' +
       esc(x.title) + '</b><span>' + esc(x.artist) + '</span></button></li>').join(''));
     document.getElementById('ps-h')!.hidden = !next.length;
     if (ref) drawCovers();

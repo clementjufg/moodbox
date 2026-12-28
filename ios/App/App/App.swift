@@ -10,6 +10,7 @@ struct CapacitorApp: App {
             CapacitorView()
                 .ignoresSafeArea()
                 .onOpenURL { url in
+                    if SpotifyPlugin.shared.open(url) { return }
                     if WidgetLinkPlugin.shared.open(url) { return }
                     SceneDelegateProxy.shared.handle(openURL: url)
                 }
