@@ -3,6 +3,7 @@
  * donc la barre et le grand lecteur ne changent pas. Rien n'est chargé chez Apple avant le premier titre lancé.
  * Abonnement connecté : titres entiers ; sinon extraits, avec « En entier » pour se connecter.
  */
+import { isNative } from './native';
 import type { AppleMusic, NativeState } from './player';
 
 interface Item { id: string; attributes?: { name?: string; artistName?: string; durationInMillis?: number } }
@@ -118,3 +119,12 @@ export const appleWeb: AppleMusic = {
   /** Ouvre la fenêtre d'Apple ; vrai si le compte est connecté. */
   async connecte() { const m = await kit(); await m.authorize(); return m.isAuthorized; },
 };
+
+/** Vrai si la page peut proposer la connexion : navigateur, et pas encore de compte gardé par MusicKit. */
+export function aConnecter(): boolean {
+  if (!APPLE_WEB || isNative()) return false;
+  try { return !Object.keys(localStorage).some((k) => k.endsWith('.media-user-token')); } catch { return true; }
+}
+
+/** Charge le lecteur d'Apple à l'avance : la fenêtre de connexion doit s'ouvrir au moment même du clic. Vrai si déjà connecté. */
+export const prepareApple = async (): Promise<boolean> => (await kit()).isAuthorized;

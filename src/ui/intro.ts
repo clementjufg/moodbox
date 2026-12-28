@@ -14,7 +14,7 @@ export type IntroExit = false | true | 'mix' | number;
  * au hasard et les compteurs montent. « Entrer » mène au choix de l'univers, puis de l'appli de musique
  * (étape sautée si elle est déjà choisie, sauf avec askPlatform). « MoodMix » et « Surprise » y vont directement.
  */
-export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void, opts: { surprise?: boolean; mix?: boolean; askPlatform?: boolean } = {}): void {
+export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void, opts: { surprise?: boolean; mix?: boolean; askPlatform?: boolean; onPlatform?: (p: Platform) => void } = {}): void {
   const red = reduceMotion();
   const tot = totalTracks(items);
   const tick = items.map((m) => esc(m.name)).join('<i>✦</i>');
@@ -160,8 +160,10 @@ export function openIntro(host: HTMLElement, onClose: (exit: IntroExit) => void,
       if (opts.askPlatform || !prefs.platform) pickPlatform(r);
       else close(r);
     } else if (pf) {
-      setPref('platform', pf.getAttribute('data-i-pf') as Platform);
+      const p = pf.getAttribute('data-i-pf') as Platform;
+      setPref('platform', p);
       close(false);
+      opts.onPlatform?.(p);
     } else if (t.closest('[data-i-back]')) pickUniverse();
     else if (t.closest('[data-i-enter]')) pickUniverse();
     else if (t.closest('[data-i-close]')) close(false);

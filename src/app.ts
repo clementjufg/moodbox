@@ -6,7 +6,7 @@ import { onLang, tx, type Lang } from './core/i18n';
 import { drawCovers } from './ui/covers';
 import { fermeLecteur, joueMood, joueTitre, lecteurOuvert } from './ui/lecteur-web';
 import { openIntro, type IntroExit } from './ui/intro';
-import { openPlatformSheet } from './ui/platform';
+import { openConnexion, openPlatformSheet } from './ui/platform';
 import { linkOn, playlistOn, trackOf } from './core/platform';
 import { loadContenus, majContenus } from './core/contenus';
 import { loadLiens, majLiens } from './core/liens';
@@ -250,7 +250,7 @@ function queueFor(a: Element, t: Listenable): Listenable[] {
 function onClick(e: MouseEvent): void {
   const target = e.target as Element;
   if (target.closest('button,a,[role="button"]')) tap();
-  if (target.closest('[data-intro]')) { openIntro($('app'), introClose, { surprise: true, mix: true, askPlatform: true }); return; }
+  if (target.closest('[data-intro]')) { openIntro($('app'), introClose, { surprise: true, mix: true, askPlatform: true, onPlatform: (p) => openConnexion(p, $('app')) }); return; }
   const listen = target.closest('a[data-listen]');
   if (listen) {
     const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
@@ -334,8 +334,10 @@ function onClick(e: MouseEvent): void {
       setPlatform(p);
       if (!tr) return;
       pushPlayed(tr);
-      if (playsHere(tr)) void playHere(tr, queue);
-      else window.open(linkOn(p, tr), '_blank', 'noopener');
+      openConnexion(p, $('app'), () => {
+        if (playsHere(tr)) void playHere(tr, queue);
+        else window.open(linkOn(p, tr), '_blank', 'noopener');
+      });
     });
     return;
   }
@@ -364,7 +366,7 @@ function onClick(e: MouseEvent): void {
   if (t.hasAttribute('data-again')) { st.sp = null; render(); return; }
   if (t.hasAttribute('data-skin')) { setPref('skin', t.getAttribute('data-skin') as Skin | 'auto'); render($('screen').scrollTop); return; }
   if (t.hasAttribute('data-lang')) { setPref('lang', t.getAttribute('data-lang') as Lang); render($('screen').scrollTop); return; }
-  if (t.hasAttribute('data-platform')) { setPlatform(t.getAttribute('data-platform') as Platform); return; }
+  if (t.hasAttribute('data-platform')) { const p = t.getAttribute('data-platform') as Platform; setPlatform(p); openConnexion(p, $('app')); return; }
   if (t.hasAttribute('data-anim')) { setPref('anim', !prefs.anim); if (!prefs.anim) frame(1.5, true); render($('screen').scrollTop); return; }
   if (t.hasAttribute('data-row')) {
     st.row = +(t.getAttribute('data-row') ?? 0);
@@ -692,7 +694,7 @@ export function start(): void {
   readScope();
   // Lien partagé : on ouvre directement le mood ou le mix, sans la présentation.
   let direct = openShared();
-  openLaunch(() => { if (!direct) openIntro($('app'), introClose, { surprise: true, mix: true }); });
+  openLaunch(() => { if (!direct) openIntro($('app'), introClose, { surprise: true, mix: true, onPlatform: (p) => openConnexion(p, $('app')) }); });
   onWidgetMood((id) => {
     const i = items.findIndex((m) => m.id === id);
     if (i < 0) return;
