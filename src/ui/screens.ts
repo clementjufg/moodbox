@@ -1,6 +1,7 @@
 import { vinyleIcone } from './collection';
 import { compte, quizCard } from './quiz';
 import { isNative, STORE_URL } from '../core/native';
+import { ecouteIci } from './lecteur-web';
 import { pageUrl } from '../core/pages';
 import { LANGS, lang, nombre, tx, type Lang } from '../core/i18n';
 import type { Mood, Track } from '../core/types';
@@ -109,6 +110,10 @@ function playlistBtn(m: Mood): string {
   return href ? '<a class="btn play" href="' + esc(href) + '" target="_blank" rel="noopener">' + PLAY_ICON + 'Playlist</a>' : '';
 }
 
+/** Lecteur Spotify dans la page (navigateur seulement), chargé au clic. */
+const iciBtn = (m: Mood): string => (ecouteIci(m)
+  ? '<div class="ici"><button type="button" class="btn" data-ici="' + st.sel + '">' + PLAY_ICON + tx('Écouter ici') + '</button><p>' + tx('Lecteur Spotify, avec ses cookies. Il se charge seulement si tu cliques.') + '</p></div>' : '');
+
 export function screenPlaylist(): string {
   const m = items[st.sel];
   const rnd = m.tracks && m.tracks.length ? m.tracks[Math.floor(Math.random() * m.tracks.length)] : null;
@@ -122,7 +127,7 @@ export function screenPlaylist(): string {
     favMoodBtn(st.sel) +
     '<button type="button" class="btn icon" data-share="m:' + st.sel + '" aria-label="' + tx('Partager ce mood') + '">' + SHARE_ICON + '</button>' +
     '<button type="button" class="btn icon" data-filter aria-label="' + tx('Filtrer les titres') + '" aria-expanded="' + open + '" aria-controls="tq-wrap">' + SEARCH_ICON + '</button>' +
-    '</div></div>' +
+    '</div>' + iciBtn(m) + '</div>' +
     '<div class="tq-wrap' + (open ? ' open' : '') + '" id="tq-wrap"><input class="field" id="tq" type="search" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="' + tx('Filtrer : titre ou artiste') + '" value="' + esc(st.tq) + '" aria-label="' + tx('Filtrer la playlist') + '"></div>' +
     '<ol class="tl" id="tl">' + tracksHtml(filteredTracks()) + '</ol>';
 }
