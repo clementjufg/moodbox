@@ -8,6 +8,7 @@
 //   npm run playlists:spotify -- --sync   remplace le contenu des playlists existantes par les titres actuels
 //   npm run playlists:spotify -- --pochettes --tout (ou --moods a,b)   pose la pochette de chaque playlist existante
 //                                         (images dans prive/pochettes/egaliseur, une fois par image)
+//   npm run playlists:spotify -- --descriptions --tout (ou --moods a,b)   met à jour la description des playlists existantes
 //   npm run playlists:spotify -- --apply  écrit l'id de chaque playlist dans moods.json (m.sp)
 //
 // Pré-requis : SPOTIFY_CLIENT_ID dans .env, compte propriétaire Premium, et dans le dashboard de l'app
@@ -28,11 +29,14 @@ const POCHETTES = new URL('../prive/pochettes/egaliseur/', import.meta.url);
 const API = 'https://api.spotify.com/v1';
 const PREFIX = 'Mood Box · ';
 const DELAY = 300;
+/** Phrase du mood, puis l'adresse du site : qui trouve la playlist sur Spotify doit pouvoir trouver Mood Box. 300 signes max. */
+const SITE = '100 moods, un quiz et des mixes sur mesure : moodboxapp.com';
+const descr = (m) => ((m.desc || '').slice(0, 298 - SITE.length) + ' ' + SITE).trim();
 
 const argv = process.argv.slice(2);
 const args = new Set(argv);
 // Ce script publie sur un vrai compte : rien ne part sans une option connue et des moods nommés (ou --tout).
-const inconnues = argv.filter((a, i) => !['--moods', '--prive', '--sync', '--apply', '--tout', '--pochettes'].includes(a) && argv[i - 1] !== '--moods');
+const inconnues = argv.filter((a, i) => !['--moods', '--prive', '--sync', '--apply', '--tout', '--pochettes', '--descriptions'].includes(a) && argv[i - 1] !== '--moods');
 const sansMoods = args.has('--moods') && (argv[argv.indexOf('--moods') + 1] ?? '--').startsWith('--');
 if (inconnues.length || sansMoods || !['--moods', '--tout', '--apply'].some((a) => args.has(a))) {
   console.error((inconnues.length ? 'Option inconnue : ' + inconnues.join(' ') + '. ' : '') + 'Préciser --moods id1,id2, --tout ou --apply (voir le haut du fichier). Rien n\'a été envoyé.');
@@ -165,6 +169,21 @@ if (args.has('--apply')) {
   process.exit(0);
 }
 
+if (args.has('--descriptions')) {
+  let n = 0;
+  for (const m of scope) {
+    const c = cache[m.id];
+    if (!c || c.desc === descr(m)) continue;
+    const j = await api('PUT', '/playlists/' + c.id, { description: descr(m) });
+    if (j.status) throw new Error('Description refusée (' + m.name + ') : ' + j.status + ' ' + j.error);
+    c.desc = descr(m);
+    writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
+    n++;
+  }
+  console.log(n + ' descriptions mises à jour');
+  process.exit(0);
+}
+
 if (args.has('--pochettes')) {
   // Droit ajouté après coup : une nouvelle autorisation est demandée une seule fois. L'ancien jeton reste en place jusque-là.
   if (!tok?.scope?.includes('ugc-image-upload')) tok = await login();
@@ -209,9 +228,9 @@ for (const m of scope) {
     writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
   }
   if (c && !args.has('--sync') && c.n === uris.length) { done++; continue; }
-  const id = c ? c.id : await createPlaylist(me, { name: PREFIX + m.name, description: (m.desc || '').slice(0, 300), public: !PRIVATE });
+  const id = c ? c.id : await createPlaylist(me, { name: PREFIX + m.name, description: descr(m), public: !PRIVATE });
   // Noté dès la création : si l'ajout échoue, la relance complète la même playlist.
-  if (!c) cache[m.id] = { id, n: 0, ...(PRIVATE && { prive: true }) }, writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
+  if (!c) cache[m.id] = { id, n: 0, desc: descr(m), ...(PRIVATE && { prive: true }) }, writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
   await setItems(id, uris, !!c);
   cache[m.id].n = uris.length;
   writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
