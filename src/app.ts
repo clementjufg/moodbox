@@ -16,7 +16,7 @@ import {
   favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenProfile, screenSearch, screenStyle, screenSurprise, searchHtml, wishMail, tracksHtml, univers,
 } from './ui/screens';
 import { clearPlayed, favLabel, pushPlayed, refOf, toggleFav } from './core/library';
-import { closePlayer, control, now, onPlayer, openNow, playHere, playsHere, refresh } from './core/player';
+import { closePlayer, control, enEntier, now, onPlayer, openNow, playHere, playsHere, refresh } from './core/player';
 import { markPlaying, openPlayerSheet, renderPlayer } from './ui/player';
 import { openLaunch } from './ui/launch';
 import { onRemoteChange, startSync } from './core/account';
@@ -255,7 +255,7 @@ function onClick(e: MouseEvent): void {
   if (listen) {
     const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
     if (tr && prefs.platform) pushPlayed(tr);
-    if (tr?.sp && lecteurOuvert()) { // le lecteur de la page est ouvert : le titre y joue, sans nouvel onglet
+    if (tr?.sp && lecteurOuvert() && !playsHere(tr)) { // le lecteur de la page est ouvert : le titre y joue, sans nouvel onglet
       e.preventDefault();
       if (!prefs.platform) pushPlayed(tr);
       const l = items[st.sel].tracks, k = st.tab === 'playlist' ? l.findIndex((x) => x === tr) : -1;
@@ -264,18 +264,25 @@ function onClick(e: MouseEvent): void {
     }
     if (tr && playsHere(tr)) {
       e.preventDefault();
+      if (lecteurOuvert()) fermeLecteur(); // jamais deux musiques à la fois
       if (now && !now.note && now.id === tr.am) control('toggle');
       else void playHere(tr, queueFor(listen, tr));
       return;
     }
   }
   const ici = target.closest('[data-ici]');
-  if (ici) { joueMood(items[+(ici.getAttribute('data-ici') ?? 0)]); return; }
+  if (ici) {
+    const m = items[+(ici.getAttribute('data-ici') ?? 0)], t = m.tracks.find(playsHere);
+    if (t) { pushPlayed(t); if (lecteurOuvert()) fermeLecteur(); void playHere(t, m.tracks); }
+    else { if (now) closePlayer(); joueMood(m); }
+    return;
+  }
   if (target.closest('[data-sp-x]')) { fermeLecteur(); return; }
   const pb = target.closest('[data-pl]');
   if (pb) {
     const a = pb.getAttribute('data-pl');
     if (a === 'open') openNow();
+    else if (a === 'entier') void enEntier();
     else if (a === 'sheet') openPlayerSheet($('app'), openMood);
     else if (a === 'close') closePlayer();
     else control(a as 'toggle' | 'next' | 'previous');

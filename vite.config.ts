@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { sign } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import { type Connu, FORMAT, type Index, litAnniversaires, litHistoires, litMood, litQuestions, sourceMood } from './src/core/contenus-format';
 import { cle, empreinte } from './src/core/cle';
@@ -90,11 +91,27 @@ const vitrine = (): Plugin => ({
   },
 });
 
+/** Essai Apple Music : le serveur de développement signe un jeton de 12 h, valable sur cet ordinateur seulement. La clé reste dans prive/. */
+const jetonApple = (): Plugin => ({
+  name: 'jeton-apple',
+  apply: 'serve',
+  configureServer(s) {
+    s.middlewares.use('/jeton-apple', (_, r) => {
+      const kid = 'M4DUU48HS2', f = 'prive/cles/AuthKey_' + kid + '.p8';
+      if (!existsSync(f)) { r.statusCode = 404; r.end(); return; }
+      const b = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url'), t = Math.floor(Date.now() / 1000);
+      const corps = b({ alg: 'ES256', kid }) + '.' + b({ iss: '7689S9Z33Q', iat: t - 60, exp: t + 43200, origin: ['http://localhost:5173'] });
+      r.setHeader('Cache-Control', 'no-store');
+      r.end(corps + '.' + sign('sha256', Buffer.from(corps), { key: readFileSync(f), dsaEncoding: 'ieee-p1363' }).toString('base64url'));
+    });
+  },
+});
+
 // Deux constructions : le site (dist/) et l'app iPhone et Android (dist-app/, le jukebox seul, lu par Capacitor).
 const app = process.env.CIBLE === 'app';
 
 export default defineConfig({
-  plugins: app ? [liens(), sansZoom()] : [liens(), contenusSite(), vitrine()],
+  plugins: app ? [liens(), sansZoom()] : [liens(), contenusSite(), vitrine(), jetonApple()],
   define: { __CONTENUS__: JSON.stringify(C.index) },
   build: { target: 'es2020', chunkSizeWarningLimit: 1500, outDir: app ? 'dist-app' : 'dist' },
   server: { host: true },

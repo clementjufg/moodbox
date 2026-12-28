@@ -3,23 +3,26 @@ import type { Track } from './types';
 import { prefs } from './state';
 import { tx } from './i18n';
 import { linkOn } from './platform';
+import { APPLE_WEB, appleWeb } from './apple-web';
 
 // Lecture dans l'app iPhone avec l'abonnement Apple Music (ios/App/App/AppleMusicPlugin.swift).
-// Partout ailleurs, ou sans abonnement, les liens d'écoute gardent leur comportement habituel.
+// Sur navigateur, le lecteur vient d'Apple (apple-web.ts). Partout ailleurs, ou sans abonnement, les liens d'écoute gardent leur comportement habituel.
 
-interface NativeState { id: string; title: string; artist: string; playing: boolean; time: number; duration: number }
+export interface NativeState { id: string; title: string; artist: string; playing: boolean; time: number; duration: number; extrait?: boolean; connecte?: boolean }
 
-interface AppleMusic {
+export interface AppleMusic {
   access(): Promise<{ access: 'ok' | 'denied' | 'nosub' }>;
   play(o: { ids: string[]; start: string }): Promise<NativeState>;
   control(o: { action: 'toggle' | 'pause' | 'next' | 'previous' }): Promise<void>;
   seek(o: { time: number }): Promise<void>;
   status(): Promise<NativeState>;
   open(o: { url: string }): Promise<void>;
+  connecte?(): Promise<boolean>;
   addListener(e: 'state', f: (s: NativeState) => void): Promise<PluginListenerHandle>;
 }
 
-const music = registerPlugin<AppleMusic>('AppleMusic');
+const web = Capacitor.getPlatform() === 'web' && APPLE_WEB;
+const music = web ? appleWeb : registerPlugin<AppleMusic>('AppleMusic');
 
 type Playable = Pick<Track, 'title' | 'artist'> & Partial<Track>;
 
@@ -27,6 +30,8 @@ export interface Now {
   id: string; title: string; artist: string; playing: boolean; loading: boolean; note: string;
   /** Position relevée à l'instant `at` (performance.now) ; entre deux relevés, progress() la prolonge. */
   time: number; duration: number; at: number;
+  /** Navigateur seulement : 'connexion' si se connecter donnerait le titre entier, 'seul' si le compte n'a pas l'abonnement. */
+  extrait?: 'connexion' | 'seul';
 }
 
 /** Titre en cours ; null tant que rien n'a été lancé depuis Mood Box. */
@@ -43,7 +48,7 @@ export const onPlayer = (f: () => void): void => { changed = f; };
 
 /** Vrai si ce titre peut être lu dans l'app : iPhone, Apple Music choisi, identifiant connu, abonnement non exclu. */
 export function playsHere(t: Playable): boolean {
-  return Capacitor.getPlatform() === 'ios' && Capacitor.isPluginAvailable('AppleMusic') &&
+  return (web || (Capacitor.getPlatform() === 'ios' && Capacitor.isPluginAvailable('AppleMusic'))) &&
     prefs.platform === 'apple' && !!t.am && (access === null || access === 'ok');
 }
 
@@ -60,6 +65,7 @@ function fromState(s: NativeState): Now {
   return {
     id: s.id, title: k?.title || s.title, artist: k?.artist || s.artist, playing: s.playing, loading: false, note: '',
     time: s.time, duration: s.duration, at: performance.now(),
+    ...(s.extrait ? { extrait: s.connecte ? 'seul' as const : 'connexion' as const } : {}),
   };
 }
 
@@ -126,6 +132,13 @@ export function control(action: 'toggle' | 'next' | 'previous'): void {
   if (now?.note && action === 'toggle') { openNow(); return; }
   if (now?.loading) return; // la lecture démarre déjà : un deuxième toucher la mettrait en pause
   music.control({ action }).catch(() => {});
+}
+
+/** Navigateur : connecte le compte Apple Music, puis reprend le titre en entier. */
+export async function enEntier(): Promise<void> {
+  const t = current();
+  if (!t || !music.connecte) return;
+  try { if (await music.connecte()) await playHere(t, queue); } catch { /* fenêtre d'Apple refermée : l'extrait continue */ }
 }
 
 /** Met en pause et range le lecteur. */

@@ -10,3 +10,6 @@ __pycache__/
 
 # Jeton utilisateur Spotify (tools/spotify-playlists.mjs)
 tools/.spotify-user-token.json
+
+# Clés privées Apple : jamais dans le dépôt
+*.p8
