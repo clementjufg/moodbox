@@ -34,7 +34,7 @@ export function trackOf(id: number): Listenable | undefined {
 export function listenAttrs(t: Listenable): string {
   let id = ids.get(t);
   if (id === undefined) { id = registry.push(t) - 1; ids.set(t, id); }
-  return 'href="' + esc(link(t)) + '" target="_blank" rel="noopener" data-listen="' + id + '"' + (t.am ? ' data-am="' + esc(t.am) + '"' : '');
+  return 'href="' + esc(link(t)) + '" target="_blank" rel="noopener" data-listen="' + id + '"' + (t.am ? ' data-am="' + esc(t.am) + '"' : '') + (t.sp ? ' data-sp="' + esc(t.sp) + '"' : '');
 }
 
 /** Lien de la playlist du mood sur une plateforme, ou '' si elle n'y existe pas encore. */

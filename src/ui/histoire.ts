@@ -7,7 +7,7 @@ import { histoireDuJour, lue } from '../core/histoires';
 import { HISTOIRES, type Art, type Histoire } from '../data/histoires';
 import { DESSINS } from './dessins';
 import { canMove, drawCovers } from './covers';
-import { now } from '../core/player';
+import { now, pid } from '../core/player';
 import { markPlaying } from './player';
 
 const PAPER = '#f3eee6';
@@ -64,7 +64,7 @@ export function openHistoire(host: HTMLElement, onShare: (h: Histoire, mood: num
       if (!ov.isConnected) return;
       t0 ||= ts;
       step?.((ts - t0) / 1000);
-      if (live) { push += ((now?.playing && now.id === track?.am ? 1 : 0) - push) * 0.05; live.dataset.push = push.toFixed(2); }
+      if (live) { push += ((now?.playing && track && now.id === pid(track) ? 1 : 0) - push) * 0.05; live.dataset.push = push.toFixed(2); }
       raf = requestAnimationFrame(tick);
     };
     if (step || (live && move)) raf = requestAnimationFrame(tick);

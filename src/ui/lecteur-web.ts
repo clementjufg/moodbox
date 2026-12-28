@@ -24,7 +24,7 @@ let api: Promise<Api> | null = null, pilote: Pilote | null = null, file: Track[]
 const permis = (): boolean => isNative() ? telecommande() : !prefs.platform || prefs.platform === 'spotify';
 
 /** Proposé si la playlist Spotify existe, sauf à qui écoute sur une autre plateforme. */
-export const ecouteIci = (m: Mood): boolean => permis() && !!m.sp;
+export const ecouteIci = (m: Mood): boolean => !isNative() && permis() && !!m.sp;
 /** Pour un MoodMix : dès qu'un titre est relié à Spotify. */
 export const mixIci = (l: Track[]): boolean => permis() && l.some((t) => t.sp);
 /** Phrase à côté du bouton « Écouter ici ». */

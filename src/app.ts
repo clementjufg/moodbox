@@ -272,7 +272,7 @@ function onClick(e: MouseEvent): void {
   const ici = target.closest('[data-ici]');
   if (telecommande() && (ici || target.closest('[data-ici-mix]'))) {
     const l = (ici ? items[+(ici.getAttribute('data-ici') ?? 0)].tracks : (mxs.res?.tracks ?? []).map((x) => x.t)).filter((x) => x.sp);
-    if (l[0]) void playHere(l[0], l);
+    if (l[0]) { pushPlayed(l[0]); void playHere(l[0], l); }
     return;
   }
   if (ici) { joueMood(items[+(ici.getAttribute('data-ici') ?? 0)]); return; }
@@ -344,6 +344,7 @@ function onClick(e: MouseEvent): void {
     const m = items[+(pl.getAttribute('data-playlist') ?? -1)];
     openPlatformSheet($('app'), (p) => {
       setPlatform(p);
+      if (telecommande()) { const l = m.tracks.filter((x) => x.sp); if (l[0]) { pushPlayed(l[0]); void playHere(l[0], l); } return; }
       const href = m && playlistOn(p, m);
       if (href) window.open(href, '_blank', 'noopener');
     });

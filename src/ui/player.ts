@@ -64,8 +64,8 @@ function hideBar(el: HTMLElement): void {
 
 /** Repère dans les listes le titre en cours : son bouton devient pause. */
 export function markPlaying(): void {
-  document.querySelectorAll<HTMLElement>('.tl a[data-am],.mx-list a[data-am],.hj-row a[data-am]').forEach((a) => {
-    const on = !!now && a.dataset.am === now.id;
+  document.querySelectorAll<HTMLElement>('.tl a[data-listen],.mx-list a[data-listen],.hj-row a[data-listen]').forEach((a) => {
+    const on = !!now && (sp ? a.dataset.sp : a.dataset.am) === now.id;
     if (on === a.hasAttribute('aria-current') && !on) return;
     a.toggleAttribute('aria-current', on);
     if (on) a.setAttribute('aria-current', 'true');

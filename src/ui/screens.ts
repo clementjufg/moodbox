@@ -8,6 +8,7 @@ import type { Mood, Track } from '../core/types';
 import { ENERGY, items, moodWords, ROW_NAMES, ROW_SKINS, RS, SKINS, SW, type Skin } from '../core/constants';
 import { prefs, st } from '../core/state';
 import { esc, meter, totalTracks, trackCount } from '../core/utils';
+import { telecommande } from '../core/player';
 import { listenAttrs, onName, PLATFORMS, playlistOn } from '../core/platform';
 import type { Platform } from '../core/types';
 import { mxHtml, mxs, mxSaved } from '../moodmix/ui';
@@ -106,6 +107,8 @@ export function favMoodBtn(i: number): string {
 function playlistBtn(m: Mood): string {
   const p = prefs.platform;
   if (!p) return m.sp || m.url ? '<a class="btn play" href="#" data-playlist="' + st.sel + '">' + PLAY_ICON + 'Playlist</a>' : '';
+  // Télécommande Spotify : tout le mood se lance dans la barre, même sans playlist publiée.
+  if (telecommande()) return m.tracks.some((t) => t.sp) ? '<button type="button" class="btn play" data-ici="' + st.sel + '">' + PLAY_ICON + 'Playlist</button>' : '';
   const href = playlistOn(p, m);
   return href ? '<a class="btn play" href="' + esc(href) + '" target="_blank" rel="noopener">' + PLAY_ICON + 'Playlist</a>' : '';
 }
