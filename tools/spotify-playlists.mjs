@@ -6,6 +6,9 @@
 //                                         les liens viennent du cache de recherche, moods.json n'est pas touché
 //                                         (constaté le 2026-12-24 : Spotify répond 200 mais laisse la playlist publique)
 //   npm run playlists:spotify -- --sync   remplace le contenu des playlists existantes par les titres actuels
+//   npm run playlists:spotify -- --pochettes --tout (ou --moods a,b)   pose la pochette de chaque playlist existante
+//                                         (images dans prive/pochettes/egaliseur, une fois par image)
+//   npm run playlists:spotify -- --descriptions --tout (ou --moods a,b)   met à jour la description des playlists existantes
 //   npm run playlists:spotify -- --apply  écrit l'id de chaque playlist dans moods.json (m.sp)
 //
 // Pré-requis : SPOTIFY_CLIENT_ID dans .env, compte propriétaire Premium, et dans le dashboard de l'app
@@ -21,15 +24,19 @@ const DATA = new URL('../src/data/moods.json', import.meta.url);
 const CACHE = new URL('./spotify-playlists-cache.json', import.meta.url);
 const TOKEN = new URL('./.spotify-user-token.json', import.meta.url);
 const REDIRECT = 'http://127.0.0.1:8888/callback';
-const SCOPES = 'playlist-modify-public playlist-modify-private';
+const SCOPES = 'playlist-modify-public playlist-modify-private ugc-image-upload';
+const POCHETTES = new URL('../prive/pochettes/egaliseur/', import.meta.url);
 const API = 'https://api.spotify.com/v1';
 const PREFIX = 'Mood Box · ';
 const DELAY = 300;
+/** Phrase du mood, puis l'adresse du site : qui trouve la playlist sur Spotify doit pouvoir trouver Mood Box. 300 signes max. */
+const SITE = '100 moods, un quiz et des mixes sur mesure : moodboxapp.com';
+const descr = (m) => ((m.desc || '').slice(0, 298 - SITE.length) + ' ' + SITE).trim();
 
 const argv = process.argv.slice(2);
 const args = new Set(argv);
 // Ce script publie sur un vrai compte : rien ne part sans une option connue et des moods nommés (ou --tout).
-const inconnues = argv.filter((a, i) => !['--moods', '--prive', '--sync', '--apply', '--tout'].includes(a) && argv[i - 1] !== '--moods');
+const inconnues = argv.filter((a, i) => !['--moods', '--prive', '--sync', '--apply', '--tout', '--pochettes', '--descriptions'].includes(a) && argv[i - 1] !== '--moods');
 const sansMoods = args.has('--moods') && (argv[argv.indexOf('--moods') + 1] ?? '--').startsWith('--');
 if (inconnues.length || sansMoods || !['--moods', '--tout', '--apply'].some((a) => args.has(a))) {
   console.error((inconnues.length ? 'Option inconnue : ' + inconnues.join(' ') + '. ' : '') + 'Préciser --moods id1,id2, --tout ou --apply (voir le haut du fichier). Rien n\'a été envoyé.');
@@ -54,7 +61,7 @@ async function tokenRequest(body) {
   });
   const j = await r.json();
   if (!r.ok) throw new Error('Jeton refusé : ' + (j.error_description || j.error || r.status));
-  const tok = { access: j.access_token, refresh: j.refresh_token || body.refresh_token, exp: Date.now() + (j.expires_in - 60) * 1000 };
+  const tok = { access: j.access_token, refresh: j.refresh_token || body.refresh_token, exp: Date.now() + (j.expires_in - 60) * 1000, scope: j.scope || tok?.scope || '' };
   writeFileSync(TOKEN, JSON.stringify(tok));
   return tok;
 }
@@ -80,7 +87,7 @@ function login() {
       catch (e) { reject(e); }
     }).listen(8888, '127.0.0.1', () => {
       console.log('Connexion Spotify : ouvre ce lien si le navigateur ne s\'ouvre pas\n' + url);
-      execFile('open', [url], () => {});
+      if (!process.env.SANS_OUVRIR) execFile('open', [url], () => {});
     });
   });
 }
@@ -162,6 +169,49 @@ if (args.has('--apply')) {
   process.exit(0);
 }
 
+if (args.has('--descriptions')) {
+  let n = 0;
+  for (const m of scope) {
+    const c = cache[m.id];
+    if (!c || c.desc === descr(m)) continue;
+    const j = await api('PUT', '/playlists/' + c.id, { description: descr(m) });
+    if (j.status) throw new Error('Description refusée (' + m.name + ') : ' + j.status + ' ' + j.error);
+    c.desc = descr(m);
+    writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
+    n++;
+  }
+  console.log(n + ' descriptions mises à jour');
+  process.exit(0);
+}
+
+if (args.has('--pochettes')) {
+  // Droit ajouté après coup : une nouvelle autorisation est demandée une seule fois. L'ancien jeton reste en place jusque-là.
+  if (!tok?.scope?.includes('ugc-image-upload')) tok = await login();
+  let n = 0;
+  for (const m of scope) {
+    const c = cache[m.id], f = new URL(m.id + '.jpg', POCHETTES);
+    if (!c || !existsSync(f)) continue;
+    const img = readFileSync(f), sha = createHash('sha256').update(img).digest('hex').slice(0, 12);
+    if (c.img === sha) continue;
+    for (let essai = 0; ; essai++) {
+      const q = await fetch(API + '/playlists/' + c.id + '/images', {
+        method: 'PUT', headers: { Authorization: 'Bearer ' + (await access()), 'Content-Type': 'image/jpeg' }, body: img.toString('base64'),
+      });
+      if (q.ok) break;
+      const wait = q.status === 429 ? Number(q.headers.get('retry-after') || 5) : q.status >= 500 ? 5 : Infinity;
+      if (essai >= 4 || wait > 60) throw new Error('Pochette refusée (' + m.name + ') : ' + q.status + ' ' + (await q.text()).slice(0, 200) + ', attente ' + wait + ' s');
+      await sleep(wait * 1000);
+    }
+    c.img = sha;
+    writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
+    console.log('✓ ' + m.name);
+    n++;
+    await sleep(DELAY);
+  }
+  console.log(n + ' pochettes posées');
+  process.exit(0);
+}
+
 const me = (await api('GET', '/me')).id;
 console.log('Compte : ' + me);
 let done = 0;
@@ -178,9 +228,9 @@ for (const m of scope) {
     writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
   }
   if (c && !args.has('--sync') && c.n === uris.length) { done++; continue; }
-  const id = c ? c.id : await createPlaylist(me, { name: PREFIX + m.name, description: (m.desc || '').slice(0, 300), public: !PRIVATE });
+  const id = c ? c.id : await createPlaylist(me, { name: PREFIX + m.name, description: descr(m), public: !PRIVATE });
   // Noté dès la création : si l'ajout échoue, la relance complète la même playlist.
-  if (!c) cache[m.id] = { id, n: 0, ...(PRIVATE && { prive: true }) }, writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
+  if (!c) cache[m.id] = { id, n: 0, desc: descr(m), ...(PRIVATE && { prive: true }) }, writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');
   await setItems(id, uris, !!c);
   cache[m.id].n = uris.length;
   writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n');

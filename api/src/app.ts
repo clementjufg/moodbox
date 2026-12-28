@@ -180,6 +180,8 @@ export function createApp(cfg: Config): { fetch: (req: Request, ip: string) => P
   async function start(req: Request, ip: string): Promise<Response> {
     const b = await readJson(req), email = readEmail(b.email);
     await limit('ip:' + ip, 10, HOUR);
+    // Redemandé dans la minute : le code qui vient de partir sert encore. On ouvre l'écran du code au lieu de refuser, sans second e-mail.
+    if ((await db.q('SELECT 1 FROM login_codes WHERE email = $1 AND expires > $2 AND tries < $3', [email, clock() + CODE_TTL - MIN, MAX_TRIES])).rows.length) return json({ ok: true });
     await limit('mail-min:' + email, 1, MIN);
     await limit('mail:' + email, 5, HOUR);
     await limit('all', cfg.mailDailyMax, DAY);
@@ -188,6 +190,9 @@ export function createApp(cfg: Config): { fetch: (req: Request, ip: string) => P
       [email, hmac('code:' + email + ':' + code), clock() + CODE_TTL]);
     try { await cfg.send(codeMail(email, code, mailLang(b.lang, req.headers.get('Accept-Language')))); } catch (e) {
       console.error('envoi e-mail refusé', (e as Error).message); // jamais l'adresse dans les journaux
+      // Rien n'est parti : la personne peut réessayer tout de suite.
+      await db.q('DELETE FROM login_codes WHERE email = $1', [email]);
+      await db.q('DELETE FROM hits WHERE k = $1', [hmac('hit:mail-min:' + email)]);
       throw new Fail(502, 'mail_failed');
     }
     return json({ ok: true });
