@@ -2,194 +2,242 @@
   "funk": {
     "id": "5szcSxXGURnGnjWLqRGtUC",
     "n": 99,
-    "prive": true
+    "prive": true,
+    "img": "1a99c04704b9"
   },
   "reveil": {
     "id": "7MNfIQkMWCdLYWK2zSgxqB",
-    "n": 100
+    "n": 100,
+    "img": "1a9ee61626e2"
   },
   "dimanche-lent": {
     "id": "5MPTHfVqABOudvyDezON3s",
-    "n": 91
+    "n": 91,
+    "img": "d88a22e47706"
   },
   "insomnie": {
     "id": "46cIohgjVdxHBf3n1Uwa9T",
-    "n": 98
+    "n": 98,
+    "img": "fb5a0ef0e467"
   },
   "bossa-nova": {
     "id": "2TB3SE4WUCJcpLQrBYHKWc",
-    "n": 99
+    "n": 99,
+    "img": "6c5f07d3891e"
   },
   "folk-feu": {
     "id": "3YOoGGZYt09DpuGxjXSRrS",
-    "n": 98
+    "n": 98,
+    "img": "df275cb6a886"
   },
   "pluie": {
     "id": "3UHqPedT9dvC51o50x7iiz",
-    "n": 98
+    "n": 98,
+    "img": "088d69aed4d9"
   },
   "coucher-soleil": {
     "id": "6rgggKJR9HpOyojoKChUQa",
-    "n": 99
+    "n": 99,
+    "img": "6ef829bbf2e6"
   },
   "soul-motown": {
     "id": "56g3wWbjcQExGh08BUe9o3",
-    "n": 100
+    "n": 100,
+    "img": "958345bd04ed"
   },
   "neo-soul": {
     "id": "5LjojBoJ9x7fAApYWRqPiz",
-    "n": 98
+    "n": 98,
+    "img": "235da42bd9c6"
   },
   "variete": {
     "id": "6VuQtkxFP1mWBrXBy7UthU",
-    "n": 98
+    "n": 98,
+    "img": "ce44ae5e0f86"
   },
   "french-touch": {
     "id": "106InFR7oYr78LaBXTWlvJ",
-    "n": 90
+    "n": 90,
+    "img": "ffa895ac07c1"
   },
   "nouvel-an": {
     "id": "6sumYchHMBqVvVNLaSovJd",
-    "n": 98
+    "n": 98,
+    "img": "d317d8bf50d8"
   },
   "cafe-focus": {
     "id": "2hwC0QxT4TVHEyzD33u7Nu",
-    "n": 99
+    "n": 99,
+    "img": "ec597b195a30"
   },
   "fete-maison": {
     "id": "6LdpdeCjxmLKImr2xzda6p",
-    "n": 100
+    "n": 100,
+    "img": "909d102ab0f7"
   },
   "nostalgie-80s": {
     "id": "2JJ6fcm0VlhDcav8mCgnZK",
-    "n": 97
+    "n": 97,
+    "img": "6729e49d8ca1"
   },
   "apero-soleil": {
     "id": "3SInunMTcbIP4MExuqg0z5",
-    "n": 100
+    "n": 100,
+    "img": "fdd7beb4c2aa"
   },
   "coup-de-boost": {
     "id": "2ZvRSJHaUMurr4siAWSCus",
-    "n": 97
+    "n": 97,
+    "img": "665e719fba4f"
   },
   "piano-solo": {
     "id": "4oHrR6izDM3ozPzFOzYUVn",
-    "n": 96
+    "n": 96,
+    "img": "aaae6f645ddd"
   },
   "cosmique": {
     "id": "6EQT98wf601QIhAjGR7byn",
-    "n": 94
+    "n": 94,
+    "img": "95a8b9cc0784"
   },
   "deep-work": {
     "id": "1JYh7ZqSHJTawkGlYbsrwo",
-    "n": 100
+    "n": 100,
+    "img": "670a9e62fcc2"
   },
   "warehouse": {
     "id": "4qgharxQQll9KBcvunEE4t",
-    "n": 90
+    "n": 90,
+    "img": "c11c4a58ea4d"
   },
   "rave-90s": {
     "id": "4SYfyEyRQZpbyClHvSJPZ0",
-    "n": 93
+    "n": 93,
+    "img": "423e7b7b40f0"
   },
   "tubes-ete": {
     "id": "62gN3q1Ql9NrkxPyNZCFKE",
-    "n": 99
+    "n": 99,
+    "img": "e427e2c5c75f"
   },
   "automne": {
     "id": "0tGxMYpGBE2TRCRkCkMK9t",
-    "n": 100
+    "n": 100,
+    "img": "dde2ffcf5b2a"
   },
   "annees-70": {
     "id": "6iVEj3tbpAy2FuDKZ2taJB",
-    "n": 100
+    "n": 100,
+    "img": "6f0c054e33f7"
   },
   "annees-80": {
     "id": "1n8pDZseX7vAdOKAbC2lcZ",
-    "n": 100
+    "n": 100,
+    "img": "9f5ebda5e50f"
   },
   "annees-2000": {
     "id": "1iBqLq1kXWXo438CvBZw1f",
-    "n": 100
+    "n": 100,
+    "img": "ff7671f3e2f5"
   },
   "pop-sucree": {
     "id": "12Y3YmkjDdxc3n6eoaWxgx",
-    "n": 99
+    "n": 99,
+    "img": "abe38e16072a"
   },
   "sous-les-draps": {
     "id": "2RiD0UlhcshM5nPjDqOmOR",
-    "n": 99
+    "n": 99,
+    "img": "46f960540283"
   },
   "saint-valentin": {
     "id": "3emR1GheNC5l1QiSngv4ZC",
-    "n": 100
+    "n": 100,
+    "img": "b5502c34c73c"
   },
   "rentree": {
     "id": "6CR73trySwJUiQ1jSSjb4K",
-    "n": 100
+    "n": 100,
+    "img": "72ed8caabf3d"
   },
   "fete-musique": {
     "id": "51bBFVy1VZWKTuV6e3MRF2",
-    "n": 98
+    "n": 98,
+    "img": "ae34475e8283"
   },
   "printemps": {
     "id": "6RskBODnsicLs6POJcvlZb",
-    "n": 98
+    "n": 98,
+    "img": "9ccc94182c23"
   },
   "annees-60": {
     "id": "13ykCLpB7jurB8p0H5OXPp",
-    "n": 100
+    "n": 100,
+    "img": "62c2e1f17551"
   },
   "annees-90": {
     "id": "3WG18kHVrrK9ohhglaczvX",
-    "n": 99
+    "n": 99,
+    "img": "7fb7f19423c1"
   },
   "annees-2010": {
     "id": "5cLkbehiFjc8IAQaKlSjw2",
-    "n": 100
+    "n": 100,
+    "img": "a0523ad77d2a"
   },
   "one-hit-wonders": {
     "id": "07gYF9ypScvhvLdZVppSrl",
-    "n": 100
+    "n": 100,
+    "img": "336287107f0c"
   },
   "chanson-francaise": {
     "id": "6SlWMjYGbOM6Zraaa7F4Sq",
-    "n": 99
+    "n": 99,
+    "img": "6597cdca4e63"
   },
   "summer-of-love": {
     "id": "1h89OmU5sdpESRplD1locf",
-    "n": 98
+    "n": 98,
+    "img": "f7e584a927f2"
   },
   "session-tb03": {
     "id": "2h3wWiwTSBAtGUzlSmdDtx",
-    "n": 91
+    "n": 91,
+    "img": "de3aadac70a4"
   },
   "acid-a-fond": {
     "id": "0WasElPjeFt3SBKJ6NEo5N",
-    "n": 93
+    "n": 93,
+    "img": "bd3ddc632a96"
   },
   "indie-britpop": {
     "id": "3SI6peBStsys9U8FbTO8Zp",
-    "n": 100
+    "n": 100,
+    "img": "9301603e585d"
   },
   "hard-rock-70s": {
     "id": "5bCamnyV4YLJc54VNBdaLW",
-    "n": 100
+    "n": 100,
+    "img": "371c10bdadda"
   },
   "halloween": {
     "id": "5z8sVbuiPL8ATmPCUnXa1T",
-    "n": 92
+    "n": 92,
+    "img": "706f63cb8cb8"
   },
   "annees-2020": {
     "id": "4Ian6fIby78vPO5JN2JtOS",
-    "n": 100
+    "n": 100,
+    "img": "4da719a16acb"
   },
   "reprises-cultes": {
     "id": "1N9MSEmmgIqoRbJVdiT4JA",
-    "n": 97
+    "n": 97,
+    "img": "396e67503b09"
   },
   "rnb-2000": {
     "id": "38YAYmG7nng8p6prWuu6HI",
-    "n": 99
+    "n": 99,
+    "img": "ad2f807149f9"
   }
 }
