@@ -34,13 +34,18 @@ const repond = (n: number, juste = true) => () => { const r = questionsDuJour()[
 const HAUTQ: [string, string][] = [['.hj-seg', ''], ['.hj-top', 'Titre, fermer']];
 const COLL = '.home-more [data-tab="collection"]';
 
+/** « Écouter ici » et sa note : site seulement. */
+const ICI: [string, string][] = [['.ici .btn', 'Écouter ici'], ['.ici p', 'Note']];
+const FICHE: [string, string][] = [...NAV, ['.hero', 'Pochette'], ['.pname', 'Nom'], ['.pdesc', 'Description'], ['.pmeta', 'Énergie, bpm'], ['.pact .btn:not(.icon)', 'Action'], ['.pact .icon', ''], ...ICI];
+const connexion = (p: string): Ecran => ({ intro: true, pas: ['[data-i-enter]', '[data-i-row="3"]', '[data-i-pf="' + p + '"]', 700], b: [['.pf-sheet', ''], ['.pf-t', 'Titre'], ['.pf-sub', 'Pourquoi se connecter'], ['.pf-btn', 'Action'], ['.pf-cancel', 'Plus tard'], ['.pf-note', 'Note, puis état']] });
+
 const E: Record<string, Ecran> = {
   LayoutAppShell: { anime: true, b: [...TETE, ['.screen', 'Zone d’écran, défile']] },
   LayoutIntro: { intro: true, anime: true, b: [['.i-x', '×'], ['.i-kicker', 'Marque'], ['.i-title', 'Titre'], ['.i-sub', 'Chiffres'], ['.i-scope', 'Oscilloscope'], ['.i-rows', 'Univers'], ['.i-steps li', 'Étape'], ['.i-ticker', 'Bandeau'], ['.i-cta .btn', 'Action']] },
   LayoutUniversePicker: { intro: true, pas: ['[data-i-enter]'], b: [['.i-x', '×'], ['.i-kicker', 'Étape'], ['.i-title', 'Titre'], ['.i-psub', 'Aide'], ['.i-u', 'Univers']] },
   LayoutPlatformPicker: { intro: true, pas: ['[data-i-enter]', '[data-i-row="3"]'], b: [['.i-x', '×'], ['.i-kicker', 'Étape'], ['.i-title', 'Titre'], ['.i-psub', 'Aide'], ['.pf-btn', 'Appli'], ['.i-next .btn', 'Bouton']] },
   LayoutMoodsGrid: { pas: [ROW(3)], b: [...TETE, ['.hj-duo .hj-card', 'Carte du jour'], ['.qz-card', 'Quiz du jour'], ['.rows', 'Univers'], ['.rowtitle', 'Titre'], ['.card .cv', 'Pochette'], ['.card .t', 'Nom, énergie'], ['.home-more .lib-link', 'Raccourci']] },
-  LayoutMoodPage: { pas: [ROW(3), '[data-open="38"]'], b: [...NAV, ['.hero', 'Pochette'], ['.pname', 'Nom'], ['.pdesc', 'Description'], ['.pmeta', 'Énergie, bpm'], ['.pact .btn:not(.icon)', 'Action'], ['.pact .icon', ''], ['.tl li', 'Titre']] },
+  LayoutMoodPage: { pas: [ROW(3), '[data-open="38"]'], b: [...NAV, ['.hero', 'Pochette'], ['.pname', 'Nom'], ['.pdesc', 'Description'], ['.pmeta', 'Énergie, bpm'], ['.pact .btn:not(.icon)', 'Action'], ['.pact .icon', ''], ...ICI, ['.tl li', 'Titre']] },
   LayoutMoodMixEvent: { pas: [MIX], b: [...TETE, ['.mx-steps', 'Étapes'], ['.mx-title', 'Question'], ['.mx-sub', 'Aide'], ['.mx-cat', 'Catégorie'], ['.mx-ev', 'Occasion']] },
   LayoutMoodMixTiles: { pas: QUIZ, b: [...NAV, ['.mx-steps', 'Étapes'], ['.mx-evline', 'Occasion choisie'], ['.mx-qcount', 'Compteur'], ['.mx-title', 'Question'], ['.mx-sub', 'Aide'], ['.mx-tile', 'Réponse']] },
   LayoutMoodMixQuestion: { pas: [...QUIZ, '[data-mx-ans^="int:"]:nth-child(2)', '.mx-genres [data-mx-ans]:nth-child(2)', '.mx-genres [data-mx-ans]:nth-child(4)', () => { $('#screen')!.scrollTop = 0; }], b: [...NAV, ['.mx-steps', 'Étapes'], ['.mx-evline', 'Occasion choisie'], ['.mx-qcount', 'Compteur'], ['.mx-title', 'Question'], ['.mx-sub', 'Aide'], ['.mx-cat', 'Famille'], ['.mx-genres', 'Styles'], ['.mx-gobar .btn', 'Action']] },
@@ -54,6 +59,10 @@ const E: Record<string, Ecran> = {
   LayoutLibrary: { pas: [ROW(3), '[data-open="38"]', '.pact [data-fav]', '.tl li:nth-child(1) .fav', '.tl li:nth-child(3) .fav', '[data-back]', '.home-more [data-tab="library"]'], b: [...NAV, ['.pname', 'Titre'], ['.pdesc', 'Où c’est gardé'], ['.lib-link', 'Compte'], ['.res-h', 'Groupe'], ['.mrow', 'Mood'], ['.tl li', 'Titre'], ['.empty', 'Vide']] },
   LayoutPlayer: { natif: true, appli: 'apple', pas: [ROW(3), '[data-open="38"]', '.tl li:nth-child(1) a', 60, '[data-pl="sheet"]'], b: [['.pf-sheet', ''], ['.ps-x', 'Réduire'], ['.ps-cover', 'Pochette du mood'], ['.ps-l', 'Titre, artiste, favori'], ['.ps-time', 'Position'], ['.ps-ctl', 'Commandes'], ['.ps-act .btn', 'Action'], ['.ps-h', 'À suivre'], ['.ps-next li', 'Titre']] },
   LayoutMiniPlayer: { natif: true, appli: 'apple', pas: [ROW(3), '[data-open="38"]', '.tl li:nth-child(1) a', 60], b: [...NAV, ['.hero', 'Pochette'], ['.pname', 'Nom'], ['.pdesc', 'Description'], ['.pmeta', 'Énergie, bpm'], ['.pact .btn:not(.icon)', 'Action'], ['.pact .icon', ''], ['.player', 'Mini-lecteur']] },
+  LayoutAppleConnect: connexion('apple'),
+  LayoutSpotifyConnect: connexion('spotify'),
+  LayoutWebPlayer: { appli: 'apple', pas: [ROW(3), '[data-open="38"]', '[data-ici]', 60], b: [...FICHE, ['.pl-t', 'Titre, extrait'], ['.pl-ent', 'En entier'], ['.pl-btn', '']] },
+  LayoutSpotifyDock: { pas: [ROW(3), '[data-open="38"]', '[data-ici]', 60], b: [...FICHE, ['.spdock-in', 'Lecteur de Spotify'], ['.spdock .icon', '×']] },
   LayoutShareSheet: { pas: [ROW(3), '[data-open="38"]', '[data-share]'], b: [['.pf-sheet', ''], ['.pf-t', 'Titre'], ['.pf-sub', 'Mood'], ['.sh-vy', 'Vinyle à gagner'], ['.sh-img', 'Story 9:16'], ['.sh-acts .btn', 'Action'], ['.sh-nets .btn', 'Réseau'], ['.sh-note', 'Mode d’emploi'], ['.pf-cancel', 'Annuler']] },
   LayoutAccountSheet: { pas: [PROFIL, '[data-acc="in"]'], b: [['.pf-sheet', ''], ['.pf-t', 'Titre'], ['.pf-sub', 'Aide'], ['.pf-sheet .field', 'Champ'], ['.ac-err', 'Erreur'], ['.ac-go', 'Action'], ['.pf-cancel', 'Annuler']] },
   LayoutStory: { anime: true, pas: ['[data-hj]'], b: [['.hj-seg', ''], ['.hj-top', 'Style, fermer'], ['.hj-art', 'Visuel animé'], ['.hj-title', 'Titre'], ['.hj-small', 'Durée']] },
@@ -71,12 +80,12 @@ const E: Record<string, Ecran> = {
 
 /* Site app : mêmes écrans à 1440 × 900. Le menu et les univers remplacent la barre d'onglets. */
 const COLONNE: [string, string][] = [['.brandline', 'Marque'], ['.lcd', 'Afficheur'], ['.tab', 'Menu'], ['#uni button', 'Univers']];
-for (const n of ['Intro', 'UniversePicker', 'PlatformPicker', 'MoodsGrid', 'MoodPage', 'MoodMixEvent', 'MoodMixTiles', 'MoodMixQuestion', 'MoodMixResult', 'Search', 'Surprise', 'Profile', 'Library', 'ShareSheet', 'Story', 'QuizAnswer', 'Collection', 'Rewards']) {
+for (const n of ['Intro', 'UniversePicker', 'PlatformPicker', 'MoodsGrid', 'MoodPage', 'MoodMixEvent', 'MoodMixTiles', 'MoodMixQuestion', 'MoodMixResult', 'Search', 'Surprise', 'Profile', 'Library', 'AppleConnect', 'WebPlayer', 'SpotifyDock', 'ShareSheet', 'Story', 'QuizAnswer', 'Collection', 'Rewards']) {
   const e = { ...E['Layout' + n], ...(n === 'Rewards' && { natif: undefined }) }, tete = TETE.every((t) => e.b.includes(t));
   E['LayoutDesktop' + (n === 'MoodsGrid' ? 'Moods' : n)] = { ...e, b: tete ? [...COLONNE, ...e.b.filter((x) => !TETE.includes(x) && x[0] !== '.rows')] : e.b };
 }
 // Sur le web, pas de notifications : Settings n'a pas les mêmes réglages que dans l'app iPhone.
-E.LayoutDesktopSettings = { pas: [PROFIL, '[data-tab="style"]'], b: [...COLONNE, ...E.LayoutSettings.b.filter((x) => !TETE.includes(x)), ['.skin', 'Interface']] };
+E.LayoutDesktopSettings = { appli: 'apple', pas: [PROFIL, '[data-tab="style"]'], b: [...COLONNE, ...E.LayoutSettings.b.filter((x) => !TETE.includes(x)), ['.st-apple', 'Compte Apple Music'], ['.skin', 'Interface']] };
 
 /** Colonne Structure : les blocs de l'écran, mesurés sur place. */
 function cotes(z: HTMLElement, l: [string, string][]): void {
@@ -96,6 +105,7 @@ function cotes(z: HTMLElement, l: [string, string][]): void {
 (window as unknown as { MoodEcran: (id: string) => Promise<void> }).MoodEcran = async (id) => {
   const e = E[id], boite = document.getElementById('ecran')!;
   (window as unknown as { MB_NATIF: boolean }).MB_NATIF = !!e.natif;
+  if (e.natif) (window as unknown as { MB_SANS_WEB: () => void }).MB_SANS_WEB(); // dans l'app iPhone, pas de lecteur web
   boite.innerHTML = COQUE;
   localStorage.setItem('moodbox-mobile-prefs', JSON.stringify({ skin: 'auto', anim: !!e.anime, lang: 'fr', platform: e.intro ? null : e.appli ?? 'spotify' }));
   start();
