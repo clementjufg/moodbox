@@ -2,7 +2,8 @@ import type { Mood } from '../core/types';
 import { items, ROW_NAMES, reduceMotion } from '../core/constants';
 import { esc as E, hash } from '../core/utils';
 import { onLang, tx } from '../core/i18n';
-import { listenAttrs, onName } from '../core/platform';
+import { listenAttrs, onName, playlistOn } from '../core/platform';
+import { prefs } from '../core/state';
 import { favTrackBtn, tid, trackById } from '../core/library';
 import { get, has, put, refs } from '../core/vault';
 import { genre, GENRES, GENRES_MAX } from './genres';
@@ -89,6 +90,30 @@ export function mxRestore(st: MixState, ref: string): boolean {
   return true;
 }
 
+/* ---------- Spotify ---------- */
+
+/** En dessous, la playlist n'a plus rien à voir avec la demande : mieux vaut ne rien proposer. */
+const PROCHE_MIN = 7;
+
+/** La playlist Spotify de Mood Box qui partage le plus de titres avec le mix, ou null si aucune n'est assez proche. */
+export function mxProche(r: MixResult): Mood | null {
+  const cle = (t: { title: string; artist: string }): string => (t.artist + '|' + t.title).toLowerCase();
+  const mix = new Set(r.tracks.map((x) => cle(x.t)));
+  let mieux: Mood | null = null, max = PROCHE_MIN - 1;
+  for (const m of items) {
+    if (!m.sp) continue;
+    const n = m.tracks.filter((t) => mix.has(cle(t))).length;
+    if (n > max) { max = n; mieux = m; }
+  }
+  return mieux;
+}
+
+function mxSpotify(r: MixResult): string {
+  if (prefs.platform !== 'spotify') return '';
+  const m = mxProche(r);
+  return m ? '<div class="mx-actions mx-sp"><a class="btn play" href="' + E(playlistOn('spotify', m)) + '" target="_blank" rel="noopener">' + tx('Écouter sur Spotify') + '</a><p>' + tx('Ouvre « {0} », la playlist la plus proche de ton mix.', E(tx(m.name))) + '</p></div>' : '';
+}
+
 /* ---------- Rendu ---------- */
 
 function mxSteps(st: MixState): string {
@@ -155,6 +180,7 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
     h += '<div class="mx-gen"><canvas id="mx-gencv" aria-hidden="true"></canvas><b>' + tx('Mixage en cours…') + '</b><span>' + tx('Sélection de 100 titres pour « {0} »', E(tx(mxEvent(st.ev).name))) + '</span></div>';
   } else if (st.res) {
     h = mxNav(tx('Réponses'), tx('MoodMix · résultat')) + h;
+    const spotify = mxSpotify(st.res);
     const r = st.res, its = o.items, tot: Record<number, number> = {};
     const uOf = (i: number) => Math.min(MX_UCOL.length - 1, Math.floor(i / RSZ));
     r.tracks.forEach((x) => { const u = uOf(x.i); tot[u] = (tot[u] || 0) + 1; });
@@ -167,7 +193,8 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
       '<div class="mx-legend">' + us.map((u) => '<span><i style="background:' + MX_UCOL[u] + '"></i>' + ROW_NAMES[u] + ' ' + tot[u] + '</span>').join('') + '</div>' +
       '<div class="mx-comp">' + r.comp.slice(0, 6).map((c) => '<button type="button" class="mx-pill" data-open="' + c.i + '">' + E(its[c.i].name) + ' <i>' + c.n + '</i></button>').join('') +
       (r.comp.length > 6 ? '<span class="mx-pill">+' + (r.comp.length - 6) + ' moods</span>' : '') + '</div>' +
-      '<div class="mx-actions mx-do"><button type="button" class="btn play" data-mx-share>' + tx('Partager ce mix') + '</button><button type="button" class="btn" data-mx-save>' + o.saveLabel + '</button><button type="button" class="btn" data-mx-regen>' + tx('Autre tirage') + '</button><button type="button" class="btn ghost" data-mx-edit>' + tx('Modifier') + '</button></div>' +
+      spotify +
+      '<div class="mx-actions mx-do"><button type="button" class="btn' + (spotify ? '' : ' play') + '" data-mx-share>' + tx('Partager ce mix') + '</button><button type="button" class="btn" data-mx-save>' + o.saveLabel + '</button><button type="button" class="btn" data-mx-regen>' + tx('Autre tirage') + '</button><button type="button" class="btn ghost" data-mx-edit>' + tx('Modifier') + '</button></div>' +
       '<p class="mx-note" id="mx-note" role="status"></p>' +
       '<ol class="mx-list">' + r.tracks.map((x, n) => '<li><span class="mx-num">' + (n + 1) + '</span><span class="mx-dot" style="background:' + MX_UCOL[uOf(x.i)] + '"></span><span class="mx-x"><b>' + E(x.t.title) +
         '</b><span>' + E(x.t.artist) + ' · ' + E(its[x.i].name) + '</span></span>' + favTrackBtn(x.t) + '<a ' + listenAttrs(x.t) + ' aria-label="' + tx('Écouter {0}', E(x.t.title)) +

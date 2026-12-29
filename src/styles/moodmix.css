@@ -35,6 +35,8 @@
 .mx-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .mx-actions .btn{height:42px;justify-content:center}
 .mx-actions.mx-do{margin-top:12px}
+.mx-sp .btn,.app .mx-sp .btn{flex:1 1 100%;text-decoration:none}
+.mx-sp p{flex:1 1 100%;margin:-2px 0 6px;font-size:12px;line-height:16px;color:var(--ink-soft);text-align:center}
 .mx-gen{height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
 .mx-gen canvas{width:100%;max-width:520px;height:150px}
 .mx-gen b{font-family:var(--display);font-style:var(--display-style);font-weight:var(--display-weight);font-size:calc(var(--display-size)*.7)}
