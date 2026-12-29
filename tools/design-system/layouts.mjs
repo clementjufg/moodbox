@@ -156,14 +156,15 @@ L.push({
 
 L.push({
   id: 'LayoutMoodMixResult', title: 'MoodMix · résultat', subtitle: 'Chiffres, courbe, moods, liste',
-  summary: 'Le résultat d’un MoodMix : nom et trois chiffres, courbe d’énergie, répartition par univers, moods utilisés, quatre actions, puis les 100 titres.',
+  summary: 'Le résultat d’un MoodMix : nom et trois chiffres, courbe d’énergie, répartition par univers, moods utilisés, playlist Spotify la plus proche, quatre actions, puis les 100 titres.',
   lead: 'Le haut résume le mix, la liste des 100 titres suit. L’écran prend les couleurs de l’univers dominant.',
   rows: [
     ['En-tête <code>.mx-rhead</code>', '« Ton MoodMix », le nom, puis trois chiffres <code>.mx-stats</code> : 100 titres, durée, nombre de moods.'],
     ['Courbe <code>.mx-curve</code>', '84 px, arrondi 10. Libellé « Énergie au fil du mix ».'],
     ['Barre <code>.mx-bar</code>', '10 px, segments au prorata des univers, gouttière 2. Légende dessous, 18 px.'],
     ['Moods <code>.mx-comp</code>', 'Une seule rangée de pilules de 28 px, du mood le plus présent au moins présent. Ce qui ne tient pas est masqué. Chacune ouvre son mood.'],
-    ['Actions <code>.mx-actions</code>', 'Quatre boutons de 40 px sur deux rangées : « Partager ce mix » en <code>accent</code>, « Garder », « Autre tirage », « Modifier ». Tous de même largeur.'],
+    ['Playlist Spotify <code>.mx-sp</code>', 'Seulement si l’appli choisie est Spotify. « Écouter sur Spotify », <code>.btn.play</code> 40 px pleine largeur, et une note 12/16 centrée qui nomme la playlist ouverte : celle qui partage le plus de titres avec le mix. Sous 7 titres communs, ni bouton ni note.'],
+    ['Actions <code>.mx-do</code>', 'Quatre boutons de 40 px sur deux rangées : « Partager ce mix », « Garder », « Autre tirage », « Modifier ». Sans bouton Spotify, « Partager ce mix » passe en <code>accent</code>.'],
     ['Liste <code>.mx-list</code>', 'Lignes de 46 px : numéro, point de la couleur de l’univers, titre, artiste · mood, cœur, lecture 32 px.'],
   ],
 });
@@ -584,7 +585,8 @@ D('MoodMixQuestion', 'MoodMix, question 2', '51 styles, 7 au plus', 'Le choix de
 D('MoodMixResult', 'MoodMix, résultat', 'Le mix de 100 titres', 'Le mix généré, sur ordinateur.', 'Le résumé d’abord, la liste des 100 titres ensuite. L’écran prend les couleurs de l’univers dominant.', [
   COL860,
   ['Courbe <code>.mx-curve</code>', '84 px, sur toute la colonne.'],
-  ['Actions <code>.mx-actions</code>', 'Quatre boutons de 40 px, deux par rangée.'],
+  ['Playlist Spotify <code>.mx-sp</code>', 'Bouton de 40 px sur toute la colonne, note dessous. Mêmes règles que sur mobile.'],
+  ['Actions <code>.mx-do</code>', 'Quatre boutons de 40 px, deux par rangée.'],
 ]);
 D('Search', 'Recherche', 'Moods, puis titres', 'La recherche sur ordinateur.', 'Les résultats se mettent à jour à la frappe, moods avant titres.', [
   COL860,

@@ -72,7 +72,7 @@ const fenetre = (s, w, h) => {
   }
   return (out + s.slice(i)).replace(/(-?[\d.]+)(vw|[sd]?vh)\b/g, (_, n, u) => +((n * (u === 'vw' ? w : h)) / 100).toFixed(2) + 'px');
 };
-const cadre = '\nhtml,body{height:auto}body{display:block;padding:0;margin:0}\n';
+const cadre = '\nhtml,body{height:auto}body{display:block;padding:0;margin:0}.mb-ph .app{color:var(--ink)}\n';
 put('univers/ecran.css', '/* Généré : l’app à 375 × 667 */\n' + fenetre(app, 375, 667) + '\n.uni{display:none}' + cadre);
 put('univers/ordinateur.css', '/* Généré : l’app à 1440 × 900 */\n' + fenetre(app + '\n' + inline(read('src/styles/ordinateur.css')), 1440, 900) + cadre);
 const JOUR = '-04-05';
