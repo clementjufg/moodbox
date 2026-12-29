@@ -10,6 +10,7 @@ import { QUESTIONS } from './src/data/quiz';
 import { STYLES } from './src/data/styles';
 import { DESSINS } from './src/ui/dessins';
 import { COMMUNS } from './src/ui/dessins-communs';
+import { finDe, LOCAL, signe } from './tools/jeton-apple.mjs';
 
 /** Écrit dist/liens.json : les liens Spotify à jour, que l'app iPhone relit sans nouvelle version (src/core/liens.ts). */
 const liens = (): Plugin => ({
@@ -90,12 +91,21 @@ const vitrine = (): Plugin => ({
   },
 });
 
+/** Apple Music sur le site : le jeton public (npm run jeton:apple). Sur cet ordinateur, un jeton d'un jour valable en local seulement. */
+function jetonApple(serve: boolean): string {
+  if (app) return '';
+  if (serve || process.env.JETON_LOCAL) return signe(LOCAL, 86400);
+  const j = readFileSync('src/data/jeton-apple.txt', 'utf8').trim(), jours = Math.floor((finDe(j) - Date.now()) / 86400000);
+  if (jours < 30) console.warn('\n⚠️  Jeton Apple Music : ' + jours + ' jour(s) restants. Lancer « npm run jeton:apple ».\n');
+  return j;
+}
+
 // Deux constructions : le site (dist/) et l'app iPhone et Android (dist-app/, le jukebox seul, lu par Capacitor).
 const app = process.env.CIBLE === 'app';
 
-export default defineConfig({
+export default defineConfig(({ command, isPreview }) => ({
   plugins: app ? [liens(), sansZoom()] : [liens(), contenusSite(), vitrine()],
-  define: { __CONTENUS__: JSON.stringify(C.index) },
+  define: { __CONTENUS__: JSON.stringify(C.index), __JETON_APPLE__: JSON.stringify(jetonApple(command === 'serve' && !isPreview)) },
   build: { target: 'es2020', chunkSizeWarningLimit: 1500, outDir: app ? 'dist-app' : 'dist' },
   server: { host: true },
-});
+}));

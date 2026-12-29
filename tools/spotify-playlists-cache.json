@@ -2,154 +2,290 @@
   "funk": {
     "id": "5szcSxXGURnGnjWLqRGtUC",
     "n": 99,
-    "prive": true
+    "prive": true,
+    "img": "1a99c04704b9",
+    "desc": "Basse slappée, guitare chicken-scratch, impossible de rester assis. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "reveil": {
     "id": "7MNfIQkMWCdLYWK2zSgxqB",
-    "n": 100
+    "n": 100,
+    "img": "1a9ee61626e2",
+    "desc": "Premières lumières, café qui coule, rien ne presse. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "dimanche-lent": {
     "id": "5MPTHfVqABOudvyDezON3s",
-    "n": 91
+    "n": 91,
+    "img": "d88a22e47706",
+    "desc": "Ambient et nappes, la journée n'a pas d'heure. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "insomnie": {
     "id": "46cIohgjVdxHBf3n1Uwa9T",
-    "n": 98
+    "n": 98,
+    "img": "fb5a0ef0e467",
+    "desc": "Textures feutrées pour les nuits où le sommeil ne vient pas. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "bossa-nova": {
     "id": "2TB3SE4WUCJcpLQrBYHKWc",
-    "n": 99
+    "n": 99,
+    "img": "6c5f07d3891e",
+    "desc": "Guitare nylon, voix murmurée, plage d'Ipanema. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "folk-feu": {
     "id": "3YOoGGZYt09DpuGxjXSRrS",
-    "n": 98
+    "n": 98,
+    "img": "df275cb6a886",
+    "desc": "Guitare en bois, voix nue, flammes qui crépitent. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "pluie": {
     "id": "3UHqPedT9dvC51o50x7iiz",
-    "n": 98
+    "n": 98,
+    "img": "088d69aed4d9",
+    "desc": "Downtempo mélancolique, nez contre la vitre. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "coucher-soleil": {
     "id": "6rgggKJR9HpOyojoKChUQa",
-    "n": 99
+    "n": 99,
+    "img": "6ef829bbf2e6",
+    "desc": "Balearic et guitares lentes face à la mer. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "soul-motown": {
     "id": "56g3wWbjcQExGh08BUe9o3",
-    "n": 100
+    "n": 100,
+    "img": "958345bd04ed",
+    "desc": "Des voix qui font frissonner et des cuivres qui réchauffent. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "neo-soul": {
     "id": "5LjojBoJ9x7fAApYWRqPiz",
-    "n": 98
+    "n": 98,
+    "img": "235da42bd9c6",
+    "desc": "R&B soyeux, voix chaudes et groove au ralenti. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "variete": {
     "id": "6VuQtkxFP1mWBrXBy7UthU",
-    "n": 98
+    "n": 98,
+    "img": "ce44ae5e0f86",
+    "desc": "Les refrains qu’on connaît tous par cœur, des années 70 à 2000. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "french-touch": {
     "id": "106InFR7oYr78LaBXTWlvJ",
-    "n": 90
+    "n": 90,
+    "img": "ffa895ac07c1",
+    "desc": "Filtres, samples disco et basses qui pompent : Paris, 1996–2010. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "nouvel-an": {
     "id": "6sumYchHMBqVvVNLaSovJd",
-    "n": 98
+    "n": 98,
+    "img": "d317d8bf50d8",
+    "desc": "Le compte à rebours, puis la piste. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "cafe-focus": {
     "id": "2hwC0QxT4TVHEyzD33u7Nu",
-    "n": 99
+    "n": 99,
+    "img": "ec597b195a30",
+    "desc": "Groove discret pour avancer sans se disperser. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "fete-maison": {
     "id": "6LdpdeCjxmLKImr2xzda6p",
-    "n": 100
+    "n": 100,
+    "img": "909d102ab0f7",
+    "desc": "Tubes que tout le monde connaît, salon transformé en piste. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "nostalgie-80s": {
     "id": "2JJ6fcm0VlhDcav8mCgnZK",
-    "n": 97
+    "n": 97,
+    "img": "6729e49d8ca1",
+    "desc": "Synth-pop, boîtes à rythmes et refrains d'époque. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "apero-soleil": {
     "id": "3SInunMTcbIP4MExuqg0z5",
-    "n": 100
+    "n": 100,
+    "img": "fdd7beb4c2aa",
+    "desc": "Disco, funk et basses rondes en terrasse. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "coup-de-boost": {
     "id": "2ZvRSJHaUMurr4siAWSCus",
-    "n": 97
+    "n": 97,
+    "img": "665e719fba4f",
+    "desc": "Le morceau qui relance la journée à 15 h. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "piano-solo": {
     "id": "4oHrR6izDM3ozPzFOzYUVn",
-    "n": 96
+    "n": 96,
+    "img": "aaae6f645ddd",
+    "desc": "Un piano, une pièce, rien d’autre. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "cosmique": {
     "id": "6EQT98wf601QIhAjGR7byn",
-    "n": 94
+    "n": 94,
+    "img": "95a8b9cc0784",
+    "desc": "Arpèges kosmische et voyages en apesanteur. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "deep-work": {
     "id": "1JYh7ZqSHJTawkGlYbsrwo",
-    "n": 100
+    "n": 100,
+    "img": "670a9e62fcc2",
+    "desc": "Boucles minimales sans paroles, la tête dans le guidon. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "warehouse": {
     "id": "4qgharxQQll9KBcvunEE4t",
-    "n": 90
+    "n": 90,
+    "img": "c11c4a58ea4d",
+    "desc": "Sombre, hypnotique, stroboscope et fumée. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "rave-90s": {
     "id": "4SYfyEyRQZpbyClHvSJPZ0",
-    "n": 93
+    "n": 93,
+    "img": "423e7b7b40f0",
+    "desc": "Euphorie 90s, pianos rave et breakbeats. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "tubes-ete": {
     "id": "62gN3q1Ql9NrkxPyNZCFKE",
-    "n": 99
+    "n": 99,
+    "img": "e427e2c5c75f",
+    "desc": "Les refrains qui sentent la crème solaire. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "automne": {
     "id": "0tGxMYpGBE2TRCRkCkMK9t",
-    "n": 100
+    "n": 100,
+    "img": "dde2ffcf5b2a",
+    "desc": "Feuilles mortes, guitare et thé fumant. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "annees-70": {
     "id": "6iVEj3tbpAy2FuDKZ2taJB",
-    "n": 100
+    "n": 100,
+    "img": "6f0c054e33f7",
+    "desc": "Disco, glam et hard rock. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "annees-80": {
     "id": "1n8pDZseX7vAdOKAbC2lcZ",
-    "n": 100
+    "n": 100,
+    "img": "9f5ebda5e50f",
+    "desc": "Synthés, permanentes et VHS. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "annees-2000": {
     "id": "1iBqLq1kXWXo438CvBZw1f",
-    "n": 100
+    "n": 100,
+    "img": "ff7671f3e2f5",
+    "desc": "R&B, électro-pop et MP3. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "pop-sucree": {
     "id": "12Y3YmkjDdxc3n6eoaWxgx",
-    "n": 99
+    "n": 99,
+    "img": "abe38e16072a",
+    "desc": "Refrains qui collent, synthés brillants, chanter faux sans honte. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "sous-les-draps": {
     "id": "2RiD0UlhcshM5nPjDqOmOR",
-    "n": 99
+    "n": 99,
+    "img": "46f960540283",
+    "desc": "Slow jams, R&B moite et classiques sensuels, pour faire monter la température. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "saint-valentin": {
     "id": "3emR1GheNC5l1QiSngv4ZC",
-    "n": 100
+    "n": 100,
+    "img": "b5502c34c73c",
+    "desc": "Déclarations, slows et cœurs qui fondent. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "rentree": {
     "id": "6CR73trySwJUiQ1jSSjb4K",
-    "n": 100
+    "n": 100,
+    "img": "72ed8caabf3d",
+    "desc": "Remettre le pied à l’étrier en musique. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "fete-musique": {
     "id": "51bBFVy1VZWKTuV6e3MRF2",
-    "n": 98
+    "n": 98,
+    "img": "ae34475e8283",
+    "desc": "Tous les genres dans la rue le 21 juin. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "printemps": {
     "id": "6RskBODnsicLs6POJcvlZb",
-    "n": 98
+    "n": 98,
+    "img": "9ccc94182c23",
+    "desc": "Fenêtres ouvertes et premières terrasses. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "annees-60": {
     "id": "13ykCLpB7jurB8p0H5OXPp",
-    "n": 100
+    "n": 100,
+    "img": "62c2e1f17551",
+    "desc": "Yéyé, Motown et révolution pop. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "annees-90": {
     "id": "3WG18kHVrrK9ohhglaczvX",
-    "n": 99
+    "n": 99,
+    "img": "7fb7f19423c1",
+    "desc": "Eurodance, grunge et Discman. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "annees-2010": {
     "id": "5cLkbehiFjc8IAQaKlSjw2",
-    "n": 100
+    "n": 100,
+    "img": "a0523ad77d2a",
+    "desc": "EDM, indie et streaming. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
   "one-hit-wonders": {
     "id": "07gYF9ypScvhvLdZVppSrl",
-    "n": 100
+    "n": 100,
+    "img": "336287107f0c",
+    "desc": "Un tube, puis plus rien : les météores de la musique. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
+  },
+  "chanson-francaise": {
+    "id": "6SlWMjYGbOM6Zraaa7F4Sq",
+    "n": 99,
+    "img": "6597cdca4e63",
+    "desc": "Des mots qui comptent, un piano, un bistrot. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
+  },
+  "summer-of-love": {
+    "id": "1h89OmU5sdpESRplD1locf",
+    "n": 98,
+    "img": "f7e584a927f2",
+    "desc": "Fleurs dans les cheveux, harmonies vocales et soleil de 1967. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
+  },
+  "session-tb03": {
+    "id": "2h3wWiwTSBAtGUzlSmdDtx",
+    "n": 91,
+    "img": "de3aadac70a4",
+    "desc": "Références pour composer : lignes de 303 à décortiquer. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
+  },
+  "acid-a-fond": {
+    "id": "0WasElPjeFt3SBKJ6NEo5N",
+    "n": 93,
+    "img": "bd3ddc632a96",
+    "desc": "La 303 qui hurle, résonance au max. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
+  },
+  "indie-britpop": {
+    "id": "3SI6peBStsys9U8FbTO8Zp",
+    "n": 100,
+    "img": "9301603e585d",
+    "desc": "Guitares nerveuses, attitude et refrains de stade. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
+  },
+  "hard-rock-70s": {
+    "id": "5bCamnyV4YLJc54VNBdaLW",
+    "n": 100,
+    "img": "371c10bdadda",
+    "desc": "Des amplis à 11 de 1970 aux stades de 1990 : riffs, solos et refrains à hurler. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
+  },
+  "halloween": {
+    "id": "5z8sVbuiPL8ATmPCUnXa1T",
+    "n": 92,
+    "img": "706f63cb8cb8",
+    "desc": "Frissons festifs, loups-garous et citrouilles. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
+  },
+  "annees-2020": {
+    "id": "4Ian6fIby78vPO5JN2JtOS",
+    "n": 100,
+    "img": "4da719a16acb",
+    "desc": "Les tubes d’aujourd’hui. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
+  },
+  "reprises-cultes": {
+    "id": "1N9MSEmmgIqoRbJVdiT4JA",
+    "n": 97,
+    "img": "396e67503b09",
+    "desc": "Quand la reprise dépasse l’original. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
+  },
+  "rnb-2000": {
+    "id": "38YAYmG7nng8p6prWuu6HI",
+    "n": 99,
+    "img": "ad2f807149f9",
+    "desc": "Voix suaves et beats sautillants. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   }
 }

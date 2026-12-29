@@ -80,15 +80,33 @@ const faux = {
   core: 'const n=()=>!!window.MB_NATIF;let q=[],i=0;const s=()=>{const t=q[i]||"";return{id:t,title:"",artist:"",playing:true,time:74,duration:228}};const music={access:async()=>({access:"ok"}),play:async(o)=>{q=o.ids;i=Math.max(0,q.indexOf(o.start));return s()},control:async()=>{},seek:async()=>{},status:async()=>s(),open:async()=>{},addListener:async()=>({remove(){}})};export const Capacitor={isNativePlatform:n,getPlatform:()=>n()?"ios":"web",isPluginAvailable:(p)=>n()&&(p==="AppleMusic"||p==="AppLogo")};export const registerPlugin=(p)=>p==="AppLogo"?{get:async()=>({id:"origine"}),set:async()=>{}}:music;',
   autres: 'const r=async()=>({display:"granted",notifications:[],remove(){}});const p=new Proxy({},{get:(_,k)=>k==="then"?undefined:r});export const StatusBar=p,SplashScreen=p,Haptics=p,LocalNotifications=p,Style={},ImpactStyle={};',
 };
+faux.apple = 'export let APPLE_WEB=true;window.MB_SANS_WEB=()=>{APPLE_WEB=false};let q=[],i=0;const s=()=>({id:q[i]||"",title:"",artist:"",playing:true,time:11,duration:window.MB_NATIF?228:30,...(window.MB_NATIF?{time:74}:{extrait:true,connecte:false})});export const appleWeb={access:async()=>({access:"ok"}),play:async(o)=>{q=o.ids;i=Math.max(0,q.indexOf(o.start));return s()},control:async()=>{},seek:async()=>{},status:async()=>s(),open:async()=>{},addListener:async()=>({remove(){}}),connecte:async()=>true};export const compteApple=()=>false,deconnecteApple=async()=>{},prepareApple=async()=>false;';
+faux.spotify = `async function charge(): Promise<Api> {
+  return { createController: (el, _o, f) => {
+    const p = document.createElement('div');
+    p.textContent = 'Lecteur fourni par Spotify · 80 px';
+    p.style.cssText = 'flex:1;height:80px;box-sizing:border-box;display:grid;place-items:center;border:1px dashed currentColor;border-radius:12px;font-size:13px;text-align:center';
+    el.replaceWith(p);
+    f({ loadEntity() {}, play() {}, destroy() {}, addListener() {} });
+  } };
+}
+`;
 const cites = new Set([...(read('src/data/histoires.ts') + read('src/data/anniversaires.ts').split('\n').filter((l) => l.includes(JOUR)).join('\n')).matchAll(/track: (?:'((?:[^'\\]|\\.)*)'|"([^"]*)")/g)].map((x) => (x[1] ?? x[2]).replace(/\\/g, '')));
 await build({
   entryPoints: [join(HERE, 'ecrans.ts')], bundle: true, minify: true, format: 'iife', charset: 'utf8', target: 'safari15', outfile: join(OUT, 'univers/ecrans.js'),
-  define: { __CONTENUS__: '{"v":1,"h":"","a":"","q":"","m":{}}', 'import.meta.env.VITE_API_BASE': '"/hors-ligne"', COQUE: JSON.stringify(read('index.html').match(/<div class="app" id="app">[\s\S]*?<\/nav>\s*<\/div>/)[0]) },
+  define: { __JETON_APPLE__: '""', __CONTENUS__: '{"v":1,"h":"","a":"","q":"","m":{}}', 'import.meta.env.VITE_API_BASE': '"/hors-ligne"', COQUE: JSON.stringify(read('index.html').match(/<div class="app" id="app">[\s\S]*?<\/nav>\s*<\/div>/)[0]) },
   plugins: [{ name: 'app', setup: (b) => {
     b.onResolve({ filter: /^@capacitor\// }, (x) => ({ path: x.path, namespace: 'capacitor' }));
     b.onLoad({ filter: /.*/, namespace: 'capacitor' }, (x) => ({ loader: 'js', contents: x.path.endsWith('/core') ? faux.core : faux.autres }));
     // Les fiches n'embarquent qu'une douzaine de titres par mood : les totaux affichés restent les vrais.
     b.onLoad({ filter: /src\/(app|ui\/intro|ui\/screens)\.ts$/ }, (x) => ({ loader: 'ts', contents: readFileSync(x.path, 'utf8').replaceAll('nombre(totalTracks(items))', 'nombre(10000)').replace("count('#i-n2', tot", "count('#i-n2', 10000").replaceAll("tx('{0} titres', m.tracks.length)", "tx('{0} titres', 100)") }));
+    // Lecteurs du site : rien n'est chargé chez Apple ni chez Spotify, un état fixe et une place vide les remplacent.
+    b.onLoad({ filter: /core\/apple-web\.ts$/ }, () => ({ loader: 'js', contents: faux.apple }));
+    b.onLoad({ filter: /ui\/lecteur-web\.ts$/ }, (f) => {
+      const src = readFileSync(f.path, 'utf8'), s = src.replace(/function charge\(\)[\s\S]*?\n\}\n/, faux.spotify);
+      if (s === src) throw new Error('lecteur-web.ts : charge() introuvable');
+      return { loader: 'ts', contents: s };
+    });
     b.onLoad({ filter: /ui\/launch\.ts$/ }, () => ({ loader: 'ts', contents: 'export const openLaunch = (f: () => void): void => f();' }));
     b.onLoad({ filter: /moods\.lang\.json$/ }, () => ({ loader: 'json', contents: '{}' }));
     b.onLoad({ filter: /data\/lang\.ts$/ }, () => ({ loader: 'ts', contents: 'export const DICO = {};' }));

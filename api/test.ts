@@ -40,8 +40,10 @@ ok('langue de l’app : anglais', /^: your Mood Box code.*sign-in code: \d{6}[^]
 ok('langue de l’app : espagnol', /^: tu código de Mood Box.*lang="es"/s.test(await sujet('es@test.fr', 'es')));
 ok('app 1.2 (sans langue) : celle du téléphone', /your Mood Box code/.test(await sujet('nav@test.fr', undefined, { 'Accept-Language': 'de-DE, en-GB;q=0.8, fr;q=0.5' })));
 ok('langue inconnue ou piégée : français, rien n’est recopié', await sujet('x@test.fr', '<b>').then((x) => /ton code Mood Box/.test(x) && !x.includes('<b>')));
-ok('deuxième demande dans la minute refusée', (await call('POST', '/auth/start', { email: 'a@test.fr' })).s === 429);
+const avant = mails.length;
+ok('redemandé dans la minute : accepté, sans second e-mail', (await call('POST', '/auth/start', { email: 'a@test.fr' })).s === 200 && mails.length === avant);
 ok('panne d’envoi signalée', (await call('POST', '/auth/start', { email: 'panne@test.fr' })).b.error === 'mail_failed');
+ok('après une panne, nouvel essai possible tout de suite', (await call('POST', '/auth/start', { email: 'panne@test.fr' })).b.error === 'mail_failed');
 const code = codeFor('a@test.fr');
 ok('mauvais code refusé', (await call('POST', '/auth/verify', { email: 'a@test.fr', code: other(code) })).b.error === 'bad_code');
 const race = await Promise.all([1, 2, 3].map(() => call('POST', '/auth/verify', { email: 'a@test.fr', code })));
@@ -56,6 +58,10 @@ await call('POST', '/auth/start', { email: 'e@test.fr' }); now += 11 * 60_000;
 ok('code expiré après 10 minutes', (await call('POST', '/auth/verify', { email: 'e@test.fr', code: codeFor('e@test.fr') })).b.error === 'code_expired');
 const many = await Promise.all(Array.from({ length: 14 }, (_, i) => call('POST', '/auth/start', { email: 'm' + i + '@test.fr' }, SITE, '9.9.9.9')));
 ok('10 demandes par heure et par adresse IP', many.filter((x) => x.s === 200).length === 10, many.map((x) => x.s));
+
+let envois = 0;
+for (let i = 0; i < 7; i++) { now += 61_000; if ((await call('POST', '/auth/start', { email: 'f@test.fr' }, SITE, '8.8.8.8')).s === 200) envois++; }
+ok('toujours 5 e-mails par heure au plus pour une adresse', envois === 5 && mails.filter((m) => m.to === 'f@test.fr').length === 5, envois);
 
 r = await login('c@test.fr', NATIVE); ok('app : jeton renvoyé, sans cookie', r.b.token?.length === 64 && !r.c, r);
 const C = { ...NATIVE, Authorization: 'Bearer ' + r.b.token };

@@ -24,7 +24,8 @@ export function renderPlayer(): void {
     if (el.hidden || leaving) showBar(el);
     const had = el.contains(document.activeElement) ? document.activeElement?.getAttribute('data-pl') : null;
     el.innerHTML = '<button type="button" class="pl-t" data-pl="sheet" aria-haspopup="dialog" aria-label="' + tx('{0}, ouvrir le lecteur', esc(now.title)) + '"><b>' + esc(now.title) + '</b><span role="status">' +
-      esc(now.note || (now.loading ? tx('Chargement…') : now.artist)) + '</span></button>' +
+      esc(now.note || (now.loading ? tx('Chargement…') : (now.extrait ? tx('Extrait') + ' · ' : '') + now.artist)) + '</span></button>' +
+      (now.extrait === 'connexion' ? '<button type="button" class="btn pl-ent" data-pl="entier" aria-label="' + tx('Écouter en entier avec Apple Music') + '">' + tx('En entier') + '</button>' : '') +
       btn('previous', tx('Titre précédent'), PREV) + btn('toggle', now.playing ? tx('Pause') : tx('Lecture'), now.playing ? PAUSE : PLAY) +
       btn('next', tx('Titre suivant'), NEXT) +
       '<i class="pl-bar" aria-hidden="true"></i><button type="button" class="pl-btn pl-x" data-pl="close" aria-label="' + tx('Arrêter et fermer le lecteur') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
@@ -168,7 +169,7 @@ function drawSheet(): void {
     if (ref) drawCovers();
   }
   sheet.classList.toggle('joue', now.playing);
-  document.getElementById('ps-sub')!.textContent = now.note || (now.loading ? tx('Chargement…') : now.artist);
+  document.getElementById('ps-sub')!.textContent = now.note || (now.loading ? tx('Chargement…') : (now.extrait ? tx('Extrait') + ' · ' : '') + now.artist);
   set('ps-ctl', btn('previous', tx('Titre précédent'), PREV) + btn('toggle', now.playing ? tx('Pause') : tx('Lecture'), now.playing ? PAUSE : PLAY) + btn('next', tx('Titre suivant'), NEXT));
   if (focus) sheet.querySelector<HTMLElement>('[data-pl="' + focus + '"]')?.focus();
 }

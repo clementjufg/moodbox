@@ -4,8 +4,9 @@ import { loadPrefs, prefs, savePrefs, setPref, st, suitTelephone, type Snapshot 
 import { $, bpmRange } from './core/utils';
 import { onLang, tx, type Lang } from './core/i18n';
 import { drawCovers } from './ui/covers';
+import { fermeLecteur, joueMood, joueTitre, lecteurOuvert } from './ui/lecteur-web';
 import { openIntro, type IntroExit } from './ui/intro';
-import { openPlatformSheet } from './ui/platform';
+import { openConnexion, openPlatformSheet } from './ui/platform';
 import { linkOn, playlistOn, trackOf } from './core/platform';
 import { loadContenus, majContenus } from './core/contenus';
 import { loadLiens, majLiens } from './core/liens';
@@ -15,7 +16,8 @@ import {
   favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenProfile, screenSearch, screenStyle, screenSurprise, searchHtml, wishMail, tracksHtml, univers,
 } from './ui/screens';
 import { clearPlayed, favLabel, pushPlayed, refOf, toggleFav } from './core/library';
-import { closePlayer, control, now, onPlayer, openNow, playHere, playsHere, refresh } from './core/player';
+import { compteApple, deconnecteApple } from './core/apple-web';
+import { closePlayer, control, enEntier, now, onPlayer, openNow, playHere, playsHere, refresh } from './core/player';
 import { markPlaying, openPlayerSheet, renderPlayer } from './ui/player';
 import { openLaunch } from './ui/launch';
 import { onRemoteChange, startSync } from './core/account';
@@ -249,22 +251,45 @@ function queueFor(a: Element, t: Listenable): Listenable[] {
 function onClick(e: MouseEvent): void {
   const target = e.target as Element;
   if (target.closest('button,a,[role="button"]')) tap();
-  if (target.closest('[data-intro]')) { openIntro($('app'), introClose, { surprise: true, mix: true, askPlatform: true }); return; }
+  if (target.closest('[data-intro]')) { openIntro($('app'), introClose, { surprise: true, mix: true, askPlatform: true, onPlatform: (p) => openConnexion(p, $('app')) }); return; }
   const listen = target.closest('a[data-listen]');
   if (listen) {
     const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
     if (tr && prefs.platform) pushPlayed(tr);
+    if (tr?.sp && lecteurOuvert() && !playsHere(tr)) { // le lecteur de la page est ouvert : le titre y joue, sans nouvel onglet
+      e.preventDefault();
+      if (!prefs.platform) pushPlayed(tr);
+      const l = items[st.sel].tracks, k = st.tab === 'playlist' ? l.findIndex((x) => x === tr) : -1;
+      joueTitre(tr as Track, k < 0 ? [] : l.slice(k + 1));
+      return;
+    }
     if (tr && playsHere(tr)) {
       e.preventDefault();
+      if (lecteurOuvert()) fermeLecteur(); // jamais deux musiques à la fois
       if (now && !now.note && now.id === tr.am) control('toggle');
       else void playHere(tr, queueFor(listen, tr));
       return;
     }
   }
+  const ici = target.closest('[data-ici]');
+  if (ici) {
+    const m = items[+(ici.getAttribute('data-ici') ?? 0)], t = m.tracks.find(playsHere);
+    if (t) { pushPlayed(t); if (lecteurOuvert()) fermeLecteur(); void playHere(t, m.tracks); }
+    else { if (now) closePlayer(); joueMood(m); }
+    return;
+  }
+  if (target.closest('[data-sp-x]')) { fermeLecteur(); return; }
+  if (target.closest('[data-apple-compte]')) {
+    const redessine = () => render($('screen').scrollTop);
+    if (!compteApple()) openConnexion('apple', $('app'), redessine);
+    else { if (now) closePlayer(); deconnecteApple().then(() => { redessine(); toast(tx('Apple Music est déconnecté.')); }, () => toast(tx('Apple Music ne répond pas. Réessaie plus tard.'))); }
+    return;
+  }
   const pb = target.closest('[data-pl]');
   if (pb) {
     const a = pb.getAttribute('data-pl');
     if (a === 'open') openNow();
+    else if (a === 'entier') void enEntier();
     else if (a === 'sheet') openPlayerSheet($('app'), openMood);
     else if (a === 'close') closePlayer();
     else control(a as 'toggle' | 'next' | 'previous');
@@ -316,8 +341,10 @@ function onClick(e: MouseEvent): void {
       setPlatform(p);
       if (!tr) return;
       pushPlayed(tr);
-      if (playsHere(tr)) void playHere(tr, queue);
-      else window.open(linkOn(p, tr), '_blank', 'noopener');
+      openConnexion(p, $('app'), () => {
+        if (playsHere(tr)) void playHere(tr, queue);
+        else window.open(linkOn(p, tr), '_blank', 'noopener');
+      });
     });
     return;
   }
@@ -346,7 +373,7 @@ function onClick(e: MouseEvent): void {
   if (t.hasAttribute('data-again')) { st.sp = null; render(); return; }
   if (t.hasAttribute('data-skin')) { setPref('skin', t.getAttribute('data-skin') as Skin | 'auto'); render($('screen').scrollTop); return; }
   if (t.hasAttribute('data-lang')) { setPref('lang', t.getAttribute('data-lang') as Lang); render($('screen').scrollTop); return; }
-  if (t.hasAttribute('data-platform')) { setPlatform(t.getAttribute('data-platform') as Platform); return; }
+  if (t.hasAttribute('data-platform')) { const p = t.getAttribute('data-platform') as Platform; setPlatform(p); openConnexion(p, $('app'), () => render($('screen').scrollTop)); return; }
   if (t.hasAttribute('data-anim')) { setPref('anim', !prefs.anim); if (!prefs.anim) frame(1.5, true); render($('screen').scrollTop); return; }
   if (t.hasAttribute('data-row')) {
     st.row = +(t.getAttribute('data-row') ?? 0);
@@ -674,7 +701,7 @@ export function start(): void {
   readScope();
   // Lien partagé : on ouvre directement le mood ou le mix, sans la présentation.
   let direct = openShared();
-  openLaunch(() => { if (!direct) openIntro($('app'), introClose, { surprise: true, mix: true }); });
+  openLaunch(() => { if (!direct) openIntro($('app'), introClose, { surprise: true, mix: true, onPlatform: (p) => openConnexion(p, $('app')) }); });
   onWidgetMood((id) => {
     const i = items.findIndex((m) => m.id === id);
     if (i < 0) return;

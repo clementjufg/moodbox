@@ -1,6 +1,9 @@
 import { vinyleIcone } from './collection';
 import { compte, quizCard } from './quiz';
 import { isNative, STORE_URL } from '../core/native';
+import { ecouteIci } from './lecteur-web';
+import { playsHere } from '../core/player';
+import { APPLE_WEB, compteApple } from '../core/apple-web';
 import { pageUrl } from '../core/pages';
 import { LANGS, lang, nombre, tx, type Lang } from '../core/i18n';
 import type { Mood, Track } from '../core/types';
@@ -109,6 +112,11 @@ function playlistBtn(m: Mood): string {
   return href ? '<a class="btn play" href="' + esc(href) + '" target="_blank" rel="noopener">' + PLAY_ICON + 'Playlist</a>' : '';
 }
 
+/** Lecteur dans la page (navigateur seulement), chargé au clic : Apple Music ou Spotify selon la plateforme choisie. */
+const iciBtn = (m: Mood): string => (!isNative() && m.tracks.some(playsHere)
+  ? '<div class="ici"><button type="button" class="btn" data-ici="' + st.sel + '">' + PLAY_ICON + tx('Écouter ici') + '</button><p>' + tx('Lecteur Apple Music. Il se charge seulement si tu cliques.') + '</p></div>' : ecouteIci(m)
+  ? '<div class="ici"><button type="button" class="btn" data-ici="' + st.sel + '">' + PLAY_ICON + tx('Écouter ici') + '</button><p>' + tx('Lecteur Spotify, avec ses cookies. Il se charge seulement si tu cliques.') + '</p></div>' : '');
+
 export function screenPlaylist(): string {
   const m = items[st.sel];
   const rnd = m.tracks && m.tracks.length ? m.tracks[Math.floor(Math.random() * m.tracks.length)] : null;
@@ -122,7 +130,7 @@ export function screenPlaylist(): string {
     favMoodBtn(st.sel) +
     '<button type="button" class="btn icon" data-share="m:' + st.sel + '" aria-label="' + tx('Partager ce mood') + '">' + SHARE_ICON + '</button>' +
     '<button type="button" class="btn icon" data-filter aria-label="' + tx('Filtrer les titres') + '" aria-expanded="' + open + '" aria-controls="tq-wrap">' + SEARCH_ICON + '</button>' +
-    '</div></div>' +
+    '</div>' + iciBtn(m) + '</div>' +
     '<div class="tq-wrap' + (open ? ' open' : '') + '" id="tq-wrap"><input class="field" id="tq" type="search" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="' + tx('Filtrer : titre ou artiste') + '" value="' + esc(st.tq) + '" aria-label="' + tx('Filtrer la playlist') + '"></div>' +
     '<ol class="tl" id="tl">' + tracksHtml(filteredTracks()) + '</ol>';
 }
@@ -264,6 +272,7 @@ function languesBlock(): string {
 export function screenStyle(): string {
   let h = '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + tx('Profil') + '</button><span class="nav-title">' + tx('Settings') + '</span></div><h2 class="pname st-title">' + tx('Settings') + '</h2>' + languesBlock() + '<div class="st-h">' + tx('Écouter sur') + '</div><div class="pf-seg" role="group" aria-label="' + tx('Plateforme d’écoute') + '">' +
     (Object.keys(PLATFORMS) as Platform[]).map((p) => '<button type="button" class="btn" data-platform="' + p + '" aria-pressed="' + (prefs.platform === p) + '">' + PLATFORMS[p] + '</button>').join('') + '</div>';
+  if (APPLE_WEB && prefs.platform === 'apple') h += '<button type="button" class="btn st-apple" data-apple-compte>' + (compteApple() ? tx('Déconnecter Apple Music') : tx('Connecter Apple Music')) + '</button>';
   h += histoiresBlock() + annivBlock() + quizBlock();
   h += '<div class="st-h">' + tx('Interface') + '</div><p class="st-note st-lead">' + tx('Par défaut, l’interface suit l’univers que tu explores.') + '</p><div class="skins" role="group" aria-label="' + tx('Interface') + '">';
   h += '<button type="button" class="skin" data-skin="auto" aria-pressed="' + (prefs.skin === 'auto') + '"><span class="sw"><i style="background:' + SW.veille[0] + '"></i><i style="background:' +

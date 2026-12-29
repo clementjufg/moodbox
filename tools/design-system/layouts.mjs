@@ -26,7 +26,7 @@ const fig = (cap, html) => `<figure class="mb-fig"><figcaption>${cap}</figcaptio
 const spec = (title, lead, rows) =>
   `<div class="mb-spec"><h3>${title}</h3><p>${lead}</p><table>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table></div>`;
 
-const card = (o) => `<!-- @dsCard group="${o.desk ? 'Site app' : 'Layouts'}" width=1200 height=${o.desk ? 1656 + o.rows.length * 31 : 744} subtitle="${o.subtitle}" -->
+const card = (o) => `<!-- @dsCard group="${o.desk ? 'Site app' : 'Layouts'}" width=1200 height=${o.desk ? 1656 + o.rows.length * 31 : o.h ?? 744} subtitle="${o.subtitle}" -->
 <meta charset="utf-8">
 <link rel="stylesheet" href="../../univers/${o.desk ? 'ordinateur' : 'ecran'}.css">
 <link rel="stylesheet" href="../../components/bundle.css">
@@ -81,7 +81,7 @@ L.push({
 });
 
 L.push({
-  id: 'LayoutMoodsGrid', title: 'Moods (accueil)', subtitle: 'Cartes du jour, quiz, univers, grille 2 colonnes',
+  id: 'LayoutMoodsGrid', h: 845, title: 'Moods (accueil)', subtitle: 'Cartes du jour, quiz, univers, grille 2 colonnes',
   summary: 'L’écran d’accueil : cartes du jour (histoire, anniversaires, quiz), onglets d’univers qui défilent à l’horizontale, titre de l’univers, grille de 10 moods en 2 colonnes, liens vers MoodMix, Ma sélection et Ma collection.',
   lead: 'Les cartes du jour d’abord, puis les onglets d’univers et 10 cartes en 2 colonnes. Les pochettes sont carrées ; le texte des cartes a une hauteur fixe pour aligner la grille.',
   rows: [
@@ -97,7 +97,7 @@ L.push({
 });
 
 L.push({
-  id: 'LayoutMoodPage', title: 'Page d’un mood', subtitle: 'Barre de retour, pochette, actions, titres',
+  id: 'LayoutMoodPage', h: 860, title: 'Page d’un mood', subtitle: 'Barre de retour, pochette, actions, titres',
   summary: 'La page détail d’un mood : barre de retour collante, grande pochette 2:1, nom, description, jauge d’énergie, actions Playlist, Au hasard, Favori, Partager et Filtrer, puis la liste des titres.',
   lead: 'Arrive en glissant depuis la droite. La barre de retour reste collée en haut de la zone d’écran pendant le défilement.',
   rows: [
@@ -106,6 +106,7 @@ L.push({
     ['Nom <code>.pname</code>', '56 px fixes : 24/28, deux lignes max, police d’affichage de l’univers.'],
     ['Description', '36 px fixes : 13/18, deux lignes max. Puis jauge d’énergie + bpm, 16 px.'],
     ['Actions <code>.pact</code>', 'Boutons de 40 px, gouttière 8. « Playlist » (<code>.btn.play</code>) n’apparaît que si la playlist existe sur l’appli choisie. Sinon « Titre au hasard » prend sa place et sa couleur. Puis trois carrés de 42 px : Favori, Partager, Filtrer.'],
+    ['Écouter ici <code>.ici</code>', 'Site seulement. Bouton <code>.btn</code> 40 px et note 12/16 : quel lecteur, et qu’il ne se charge qu’au clic. Avec Apple Music, sur tous les moods ; avec Spotify, si la playlist existe ; avec Deezer, jamais.'],
     ['Titres <code>.tl</code>', 'Lignes de 50 px : numéro 30 px en police LCD, titre 13 px + artiste 11,5 px, cœur 36 px, bouton lecture <code>play</code> 32 px. Toute la ligne lance le titre ; le cœur garde sa propre zone de 44 px.'],
     ['Petits iPhone', 'Sous 385 px de large, gouttière 6 et boutons sans interlettrage pour garder « Playlist » et « Au hasard » entiers.'],
   ],
@@ -193,13 +194,14 @@ L.push({
 });
 
 L.push({
-  id: 'LayoutSettings', title: 'Settings', subtitle: 'Page ouverte depuis le Profil',
+  id: 'LayoutSettings', h: 874, title: 'Settings', subtitle: 'Page ouverte depuis le Profil',
   summary: 'La page Settings, ouverte depuis l’onglet Profil : langue, plateforme d’écoute, histoire du jour, anniversaires d’artistes, quiz, interfaces d’univers, puis affichage.',
   lead: 'Sept sections titrées en mono, dans cet ordre : Langue, Écouter sur, L’histoire du jour, Anniversaires d’artistes, Le quiz du jour, Interface, Affichage. L’app suit la langue du téléphone tant qu’aucun drapeau n’a été touché. L’interface suit l’univers exploré par défaut ; en choisir une la fige.',
   rows: [
     ['Section <code>.st-h</code>', 'Mono 10 px majuscules +0.12em, <code>ink-soft</code>, marge 4 / 8.'],
     ['Langue <code>.pf-seg.lg</code>', '3 boutons <code>.btn</code>, drapeau dessiné 21 × 14 (rayon 2, filet noir à 28 %) et nom de la langue dans sa langue. Par défaut celle du téléphone, anglais si l’app ne la connaît pas. Changement immédiat ; prévoir 25 % de place en plus pour l’espagnol.'],
-    ['Plateforme <code>.pf-seg</code>', '3 boutons <code>.btn</code> 40 px, gouttière 8 ; le choisi en <code>accent</code>.'],
+    ['Plateforme <code>.pf-seg</code>', '3 boutons <code>.btn</code> 40 px, gouttière 8 ; le choisi en <code>accent</code>. Sur le site, choisir Apple Music ou Spotify ouvre la feuille de connexion.'],
+    ['Compte Apple Music <code>.st-apple</code>', 'Site seulement, si Apple Music est choisi : « Connecter Apple Music », puis « Déconnecter Apple Music ». Marge 10 / 18. Voir LayoutDesktopSettings.'],
     ['Interfaces <code>.skins</code>', '2 colonnes, gouttière 10. « Suit l’univers » d’abord, puis chaque interface. Tuile 86 px : nuancier en haut, nom 30 px mono. Choisie : bord 2 px <code>accent</code>.'],
     ['Interrupteur <code>.toggle</code>', 'Ligne de 52 px, filets haut et bas. <code>.sw-btn</code> 50 × 30, pastille 24.'],
     ['Note <code>.st-note</code>', '12 px <code>ink-soft</code>. En pied : « Tes réglages sont gardés sur cet appareil » (ou « suivent ton compte » une fois connecté), liens Aide · Confidentialité, dans la langue de l’app.'],
@@ -240,6 +242,7 @@ L.push({
   rows: [
     ['Carte <code>.i-app</code>', 'Plein écran, contenu centré, fond et titre de l’univers choisi.'],
     ['Applis <code>.pf-btn</code>', '48 px, 13 px, gouttière 8. Celle déjà choisie passe en <code>accent</code>.'],
+    ['Ensuite', 'Sur le site, Apple Music et Spotify proposent aussitôt de connecter le compte : LayoutAppleConnect, LayoutSpotifyConnect. Rien pour Deezer.'],
     ['Pied <code>.i-next</code>', 'Deux boutons discrets de 42 px : « Changer d’univers », « Plus tard ».'],
   ],
 });
@@ -293,6 +296,61 @@ L.push({
     ['Message <code>.toast</code>', 'Vinyle gagné en ouvrant le compte Instagram : message sombre 15/20 au-dessus de la barre, annoncé par le lecteur d’écran, puis effacé.'],
     ['Dans la liste', 'Le bouton du titre en cours devient une pause.'],
     ['Mouvement', 'Monte en 0,36 s, redescend en 0,32 s.'],
+  ],
+});
+
+L.push({
+  id: 'LayoutAppleConnect', title: 'Connexion Apple Music', subtitle: 'Site seulement, après le choix de l’appli',
+  summary: 'La feuille qui propose de connecter Apple Music sur le site, juste après avoir choisi cette appli.',
+  lead: 'Toujours facultative : « Plus tard » laisse écouter des extraits. La feuille ne revient pas si le compte est déjà connecté.',
+  rows: [
+    ['Feuille <code>.pf-sheet</code>', 'Le modèle commun : titre 22 px, phrase 13 px, action, bouton discret, note.'],
+    ['Phrase <code>.pf-sub</code>', 'Dit ce qu’on y gagne et ce qui se passe sans : titres entiers avec l’abonnement, extraits sinon.'],
+    ['Action <code>.btn.play</code>', '48 px, « Se connecter ». « Chargement… » tant que le lecteur d’Apple n’est pas prêt. Ouvre une fenêtre d’Apple, dans le clic.'],
+    ['Plus tard <code>.pf-cancel</code>', '40 px, discret. Échap, toucher à côté et glisser vers le bas font pareil.'],
+    ['Note <code>.pf-note</code>', 'Mood Box ne voit pas le mot de passe. Devient le message d’état, annoncé au lecteur d’écran, si la connexion échoue.'],
+    ['Connecté', 'La feuille se ferme seule.'],
+    ['Se déconnecter', 'Dans Settings, sous le choix de l’appli.'],
+  ],
+});
+
+L.push({
+  id: 'LayoutSpotifyConnect', title: 'Connexion Spotify', subtitle: 'Site seulement, après le choix de l’appli',
+  summary: 'La feuille qui propose de se connecter à Spotify sur le site, juste après avoir choisi cette appli.',
+  lead: 'Même feuille que pour Apple Music, avec une différence : Spotify ne dit pas à la page si un compte est ouvert.',
+  rows: [
+    ['Action <code>.btn.play</code>', '48 px, « Se connecter ». C’est un lien : la page de connexion de Spotify s’ouvre dans un nouvel onglet.'],
+    ['Au retour', 'La note devient « Une fois connecté, reviens dans cet onglet » et « Plus tard » devient « C’est fait ».'],
+    ['Jamais', 'Écrire « Connecté » : on ne peut pas le savoir.'],
+    ['Sans connexion', 'Le lecteur joue des extraits.'],
+    ['Se déconnecter', 'Sur le site de Spotify : pas de bouton dans Settings.'],
+  ],
+});
+
+L.push({
+  id: 'LayoutWebPlayer', title: 'Lecteur du site · Apple Music', subtitle: 'Extrait et bouton « En entier »',
+  summary: 'La barre de lecture sur le site avec Apple Music, sans compte connecté : elle joue un extrait et propose le titre entier.',
+  lead: 'La même barre que dans l’app iPhone. Connecté avec un abonnement, « Extrait » et « En entier » disparaissent.',
+  rows: [
+    ['Barre <code>.player</code>', '56 px, posée au-dessus des onglets. La toucher ouvre le grand lecteur, voir LayoutPlayer.'],
+    ['Extrait', '« Extrait · artiste » en 12/16, à la place de l’artiste seul. Toujours écrit : personne ne doit croire à une panne.'],
+    ['En entier <code>.pl-ent</code>', 'Bouton <code>.btn</code>, seulement si se connecter donnerait le titre entier. Compte connecté sans abonnement : « Extrait » reste, le bouton part.'],
+    ['Jusqu’à 480 px', '« En entier » prend la place de « précédent », qui reste dans le grand lecteur.'],
+    ['Une seule musique', 'Lancer Apple Music ferme le lecteur Spotify, et inversement.'],
+  ],
+});
+
+L.push({
+  id: 'LayoutSpotifyDock', title: 'Lecteur du site · Spotify', subtitle: 'Lecteur de Spotify, au-dessus des onglets',
+  summary: 'Le lecteur de Spotify posé au-dessus des onglets sur le site, après un clic sur « Écouter ici ».',
+  lead: 'Il vient de Spotify et garde son apparence : on ne le redessine pas. Ici, sa place est marquée en pointillés.',
+  rows: [
+    ['Bandeau <code>.spdock</code>', 'Fond panneau, padding 8 / 12, écart 10. 96 px de haut en tout, plus le filet.'],
+    ['Lecteur <code>.spdock-in</code>', '80 px de haut, toute la largeur restante, arrondi 12.'],
+    ['Fermer', 'Bouton <code>.btn.icon</code> de 42 px, à droite. Arrête la musique.'],
+    ['Chargement', 'Rien n’est demandé à Spotify avant le clic : son lecteur peut poser des cookies, et la note le dit.'],
+    ['États', '« Ouverture du lecteur Spotify… », puis le lecteur. En cas d’échec, une phrase qui cite les bloqueurs de publicité.'],
+    ['Changement d’écran', 'La musique continue : le bandeau est hors de la zone qui défile.'],
   ],
 });
 
@@ -503,6 +561,7 @@ D('MoodPage', 'Page d’un mood', 'Fiche fixe, titres qui défilent', 'La page d
   ['Fiche <code>.pl-tete</code>', '320 à 400 px, collante. 300 px entre 960 et 1199 px. Écart de 44 px avec les titres.'],
   ['Retour <code>.navbar</code>', '34 px, collant au-dessus de la fiche.'],
   ['Pochette <code>.hero</code>', 'Ratio 16:11.'],
+  ['Écouter ici <code>.ici</code>', 'Sous les actions, dans la fiche fixe : toujours visible.'],
   ['Titres <code>.tl li</code>', '56 px au lieu de 50. Titre 15 px, artiste 13 px. Survol : fond léger.'],
   ['Filtre <code>.tq-wrap</code>', 'S’ouvre au-dessus des titres, champ de 40 px.'],
   ['Boutons', 'Les mêmes que sur mobile : 40 px, mêmes polices, mêmes arrondis.'],
@@ -545,12 +604,27 @@ D('Profile', 'Profil', 'Compte, goûts, réseaux, idées', 'Le Profil sur ordina
 D('Settings', 'Settings', 'Langue, musique, interface', 'Les réglages sur ordinateur.', 'Les notifications n’existent que dans l’app iPhone : elles n’apparaissent pas ici.', [
   COL860,
   ['Choix <code>.pf-seg</code>', '3 boutons de 40 px, gouttière 8.'],
+  ['Compte <code>.st-apple</code>', 'Avec Apple Music seulement : « Connecter Apple Music », ou « Déconnecter » si le compte est lié.'],
   ['Interfaces <code>.skins</code>', '5 colonnes au lieu de 2.'],
 ]);
 D('Library', 'Ma sélection', 'Moods, titres, mixes gardés', 'Ma sélection sur ordinateur.', 'Quatre groupes, toujours dans le même ordre.', [
   COL860,
   ['Mood <code>.mrow</code>', '56 px, comme sur mobile.'],
   ['Titre <code>.tl li</code>', '56 px au lieu de 50.'],
+]);
+D('AppleConnect', 'Connexion à l’appli', 'Fenêtre centrée, Apple Music ou Spotify', 'La feuille de connexion à Apple Music, en fenêtre sur ordinateur. Celle de Spotify a la même forme.', 'Proposée juste après le choix de l’appli, jamais obligatoire.', [
+  ['Fenêtre <code>.pf-sheet</code>', '460 px au plus, centrée, comme toutes les fenêtres.'],
+  ['Action <code>.btn.play</code>', '48 px. Apple ouvre une petite fenêtre, Spotify un nouvel onglet.'],
+  ['Règles', 'Les mêmes que sur mobile : LayoutAppleConnect et LayoutSpotifyConnect.'],
+]);
+D('WebPlayer', 'Lecteur Apple Music', 'Barre en bas de la fenêtre', 'La barre de lecture Apple Music sur ordinateur, ici sur un extrait.', 'Tous les boutons tiennent : « En entier » s’ajoute sans rien remplacer.', [
+  ['Barre <code>.player</code>', '68 px au lieu de 56, padding latéral 20.'],
+  ['Boutons', '« En entier », précédent, pause, suivant, fermer.'],
+  ['Grand lecteur', 'S’ouvre en fenêtre centrée en cliquant sur le titre.'],
+]);
+D('SpotifyDock', 'Lecteur Spotify', 'Lecteur de Spotify en bas de la fenêtre', 'Le lecteur de Spotify sur ordinateur, à la place de la barre de lecture.', 'Il garde l’apparence voulue par Spotify. Sa place est marquée en pointillés.', [
+  ['Lecteur <code>.spdock-in</code>', '80 px de haut, sur la largeur restante.'],
+  ['Fermer', '42 px, tout à droite.'],
 ]);
 D('ShareSheet', 'Fenêtre Partager', 'Modèle de toutes les fenêtres', 'La feuille Partager devient une fenêtre au centre de l’écran.', 'Même modèle pour les anniversaires, la connexion et le choix de l’appli.', [
   ['Fenêtre <code>.pf-sheet</code>', 'Centrée, 460 px au plus, quatre coins arrondis. Défile si elle dépasse la hauteur.'],
