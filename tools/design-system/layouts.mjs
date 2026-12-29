@@ -442,7 +442,7 @@ L.push({
 
 L.push({
   id: 'LayoutArtistCard', title: 'Fiche d’un artiste', subtitle: 'Ouverte depuis les anniversaires',
-  summary: 'La fiche d’un artiste : son vinyle, ses rôles, son parcours en deux ou trois phrases, des faits datés et ses morceaux dans Mood Box. Dans l’app iPhone à partir de la 1.3.',
+  summary: 'La fiche d’un artiste : son vinyle, ses rôles, son parcours en deux ou trois phrases, des faits datés et ses morceaux dans Mood Box. Dans l’app iPhone à partir de la 1.4.',
   lead: 'Des faits sur la musique, rien sur la vie privée. Une ligne sans information n’apparaît pas : la fiche reste juste, même courte.',
   rows: [
     ['Haut <code>.fi-top</code>', 'Le vinyle de la ligne touchée, avec l’âge, puis le nom et les rôles.'],
@@ -464,7 +464,7 @@ L.push({
     ['Réponses <code>.qz-a button</code>', '50 px au moins, gouttière 8, IBM Plex Sans 600 17/22, fond blanc à 72 %.'],
     ['Place gardée <code>.qz-e</code>', '76 px plus la hauteur du bouton : rien ne bouge quand l’explication arrive.'],
     ['Questions', '66 questions, deux par histoire, en trois langues (<code>src/data/quiz.ts</code>). Une seule par histoire et par jour ; les styles du Profil d’abord.'],
-    ['Disponible', 'Sur le jukebox web, et dans l’app iPhone à partir de la 1.3.'],
+    ['Disponible', 'Sur le jukebox web, et dans l’app iPhone à partir de la 1.4.'],
   ],
 });
 
@@ -510,7 +510,7 @@ L.push({
 
 L.push({
   id: 'LayoutRewards', title: 'Récompenses', subtitle: 'Logos de l’app à débloquer',
-  summary: 'Ce que la collection débloque : 15 logos de l’app, avec le nombre de vinyles qu’il faut.',
+  summary: 'Ce que la collection débloque : 16 logos de l’app, avec le nombre de vinyles qu’il faut.',
   lead: 'Tout est visible dès le départ, à 40 % d’opacité tant que c’est fermé. La condition est toujours écrite.',
   rows: [
     ['Prochain palier <code>.vy-next</code>', 'Bandeau #ffd23f, vignette 48 px : « Logo Sillon dans 3 vinyles ».'],
