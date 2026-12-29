@@ -1,7 +1,7 @@
 import type { Mood } from '../core/types';
 import { items, ROW_NAMES, reduceMotion } from '../core/constants';
 import { esc as E, hash } from '../core/utils';
-import { lang, onLang, tx } from '../core/i18n';
+import { onLang, tx } from '../core/i18n';
 import { listenAttrs, onName, playlistOn } from '../core/platform';
 import { prefs } from '../core/state';
 import { favTrackBtn, tid, trackById } from '../core/library';
@@ -92,11 +92,14 @@ export function mxRestore(st: MixState, ref: string): boolean {
 
 /* ---------- Spotify ---------- */
 
-/** La playlist Spotify de Mood Box qui partage le plus de titres avec le mix, ou null si aucune n'en partage. */
+/** En dessous, la playlist n'a plus rien à voir avec la demande : mieux vaut ne rien proposer. */
+const PROCHE_MIN = 7;
+
+/** La playlist Spotify de Mood Box qui partage le plus de titres avec le mix, ou null si aucune n'est assez proche. */
 export function mxProche(r: MixResult): Mood | null {
   const cle = (t: { title: string; artist: string }): string => (t.artist + '|' + t.title).toLowerCase();
   const mix = new Set(r.tracks.map((x) => cle(x.t)));
-  let mieux: Mood | null = null, max = 0;
+  let mieux: Mood | null = null, max = PROCHE_MIN - 1;
   for (const m of items) {
     if (!m.sp) continue;
     const n = m.tracks.filter((t) => mix.has(cle(t))).length;
@@ -105,18 +108,10 @@ export function mxProche(r: MixResult): Mood | null {
   return mieux;
 }
 
-/** Page de Tune My Music où coller la liste, dans la langue de l'app. */
-const collerIci = (): string => 'https://www.tunemymusic.com/' + (lang === 'en' ? '' : lang + '/') + 'transfer/freetext-to-spotify';
-
-/** Le mix, un titre par ligne, au format attendu par Tune My Music. */
-export const mxListe = (st: MixState): string => (st.res ? st.res.tracks.map((x) => x.t.artist + ' - ' + x.t.title).join('\n') : '');
-
 function mxSpotify(r: MixResult): string {
   if (prefs.platform !== 'spotify') return '';
   const m = mxProche(r);
-  return '<div class="mx-actions mx-sp">' +
-    (m ? '<a class="btn play" href="' + E(playlistOn('spotify', m)) + '" target="_blank" rel="noopener">' + tx('Écouter sur Spotify') + '</a><p>' + tx('Ouvre « {0} », la playlist la plus proche de ton mix.', E(tx(m.name))) + '</p>' : '') +
-    '<a class="btn" data-mx-exact href="' + collerIci() + '" target="_blank" rel="noopener">' + tx('Créer ce mix sur Spotify') + '</a><p>' + tx('Le mix exact : ta liste est copiée, colle-la dans Tune My Music.') + '</p></div>';
+  return m ? '<div class="mx-actions mx-sp"><a class="btn play" href="' + E(playlistOn('spotify', m)) + '" target="_blank" rel="noopener">' + tx('Écouter sur Spotify') + '</a><p>' + tx('Ouvre « {0} », la playlist la plus proche de ton mix.', E(tx(m.name))) + '</p></div>' : '';
 }
 
 /* ---------- Rendu ---------- */
@@ -208,7 +203,7 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
 }
 
 /** 'stay' : redessine sans remonter en haut de l'écran. */
-export type MixAction = '' | 'render' | 'stay' | 'gen' | 'copy' | 'save' | 'recent' | 'share' | 'exact';
+export type MixAction = '' | 'render' | 'stay' | 'gen' | 'copy' | 'save' | 'recent' | 'share';
 
 /** Revient aux questions depuis un résultat. Les univers des anciens mix ne sont plus proposés : on les retire. */
 function reprend(st: MixState, qi: number): MixAction {
@@ -243,7 +238,6 @@ export function mxClick(st: MixState, t: Element): MixAction {
   if (t.hasAttribute('data-mx-regen')) { st.step = 'gen'; return 'gen'; }
   if (t.hasAttribute('data-mx-copy')) return 'copy';
   if (t.hasAttribute('data-mx-share')) return 'share';
-  if (t.hasAttribute('data-mx-exact')) return 'exact';
   if (t.hasAttribute('data-mx-save')) return 'save';
   if (t.hasAttribute('data-mx-recent')) return 'recent';
   return '';

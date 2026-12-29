@@ -352,8 +352,6 @@ export const DICO: Record<string, [en: string, es: string]> = {
   'Impossible de garder le mix ici.': ['Can’t save the mix here.', 'No se puede guardar el mix aquí.'],
   'Écouter sur Spotify': ['Listen on Spotify', 'Escuchar en Spotify'],
   'Ouvre « {0} », la playlist la plus proche de ton mix.': ['Opens “{0}”, the playlist closest to your mix.', 'Abre «{0}», la playlist más parecida a tu mix.'],
-  'Créer ce mix sur Spotify': ['Create this mix on Spotify', 'Crear este mix en Spotify'],
-  'Le mix exact : ta liste est copiée, colle-la dans Tune My Music.': ['The exact mix: your list is copied, paste it into Tune My Music.', 'El mix exacto: tu lista queda copiada, pégala en Tune My Music.'],
   'Partager ce mix': ['Share this mix', 'Compartir este mix'],
   'Mon MoodMix': ['My MoodMix', 'Mi MoodMix'],
   'Étape {0} sur 3': ['Step {0} of 3', 'Paso {0} de 3'],
