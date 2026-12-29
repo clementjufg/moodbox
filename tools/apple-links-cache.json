@@ -195,6 +195,41 @@
   "t": "Homicide",
   "c": "The Early Stuff (The UA Years)"
  },
+ "999999999 | 300000003": {
+  "u": "https://music.apple.com/fr/album/300000003/1366349423?i=1366349427",
+  "s": "ok",
+  "a": "999999999",
+  "t": "300000003",
+  "c": "303 101 - Ep"
+ },
+ "999999999 | acid blood": {
+  "u": "https://music.apple.com/fr/album/acid-blood/1812886873?i=1812887225",
+  "s": "ok",
+  "a": "999999999 & FLKN",
+  "t": "Acid Blood",
+  "c": "Acid Blood - Single"
+ },
+ "999999999 | i got acid": {
+  "u": "https://music.apple.com/fr/album/i-got-acid/6772140509?i=6772140510",
+  "s": "ok",
+  "a": "999999999 & Marie Vaunt",
+  "t": "I Got Acid",
+  "c": "I Got Acid - Single"
+ },
+ "999999999 | trip on acid": {
+  "u": "https://music.apple.com/fr/album/trip-on-acid/6813272176?i=6813272380",
+  "s": "ok",
+  "a": "999999999 & LYNSY",
+  "t": "TRIP ON ACID",
+  "c": "TRIP ON ACID - Single"
+ },
+ "999999999 | uzoumuzou": {
+  "u": "https://music.apple.com/fr/album/uzoumuzou/1488736943?i=1488737032",
+  "s": "ok",
+  "a": "999999999",
+  "t": "Uzoumuzou",
+  "c": "Reorganize - EP"
+ },
  "a flock of seagulls | i ran (so far away)": {
   "u": "https://music.apple.com/fr/album/i-ran-so-far-away/1874711518?i=1874711522",
   "s": "ok",
@@ -306,6 +341,13 @@
   "a": "a-ha",
   "t": "The Sun Always Shines On T.V. (2015 Remastered)",
   "c": "Hunting High and Low"
+ },
+ "a.d.h.s. | confused acid": {
+  "u": "https://music.apple.com/fr/album/confused-acid/1874553179?i=1874553180",
+  "s": "ok",
+  "a": "A.D.H.S.",
+  "t": "Confused Acid",
+  "c": "Confused Acid - Single"
  },
  "aaliyah | at your best (you are love)": {
   "u": "https://music.apple.com/fr/album/at-your-best-you-are-love/254938506?i=254938889",
@@ -495,6 +537,20 @@
   "a": "Acen",
   "t": "Trip II the Moon (Messiah Remix)",
   "c": "Trip to the Moon Remixes - Single"
+ },
+ "acid asian | break into acid": {
+  "u": "https://music.apple.com/fr/album/break-into-acid/1678853033?i=1678853044",
+  "s": "ok",
+  "a": "Acid Asian",
+  "t": "Break Into Acid",
+  "c": "Break into Acid EP"
+ },
+ "acid asian | introspective acid": {
+  "u": "https://music.apple.com/fr/album/introspective-acid/1678853033?i=1678853053",
+  "s": "ok",
+  "a": "Acid Asian",
+  "t": "Introspective Acid",
+  "c": "Break into Acid EP"
  },
  "adam beyer & bart skils | your mind": {
   "u": "https://music.apple.com/fr/album/your-mind/1699222388?i=1699223195",
@@ -859,6 +915,27 @@
   "a": "Air",
   "t": "Venus",
   "c": "Talkie Walkie"
+ },
+ "airod | acid effect": {
+  "u": "https://music.apple.com/fr/album/acid-effect/1449162964?i=1449162965",
+  "s": "ok",
+  "a": "Airod",
+  "t": "Acid Effect",
+  "c": "Voltage - EP"
+ },
+ "airod | raver's heart": {
+  "u": "https://music.apple.com/fr/album/ravers-heart/1562144685?i=1562144687",
+  "s": "ok",
+  "a": "Airod & Amelie Lens",
+  "t": "Raver's Heart",
+  "c": "Raver's Heart - EP"
+ },
+ "airod | universe of 90's techno parties": {
+  "u": "https://music.apple.com/fr/album/universe-of-90s-techno-parties/1531755034?i=1531755428",
+  "s": "ok",
+  "a": "Airod",
+  "t": "Universe of 90's Techno Parties",
+  "c": "Universe (Remixes) - EP"
  },
  "aj tracey | buster cannon": {
   "u": "https://music.apple.com/fr/album/buster-cannon/1648067125?i=1648067127",
@@ -1537,6 +1614,27 @@
   "t": "Smooth Criminal",
   "c": "20 #1’S: 00s"
  },
+ "alignment | attack": {
+  "u": "https://music.apple.com/fr/album/attack/1678837227?i=1678837230",
+  "s": "ok",
+  "a": "Alignment",
+  "t": "Attack",
+  "c": "Attack EP"
+ },
+ "alignment | close your eyes": {
+  "u": "https://music.apple.com/fr/album/close-your-eyes/1681359196?i=1681359203",
+  "s": "ok",
+  "a": "Alignment",
+  "t": "Close Your Eyes",
+  "c": "Close Your Eyes - EP"
+ },
+ "alignment | mystical energy": {
+  "u": "https://music.apple.com/fr/album/mystical-energy/1804110549?i=1804110834",
+  "s": "ok",
+  "a": "Alignment",
+  "t": "Mystical Energy",
+  "c": "Mystical Energy EP - EP"
+ },
  "alison hinds | roll it gal": {
   "u": "https://music.apple.com/fr/album/roll-it-gal/1138155602?i=1138155976",
   "s": "ok",
@@ -1740,12 +1838,61 @@
   "t": "Get Up",
   "c": "Infinite Possibilities"
  },
+ "amelie lens | a track at 150bpm": {
+  "u": "https://music.apple.com/fr/album/a-track-at-150bpm/6770713169?i=6770714015",
+  "s": "ok",
+  "a": "Amelie Lens",
+  "t": "a track at 150bpm",
+  "c": "AURA"
+ },
+ "amelie lens | exhale": {
+  "u": "https://music.apple.com/fr/album/exhale/1078801897?i=1078802111",
+  "s": "ok",
+  "a": "Amelie Lens",
+  "t": "Exhale",
+  "c": "Exhale - Single"
+ },
+ "amelie lens | falling into acid dreams": {
+  "u": "https://music.apple.com/fr/album/falling-into-acid-dreams/1877672218?i=1877672219",
+  "s": "ok",
+  "a": "Amelie Lens",
+  "t": "Falling Into Acid Dreams",
+  "c": "Falling Into Acid Dreams - Single"
+ },
  "amelie lens | feel it": {
   "u": "https://music.apple.com/fr/album/feel-it/726230233?i=726230605",
   "s": "doubt",
   "a": "Kate Bush",
   "t": "Feel It",
   "c": "The Kick Inside"
+ },
+ "amelie lens | higher": {
+  "u": "https://music.apple.com/fr/album/higher/1523022737?i=1523022738",
+  "s": "ok",
+  "a": "Amelie Lens",
+  "t": "Higher",
+  "c": "Higher - Single"
+ },
+ "amelie lens | in silence 2026": {
+  "u": "https://music.apple.com/fr/album/in-silence-2026/6842660602?i=6842660606",
+  "s": "ok",
+  "a": "Amelie Lens",
+  "t": "In Silence 2026",
+  "c": "30 Years of Drumcode"
+ },
+ "amelie lens | lightning over heaven": {
+  "u": "https://music.apple.com/fr/album/lightning-over-heaven/1822914424?i=1822914425",
+  "s": "ok",
+  "a": "Amelie Lens & Anyma",
+  "t": "Lightning over Heaven",
+  "c": "Lightning over Heaven - EP"
+ },
+ "amelie lens | you and me": {
+  "u": "https://music.apple.com/fr/album/you-and-me/266602438?i=266606329",
+  "s": "doubt",
+  "a": "Aretha Franklin",
+  "t": "You and Me",
+  "c": "Soul Queen"
  },
  "amen corner | (if paradise is) half as nice": {
   "u": "https://music.apple.com/fr/album/if-paradise-is-half-as-nice/1457160953?i=1457161131",
@@ -1969,6 +2116,27 @@
   "a": "Ane Brun",
   "t": "Do You Remember",
   "c": "It All Starts with One (Deluxe Version)"
+ },
+ "anetha | acid train": {
+  "u": "https://music.apple.com/fr/album/acid-train/1640939551?i=1640939559",
+  "s": "ok",
+  "a": "Anetha",
+  "t": "Acid Train",
+  "c": "Phasing Faces Vol. 1 - EP"
+ },
+ "anetha | leftover love": {
+  "u": "https://music.apple.com/fr/album/leftover-love/1638147843?i=1638148043",
+  "s": "ok",
+  "a": "Anetha",
+  "t": "Leftover Love",
+  "c": "Leftover Love - EP"
+ },
+ "anetha | mothearth": {
+  "u": "https://music.apple.com/fr/album/mothearth/1727465399?i=1727465401",
+  "s": "ok",
+  "a": "Anetha",
+  "t": "Mothearth",
+  "c": "Mothearth - Single"
  },
  "angela lansbury | the worst pies in london": {
   "u": "https://music.apple.com/fr/album/the-worst-pies-in-london/1086882395?i=1086882656",
@@ -2734,6 +2902,55 @@
   "t": "Por Amar a Ciegas",
   "c": "El Fenómeno"
  },
+ "area øne | acid & repeat": {
+  "u": "https://music.apple.com/fr/album/acid-repeat/6769189626?i=6769189627",
+  "s": "ok",
+  "a": "AREA ØNE & Niotech",
+  "t": "Acid & Repeat",
+  "c": "Acid & Repeat - Single"
+ },
+ "area øne | balance": {
+  "u": "https://music.apple.com/fr/album/balance/1713655790?i=1713655791",
+  "s": "ok",
+  "a": "AREA ØNE",
+  "t": "Balance",
+  "c": "Balance - Single"
+ },
+ "area øne | crazy acid": {
+  "u": "https://music.apple.com/fr/album/crazy-acid/1644084343?i=1644084344",
+  "s": "ok",
+  "a": "AREA ØNE",
+  "t": "Crazy Acid",
+  "c": "Crazy Acid - Single"
+ },
+ "area øne | enemy (acid mix)": {
+  "u": "https://music.apple.com/fr/album/enemy-acid-mix/1684839336?i=1684839338",
+  "s": "ok",
+  "a": "AREA ØNE",
+  "t": "Enemy (Acid Mix)",
+  "c": "Enemy (Acid Mix) - Single"
+ },
+ "area øne | power": {
+  "u": "https://music.apple.com/fr/album/power/1747646259?i=1747646261",
+  "s": "ok",
+  "a": "AREA ØNE",
+  "t": "Power",
+  "c": "Power EP"
+ },
+ "area øne | psychedelics": {
+  "u": "https://music.apple.com/fr/album/psychedelics/1805164814?i=1805164977",
+  "s": "ok",
+  "a": "AREA ØNE",
+  "t": "Psychedelics",
+  "c": "Psychedelics - Single"
+ },
+ "area øne | this is my 303": {
+  "u": "https://music.apple.com/fr/album/this-is-my-303/6845215295?i=6845215321",
+  "s": "ok",
+  "a": "AREA ØNE",
+  "t": "This Is My 303",
+  "c": "Nothing But... Rave Anthems, Vol. 24"
+ },
  "aretha franklin | (you make me feel like) a natural woman": {
   "u": "https://music.apple.com/fr/album/you-make-me-feel-like-a-natural-woman/266602438?i=266602909",
   "s": "ok",
@@ -2846,12 +3063,26 @@
   "t": "Coming into Los Angeles",
   "c": "Running Down the Road (Remastered 2004)"
  },
+ "armand van helden | i want your soul": {
+  "u": "https://music.apple.com/fr/album/i-want-your-soul-dusty-kid-sensational-gia-dub/472516667?i=472516772",
+  "s": "ok",
+  "a": "Armand Van Helden",
+  "t": "I Want Your Soul (Dusty Kid Sensational Gia Dub)",
+  "c": "Ghettoblaster Remixes"
+ },
  "armand van helden | my my my": {
   "u": "https://music.apple.com/fr/album/my-my-my/471392466?i=471392995",
   "s": "ok",
   "a": "Armand Van Helden",
   "t": "My My My",
   "c": "My My My"
+ },
+ "armand van helden | the funk phenomena": {
+  "u": "https://music.apple.com/fr/album/the-funk-phenomena/1477101637?i=1477101638",
+  "s": "ok",
+  "a": "Armand Van Helden",
+  "t": "The Funk Phenomena",
+  "c": "The Funk Phenomena (The Remixes)"
  },
  "armand van helden | u don't know me": {
   "u": "https://music.apple.com/fr/album/u-dont-know-me-feat-duane-harden/1320962648?i=1320963076",
@@ -2894,6 +3125,27 @@
   "a": "Armin van Buuren",
   "t": "Blah Blah Blah",
   "c": "Balance"
+ },
+ "armin van buuren | great spirit": {
+  "u": "https://music.apple.com/fr/album/great-spirit-feat-hilight-tribe/1182472063?i=1182472297",
+  "s": "ok",
+  "a": "Armin van Buuren & Vini Vici",
+  "t": "Great Spirit (feat. Hilight Tribe)",
+  "c": "Great Spirit (feat. Hilight Tribe) - Single"
+ },
+ "armin van buuren | turn it up": {
+  "u": "https://music.apple.com/fr/album/turn-it-up/1454008232?i=1454008233",
+  "s": "ok",
+  "a": "Armin van Buuren",
+  "t": "Turn It Up",
+  "c": "Turn It Up - Single"
+ },
+ "armin van buuren | u got 2 know": {
+  "u": "https://music.apple.com/fr/album/u-got-2-know/6768215995?i=6768215996",
+  "s": "ok",
+  "a": "Armin van Buuren, Hannah Laing & Wippenberg",
+  "t": "U Got 2 Know",
+  "c": "U Got 2 Know - Single"
  },
  "arnold schoenberg | verklärte nacht": {
   "u": "https://music.apple.com/fr/album/verkl%C3%A4rte-nacht/262315460?i=262316003",
@@ -3427,6 +3679,20 @@
   "t": "Linha do Horizonte",
   "c": "Azymuth (Deluxe Edition)"
  },
+ "azyr | bolt action": {
+  "u": "https://music.apple.com/fr/album/bolt-action/1669902323?i=1669902328",
+  "s": "ok",
+  "a": "Azyr",
+  "t": "Bolt Action",
+  "c": "Speed Masters"
+ },
+ "azyr | speed masters": {
+  "u": "https://music.apple.com/fr/album/speed-masters/1669902323?i=1669902324",
+  "s": "ok",
+  "a": "Azyr",
+  "t": "Speed Masters",
+  "c": "Speed Masters"
+ },
  "b-lovee | my everything": {
   "u": "https://music.apple.com/fr/album/my-everything/1449754268?i=1449754279",
   "s": "doubt",
@@ -3931,6 +4197,20 @@
   "t": "You're the First, the Last, My Everything",
   "c": "Gold"
  },
+ "bart skils | polarize": {
+  "u": "https://music.apple.com/fr/album/polarize/1684595497?i=1684595840",
+  "s": "ok",
+  "a": "Bart Skils & Weska",
+  "t": "Polarize",
+  "c": "Polarize - Single"
+ },
+ "bart skils | your mind on acid": {
+  "u": "https://music.apple.com/fr/album/your-mind-on-acid-extended-mix/6803210896?i=6803210900",
+  "s": "check",
+  "a": "Bart Skils & Deniz Koyu",
+  "t": "Your Mind On Acid (Extended Mix)",
+  "c": "Your Mind On Acid (Extended Mix) - Single"
+ },
  "basement jaxx | good luck": {
   "u": "https://music.apple.com/fr/album/good-luck-feat-lisa-kekaula/310998709?i=310998717",
   "s": "ok",
@@ -4023,6 +4303,34 @@
   "a": "Bassheads",
   "t": "Is There Anybody Out There? (Mixed)",
   "c": "Club For Life Reflective (DJ Mix)"
+ },
+ "bassjackers | all around the world (la la la la la)": {
+  "u": "https://music.apple.com/fr/album/all-around-the-world-la-la-la-la-la/1722658741?i=1722658956",
+  "s": "ok",
+  "a": "Bassjackers",
+  "t": "All Around The World (La La La La La)",
+  "c": "All Around The World (La La La La La) - Single"
+ },
+ "bassjackers | i'm on acid": {
+  "u": "https://music.apple.com/fr/album/im-on-acid/6792785184?i=6792785185",
+  "s": "ok",
+  "a": "Bassjackers & Space 92",
+  "t": "I'm On Acid",
+  "c": "I'm On Acid - Single"
+ },
+ "bassjackers | rave baby": {
+  "u": "https://music.apple.com/fr/album/rave-baby-mix-cut/6798490144?i=6798490507",
+  "s": "check",
+  "a": "Bassjackers, WUKONG & Evil Twiin",
+  "t": "Rave Baby (Mix Cut)",
+  "c": "Skitzmix 62"
+ },
+ "bassjackers | wrong or right (the riddle)": {
+  "u": "https://music.apple.com/fr/album/wrong-or-right-the-riddle/1675323362?i=1675323364",
+  "s": "ok",
+  "a": "Bassjackers",
+  "t": "Wrong or Right (The Riddle)",
+  "c": "Wrong or Right (The Riddle) - Single"
  },
  "bathory | a fine day to die": {
   "u": "https://music.apple.com/fr/album/a-fine-day-to-die/1438592505?i=1438592508",
@@ -6595,6 +6903,41 @@
   "t": "Agua de Beber",
   "c": "Brasilidade"
  },
+ "boston 168 | acid morning": {
+  "u": "https://music.apple.com/fr/album/acid-morning/1503664902?i=1503664903",
+  "s": "ok",
+  "a": "Boston 168",
+  "t": "Acid Morning",
+  "c": "Acid Morning - Single"
+ },
+ "boston 168 | black hole": {
+  "u": "https://music.apple.com/fr/album/black-hole/1575034497?i=1575034498",
+  "s": "ok",
+  "a": "Boston 168",
+  "t": "Black Hole",
+  "c": "Black Hole - EP"
+ },
+ "boston 168 | hypnosis": {
+  "u": "https://music.apple.com/fr/album/hypnosis/1856561252?i=1856561257",
+  "s": "ok",
+  "a": "Boston 168",
+  "t": "Hypnosis",
+  "c": "X-IZE03 - EP"
+ },
+ "boston 168 | oblivion": {
+  "u": "https://music.apple.com/fr/album/oblivion/1087100758?i=1087101501",
+  "s": "ok",
+  "a": "Boston 168",
+  "t": "Oblivion",
+  "c": "Oblivion"
+ },
+ "boston 168 | terror acid": {
+  "u": "https://music.apple.com/fr/album/terror-acid/1575034497?i=1575034500",
+  "s": "ok",
+  "a": "Boston 168",
+  "t": "Terror Acid",
+  "c": "Black Hole - EP"
+ },
  "boston | amanda": {
   "u": "https://music.apple.com/fr/album/amanda/1440851310?i=1440851313",
   "s": "ok",
@@ -8612,6 +8955,13 @@
   "t": "sprinter",
   "c": "Seventh Heaven"
  },
+ "ceres | 303": {
+  "u": "https://music.apple.com/fr/album/303/6842082018?i=6842082259",
+  "s": "ok",
+  "a": "Ceres & ILYAA",
+  "t": "303",
+  "c": "303 - Single"
+ },
  "cerrone | love in c minor": {
   "u": "https://music.apple.com/fr/album/love-in-c-minor/1522274014?i=1522274015",
   "s": "ok",
@@ -9021,6 +9371,13 @@
   "t": "Stardreams",
   "c": "Charlie Spivak's Poinciana"
  },
+ "charlotte de witte | apollo": {
+  "u": "https://music.apple.com/fr/album/apollo/1678181915?i=1678181925",
+  "s": "ok",
+  "a": "Charlotte de Witte",
+  "t": "Apollo",
+  "c": "Apollo - EP"
+ },
  "charlotte de witte | doppler": {
   "u": "https://music.apple.com/fr/album/doppler/1678835046?i=1678835626",
   "s": "ok",
@@ -9028,12 +9385,47 @@
   "t": "Doppler",
   "c": "Formula - EP"
  },
+ "charlotte de witte | how you move (age of acid remix)": {
+  "u": "https://music.apple.com/fr/album/how-you-move-feat-avalon-gms-age-of-acid-remix/6814471893?i=6814471906",
+  "s": "ok",
+  "a": "Charlotte de Witte",
+  "t": "How You Move (feat. Avalon & GMS) [Age of Acid Remix]",
+  "c": "How You Move (Age of Acid Remix) [feat. Avalon & GMS] - Single"
+ },
+ "charlotte de witte | overdrive": {
+  "u": "https://music.apple.com/fr/album/overdrive/1684580315?i=1684580322",
+  "s": "ok",
+  "a": "Charlotte de Witte",
+  "t": "Overdrive",
+  "c": "Overdrive EP"
+ },
+ "charlotte de witte | roar": {
+  "u": "https://music.apple.com/fr/album/roar/1736538887?i=1736538986",
+  "s": "ok",
+  "a": "Charlotte de Witte",
+  "t": "Roar",
+  "c": "Roar - Single"
+ },
  "charlotte de witte | sgadi li mi": {
   "u": "https://music.apple.com/fr/album/sgadi-li-mi/1678844285?i=1678844289",
   "s": "ok",
   "a": "Charlotte de Witte",
   "t": "Sgadi Li Mi",
   "c": "Return to Nowhere - EP"
+ },
+ "charlotte de witte | the realm": {
+  "u": "https://music.apple.com/fr/album/the-realm/1803617501?i=1803617504",
+  "s": "ok",
+  "a": "Charlotte de Witte",
+  "t": "The Realm",
+  "c": "The Realm - Single"
+ },
+ "charlotte de witte | universal consciousness": {
+  "u": "https://music.apple.com/fr/album/universal-consciousness/1678853604?i=1678854080",
+  "s": "ok",
+  "a": "Charlotte de Witte",
+  "t": "Universal Consciousness",
+  "c": "Universal Consciousness - EP"
  },
  "charly black | gyal you a party animal": {
   "u": "https://music.apple.com/fr/album/gyal-you-a-party-animal/1669512804?i=1669512808",
@@ -9447,6 +9839,13 @@
   "a": "Chris Lake & Alexis Roberts",
   "t": "Turn off the Lights",
   "c": "Turn off the Lights - Single"
+ },
+ "chris liberator | we are acid!": {
+  "u": "https://music.apple.com/fr/album/we-are-acid/6784678780?i=6784678782",
+  "s": "ok",
+  "a": "Chris Liberator & Sam DFL",
+  "t": "We Are Acid",
+  "c": "We Are Acid Family 001 - EP"
  },
  "chris rea | driving home for christmas": {
   "u": "https://music.apple.com/fr/album/driving-home-for-christmas/1309541739?i=1309544023",
@@ -10838,6 +11237,13 @@
   "t": "Proud Mary (Mono)",
   "c": "Proud Mary - Single"
  },
+ "creeds | acid pipo (nik la bak)": {
+  "u": "https://music.apple.com/fr/album/acid-pipo-nik-la-bak/1513700080?i=1513700081",
+  "s": "ok",
+  "a": "Creeds",
+  "t": "Acid Pipo (Nik la bak)",
+  "c": "Acid Pipo (Nik la bak) - Single"
+ },
  "cristobal tapia de veer | the white lotus: aloha!": {
   "miss": true
  },
@@ -12160,6 +12566,27 @@
   "a": "Dawn Penn",
   "t": "You Don't Love Me (No, No, No)",
   "c": "R&B - The Collection"
+ },
+ "dax j | escape the system": {
+  "u": "https://music.apple.com/fr/album/escape-the-system/1232792655?i=1232793141",
+  "s": "ok",
+  "a": "Dax J",
+  "t": "Escape the System",
+  "c": "Escape the System - EP"
+ },
+ "dax j | reign of terror": {
+  "u": "https://music.apple.com/fr/album/reign-of-terror/1839886359?i=1839886360",
+  "s": "ok",
+  "a": "Dax J",
+  "t": "Reign of Terror",
+  "c": "Reign of Terror - EP"
+ },
+ "dax j | wir leben für die nacht": {
+  "u": "https://music.apple.com/fr/album/wir-leben-f%C3%BCr-die-nacht/1373191078?i=1373191081",
+  "s": "ok",
+  "a": "Dax J",
+  "t": "Wir Leben Für Die Nacht",
+  "c": "The Invisible Man - EP"
  },
  "days of the new | touch, peel and stand": {
   "u": "https://music.apple.com/fr/album/touch-peel-and-stand/1423333238?i=1423333503",
@@ -15588,6 +16015,34 @@
   "t": "Una furtiva lagrima (Acto III) - L'elisir d'amore",
   "c": "Las voces del siglo xx, vol. 4 - \"Arias, canzonettas & canciones\""
  },
+ "enrico sangiuliano | astral projection": {
+  "u": "https://music.apple.com/fr/album/astral-projection/1684602555?i=1684602647",
+  "s": "ok",
+  "a": "Enrico Sangiuliano",
+  "t": "Astral Projection",
+  "c": "Astral Projection - Single"
+ },
+ "enrico sangiuliano | moon rocks": {
+  "u": "https://music.apple.com/fr/album/moon-rocks/1684602177?i=1684602178",
+  "s": "ok",
+  "a": "Enrico Sangiuliano",
+  "t": "Moon Rocks",
+  "c": "Moon Rocks"
+ },
+ "enrico sangiuliano | symbiosis": {
+  "u": "https://music.apple.com/fr/album/symbiosis/1684598755?i=1684599847",
+  "s": "ok",
+  "a": "Enrico Sangiuliano",
+  "t": "Symbiosis",
+  "c": "Biomorph"
+ },
+ "enrico sangiuliano | the techno code (charlotte de witte's acid code)": {
+  "u": "https://music.apple.com/fr/album/the-techno-code/1820380711?i=1820380712",
+  "s": "ok",
+  "a": "Enrico Sangiuliano",
+  "t": "The Techno Code",
+  "c": "The Techno Code (Remixes)"
+ },
  "enrique granados | danzas españolas: andaluza": {
   "u": "https://music.apple.com/fr/album/danzas-espanolas-andaluza-no-5/1791053047?i=1791053311",
   "s": "ok",
@@ -16247,6 +16702,20 @@
   "a": "Farley Jackmaster Funk",
   "t": "Love Can't Turn Around (Housapella)",
   "c": "Love Can't Turn Around"
+ },
+ "farrago | naked light": {
+  "u": "https://music.apple.com/fr/album/naked-light/1207386671?i=1207386849",
+  "s": "doubt",
+  "a": "Quadran",
+  "t": "Naked Light",
+  "c": "Voyages"
+ },
+ "farrago | neontrance": {
+  "u": "https://music.apple.com/fr/album/neontrance-mixed/1604636429?i=1604638644",
+  "s": "ok",
+  "a": "Farrago",
+  "t": "Neontrance (Mixed)",
+  "c": "Mixmag Presents Amelie Lens (DJ Mix)"
  },
  "farruko | calma": {
   "u": "https://music.apple.com/fr/album/calma/1412993925?i=1412993945",
@@ -20720,6 +21189,20 @@
   "t": "What Is Love (12\" Mix)",
   "c": "What Is Love - EP"
  },
+ "hadone | stranger at sunset": {
+  "u": "https://music.apple.com/fr/album/stranger-at-sunset/1742000180?i=1742000744",
+  "s": "ok",
+  "a": "Hadone",
+  "t": "Stranger At Sunset",
+  "c": "And Then You Were None"
+ },
+ "hadone | what i was running from": {
+  "u": "https://music.apple.com/fr/album/what-i-was-running-from/1651847113?i=1651847114",
+  "s": "ok",
+  "a": "Hadone",
+  "t": "What I Was Running From",
+  "c": "What I Was Running From"
+ },
  "hailu mergia | hari meru meru": {
   "u": "https://music.apple.com/fr/album/hari-meru-meru/656694340?i=656694430",
   "s": "ok",
@@ -21508,6 +21991,20 @@
   "t": "Symphonie Fantastique: IV. Marche au supplice (Piano Transcription)",
   "c": "Berlioz: Symphonie Fantastique - Piano Transcription"
  },
+ "hector oaks | as the scum": {
+  "u": "https://music.apple.com/fr/album/as-the-scum/1686891173?i=1686891190",
+  "s": "ok",
+  "a": "Héctor Oaks",
+  "t": "As The Scum",
+  "c": "Grown From The Ashes - EP"
+ },
+ "hector oaks | no darkest night will shut our light": {
+  "u": "https://music.apple.com/fr/album/no-darkest-night-will-shut-our-light/1532813653?i=1532813654",
+  "s": "ok",
+  "a": "Héctor Oaks & DJ KAOS11",
+  "t": "No Darkest Night Will Shut Our Light",
+  "c": "Various Artists - EP"
+ },
  "heinrich ignaz franz biber | rosary sonata no. 16: passacaglia": {
   "miss": true
  },
@@ -21852,6 +22349,27 @@
   "a": "Hervé Vilard",
   "t": "Capri c'est fini",
   "c": "Capri c'est fini"
+ },
+ "hi-lo | kronos": {
+  "u": "https://music.apple.com/fr/album/kronos/1728347709?i=1728347710",
+  "s": "ok",
+  "a": "HI-LO",
+  "t": "Kronos",
+  "c": "Kronos - Single"
+ },
+ "hi-lo | poseidon": {
+  "u": "https://music.apple.com/fr/album/poseidon/1480824799?i=1480824805",
+  "s": "ok",
+  "a": "HI-LO",
+  "t": "Poseidon",
+  "c": "Poseidon - Single"
+ },
+ "hi-lo | zeus": {
+  "u": "https://music.apple.com/fr/album/zeus/1811885123?i=1811885125",
+  "s": "ok",
+  "a": "HI-LO",
+  "t": "Zeus",
+  "c": "Zeus - Single"
  },
  "hiatus kaiyote | molasses": {
   "u": "https://music.apple.com/fr/album/molasses/972218237?i=972218254",
@@ -22536,6 +23054,34 @@
   "t": "Turn on the News",
   "c": "Zen Arcade"
  },
+ "i hate models | daydream": {
+  "u": "https://music.apple.com/fr/album/daydream/1232782843?i=1232783021",
+  "s": "ok",
+  "a": "I Hate Models",
+  "t": "Daydream",
+  "c": "Warehouse Memories - EP"
+ },
+ "i hate models | forever melancholia": {
+  "u": "https://music.apple.com/fr/album/forever-melancholia/1781893771?i=1781894064",
+  "s": "ok",
+  "a": "I Hate Models",
+  "t": "Forever Melancholia",
+  "c": "Forever Melancholia"
+ },
+ "i hate models | intergalactic emotional breakdown": {
+  "u": "https://music.apple.com/fr/album/intergalactic-emotional-breakdown/1489139061?i=1489139062",
+  "s": "ok",
+  "a": "I Hate Models",
+  "t": "Intergalactic Emotional Breakdown",
+  "c": "Intergalactic Emotional Breakdown"
+ },
+ "i hate models | werewolf disco club": {
+  "u": "https://music.apple.com/fr/album/werewolf-disco-club/1773299648?i=1773299649",
+  "s": "ok",
+  "a": "I Hate Models",
+  "t": "Werewolf Disco Club",
+  "c": "Werewolf Disco Club - Single"
+ },
  "i-roy | black man time": {
   "u": "https://music.apple.com/fr/album/black-man-time/851078640?i=851078781",
   "s": "ok",
@@ -22853,6 +23399,27 @@
   "a": "Indila",
   "t": "Dernière danse",
   "c": "Mini World"
+ },
+ "indira paganotto | dragon": {
+  "u": "https://music.apple.com/fr/album/dragon/1816706071?i=1816706072",
+  "s": "ok",
+  "a": "Indira Paganotto & Armin van Buuren",
+  "t": "Dragon",
+  "c": "Dragon - Single"
+ },
+ "indira paganotto | gipsy queen": {
+  "u": "https://music.apple.com/fr/album/gipsy-queen-extended-mix/1741735850?i=1741735851",
+  "s": "check",
+  "a": "Indira Paganotto",
+  "t": "Gipsy Queen (Extended Mix)",
+  "c": "Gipsy Queen - Single"
+ },
+ "indira paganotto | legend": {
+  "u": "https://music.apple.com/fr/album/legend/1678409361?i=1678409365",
+  "s": "ok",
+  "a": "Indira Paganotto",
+  "t": "Legend",
+  "c": "Lions of God EP"
  },
  "indochine | 3e sexe": {
   "u": "https://music.apple.com/fr/album/3e-sexe/254263777?i=254263793",
@@ -26875,6 +27442,27 @@
   "t": "Feminina",
   "c": "Féminina"
  },
+ "joyhauser | c166w": {
+  "u": "https://music.apple.com/fr/album/c166w/1437908278?i=1437908281",
+  "s": "ok",
+  "a": "Joyhauser",
+  "t": "C166w",
+  "c": "C166w - EP"
+ },
+ "joyhauser | galaxy phase": {
+  "u": "https://music.apple.com/fr/album/galaxy-phase/1678837460?i=1678837685",
+  "s": "ok",
+  "a": "Joyhauser",
+  "t": "Galaxy Phase",
+  "c": "Pleasurekraft Presents: Monolith Series Vol. 2"
+ },
+ "joyhauser | lysergic acid": {
+  "u": "https://music.apple.com/fr/album/lysergic-acid/1797048448?i=1797048451",
+  "s": "ok",
+  "a": "Joyhauser",
+  "t": "Lysergic Acid",
+  "c": "Inferno di Dante 8"
+ },
  "joão donato | a rã": {
   "u": "https://music.apple.com/fr/album/a-r%C3%A3/1442636237?i=1442636680",
   "s": "ok",
@@ -27564,6 +28152,13 @@
   "a": "Kadavar",
   "t": "Doomsday Machine",
   "c": "Abra Kadavar"
+ },
+ "kai tracid | trance & acid": {
+  "u": "https://music.apple.com/fr/album/trance-acid/438740431?i=438740437",
+  "s": "ok",
+  "a": "Kai Tracid",
+  "t": "Trance & Acid",
+  "c": "Trance & Acid"
  },
  "kaiser chiefs | i predict a riot": {
   "u": "https://music.apple.com/fr/album/i-predict-a-riot/1443142956?i=1443143236",
@@ -28497,6 +29092,55 @@
   "t": "White Gloves",
   "c": "The Universe Smiles Upon You"
  },
+ "ki/ki | 5 mins of acid": {
+  "u": "https://music.apple.com/fr/album/5-mins-of-acid/1745697886?i=1745698068",
+  "s": "ok",
+  "a": "KI/KI",
+  "t": "5 Mins of Acid",
+  "c": "5 Mins of Acid - Single"
+ },
+ "ki/ki | 5am": {
+  "u": "https://music.apple.com/fr/album/5am/1873392962?i=1873392963",
+  "s": "ok",
+  "a": "KI/KI",
+  "t": "5AM",
+  "c": "5AM - Single"
+ },
+ "ki/ki | acid acid": {
+  "u": "https://music.apple.com/fr/album/acid-acid/6840031004?i=6840031351",
+  "s": "ok",
+  "a": "KI/KI",
+  "t": "Acid Acid",
+  "c": "This One Is For All The Ravers - EP"
+ },
+ "ki/ki | don't stop (drums & acid mix)": {
+  "u": "https://music.apple.com/fr/album/dont-stop-drums-acid-mix-mixed/1761779964?i=1761780182",
+  "s": "ok",
+  "a": "KI/KI",
+  "t": "Don't Stop (drums & acid mix) [Mixed]",
+  "c": "A State of Trance, Ibiza 2024 (DJ Mix) [Mixed by Armin van Buuren]"
+ },
+ "ki/ki | going existential in the rave": {
+  "u": "https://music.apple.com/fr/album/going-existential-in-the-rave/6771132520?i=6771132523",
+  "s": "ok",
+  "a": "KI/KI",
+  "t": "Going Existential In The Rave",
+  "c": "Going Existential In The Rave - Single"
+ },
+ "ki/ki | losing control": {
+  "u": "https://music.apple.com/fr/album/losing-control-feat-shaki/1476754274?i=1476754277",
+  "s": "doubt",
+  "a": "Kairo",
+  "t": "Losing Control (feat. Shaki)",
+  "c": "Round Two: Grind (feat. Sha'Ki) - EP"
+ },
+ "ki/ki | time for acid": {
+  "u": "https://music.apple.com/fr/album/time-for-acid/1824674979?i=1824674980",
+  "s": "ok",
+  "a": "KI/KI",
+  "t": "Time for Acid",
+  "c": "Time for Acid - Single"
+ },
  "kiasmos | blurred": {
   "u": "https://music.apple.com/fr/album/blurred/1451158478?i=1451158751",
   "s": "ok",
@@ -28868,6 +29512,27 @@
   "t": "Sonnentanz",
   "c": "Netzwerk"
  },
+ "klangkuenstler | toter schmetterling": {
+  "u": "https://music.apple.com/fr/album/toter-schmetterling-feat-sant/1764321432?i=1764321433",
+  "s": "ok",
+  "a": "Klangkuenstler",
+  "t": "Toter Schmetterling (feat. Sant)",
+  "c": "Toter Schmetterling (feat. Sant) - Single"
+ },
+ "klangkuenstler | untergang": {
+  "u": "https://music.apple.com/fr/album/untergang/1555687833?i=1555687835",
+  "s": "ok",
+  "a": "Klangkuenstler",
+  "t": "Untergang",
+  "c": "Weltschmerz - Single"
+ },
+ "klangkuenstler | weltschmerz": {
+  "u": "https://music.apple.com/fr/album/weltschmerz/1555687833?i=1555687834",
+  "s": "ok",
+  "a": "Klangkuenstler",
+  "t": "Weltschmerz",
+  "c": "Weltschmerz - Single"
+ },
  "klaus badelt | barbossa is hungry": {
   "u": "https://music.apple.com/fr/album/barbossa-is-hungry/724368043?i=724368672",
   "s": "ok",
@@ -28975,6 +29640,27 @@
  },
  "knxwledge | learnbetter": {
   "miss": true
+ },
+ "kobosil | 40000 l": {
+  "u": "https://music.apple.com/fr/album/40000-l/1245592124?i=1245592394",
+  "s": "ok",
+  "a": "KOBOSIL",
+  "t": "40000 L",
+  "c": "105 - EP"
+ },
+ "kobosil | avernian": {
+  "u": "https://music.apple.com/fr/album/avernian/1053765065?i=1053765067",
+  "s": "ok",
+  "a": "KOBOSIL",
+  "t": "Avernian",
+  "c": "91 - EP"
+ },
+ "kobosil | nur dich": {
+  "u": "https://music.apple.com/fr/album/nur-dich/6839086770?i=6839087084",
+  "s": "ok",
+  "a": "KOBOSIL & Losin",
+  "t": "Nur Dich",
+  "c": "Nur Dich - Single"
  },
  "kodak black | no flockin": {
   "u": "https://music.apple.com/fr/album/no-flockin/1657771596?i=1657771971",
@@ -30158,6 +30844,20 @@
   "t": "Jim Dandy",
   "c": "Soul on Fire - The Early Years"
  },
+ "layton giordani | new generation": {
+  "u": "https://music.apple.com/fr/album/new-generation/1684615093?i=1684615207",
+  "s": "ok",
+  "a": "Layton Giordani",
+  "t": "New Generation",
+  "c": "New Generation"
+ },
+ "layton giordani | phantom": {
+  "u": "https://music.apple.com/fr/album/phantom-extended-mix/1687146129?i=1687146420",
+  "s": "check",
+  "a": "Layton Giordani",
+  "t": "Phantom (Extended Mix)",
+  "c": "Phantom - Single"
+ },
  "lazerhawk | overdrive": {
   "u": "https://music.apple.com/fr/album/overdrive/1275984839?i=1275984841",
   "s": "ok",
@@ -30641,6 +31341,13 @@
   "t": "Wait For It",
   "c": "Hamilton: An American Musical (Original Broadway Cast Recording)"
  },
+ "lessss | inner escape": {
+  "u": "https://music.apple.com/fr/album/inner-escape/516344676?i=516344929",
+  "s": "doubt",
+  "a": "Anselm Kreuzer",
+  "t": "Inner Escape",
+  "c": "Mystery & Emotion"
+ },
  "lethal bizzle | fester skank": {
   "u": "https://music.apple.com/fr/album/fester-skank-feat-diztortion/1444894333?i=1444894347",
   "s": "ok",
@@ -30954,6 +31661,20 @@
   "a": "Solveig Funseth & Lili Boulanger",
   "t": "D'un Vieux Jardin",
   "c": "Women Composers"
+ },
+ "lilly palmer | acid infusion": {
+  "u": "https://music.apple.com/fr/album/acid-infusion/6786002413?i=6786002421",
+  "s": "ok",
+  "a": "Lilly Palmer",
+  "t": "Acid Infusion",
+  "c": "You're The One - Single"
+ },
+ "lilly palmer | hare ram": {
+  "u": "https://music.apple.com/fr/album/hare-ram/1727403057?i=1727403072",
+  "s": "ok",
+  "a": "Lilly Palmer",
+  "t": "Hare Ram",
+  "c": "Hare Ram - Single"
  },
  "lilly wood & the prick | prayer in c": {
   "u": "https://music.apple.com/fr/album/prayer-in-c/903381311?i=903381353",
@@ -32275,6 +32996,20 @@
   "t": "River Of Deceit",
   "c": "Above"
  },
+ "maddix | 90s bitch": {
+  "u": "https://music.apple.com/fr/album/90s-bitch/1716883810?i=1716883811",
+  "s": "ok",
+  "a": "Maddix & The Rocketman",
+  "t": "90s Bitch",
+  "c": "90s Bitch - Single"
+ },
+ "maddix | acid for breakfast": {
+  "u": "https://music.apple.com/fr/album/acid-for-breakfast/6773804558?i=6773804559",
+  "s": "ok",
+  "a": "Maddix",
+  "t": "Acid For Breakfast",
+  "c": "Acid For Breakfast - Single"
+ },
  "madeon | icarus": {
   "u": "https://music.apple.com/fr/album/icarus/955824966?i=955824979",
   "s": "ok",
@@ -32988,6 +33723,62 @@
   "t": "We Belong Together",
   "c": "The Emancipation Of Mimi"
  },
+ "marie vaunt | acid nation": {
+  "u": "https://music.apple.com/fr/album/acid-nation/6802725402?i=6802725797",
+  "s": "ok",
+  "a": "Marie Vaunt & Bassjackers",
+  "t": "Acid Nation",
+  "c": "Acid Nation - Single"
+ },
+ "marie vaunt | cooked": {
+  "u": "https://music.apple.com/fr/album/cooked/6825681548?i=6825681550",
+  "s": "ok",
+  "a": "Marie Vaunt, Olly James, MDDLTN & Nico La Nova",
+  "t": "Cooked",
+  "c": "Cooked - Single"
+ },
+ "marie vaunt | dark room": {
+  "u": "https://music.apple.com/fr/album/dark-room-extended-mix/1718514639?i=1718514962",
+  "s": "check",
+  "a": "Marie Vaunt",
+  "t": "Dark Room (Extended Mix)",
+  "c": "A-Sides, Vol. 12"
+ },
+ "marie vaunt | kiss my acid": {
+  "u": "https://music.apple.com/fr/album/kiss-my-acid/1790725769?i=1790725770",
+  "s": "ok",
+  "a": "Marie Vaunt",
+  "t": "Kiss My Acid",
+  "c": "Kiss My Acid - Single"
+ },
+ "marie vaunt | kurayami": {
+  "u": "https://music.apple.com/fr/album/kurayami-extended-mix/1809998818?i=1809999050",
+  "s": "check",
+  "a": "Marie Vaunt",
+  "t": "Kurayami (Extended Mix)",
+  "c": "Kurayami - Single"
+ },
+ "marie vaunt | lights and acid": {
+  "u": "https://music.apple.com/fr/album/lights-and-acid/6788388587?i=6788388588",
+  "s": "ok",
+  "a": "Marie Vaunt, AREA ØNE & Ceres",
+  "t": "Lights and Acid",
+  "c": "Lights and Acid - Single"
+ },
+ "marie vaunt | that acid": {
+  "u": "https://music.apple.com/fr/album/that-acid/1818583693?i=1818583694",
+  "s": "ok",
+  "a": "Marie Vaunt",
+  "t": "That Acid",
+  "c": "That Acid - Single"
+ },
+ "marie vaunt | the chosen": {
+  "u": "https://music.apple.com/fr/album/the-chosen/1735325517?i=1735325518",
+  "s": "ok",
+  "a": "Marie Vaunt",
+  "t": "The Chosen",
+  "c": "The Chosen - Single"
+ },
  "marika hackman | drown": {
   "u": "https://music.apple.com/fr/album/drown/929703934?i=929703939",
   "s": "ok",
@@ -33168,6 +33959,30 @@
   "a": "Marley Marl, Kool G Rap & Big Daddy Kane",
   "t": "The Symphony (feat. Craig G & Masta Ace)",
   "c": "The Symphony (feat. Craig G & Masta Ace) - EP"
+ },
+ "marlon hoffstadt | daddy's in the club": {
+  "u": "https://music.apple.com/fr/album/daddys-in-the-club-extended-mix/1825174424?i=1825174426",
+  "s": "check",
+  "a": "Marlon Hoffstadt, Coach Harrison & DJ Daddy Trance",
+  "t": "Daddy's In The Club (Extended Mix)",
+  "c": "All Yours (Extended Mixes) - EP"
+ },
+ "marlon hoffstadt | i think i need a dj": {
+  "u": "https://music.apple.com/fr/album/i-think-i-need-a-dj/1767174001?i=1767174003",
+  "s": "ok",
+  "a": "Marlon Hoffstadt & Crybaby",
+  "t": "I Think I Need A DJ",
+  "c": "I Think I Need A DJ - Single"
+ },
+ "marlon hoffstadt | it's that time": {
+  "u": "https://music.apple.com/fr/album/its-that-time/1709999194?i=1709999195",
+  "s": "ok",
+  "a": "Marlon Hoffstadt",
+  "t": "It's That Time",
+  "c": "It's That Time (Dimension Remix) - Single"
+ },
+ "marlon hoffstadt | my mama dropped lsd in the 90's": {
+  "miss": true
  },
  "marni nixon | i could have danced all night": {
   "u": "https://music.apple.com/fr/album/i-could-have-danced-all-night/359461886?i=359464446",
@@ -34315,6 +35130,34 @@
   "t": "Time to Pretend",
   "c": "Oracular Spectacular"
  },
+ "mha iri | acid": {
+  "u": "https://music.apple.com/fr/album/acid/1851271114?i=1851271476",
+  "s": "ok",
+  "a": "Mha Iri",
+  "t": "Acid",
+  "c": "Four Elements"
+ },
+ "mha iri | bad boy": {
+  "u": "https://music.apple.com/fr/album/bad-boy/6819346149?i=6819346370",
+  "s": "ok",
+  "a": "Mha Iri & Aslo",
+  "t": "Bad Boy",
+  "c": "Bad Boy - Single"
+ },
+ "mha iri | further": {
+  "u": "https://music.apple.com/fr/album/further/1684054604?i=1684054605",
+  "s": "ok",
+  "a": "Mha Iri",
+  "t": "Further",
+  "c": "Rave the Planet: Supporter Series, Vol. 015 - Single"
+ },
+ "mha iri | moving machines": {
+  "u": "https://music.apple.com/fr/album/moving-machines-extended-mix/1785008935?i=1785008942",
+  "s": "check",
+  "a": "Mha Iri",
+  "t": "Moving Machines (Extended Mix)",
+  "c": "Neon Storm (Extended Mix) - Single"
+ },
  "miami nights 1984 | accelerated": {
   "u": "https://music.apple.com/fr/album/accelerated/6785961873?i=6785961884",
   "s": "ok",
@@ -35141,6 +35984,13 @@
   "t": "My Boy Lollipop",
   "c": "My Boy Lollipop"
  },
+ "milo spykers | infinite": {
+  "u": "https://music.apple.com/fr/album/infinite/1424175202?i=1424175376",
+  "s": "ok",
+  "a": "Milo Spykers",
+  "t": "Infinite",
+  "c": "Infinite - EP"
+ },
  "milt jackson | bags' groove": {
   "u": "https://music.apple.com/fr/album/bags-groove/1442981100?i=1442981746",
   "s": "ok",
@@ -35315,6 +36165,13 @@
   "a": "The Misfits",
   "t": "Where Eagles Dare",
   "c": "Legacy of Brutality"
+ },
+ "miss djax | mars 303": {
+  "u": "https://music.apple.com/fr/album/mars-303/460372614?i=460372633",
+  "s": "ok",
+  "a": "Miss Djax",
+  "t": "Mars 303",
+  "c": "Spinmachine - EP"
  },
  "miss kittin & the hacker | frank sinatra": {
   "u": "https://music.apple.com/fr/album/frank-sinatra/1646651041?i=1646651047",
@@ -37243,6 +38100,34 @@
   "t": "X",
   "c": "Íntimo"
  },
+ "nico moreno | dance in the light": {
+  "u": "https://music.apple.com/fr/album/dance-in-the-light/1896263363?i=6766277043",
+  "s": "ok",
+  "a": "Nico Moreno & Sarah de Warren",
+  "t": "Dance In The Light",
+  "c": "Dance In The Light - Single"
+ },
+ "nico moreno | insolent rave": {
+  "u": "https://music.apple.com/fr/album/insolent-rave/1535197045?i=1535197046",
+  "s": "ok",
+  "a": "Nico Moreno",
+  "t": "Insolent Rave",
+  "c": "Insolent Rave - EP"
+ },
+ "nico moreno | listen to my acid": {
+  "u": "https://music.apple.com/fr/album/listen-to-my-acid/1619412121?i=1619412125",
+  "s": "ok",
+  "a": "Nico Moreno",
+  "t": "Listen To My Acid",
+  "c": "This Is For My Haters - Single"
+ },
+ "nico moreno | purple widow": {
+  "u": "https://music.apple.com/fr/album/purple-widow/1510601290?i=1510601291",
+  "s": "ok",
+  "a": "Nico Moreno",
+  "t": "Purple Widow",
+  "c": "Purple Widow - EP"
+ },
  "nico muhly | mothertongue": {
   "u": "https://music.apple.com/fr/album/mothertongue-i-archive/1862165053?i=1862165065",
   "s": "ok",
@@ -37571,6 +38456,27 @@
   "t": "The Godfather Waltz (Main Title) [From \"The Godfather\" Soundtrack]",
   "c": "Love Theme From \"The Godfather\" / The Godfather Waltz (Main Title) - Single"
  },
+ "niotech | acid symphony": {
+  "u": "https://music.apple.com/fr/album/acid-symphony-extended-mix/1893121474?i=1893121475",
+  "s": "check",
+  "a": "Niotech & Wolverave",
+  "t": "Acid Symphony (Extended Mix)",
+  "c": "Acid Symphony - Single"
+ },
+ "niotech | blow that acid": {
+  "u": "https://music.apple.com/fr/album/blow-that-acid/1831494396?i=1831494400",
+  "s": "ok",
+  "a": "Niotech & Kyzwall",
+  "t": "Blow That Acid",
+  "c": "The Gomboc Bloom"
+ },
+ "niotech | ping pong 303": {
+  "u": "https://music.apple.com/fr/album/ping-pong-303/1805763410?i=1805763411",
+  "s": "ok",
+  "a": "Niotech",
+  "t": "Ping Pong 303",
+  "c": "Ping Pong 303 - Single"
+ },
  "nipsey hussle | hussle in the house": {
   "u": "https://music.apple.com/fr/album/hussle-in-the-house/6778360047?i=6778360048",
   "s": "ok",
@@ -37829,6 +38735,48 @@
   "a": "Nouvelle Vague",
   "t": "Love Will Tear Us Apart (feat. Eloisia)",
   "c": "Nouvelle Vague"
+ },
+ "novah | acid": {
+  "u": "https://music.apple.com/fr/album/acid/1852803027?i=1852803240",
+  "s": "ok",
+  "a": "Novah",
+  "t": "ACID",
+  "c": "ACID - Single"
+ },
+ "novah | bring some acid": {
+  "u": "https://music.apple.com/fr/album/bring-some-acid/6820149773?i=6820150096",
+  "s": "ok",
+  "a": "Novah & Marie Vaunt",
+  "t": "Bring Some Acid",
+  "c": "Bring Some Acid - Single"
+ },
+ "novah | inner odyssey": {
+  "u": "https://music.apple.com/fr/album/inner-odyssey/1837390801?i=1837390805",
+  "s": "ok",
+  "a": "Novah",
+  "t": "Inner Odyssey",
+  "c": "Exhale VA005"
+ },
+ "novah | lost in bliss": {
+  "u": "https://music.apple.com/fr/album/lost-in-bliss/1739905816?i=1739906118",
+  "s": "ok",
+  "a": "Novah",
+  "t": "Lost in Bliss",
+  "c": "Lost in Bliss - Single"
+ },
+ "novah | rave kid": {
+  "u": "https://music.apple.com/fr/album/rave-kid/1879537906?i=1879537908",
+  "s": "ok",
+  "a": "Novah",
+  "t": "Rave Kid",
+  "c": "Rave Kid - Single"
+ },
+ "novah | rave never ends": {
+  "u": "https://music.apple.com/fr/album/rave-never-ends/1886582993?i=1886582994",
+  "s": "ok",
+  "a": "Novah",
+  "t": "Rave Never Ends",
+  "c": "Rave Never Ends - Single"
  },
  "novelist | endz": {
   "u": "https://music.apple.com/fr/album/endz/79239939?i=79239924",
@@ -38159,6 +39107,20 @@
   "t": "Quatuor pour la fin du temps: V. Louange à l’éternité de Jésus",
   "c": "Messiaen: Quatuor pour la fin du temps (Mono Version)"
  },
+ "olly james | 303 state": {
+  "u": "https://music.apple.com/fr/album/303-state-extended-mix/1858559274?i=1858559278",
+  "s": "check",
+  "a": "Olly James & Sarah de Warren",
+  "t": "303 State (Extended Mix)",
+  "c": "303 State (Extended Mix) - Single"
+ },
+ "olly james | trance, acid, techno": {
+  "u": "https://music.apple.com/fr/album/trance-acid-techno/6790821495?i=6790821496",
+  "s": "ok",
+  "a": "Olly James & Caroline Roxy",
+  "t": "Trance, Acid, Techno",
+  "c": "Trance, Acid, Techno - Single"
+ },
  "olodum | faraó divindade do egito": {
   "u": "https://music.apple.com/fr/album/fara%C3%B3-divindade-do-egito/1478172613?i=1478172621",
   "s": "ok",
@@ -38284,6 +39246,20 @@
   "a": "OneRepublic",
   "t": "Counting Stars",
   "c": "The Collection"
+ },
+ "onlynumbers | occult": {
+  "u": "https://music.apple.com/fr/album/occult/6789133196?i=6789133294",
+  "s": "ok",
+  "a": "Onlynumbers",
+  "t": "Occult",
+  "c": "Occult - Single"
+ },
+ "onlynumbers | reasons to die (rage)": {
+  "u": "https://music.apple.com/fr/album/reasons-to-die-rage/1841645137?i=1841645140",
+  "s": "ok",
+  "a": "Onlynumbers & Slayer Diesel",
+  "t": "Reasons To Die (Rage)",
+  "c": "Reasons To Die (Rage) - Single"
  },
  "onyx | slam": {
   "u": "https://music.apple.com/fr/album/slam-bionyx-remix/1444072605?i=1444073079",
@@ -39494,6 +40470,13 @@
   "a": "Pentatonix",
   "t": "Mary, Did You Know?",
   "c": "That's Christmas To Me (Deluxe Edition)"
+ },
+ "perc | look what your love has done to me": {
+  "u": "https://music.apple.com/fr/album/look-what-your-love-has-done-to-me-feat-gazelle-twin/1835564433?i=1835564442",
+  "s": "ok",
+  "a": "Perc",
+  "t": "Look What Your Love Has Done to Me (feat. Gazelle Twin)",
+  "c": "Bitter Music"
  },
  "percy sledge | when a man loves a woman": {
   "u": "https://music.apple.com/fr/album/when-a-man-loves-a-woman/59411968?i=59411932",
@@ -41693,6 +42676,13 @@
   "t": "Sonne",
   "c": "Mutter"
  },
+ "ramon tapia | 303 state": {
+  "u": "https://music.apple.com/fr/album/303-state/6809712537?i=6809712539",
+  "s": "ok",
+  "a": "Ramon Tapia & Kai Tracid",
+  "t": "303 State",
+  "c": "303 State - Single"
+ },
  "ramones | blitzkrieg bop": {
   "u": "https://music.apple.com/fr/album/blitzkrieg-bop/847972873?i=847974884",
   "s": "ok",
@@ -41938,6 +42928,13 @@
   "t": "Viola Sonata (1918-19): I. Impetuoso",
   "c": "A Portrait Of The Viola"
  },
+ "rebekah | code black": {
+  "u": "https://music.apple.com/fr/album/code-black/1213170835?i=1213171583",
+  "s": "ok",
+  "a": "Rebekah",
+  "t": "Code Black",
+  "c": "Fear Paralysis"
+ },
  "red crayola | hurricane fighter plane": {
   "u": "https://music.apple.com/fr/album/hurricane-fighter-plane/558673753?i=558673806",
   "s": "doubt",
@@ -42028,6 +43025,69 @@
   "a": "Refused",
   "t": "New Noise",
   "c": "The Shape of Punk to Come (Deluxe Edition)"
+ },
+ "regal | acid affair pt. 1": {
+  "u": "https://music.apple.com/fr/album/acid-affair-pt-1/1575034042?i=1575034043",
+  "s": "ok",
+  "a": "Regal & Alien Rain",
+  "t": "Acid Affair Pt. 1",
+  "c": "Acid Affair - Single"
+ },
+ "regal | acid is the answer": {
+  "u": "https://music.apple.com/fr/album/acid-is-the-answer/1575034508?i=1575034511",
+  "s": "ok",
+  "a": "Regal",
+  "t": "Acid Is the Answer",
+  "c": "Acid Is the Answer - EP"
+ },
+ "regal | pulzar": {
+  "u": "https://music.apple.com/fr/album/pulzar/1575034735?i=1575034737",
+  "s": "ok",
+  "a": "Regal",
+  "t": "Pulzar",
+  "c": "Involve 01 - Single"
+ },
+ "regal | still raving": {
+  "u": "https://music.apple.com/fr/album/still-raving/1575034171?i=1575034172",
+  "s": "ok",
+  "a": "Regal",
+  "t": "Still Raving",
+  "c": "Still Raving - EP"
+ },
+ "reinier zonneveld | acid": {
+  "u": "https://music.apple.com/fr/album/acid/6841122650?i=6841122651",
+  "s": "ok",
+  "a": "Reinier Zonneveld & Feles",
+  "t": "Acid",
+  "c": "Stamp Collection, Vol. 5"
+ },
+ "reinier zonneveld | judgement day": {
+  "u": "https://music.apple.com/fr/album/judgement-day/1442977475?i=1442977655",
+  "s": "doubt",
+  "a": "Aswad",
+  "t": "Judgement Day",
+  "c": "Hulet"
+ },
+ "reinier zonneveld | move your body to the beat": {
+  "u": "https://music.apple.com/fr/album/move-your-body-to-the-beat/1843433498?i=1843433513",
+  "s": "ok",
+  "a": "Reinier Zonneveld",
+  "t": "Move Your Body to the Beat",
+  "c": "Heaven Is Mad (For You)"
+ },
+ "reinier zonneveld | on acid": {
+  "u": "https://music.apple.com/fr/album/on-acid-mixed-by-protectorz-of-da-core/376363612?i=376363662",
+  "s": "doubt",
+  "a": "Lsd Junkie",
+  "t": "On Acid (Mixed by Protectorz Of Da Core)",
+  "c": "Puissance Frenchcore"
+ },
+ "reinier zonneveld | tokyo": {
+  "u": "https://music.apple.com/fr/album/tokyo/1446014484?i=1446014489",
+  "s": "doubt",
+  "a": "Nena",
+  "t": "Tokyo",
+  "c": "Eisbrecher"
  },
  "renaud | dans mon hlm": {
   "u": "https://music.apple.com/fr/album/dans-mon-hlm-bobino-80/1443498191?i=1443498327",
@@ -44107,6 +45167,62 @@
   "t": "Sleep Walk",
   "c": "The Irishman (Original Motion Picture Soundtrack)"
  },
+ "sara landry | divine intervention": {
+  "u": "https://music.apple.com/fr/album/divine-intervention/6813094122?i=6813094123",
+  "s": "ok",
+  "a": "Sara Landry & Electric Universe",
+  "t": "Divine Intervention",
+  "c": "Divine Intervention"
+ },
+ "sara landry | heaven": {
+  "u": "https://music.apple.com/fr/album/heaven-victor-krum-remix/6793228540?i=6793228542",
+  "s": "check",
+  "a": "Sara Landry, Alt8 & Victor Krum",
+  "t": "Heaven (Victor Krum Remix)",
+  "c": "Heaven - Single"
+ },
+ "sara landry | legacy": {
+  "u": "https://music.apple.com/fr/album/legacy/6793231399?i=6793231400",
+  "s": "ok",
+  "a": "Sara Landry",
+  "t": "Legacy",
+  "c": "Legacy - Single"
+ },
+ "sara landry | peer pressure": {
+  "u": "https://music.apple.com/fr/album/peer-pressure/6793227017?i=6793227231",
+  "s": "ok",
+  "a": "Sara Landry",
+  "t": "Peer Pressure",
+  "c": "Incoming - EP"
+ },
+ "sara landry | pressure": {
+  "u": "https://music.apple.com/fr/album/pressure-indira-paganotto-remix/6793224060?i=6793224061",
+  "s": "check",
+  "a": "Sara Landry, LEGZDINA & Indira Paganotto",
+  "t": "Pressure (Indira Paganotto Remix)",
+  "c": "Pressure (Indira Paganotto Remix) - Single"
+ },
+ "sara landry | queen of the banshees": {
+  "u": "https://music.apple.com/fr/album/queen-of-the-banshees/1546866392?i=1546867097",
+  "s": "ok",
+  "a": "Sara Landry",
+  "t": "Queen of the Banshees",
+  "c": "Queen of the Banshees - EP"
+ },
+ "sara landry | speaker freaker": {
+  "u": "https://music.apple.com/fr/album/speaker-freaker-feat-lizzie-curious-disko-loko-dub/288863719?i=288863725",
+  "s": "doubt",
+  "a": "Nino Anthony",
+  "t": "Speaker Freaker (feat. Lizzie Curious) [disKo LoKO Dub]",
+  "c": "Speaker Freaker"
+ },
+ "sara landry | veni vidi vici": {
+  "u": "https://music.apple.com/fr/album/veni-vidi-vici/1583558907?i=1583559253",
+  "s": "doubt",
+  "a": "Highland",
+  "t": "Veni, Vidi, Vici",
+  "c": "Bella Stella"
+ },
  "sarah brightman & andrea bocelli | time to say goodbye": {
   "u": "https://music.apple.com/fr/album/time-to-say-goodbye-con-te-partir%C3%A8-feat-andrea-bocelli/1440840332?i=1440841270",
   "s": "ok",
@@ -44200,6 +45316,20 @@
   "a": "Kalif Hardcore",
   "t": "A7",
   "c": "Vendredi 13"
+ },
+ "schacke | kisloty people": {
+  "u": "https://music.apple.com/fr/album/kisloty-people/1575895943?i=1575896295",
+  "s": "ok",
+  "a": "Schacke",
+  "t": "Kisloty People",
+  "c": "Kisloty People - Single"
+ },
+ "schacke | trained to the floor": {
+  "u": "https://music.apple.com/fr/album/trained-to-the-floor/1693239033?i=1693239320",
+  "s": "ok",
+  "a": "Schacke",
+  "t": "Trained to the Floor",
+  "c": "Feeding the Chaos - Single"
  },
  "schoolly d | p.s.k. (what does it mean?)": {
   "u": "https://music.apple.com/fr/album/p-s-k/1443749672?i=1443749871",
@@ -46556,6 +47686,27 @@
   "t": "Tsunami",
   "c": "Tsunami - Single"
  },
+ "space 92 | acid waves": {
+  "u": "https://music.apple.com/fr/album/acid-waves/1730430804?i=1730430805",
+  "s": "ok",
+  "a": "Space 92",
+  "t": "Acid Waves",
+  "c": "Acid Waves - Single"
+ },
+ "space 92 | phobos": {
+  "u": "https://music.apple.com/fr/album/phobos/1529530266?i=1529530267",
+  "s": "ok",
+  "a": "Space 92",
+  "t": "Phobos",
+  "c": "Phobos - Single"
+ },
+ "space 92 | planet x": {
+  "u": "https://music.apple.com/fr/album/planet-x/6801551573?i=6801551574",
+  "s": "doubt",
+  "a": "Space Motion, Stylo & Goom Gum",
+  "t": "Planet X",
+  "c": "Space Friends 01 - Single"
+ },
  "space | magic fly": {
   "u": "https://music.apple.com/fr/album/magic-fly/1773308991?i=1773309010",
   "s": "ok",
@@ -46611,6 +47762,13 @@
   "a": "Spanky & Our Gang",
   "t": "Sunday Will Never Be the Same",
   "c": "Spanky & Our Gang"
+ },
+ "spartaque | acid cloud": {
+  "u": "https://music.apple.com/fr/album/acid-cloud/1661208419?i=1661208422",
+  "s": "ok",
+  "a": "Spartaque & A*S*Y*S",
+  "t": "Acid Cloud",
+  "c": "Acid Cloud - Single"
  },
  "specimen | kiss kiss bang bang": {
   "u": "https://music.apple.com/fr/album/kiss-kiss-bang-bang/160106183?i=160106190",
@@ -46985,6 +48143,20 @@
   "a": "Steely Dan",
   "t": "Peg",
   "c": "Aja"
+ },
+ "stef mendesidis | hunt": {
+  "u": "https://music.apple.com/fr/album/hunt/1473981676?i=1473981680",
+  "s": "ok",
+  "a": "Stef Mendesidis",
+  "t": "Hunt",
+  "c": "Klockworks 26 - EP"
+ },
+ "stef mendesidis | magma": {
+  "u": "https://music.apple.com/fr/album/magma/1705872600?i=1705872655",
+  "s": "ok",
+  "a": "Stef Mendesidis",
+  "t": "Magma",
+  "c": "The World of Monnom Black III"
  },
  "stelvio cipriani | bay of blood": {
   "u": "https://music.apple.com/fr/album/bay-of-blood/546997326?i=546998130",
@@ -48083,6 +49255,48 @@
   "a": "T.O.K",
   "t": "Galang Gal",
   "c": "Diwali"
+ },
+ "t78 | acid lick": {
+  "u": "https://music.apple.com/fr/album/acid-lick/1445953560?i=1445953783",
+  "s": "manual",
+  "a": "T-78 & ROBPM",
+  "t": "Acid Lick",
+  "c": "Tektones, Vol. 3"
+ },
+ "t78 | bombacid": {
+  "u": "https://music.apple.com/fr/album/bombacid/1772113330?i=1772113496",
+  "s": "manual",
+  "a": "T-78 & Roberto Molinaro",
+  "t": "Bombacid",
+  "c": "Bombacid - Single"
+ },
+ "t78 | nanto": {
+  "u": "https://music.apple.com/fr/album/nanto/6823270165?i=6823270171",
+  "s": "manual",
+  "a": "T-78 & Christian Okrim",
+  "t": "Nanto",
+  "c": "Nanto - Single"
+ },
+ "t78 | orion": {
+  "u": "https://music.apple.com/fr/album/orion/6841632632?i=6841632634",
+  "s": "manual",
+  "a": "T-78 & Mr.Machine",
+  "t": "Orion",
+  "c": "Orion - Single"
+ },
+ "t78 | sonido acido": {
+  "u": "https://music.apple.com/fr/album/sonido-acido/6796335291?i=6796335509",
+  "s": "manual",
+  "a": "T-78 & Brisa (ES)",
+  "t": "Sonido Acido",
+  "c": "Sonido Acido - Single"
+ },
+ "t78 | the ultimate acid track": {
+  "u": "https://music.apple.com/fr/album/the-ultimate-acid-track/1867798890?i=1867798897",
+  "s": "manual",
+  "a": "T-78 & Mha Iri",
+  "t": "The Ultimate Acid Track",
+  "c": "The Ultimate Acid Track - Single"
  },
  "t99 | anasthasia": {
   "u": "https://music.apple.com/fr/album/anasthasia-intro-bonus/61184406?i=61184330",
@@ -52567,6 +53781,13 @@
  "thomas newman | the shawshank redemption: brooks was here": {
   "miss": true
  },
+ "thomas p. heckmann | acid head": {
+  "u": "https://music.apple.com/fr/album/acid-head/1365843174?i=1365843184",
+  "s": "ok",
+  "a": "Thomas P. Heckmann",
+  "t": "Acid Head",
+  "c": "Body Music"
+ },
  "thompson twins | hold me now": {
   "u": "https://music.apple.com/fr/album/hold-me-now-2024-remaster/1765339148?i=1765339325",
   "s": "ok",
@@ -53727,6 +54948,34 @@
   "t": "Antisocial",
   "c": "Répression"
  },
+ "trym | acid bitch (hardtrance acid 2017)": {
+  "u": "https://music.apple.com/fr/album/acid-bitch-hardtrance-acid-2017/1742622877?i=1742622887",
+  "s": "ok",
+  "a": "TRYM",
+  "t": "Acid Bitch (HardTrance Acid 2017)",
+  "c": "Acid Bitch (HardTrance Acid 2017) - Single"
+ },
+ "trym | requiem for a rave": {
+  "u": "https://music.apple.com/fr/album/requiem-for-a-rave/1851457425?i=1851457479",
+  "s": "ok",
+  "a": "TRYM",
+  "t": "Requiem For A Rave",
+  "c": "Requiem For A Rave - Single"
+ },
+ "trym | shadow of tears": {
+  "u": "https://music.apple.com/fr/album/shadow-of-tears/1739655499?i=1739655511",
+  "s": "ok",
+  "a": "TRYM & Sofiane Pamart",
+  "t": "Shadow Of Tears",
+  "c": "Shadow Of Tears - Single"
+ },
+ "trym | we are ravers": {
+  "u": "https://music.apple.com/fr/album/we-are-ravers/1821904860?i=1821904864",
+  "s": "ok",
+  "a": "TRYM",
+  "t": "We Are Ravers",
+  "c": "We Are Ravers - Single"
+ },
  "tryo | l'hymne de nos campagnes": {
   "u": "https://music.apple.com/fr/album/lhymne-de-nos-campagnes-live/6811824258?i=6811824273",
   "s": "check",
@@ -53817,6 +55066,41 @@
   "a": "Two Door Cinema Club",
   "t": "What You Know",
   "c": "Tourist History"
+ },
+ "two girls one mom | acid fellas": {
+  "u": "https://music.apple.com/fr/album/acid-fellas/6788208996?i=6788208997",
+  "s": "ok",
+  "a": "two girls one mom & MERO",
+  "t": "Acid Fellas",
+  "c": "Acid Fellas - Single"
+ },
+ "two girls one mom | bounce order": {
+  "u": "https://music.apple.com/fr/album/bounce-order/1885968397?i=1885968399",
+  "s": "ok",
+  "a": "two girls one mom & EARGAZM",
+  "t": "Bounce Order",
+  "c": "Bounce Order - Single"
+ },
+ "two girls one mom | certified floor hitter": {
+  "u": "https://music.apple.com/fr/album/certified-floor-hitter/1868839868?i=1868839870",
+  "s": "ok",
+  "a": "two girls one mom",
+  "t": "Certified Floor Hitter",
+  "c": "Certified Floor Hitter - Single"
+ },
+ "two girls one mom | kick drum": {
+  "u": "https://music.apple.com/fr/album/kick-drum/6775670795?i=6775670797",
+  "s": "ok",
+  "a": "two girls one mom & WESTFALL",
+  "t": "KICK DRUM",
+  "c": "KICK DRUM - Single"
+ },
+ "two girls one mom | thanks a lot": {
+  "u": "https://music.apple.com/fr/album/thanks-a-lot/1843218809?i=1843218813",
+  "s": "ok",
+  "a": "two girls one mom & Edgar Os",
+  "t": "Thanks A Lot",
+  "c": "Thanks A Lot - Single"
  },
  "two shell | home": {
   "u": "https://music.apple.com/fr/album/home/1599858544?i=1599858545",
@@ -54615,6 +55899,13 @@
   "t": "Slither",
   "c": "Contraband"
  },
+ "vendex | terracore": {
+  "u": "https://music.apple.com/fr/album/terracore-extended-version/6817666559?i=6817666809",
+  "s": "check",
+  "a": "Vendex",
+  "t": "Terracore (Extended Version)",
+  "c": "TERRA (Extended Version) - EP"
+ },
  "vengaboys | boom, boom, boom, boom!!": {
   "u": "https://music.apple.com/fr/album/boom-boom-boom-boom/1631123468?i=1631123484",
   "s": "ok",
@@ -54897,6 +56188,20 @@
   "a": "Volume 10",
   "t": "Pistol Grip Pump (TRG Remix) [TRG Remix]",
   "c": "Rap Remixes (Vol. 1)"
+ },
+ "vtss | atlantyda": {
+  "u": "https://music.apple.com/fr/album/atlantyda/1490953832?i=1490954290",
+  "s": "ok",
+  "a": "VTSS",
+  "t": "Atlantyda",
+  "c": "The World of Monnom Black II"
+ },
+ "vtss | body mind hell": {
+  "u": "https://music.apple.com/fr/album/body-feat-jeremih/1443163282?i=1443163663",
+  "s": "doubt",
+  "a": "Dreezy",
+  "t": "Body (feat. Jeremih)",
+  "c": "No Hard Feelings"
  },
  "vulfpeck | 1612": {
   "u": "https://music.apple.com/fr/album/1612/1877220708?i=1877220952",
@@ -56456,6 +57761,13 @@
   "a": "Vitek",
   "t": "Mononoke Hime",
   "c": "Anime Music Experience"
+ },
+ "yoshiko | hardcore acid": {
+  "u": "https://music.apple.com/fr/album/hardcore-acid/1844976605?i=1844976613",
+  "s": "doubt",
+  "a": "Snack Master",
+  "t": "Hardcore Acid",
+  "c": "The Journey"
  },
  "youmi kimura | always with me": {
   "u": "https://music.apple.com/fr/album/always-with-me/1315015804?i=1315016055",

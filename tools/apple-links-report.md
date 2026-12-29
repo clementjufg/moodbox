@@ -1,15 +1,15 @@
 # Liens Apple Music : rapport
 
-Généré par `npm run links` (store FR). 8222 titres uniques.
+Généré par `npm run links` (store FR). 8310 titres uniques.
 
 | Statut | Titres | Au clic |
 |---|---|---|
-| Sûr | 6583 | morceau |
-| Corrigé à la main | 0 | morceau |
+| Sûr | 6653 | morceau |
+| Corrigé à la main | 6 | morceau |
 | Classique, interprétation choisie | 356 | morceau |
-| Version à vérifier (live, remix…) | 217 | morceau |
-| Reprise probable | 860 | recherche |
-| Introuvable | 206 | recherche |
+| Version à vérifier (live, remix…) | 222 | morceau |
+| Reprise probable | 866 | recherche |
+| Introuvable | 207 | recherche |
 | Pas encore cherché | 0 | recherche |
 
 Pour valider ou corriger un lien : dans `tools/apple-links-cache.json`, mettre `"s": "manual"` (et `"u"` si besoin) sur l’entrée, puis `npm run links -- --apply`.
@@ -86,24 +86,28 @@ Bon artiste, mais le titre trouvé porte une mention (live, remix, version…). 
 | Chip E. – Like This | Chip E – Like This (It's Hot Mix by Frankie Knuckles) | The Architect Of House - Chicago 1984-88. Volume 2: Unreleased Jack | [ouvrir](https://music.apple.com/fr/album/like-this-its-hot-mix-by-frankie-knuckles/6831185505?i=6831185511) |
 | The Prodigy – Charly | The Prodigy – Charly (Original Mix) | Charly | [ouvrir](https://music.apple.com/fr/album/charly-original-mix/7060048?i=7060040) |
 | Lords of Acid – I Sit on Acid | Lords of Acid – I Sit On Acid (Live American Tour Mix) | The Sound of Belgium | [ouvrir](https://music.apple.com/fr/album/i-sit-on-acid-live-american-tour-mix/717096135?i=717096280) |
-| A Homeboy, a Hippie & a Funki Dredd – Total Confusion | A Homeboy, A Hippie & A Funki Dredd – Total Confusion (Heavenly mix) | Non Stop | [ouvrir](https://music.apple.com/fr/album/total-confusion-heavenly-mix/572204634?i=572204991) |
-| Speedy J – Something for Your Mind | Speedy J – Something For Your Mind (Recorded live in Berlin - Remastered 2021) | Rise - EP (Remastered 2021) | [ouvrir](https://music.apple.com/fr/album/something-for-your-mind-recorded-live-in-berlin-remastered/1658376819?i=1658376821) |
-| Model 500 – The Chase | Model 500 – The Chase (Smooth Mix) | Classics | [ouvrir](https://music.apple.com/fr/album/the-chase-smooth-mix/1559801771?i=1559801773) |
-| Vitalic – Fanfare | Vitalic – Fanfare (Live 2025) | Ok Cowboy 20Y (2025 Remastered) | [ouvrir](https://music.apple.com/fr/album/fanfare-live-2025/1837698266?i=1837698686) |
-| Ricardo Villalobos – Easy Lee | Ricardo Villalobos – Easy Lee (Random Factor Remix) | Easy Lee (Random Factor Remix) - Single | [ouvrir](https://music.apple.com/fr/album/easy-lee-random-factor-remix/1843664025?i=1843664190) |
-| Suburban Knight – The Art of Stalking | Suburban Knight – The Art of Stalking (Ludovic´s Favorite Mix) | The Art Of Stalking - EP | [ouvrir](https://music.apple.com/fr/album/the-art-of-stalking-ludovic-s-favorite-mix/1794370797?i=1794370801) |
-| Aphex Twin – Ventolin | Aphex Twin – Ventolin (Salbutamol Mix) | Ventolin - EP | [ouvrir](https://music.apple.com/fr/album/ventolin-salbutamol-mix/339045445?i=339045585) |
-| Bizarre Inc – Playing with Knives | Bizarre Inc – Playing With Knives (Quadrant Mix) | Playing With Knives (Quadrant Mix) - Single | [ouvrir](https://music.apple.com/fr/album/playing-with-knives-quadrant-mix/321972628?i=321972686) |
-| Acen – Trip II the Moon | Acen – Trip II the Moon (Messiah Remix) | Trip to the Moon Remixes - Single | [ouvrir](https://music.apple.com/fr/album/trip-ii-the-moon-messiah-remix/1766083283?i=1766083285) |
+| Sara Landry – Pressure | Sara Landry, LEGZDINA & Indira Paganotto – Pressure (Indira Paganotto Remix) | Pressure (Indira Paganotto Remix) - Single | [ouvrir](https://music.apple.com/fr/album/pressure-indira-paganotto-remix/6793224060?i=6793224061) |
+| Bart Skils – Your Mind On Acid | Bart Skils & Deniz Koyu – Your Mind On Acid (Extended Mix) | Your Mind On Acid (Extended Mix) - Single | [ouvrir](https://music.apple.com/fr/album/your-mind-on-acid-extended-mix/6803210896?i=6803210900) |
+| NIOTech – Acid Symphony | Niotech & Wolverave – Acid Symphony (Extended Mix) | Acid Symphony - Single | [ouvrir](https://music.apple.com/fr/album/acid-symphony-extended-mix/1893121474?i=1893121475) |
+| Bassjackers – Rave Baby | Bassjackers, WUKONG & Evil Twiin – Rave Baby (Mix Cut) | Skitzmix 62 | [ouvrir](https://music.apple.com/fr/album/rave-baby-mix-cut/6798490144?i=6798490507) |
+| Sara Landry – Heaven | Sara Landry, Alt8 & Victor Krum – Heaven (Victor Krum Remix) | Heaven - Single | [ouvrir](https://music.apple.com/fr/album/heaven-victor-krum-remix/6793228540?i=6793228542) |
+| Olly James – 303 State | Olly James & Sarah de Warren – 303 State (Extended Mix) | 303 State (Extended Mix) - Single | [ouvrir](https://music.apple.com/fr/album/303-state-extended-mix/1858559274?i=1858559278) |
+| Marlon Hoffstadt – Daddy's In The Club | Marlon Hoffstadt, Coach Harrison & DJ Daddy Trance – Daddy's In The Club (Extended Mix) | All Yours (Extended Mixes) - EP | [ouvrir](https://music.apple.com/fr/album/daddys-in-the-club-extended-mix/1825174424?i=1825174426) |
+| Indira Paganotto – Gipsy Queen | Indira Paganotto – Gipsy Queen (Extended Mix) | Gipsy Queen - Single | [ouvrir](https://music.apple.com/fr/album/gipsy-queen-extended-mix/1741735850?i=1741735851) |
+| Marie Vaunt – Kurayami | Marie Vaunt – Kurayami (Extended Mix) | Kurayami - Single | [ouvrir](https://music.apple.com/fr/album/kurayami-extended-mix/1809998818?i=1809999050) |
+| Mha Iri – Moving Machines | Mha Iri – Moving Machines (Extended Mix) | Neon Storm (Extended Mix) - Single | [ouvrir](https://music.apple.com/fr/album/moving-machines-extended-mix/1785008935?i=1785008942) |
+| Layton Giordani – Phantom | Layton Giordani – Phantom (Extended Mix) | Phantom - Single | [ouvrir](https://music.apple.com/fr/album/phantom-extended-mix/1687146129?i=1687146420) |
+| Marie Vaunt – Dark Room | Marie Vaunt – Dark Room (Extended Mix) | A-Sides, Vol. 12 | [ouvrir](https://music.apple.com/fr/album/dark-room-extended-mix/1718514639?i=1718514962) |
+| Vendex – Terracore | Vendex – Terracore (Extended Version) | TERRA (Extended Version) - EP | [ouvrir](https://music.apple.com/fr/album/terracore-extended-version/6817666559?i=6817666809) |
 | Shades of Rhythm – Sound of Eden | Shades of Rhythm – Sound of Eden (Benny Page Remix) | Sound of Eden - Single | [ouvrir](https://music.apple.com/fr/album/sound-of-eden-benny-page-remix/1582872421?i=1582872422) |
+| Bizarre Inc – Playing with Knives | Bizarre Inc – Playing With Knives (Quadrant Mix) | Playing With Knives (Quadrant Mix) - Single | [ouvrir](https://music.apple.com/fr/album/playing-with-knives-quadrant-mix/321972628?i=321972686) |
 | Baby D – Let Me Be Your Fantasy | Baby D – Let Me Be Your Fantasy | Deliverance - EP | [ouvrir](https://music.apple.com/fr/album/let-me-be-your-fantasy/1681891593?i=1681892099) |
-| Kicks Like a Mule – The Bouncer | Kicks Like a Mule – The Bouncer (Housequake Mix) | XL Recordings: The First Chapters | [ouvrir](https://music.apple.com/fr/album/the-bouncer-housequake-mix/1741025640?i=1741025865) |
 | Shut Up and Dance – Raving I'm Raving | Shut Up and Dance – Raving I'm Raving (Remix) | Death Is Not the End | [ouvrir](https://music.apple.com/fr/album/raving-im-raving-remix/305643664?i=305643716) |
-| Rage – Run to You | Rage – Run to You (Radio Edit) | Run to You - EP | [ouvrir](https://music.apple.com/fr/album/run-to-you-radio-edit/429538279?i=429538286) |
+| Acen – Trip II the Moon | Acen – Trip II the Moon (Messiah Remix) | Trip to the Moon Remixes - Single | [ouvrir](https://music.apple.com/fr/album/trip-ii-the-moon-messiah-remix/1766083283?i=1766083285) |
+| Kicks Like a Mule – The Bouncer | Kicks Like a Mule – The Bouncer (Housequake Mix) | XL Recordings: The First Chapters | [ouvrir](https://music.apple.com/fr/album/the-bouncer-housequake-mix/1741025640?i=1741025865) |
+| Speedy J – Something for Your Mind | Speedy J – Something For Your Mind (Recorded live in Berlin - Remastered 2021) | Rise - EP (Remastered 2021) | [ouvrir](https://music.apple.com/fr/album/something-for-your-mind-recorded-live-in-berlin-remastered/1658376819?i=1658376821) |
 | Unique 3 – The Theme | Unique 3 – The Theme (The Original Remix) | Jus' Unique | [ouvrir](https://music.apple.com/fr/album/the-theme-the-original-remix/934823167?i=934823506) |
 | Bizarre Inc – I'm Gonna Get You | Bizarre Inc – I'm Gonna Get You (Roadkill Remix) | Roadkill Remix, Volume 1.04 | [ouvrir](https://music.apple.com/fr/album/im-gonna-get-you-roadkill-remix/1756512461?i=1756512464) |
-| Haddaway – What Is Love | Haddaway – What Is Love (12" Mix) | What Is Love - EP | [ouvrir](https://music.apple.com/fr/album/what-is-love-12-mix/1731384161?i=1731384621) |
-| DJ Hype – Shot in the Dark | DJ Hype – Shot In The Dark (Gunshot Mix) | Shot in the Dark - Single | [ouvrir](https://music.apple.com/fr/album/shot-in-the-dark-gunshot-mix/1678926330?i=1678926331) |
 | Fatboy Slim – Eat Sleep Rave Repeat | Fatboy Slim – Eat Sleep Rave Repeat (Dimitri Vegas & Like Mike vs. Ummet Ozcan Tomorrowland Radio Edit) | Hotmixradio - EDM Session | [ouvrir](https://music.apple.com/fr/album/eat-sleep-rave-repeat-dimitri-vegas-like-mike-vs-ummet/816378328?i=816378470) |
 | Calvin Harris – Bounce | Calvin Harris – Bounce (feat. Kelis) [Radio Edit] | 18 Months | [ouvrir](https://music.apple.com/fr/album/bounce-feat-kelis-radio-edit/561066537?i=561066669) |
 | ATB – 9 PM (Till I Come) | ATB – 9 PM - Till I Come (Radio Mix UK) | 9 PM - Till I Come (The U.K. Mixes) - EP | [ouvrir](https://music.apple.com/fr/album/9-pm-till-i-come-radio-mix-uk/313655034?i=313655049) |
@@ -176,6 +180,7 @@ Bon artiste, mais le titre trouvé porte une mention (live, remix, version…). 
 | Bruce Springsteen – Santa Claus Is Comin' to Town | Bruce Springsteen – Santa Claus Is Comin' to Town (Live at C.W. Post College, Greenvale, NY - December 1975) | Santa Claus Is Comin' to Town (Live at C.W. Post College, Greenvale, NY - December 1975) - Single | [ouvrir](https://music.apple.com/fr/album/santa-claus-is-comin-to-town-live-at-c-w-post-college/299701857?i=299701862) |
 | The Cramps – Surfin' Dead | The Cramps – Surfin' Dead (Live) | Smell of Female (Live) | [ouvrir](https://music.apple.com/fr/album/surfin-dead-live/929343507?i=929343530) |
 | SZA – The Weekend | SZA & Calvin Harris – The Weekend (Funk Wav Remix) | The Weekend (Funk Wav Remix) - Single | [ouvrir](https://music.apple.com/fr/album/the-weekend-funk-wav-remix/1324746772?i=1324747044) |
+| Haddaway – What Is Love | Haddaway – What Is Love (12" Mix) | What Is Love - EP | [ouvrir](https://music.apple.com/fr/album/what-is-love-12-mix/1731384161?i=1731384621) |
 | Enrique Iglesias – Bailando | Enrique Iglesias – Bailando (feat. Descemer Bueno & Gente de Zona) [Spanish Version] | SEX AND LOVE (Deluxe) | [ouvrir](https://music.apple.com/fr/album/bailando-feat-descemer-bueno-gente-de-zona-spanish-version/1442289209?i=1442289719) |
 | Tryo – L'hymne de nos campagnes | Tryo – L'hymne de nos campagnes (Live) | Tryo | [ouvrir](https://music.apple.com/fr/album/lhymne-de-nos-campagnes-live/6811824258?i=6811824273) |
 | Beyoncé – Formation | Beyoncé – Formation (Homecoming Live) | HOMECOMING: THE LIVE ALBUM | [ouvrir](https://music.apple.com/fr/album/formation-homecoming-live/1690402352?i=1690402725) |
@@ -441,23 +446,29 @@ Titre trouvé, mais par un autre artiste : on garde la recherche. Passer en `man
 | Bizarre Inc – Such a Feeling | Jerry Butler – Such a Feeling | Folks Songs | [ouvrir](https://music.apple.com/fr/album/such-a-feeling/300982305?i=300982314) |
 | Kenny "Jammin" Jason – Can U Dance | The Deele – Can U Dance | Eyes of a Stranger | [ouvrir](https://music.apple.com/fr/album/can-u-dance/1577157980?i=1577157985) |
 | Lil Louis – Video Clash | Kiko & S.Deschezeaux – Video Clash | Total Gaz - EP | [ouvrir](https://music.apple.com/fr/album/video-clash/1708009423?i=1708009840) |
-| The Prodigy – Wind It Up | Clarence Carter – Wind It Up | This Is Clarence Carter | [ouvrir](https://music.apple.com/fr/album/wind-it-up/59402120?i=59402091) |
-| Aphex Twin – Didgeridoo | Australian Aborigines – Didgeridoo | Music of the Australian Aborigines | [ouvrir](https://music.apple.com/fr/album/didgeridoo/512527541?i=512527718) |
-| Blawan – Why They Hide Their Bodies Under My Garage? | Gilla Band – Why They Hide Their Bodies Under My Garage | The Early Years - EP | [ouvrir](https://music.apple.com/fr/album/why-they-hide-their-bodies-under-my-garage/978991609?i=978991613) |
 | Amelie Lens – Feel It | Kate Bush – Feel It | The Kick Inside | [ouvrir](https://music.apple.com/fr/album/feel-it/726230233?i=726230605) |
-| Blawan – Getting Me Down | The Rezillos – Getting Me Down | Can't Stand the Rezillos - The (Almost) Complete Rezillos | [ouvrir](https://music.apple.com/fr/album/getting-me-down/322037323?i=322037462) |
-| Paperclip People – Floor Essence | jose guerrero – Floor Essence | Floor Essence - Single | [ouvrir](https://music.apple.com/fr/album/floor-essence/1202774528?i=1202774828) |
-| DJ Rolando – Jaguar | The Astec Mystic – Jaguar | Submerge, Vol.1 - Detroit Techno | [ouvrir](https://music.apple.com/fr/album/jaguar/283983591?i=283983608) |
-| Underground Resistance – Riot | Herbie Hancock – Riot | Speak Like a Child | [ouvrir](https://music.apple.com/fr/album/riot/1444110917?i=1444110926) |
-| The Martian – Star Dancer | Jackie McLean – Star Dancer | New York Calling | [ouvrir](https://music.apple.com/fr/album/star-dancer/153638433?i=153638440) |
+| Reinier Zonneveld – On Acid | Lsd Junkie – On Acid (Mixed by Protectorz Of Da Core) | Puissance Frenchcore | [ouvrir](https://music.apple.com/fr/album/on-acid-mixed-by-protectorz-of-da-core/376363612?i=376363662) |
+| Yoshiko – Hardcore Acid | Snack Master – Hardcore Acid | The Journey | [ouvrir](https://music.apple.com/fr/album/hardcore-acid/1844976605?i=1844976613) |
+| Space 92 – Planet X | Space Motion, Stylo & Goom Gum – Planet X | Space Friends 01 - Single | [ouvrir](https://music.apple.com/fr/album/planet-x/6801551573?i=6801551574) |
+| Sara Landry – Speaker Freaker | Nino Anthony – Speaker Freaker (feat. Lizzie Curious) [disKo LoKO Dub] | Speaker Freaker | [ouvrir](https://music.apple.com/fr/album/speaker-freaker-feat-lizzie-curious-disko-loko-dub/288863719?i=288863725) |
+| Reinier Zonneveld – Tokyo | Nena – Tokyo | Eisbrecher | [ouvrir](https://music.apple.com/fr/album/tokyo/1446014484?i=1446014489) |
+| KI/KI – Losing Control | Kairo – Losing Control (feat. Shaki) | Round Two: Grind (feat. Sha'Ki) - EP | [ouvrir](https://music.apple.com/fr/album/losing-control-feat-shaki/1476754274?i=1476754277) |
+| VTSS – Body Mind Hell | Dreezy – Body (feat. Jeremih) | No Hard Feelings | [ouvrir](https://music.apple.com/fr/album/body-feat-jeremih/1443163282?i=1443163663) |
+| Sara Landry – Veni Vidi Vici | Highland – Veni, Vidi, Vici | Bella Stella | [ouvrir](https://music.apple.com/fr/album/veni-vidi-vici/1583558907?i=1583559253) |
+| Farrago – Naked Light | Quadran – Naked Light | Voyages | [ouvrir](https://music.apple.com/fr/album/naked-light/1207386671?i=1207386849) |
+| Lessss – INNER ESCAPE | Anselm Kreuzer – Inner Escape | Mystery & Emotion | [ouvrir](https://music.apple.com/fr/album/inner-escape/516344676?i=516344929) |
+| Reinier Zonneveld – Judgement Day | Aswad – Judgement Day | Hulet | [ouvrir](https://music.apple.com/fr/album/judgement-day/1442977475?i=1442977655) |
+| Amelie Lens – You and Me | Aretha Franklin – You and Me | Soul Queen | [ouvrir](https://music.apple.com/fr/album/you-and-me/266602438?i=266606329) |
+| Slipmatt – SMD #1 | S.M.D. – SMD#1 (Slipmatt Mix) | SMD#1 - Single | [ouvrir](https://music.apple.com/fr/album/smd-1-slipmatt-mix/1776858469?i=1776858470) |
 | N-Joi – Anthem | NJOI – Anthem | Inside Out | [ouvrir](https://music.apple.com/fr/album/anthem/1714609825?i=1714610186) |
+| Manix – Never Give Up | Barbra Streisand – Never Give Up | Guilty | [ouvrir](https://music.apple.com/fr/album/never-give-up/185861003?i=185861508) |
+| Underground Resistance – Riot | Herbie Hancock – Riot | Speak Like a Child | [ouvrir](https://music.apple.com/fr/album/riot/1444110917?i=1444110926) |
+| DJ Rolando – Jaguar | The Astec Mystic – Jaguar | Submerge, Vol.1 - Detroit Techno | [ouvrir](https://music.apple.com/fr/album/jaguar/283983591?i=283983608) |
+| Ellis Dee – Rave Is Back | DJ Tekiler – Rave Is Back | Trancestation, Vol. 1 | [ouvrir](https://music.apple.com/fr/album/rave-is-back/1397601510?i=1397601517) |
+| Aphex Twin – Didgeridoo | Australian Aborigines – Didgeridoo | Music of the Australian Aborigines | [ouvrir](https://music.apple.com/fr/album/didgeridoo/512527541?i=512527718) |
 | N-Joi – Adrenalin | The Boy The G, MilleniumKid & JBS – Adrenalin (Remix) | Adrenalin (Remix) - Single | [ouvrir](https://music.apple.com/fr/album/adrenalin-remix/1744980380?i=1744980381) |
 | Baby D – (Everybody's Got to Learn Sometime) I Need Your Loving | Jackie Wilson – I Need Your Loving | Higher and Higher | [ouvrir](https://music.apple.com/fr/album/i-need-your-loving/404015175?i=404015224) |
-| Manix – Never Give Up | Barbra Streisand – Never Give Up | Guilty | [ouvrir](https://music.apple.com/fr/album/never-give-up/185861003?i=185861508) |
-| Ce Ce Peniston – Finally | CeCe Peniston – Finally | Finally | [ouvrir](https://music.apple.com/fr/album/finally/1443769599?i=1443769846) |
 | Acen – Close Your Eyes | Djodje – Close Your Eyes | Check-In | [ouvrir](https://music.apple.com/fr/album/close-your-eyes/397493254?i=397493548) |
-| Slipmatt – SMD #1 | S.M.D. – SMD#1 (Slipmatt Mix) | SMD#1 - Single | [ouvrir](https://music.apple.com/fr/album/smd-1-slipmatt-mix/1776858469?i=1776858470) |
-| Ellis Dee – Rave Is Back | DJ Tekiler – Rave Is Back | Trancestation, Vol. 1 | [ouvrir](https://music.apple.com/fr/album/rave-is-back/1397601510?i=1397601517) |
 | LTJ Bukem – Horizons | Lenny Ibizarre – Horizons | Ambient Collection, Vol. 6 | [ouvrir](https://music.apple.com/fr/album/horizons/256469649?i=256470148) |
 | Skrillex – Bangarang | Norman Dück – Bangarang (Skrillex Dubstep piano) | Bangarang (Skrillex Dubstep piano) - Single | [ouvrir](https://music.apple.com/fr/album/bangarang-skrillex-dubstep-piano/760198771?i=760198808) |
 | Zomboy – Like a Bitch | 痛仰乐队 – Like a Bitch | This Is a Problem | [ouvrir](https://music.apple.com/fr/album/like-a-bitch/471156792?i=471156813) |
@@ -1150,6 +1161,7 @@ Absents du store ou écrits trop différemment : la recherche est utilisée.
 - Tokyo Jihen – Gunjō Biyori _(City pop)_
 - The Chemical Brothers – Private Psychedelic Reel _(Session TB-03)_
 - K-Alexi Shelby – All for Lee-Sah _(Session TB-03)_
+- Marlon Hoffstadt – My Mama Dropped LSD in the 90's _(Acid à fond)_
 - Smart E's – Sesame's Treet _(Rave nostalgique)_
 - Smart E's – Loo's of Paradise _(Rave nostalgique)_
 - Thomas Bangalter – Spinal Scratch _(French Touch)_
