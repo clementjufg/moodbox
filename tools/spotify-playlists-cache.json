@@ -305,5 +305,23 @@
     "n": 98,
     "desc": "Les Anglais débarquent : riffs courts, refrains qui claquent. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
     "img": "4a4c61fb4242"
+  },
+  "thriller": {
+    "id": "5BAzD9SX3yvvKmggGOgYjZ",
+    "n": 61,
+    "desc": "Cordes qui grincent et synthés qui oppressent. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "7d6d8c98225e"
+  },
+  "horreur": {
+    "id": "0x7ve3zBQgPBOQOFj8Hl3S",
+    "n": 64,
+    "desc": "Synthés de John Carpenter et boîtes à musique inquiétantes. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "7317f4561aa3"
+  },
+  "lofi-beats": {
+    "id": "5lXfi3o61avKJV8CFdeIcf",
+    "n": 57,
+    "desc": "Pour étudier : crépitements et accords jazz. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "128419ea2d35"
   }
 }
