@@ -57,7 +57,7 @@ export const HISTOIRES: Histoire[] = [{
   ],
   sources: 'Wikipédia, Music Week, Radio X, MusicRadar',
 }, {
-  id: 'acid-house', style: 'Acid house', title: 'La machine ratée qui a inventé l’acid house', mood: 'acid-a-fond', track: 'Acid Tracks', vignette: 0,
+  id: 'acid-house', style: 'Acid house', title: 'La machine ratée qui a inventé l’acid house', mood: 'session-tb03', track: 'Acid Tracks', vignette: 0,
   pages: [
     { art: 'cover', place: 'bas', bg: ROUGE, ink: NOIR, head: 'La machine ratée qui a inventé l’acid house', text: SUITE },
     { art: 'tb303', place: 'haut', bg: '#f28c28', ink: NOIR, head: '1981', text: 'Roland lance la TB-303, une petite boîte censée remplacer un bassiste. Son défaut : elle ne sonne pas comme une basse. Roland l’arrête en 1984 et elle finit chez les revendeurs d’occasion.' },
@@ -297,7 +297,7 @@ export const HISTOIRES: Histoire[] = [{
   ],
   sources: 'NPR, Longreads, Smithsonian, La Tercera',
 }, {
-  id: 'voodoo-ray', style: 'Acid house', title: 'Le sampler est plein, alors le titre perd un bout', mood: 'acid-a-fond', track: 'Voodoo Ray', vignette: 3,
+  id: 'voodoo-ray', style: 'Acid house', title: 'Le sampler est plein, alors le titre perd un bout', mood: 'session-tb03', track: 'Voodoo Ray', vignette: 3,
   pages: [
     { art: 'cover', place: 'bas', bg: ROUGE, ink: NOIR, head: 'Le sampler est plein, alors le titre perd un bout', text: SUITE },
     { art: 'rires', place: 'haut', bg: '#7c8cff', ink: NOIR, head: 'Manchester, 1988', text: 'Gerald Simpson, alias A Guy Called Gerald, bricole un morceau. Il lui faut une voix. Il va la chercher au rayon le moins attendu : un disque de sketchs des comiques Peter Cook et Dudley Moore.' },
