@@ -37,7 +37,7 @@ import { hj, histoire, histoireDuJour, histoiresChangees, loadHistoires, onHisto
 import type { Histoire } from './data/histoires';
 import { drop } from './core/vault';
 import { isField, loadProfile, netUrl, NETS, profile, setField, toggleTaste, type Net } from './core/profile';
-import { mxAfter, mxClick, mxGenerate, mxRestore, mxs, mxSave, mxText } from './moodmix/ui';
+import { mxAfter, mxClick, mxGenerate, mxRestore, mxs, mxSave, mxListe, mxText } from './moodmix/ui';
 
 /* ---------- Interface ---------- */
 
@@ -216,7 +216,7 @@ function startMixGeneration(): void {
   }, reduceMotion() ? 150 : 1200);
 }
 
-const MX_SEL = '[data-mx-ev],[data-mx-ans],[data-mx-back],[data-mx-edit],[data-mx-next],[data-mx-prev],[data-mx-go],[data-mx-regen],[data-mx-copy],[data-mx-save],[data-mx-share],[data-mx-recent]';
+const MX_SEL = '[data-mx-ev],[data-mx-ans],[data-mx-back],[data-mx-edit],[data-mx-next],[data-mx-prev],[data-mx-go],[data-mx-regen],[data-mx-copy],[data-mx-save],[data-mx-share],[data-mx-exact],[data-mx-recent]';
 
 function onMixClick(mb: Element): void {
   const a = mxClick(mxs, mb), note = document.getElementById('mx-note');
@@ -226,6 +226,8 @@ function onMixClick(mb: Element): void {
   else if (a === 'gen') startMixGeneration();
   else if (a === 'copy') {
     navigator.clipboard?.writeText(mxText(mxs)).then(() => say(tx('Liste copiée.')), () => say(tx('Copie impossible ici.'))) ?? say(tx('Copie impossible ici.'));
+  } else if (a === 'exact') { // le lien s'ouvre tout seul : on ne fait que copier la liste
+    navigator.clipboard?.writeText(mxListe(mxs)).then(() => say(tx('Liste copiée.')), () => say(tx('Copie impossible ici.'))) ?? say(tx('Copie impossible ici.'));
   } else if (a === 'save') say({ ok: tx('Mix gardé dans Ma sélection.'), full: tx('Tu as déjà 30 mixes : supprimes-en un dans Ma sélection.'), fail: tx('Impossible de garder le mix ici.') }[mxSave(mxs)]);
   else if (a === 'share' && mxs.res && mxs.ev) {
     const r = mxs.res, sub = tx('{0} titres', r.tracks.length) + ' · ' + r.comp.length + (r.comp.length > 1 ? ' moods' : ' mood');

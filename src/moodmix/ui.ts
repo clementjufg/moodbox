@@ -1,8 +1,9 @@
 import type { Mood } from '../core/types';
 import { items, ROW_NAMES, reduceMotion } from '../core/constants';
 import { esc as E, hash } from '../core/utils';
-import { onLang, tx } from '../core/i18n';
-import { listenAttrs, onName } from '../core/platform';
+import { lang, onLang, tx } from '../core/i18n';
+import { listenAttrs, onName, playlistOn } from '../core/platform';
+import { prefs } from '../core/state';
 import { favTrackBtn, tid, trackById } from '../core/library';
 import { get, has, put, refs } from '../core/vault';
 import { genre, GENRES, GENRES_MAX } from './genres';
@@ -89,6 +90,35 @@ export function mxRestore(st: MixState, ref: string): boolean {
   return true;
 }
 
+/* ---------- Spotify ---------- */
+
+/** La playlist Spotify de Mood Box qui partage le plus de titres avec le mix, ou null si aucune n'en partage. */
+export function mxProche(r: MixResult): Mood | null {
+  const cle = (t: { title: string; artist: string }): string => (t.artist + '|' + t.title).toLowerCase();
+  const mix = new Set(r.tracks.map((x) => cle(x.t)));
+  let mieux: Mood | null = null, max = 0;
+  for (const m of items) {
+    if (!m.sp) continue;
+    const n = m.tracks.filter((t) => mix.has(cle(t))).length;
+    if (n > max) { max = n; mieux = m; }
+  }
+  return mieux;
+}
+
+/** Page de Tune My Music où coller la liste, dans la langue de l'app. */
+const collerIci = (): string => 'https://www.tunemymusic.com/' + (lang === 'en' ? '' : lang + '/') + 'transfer/freetext-to-spotify';
+
+/** Le mix, un titre par ligne, au format attendu par Tune My Music. */
+export const mxListe = (st: MixState): string => (st.res ? st.res.tracks.map((x) => x.t.artist + ' - ' + x.t.title).join('\n') : '');
+
+function mxSpotify(r: MixResult): string {
+  if (prefs.platform !== 'spotify') return '';
+  const m = mxProche(r);
+  return '<div class="mx-actions mx-sp">' +
+    (m ? '<a class="btn play" href="' + E(playlistOn('spotify', m)) + '" target="_blank" rel="noopener">' + tx('Écouter sur Spotify') + '</a><p>' + tx('Ouvre « {0} », la playlist la plus proche de ton mix.', E(tx(m.name))) + '</p>' : '') +
+    '<a class="btn" data-mx-exact href="' + collerIci() + '" target="_blank" rel="noopener">' + tx('Créer ce mix sur Spotify') + '</a><p>' + tx('Le mix exact : ta liste est copiée, colle-la dans Tune My Music.') + '</p></div>';
+}
+
 /* ---------- Rendu ---------- */
 
 function mxSteps(st: MixState): string {
@@ -167,7 +197,8 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
       '<div class="mx-legend">' + us.map((u) => '<span><i style="background:' + MX_UCOL[u] + '"></i>' + ROW_NAMES[u] + ' ' + tot[u] + '</span>').join('') + '</div>' +
       '<div class="mx-comp">' + r.comp.slice(0, 6).map((c) => '<button type="button" class="mx-pill" data-open="' + c.i + '">' + E(its[c.i].name) + ' <i>' + c.n + '</i></button>').join('') +
       (r.comp.length > 6 ? '<span class="mx-pill">+' + (r.comp.length - 6) + ' moods</span>' : '') + '</div>' +
-      '<div class="mx-actions mx-do"><button type="button" class="btn play" data-mx-share>' + tx('Partager ce mix') + '</button><button type="button" class="btn" data-mx-save>' + o.saveLabel + '</button><button type="button" class="btn" data-mx-regen>' + tx('Autre tirage') + '</button><button type="button" class="btn ghost" data-mx-edit>' + tx('Modifier') + '</button></div>' +
+      mxSpotify(r) +
+      '<div class="mx-actions mx-do"><button type="button" class="btn' + (prefs.platform === 'spotify' ? '' : ' play') + '" data-mx-share>' + tx('Partager ce mix') + '</button><button type="button" class="btn" data-mx-save>' + o.saveLabel + '</button><button type="button" class="btn" data-mx-regen>' + tx('Autre tirage') + '</button><button type="button" class="btn ghost" data-mx-edit>' + tx('Modifier') + '</button></div>' +
       '<p class="mx-note" id="mx-note" role="status"></p>' +
       '<ol class="mx-list">' + r.tracks.map((x, n) => '<li><span class="mx-num">' + (n + 1) + '</span><span class="mx-dot" style="background:' + MX_UCOL[uOf(x.i)] + '"></span><span class="mx-x"><b>' + E(x.t.title) +
         '</b><span>' + E(x.t.artist) + ' · ' + E(its[x.i].name) + '</span></span>' + favTrackBtn(x.t) + '<a ' + listenAttrs(x.t) + ' aria-label="' + tx('Écouter {0}', E(x.t.title)) +
@@ -177,7 +208,7 @@ export function mxHtml(st: MixState, o: MixRenderOpts): string {
 }
 
 /** 'stay' : redessine sans remonter en haut de l'écran. */
-export type MixAction = '' | 'render' | 'stay' | 'gen' | 'copy' | 'save' | 'recent' | 'share';
+export type MixAction = '' | 'render' | 'stay' | 'gen' | 'copy' | 'save' | 'recent' | 'share' | 'exact';
 
 /** Revient aux questions depuis un résultat. Les univers des anciens mix ne sont plus proposés : on les retire. */
 function reprend(st: MixState, qi: number): MixAction {
@@ -212,6 +243,7 @@ export function mxClick(st: MixState, t: Element): MixAction {
   if (t.hasAttribute('data-mx-regen')) { st.step = 'gen'; return 'gen'; }
   if (t.hasAttribute('data-mx-copy')) return 'copy';
   if (t.hasAttribute('data-mx-share')) return 'share';
+  if (t.hasAttribute('data-mx-exact')) return 'exact';
   if (t.hasAttribute('data-mx-save')) return 'save';
   if (t.hasAttribute('data-mx-recent')) return 'recent';
   return '';
