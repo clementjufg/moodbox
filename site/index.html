@@ -189,7 +189,9 @@ footer .marque img{background:none}
 {
 const APP = location.pathname.startsWith('/site') ? '/' : '/app', IMG = location.pathname.startsWith('/site') ? '/site/img/' : '/img/';
 const ENERGIE = [['Très calme','Calme','Modéré','Énergique','Intense'],['Very calm','Calm','Moderate','Energetic','Intense'],['Muy tranquilo','Tranquilo','Moderado','Enérgico','Intenso']];
-const STORE = 'https://apps.apple.com/fr/app/mood-box-music/id6851273778';
+// Sans pays dans l'adresse, Apple ouvre toujours la page américaine (même règle dans src/core/native.ts).
+const [LG, RG = ''] = (navigator.language||'fr').toLowerCase().split('-');
+const STORE = 'https://apps.apple.com/' + (['fr','be','ch','ca','us','gb','es'].includes(RG) ? RG : LG==='en' ? 'us' : LG==='es' ? 'es' : 'fr') + '/app/mood-box-music/id6851273778';
 const $$ = (s) => [...document.querySelectorAll(s)];
 const FR = Object.fromEntries($$('[data-t]').map((e) => [e.dataset.t, e.textContent]));
 Object.assign(FR, { store: 'Télécharger sur l’App Store', a0: 'Le mood {0} dans Mood Box', a1: 'La liste des dix univers', a2: 'Les moods calmes et leurs pochettes', a3: 'La liste des titres du mood Nostalgie 80s', a4: 'Le choix des styles de musique dans MoodMix', a5: 'La couverture de l’histoire du jour' });

@@ -6,9 +6,12 @@ export const isNative = (): boolean => Capacitor.isNativePlatform();
 /** Adresse publique du site : les liens partagés depuis l'app doivent ouvrir le site, pas capacitor://localhost. */
 export const WEB_URL = 'https://moodboxapp.com/';
 
-// Garder « /fr/ » : sans pays, Apple redirige vers les États-Unis, où l'app n'est pas proposée (404).
 export const INSTAGRAM_URL = 'https://www.instagram.com/moodboxapp';
-export const STORE_URL = 'https://apps.apple.com/fr/app/mood-box-music/id6851273778';
+
+// Sans pays dans l'adresse, Apple ouvre toujours la page américaine : on le déduit de la langue du navigateur (site seulement).
+const PAYS = ['fr', 'be', 'ch', 'ca', 'us', 'gb', 'es'], [LANGUE, REGION = ''] = (globalThis.navigator?.language || 'fr').toLowerCase().split('-');
+const pays = PAYS.includes(REGION) ? REGION : LANGUE === 'en' ? 'us' : LANGUE === 'es' ? 'es' : 'fr';
+export const STORE_URL = 'https://apps.apple.com/' + pays + '/app/mood-box-music/id6851273778';
 
 /** Barre d'état : texte clair sur les univers sombres, foncé sur les clairs. */
 export async function syncStatusBar(): Promise<void> {

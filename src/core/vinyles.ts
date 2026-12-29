@@ -32,7 +32,7 @@ export const nbVinyles = (): number => TOUS.filter(aVinyle).length;
 export interface Lot { id: string; nom: string; n: number }
 export const LOGOS: Lot[] = [
   { id: 'origine', nom: 'Origine', n: 0 }, { id: 'papier', nom: 'Papier', n: 3 }, { id: 'signal', nom: 'Signal', n: 7 }, { id: 'sillon', nom: 'Sillon', n: 11 }, { id: 'veilleuse', nom: 'Veilleuse', n: 15 },
-  { id: 'cuir', nom: 'Cuir', n: 19 }, { id: 'velours', nom: 'Velours', n: 23 }, { id: 'neon', nom: 'Néon', n: 27 }, { id: 'braise', nom: 'Braise', n: 31 }, { id: 'projecteur', nom: 'Projecteur', n: 35 },
+  { id: 'cuir', nom: 'Cuir', n: 19 }, { id: 'velours', nom: 'Velours', n: 23 }, { id: 'potard-energies', nom: 'Potard énergies', n: 25 }, { id: 'neon', nom: 'Néon', n: 27 }, { id: 'braise', nom: 'Braise', n: 31 }, { id: 'projecteur', nom: 'Projecteur', n: 35 },
   { id: 'partition', nom: 'Partition', n: 40 }, { id: 'guirlande', nom: 'Guirlande', n: 45 }, { id: 'neon-rose', nom: 'Néon rose', n: 50 }, { id: 'bitume', nom: 'Bitume', n: 55 }, { id: 'or', nom: 'Or', n: NB_VINYLES },
 ];
 export const estOuvert = (l: Lot): boolean => nbVinyles() >= l.n;

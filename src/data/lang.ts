@@ -570,6 +570,7 @@ export const DICO: Record<string, [en: string, es: string]> = {
   'Projecteur': ['Projector', 'Proyector'],
   'Partition': ['Sheet music', 'Partitura'],
   'Guirlande': ['String lights', 'Guirnalda'],
+  'Potard énergies': ['Energy knob', 'Potenciómetro de energías'],
   'Néon rose': ['Pink neon', 'Neón rosa'],
   'Bitume': ['Asphalt', 'Asfalto'],
 };

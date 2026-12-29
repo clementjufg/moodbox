@@ -6,6 +6,11 @@ const HAUTEURS = [2, 4, 5, 3, 2], COULEURS = ['#7C8CFF', '#4FB8B0', '#E8C547', '
 
 const points = (c: string | string[], s = 0.8, o = 12): string => '<g transform="translate(' + o + ' ' + o + ') scale(' + s + ')">' + HAUTEURS.map((n, i) =>
   Array.from({ length: n }, (_, j) => '<circle cx="' + (24 + i * 18) + '" cy="' + (92 - j * 16) + '" r="6" fill="' + (typeof c === 'string' ? c : c[i]) + '"/>').join('')).join('') + '</g>';
+/** Potard entouré des couleurs des cinq énergies, de la plus calme à la plus intense. */
+const potard = (): string => Array.from({ length: 11 }, (_, i) => {
+  const a = (135 + i * 27) * Math.PI / 180;
+  return '<circle cx="' + (60 + 46 * Math.cos(a)).toFixed(1) + '" cy="' + (62 + 46 * Math.sin(a)).toFixed(1) + '" r="4.8" fill="' + COULEURS[Math.round(i * 0.4)] + '"/>';
+}).join('') + '<circle cx="60" cy="62" r="33" fill="#131116"/><path d="M65.200 51.700L71.100 40" stroke="#f3eee6" stroke-width="6" stroke-linecap="round"/>';
 /** Dégradé d'or, aussi celui des vinyles dorés. */
 export const degradeOr = (id: string): string => '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbe7a1"/><stop offset=".45" stop-color="#d4a437"/><stop offset=".6" stop-color="#f6d97c"/><stop offset="1" stop-color="#8f6416"/></linearGradient>';
 
@@ -27,6 +32,7 @@ const DESSIN: Record<string, (id: string) => [fond: string, points: string, mili
   guirlande: () => ['#1f7a6f', points(['#ffd23f', '#ffffff', '#ff6b6b', '#ffffff', '#ffd23f']), '<path d="M-4 14Q28 38 60 14T124 14" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>'],
   'neon-rose': (id) => ['#1d1240', points(['#57fff0', '#a8b4ff', '#ff4f9a', '#a8b4ff', '#57fff0']), '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1d1240"/><stop offset="1" stop-color="#6b1f6e"/></linearGradient></defs><rect width="120" height="120" fill="url(#' + id + ')"/>'],
   bitume: () => ['#c4c4be', points('#141414'), '<path d="M6 86l108-16v18L6 104z" fill="#d7ff1f"/>'],
+  'potard-energies': () => ['#f3eee6', potard()],
 };
 
 export function logo(id: string): string {
