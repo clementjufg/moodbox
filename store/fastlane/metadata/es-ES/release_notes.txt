@@ -5,5 +5,6 @@
 • Perfil musical: 62 estilos para elegir.
 • Las historias, los cumpleaños y los moods se actualizan solos, sin esperar a una nueva versión.
 • Spotify: muchos más moods se abren directamente en su playlist.
+• MoodMix: con Spotify, un botón abre la playlist más parecida a tu mezcla.
 • La ayuda, la política de privacidad y el correo de acceso están disponibles en español, francés e inglés.
 • El teclado se cierra al desplazarte por los resultados de búsqueda.

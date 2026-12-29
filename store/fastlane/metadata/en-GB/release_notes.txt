@@ -5,5 +5,6 @@
 • Music profile: 62 styles to choose from.
 • Stories, birthdays and moods now refresh on their own, without waiting for a new version.
 • Spotify: many more moods open straight on their playlist.
+• MoodMix: with Spotify, one button opens the playlist closest to your mix.
 • Help, privacy policy and sign-in email are available in English, French and Spanish.
 • The keyboard closes when you scroll through search results.
