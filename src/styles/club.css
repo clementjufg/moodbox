@@ -45,7 +45,6 @@
 [data-skin="club"] .code{border-radius:2px}
 
 /* Playlist */
-[data-skin="club"] .hero{border-radius:2px;box-shadow:0 0 0 1px #000,0 4px 0 rgba(0,0,0,.25)}
 [data-skin="club"] .tl li{border-bottom-color:var(--hair)}
 [data-skin="club"] .fav[aria-pressed="true"]{color:var(--led)}
 [data-skin="club"] .field{border-radius:2px;border-color:var(--silk);background:#f4f5f5}
@@ -73,7 +72,6 @@
 
 /* ---------- Surprise ---------- */
 [data-skin="club"] .sp-card{border-radius:2px;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1px var(--silk)}
-[data-skin="club"] .sp-card .hero{border-radius:0;box-shadow:0 1px 0 var(--silk)}
 [data-skin="club"] .sp-from{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
 
 /* ---------- Style ---------- */

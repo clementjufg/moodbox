@@ -1,4 +1,5 @@
 import { vinyleIcone } from './collection';
+import { pochette } from './disque';
 import { compte, quizCard } from './quiz';
 import { isNative, STORE_URL } from '../core/native';
 import { ecouteIci } from './lecteur-web';
@@ -122,7 +123,7 @@ export function screenPlaylist(): string {
   const rnd = m.tracks && m.tracks.length ? m.tracks[Math.floor(Math.random() * m.tracks.length)] : null;
   const pl = playlistBtn(m), open = st.tqOpen || !!st.tq;
   return '<div class="navbar"><button type="button" class="nav-back" data-back>' + BACK_ICON + esc(backLabel()) + '</button><span class="nav-title">' + esc(ROW_NAMES[Math.floor(st.sel / RS)]) + '</span></div>' +
-    '<div class="pl-tete"><div class="hero"><canvas data-cover="' + st.sel + '"></canvas></div>' +
+    '<div class="pl-tete">' + pochette(st.sel) +
     '<h2 class="pname">' + esc(m.name) + '</h2><p class="pdesc">' + esc(m.desc) + '</p>' +
     '<div class="pmeta">' + meter(m.energy) + ENERGY[m.energy] + (m.bpm ? ' · ' + esc(m.bpm) + ' bpm' : '') + '</div>' +
     '<div class="pact">' + pl +
@@ -175,7 +176,7 @@ export function pickSurprise(): void {
 export function screenSurprise(): string {
   if (!st.sp) pickSurprise();
   const sp = st.sp!, m = items[sp.i], t = m.tracks[sp.n];
-  return '<div class="sp"><div class="sp-card"><div class="hero"><canvas data-cover="' + sp.i + '"></canvas></div>' +
+  return '<div class="sp"><div class="sp-card">' + pochette(sp.i) +
     '<div class="sp-body"><div class="sp-from">' + tx('Tiré du mood {0}', esc(m.name)) + '</div><div class="sp-title">' + esc(t.title) + '</div><div class="sp-artist">' + esc(t.artist) + '</div>' + favTrackBtn(t) + '</div></div>' +
     '<div class="sp-actions"><a class="btn play wide" ' + listenAttrs(t) + '>' + PLAY_ICON + tx('Écouter') + onName() + '</a>' +
     '<button type="button" class="btn" data-again="1">' + SHUFFLE_ICON + tx('Un autre') + '</button><button type="button" class="btn" data-open="' + sp.i + '">' + tx('Voir le mood') + '</button></div>' +
