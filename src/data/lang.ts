@@ -532,7 +532,7 @@ export const DICO: Record<string, [en: string, es: string]> = {
   'Partager un mood ou un MoodMix': ['Share a mood or a MoodMix', 'Comparte un mood o un MoodMix'],
   'Voir Mood Box sur Instagram': ['See Mood Box on Instagram', 'Ver Mood Box en Instagram'],
   'Tes vinyles apparaîtront ici.': ['Your records will appear here.', 'Tus vinilos aparecerán aquí.'],
-  'Touche ton préféré : il s’affichera sur l’accueil et dans le lecteur.': ['Tap your favorite: it will show on the home screen and in the player.', 'Toca tu favorito: aparecerá en el inicio y en el reproductor.'],
+  'Touche ton préféré : il s’affichera sur l’accueil, et son motif sur les pochettes.': ['Tap your favorite: it will show on the home screen, and its pattern on the covers.', 'Toca tu favorito: aparecerá en el inicio, y su diseño en las portadas.'],
   'Mes vinyles': ['My records', 'Mis vinilos'],
   'Un quiz sans erreur donne un vinyle doré.': ['A perfect quiz gives a golden record.', 'Un quiz sin errores da un vinilo dorado.'],
   'Le logo se change dans l’app iPhone, avec le même compte.': ['Change the logo in the iPhone app, with the same account.', 'El logo se cambia en la app de iPhone, con la misma cuenta.'],

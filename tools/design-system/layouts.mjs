@@ -280,7 +280,7 @@ L.push({
   rows: [
     ['Mini-lecteur <code>.player</code>', '56 px, au-dessus des onglets : titre 14/19, artiste 12/16, précédent, pause, suivant, fermer (44 px chacun). Filet de progression 2 px en haut.'],
     ['Feuille <code>.ps</code>', '92 % de la hauteur au plus. Monte en 0,44 s, <code>cubic-bezier(.32,.72,0,1)</code>.'],
-    ['Pochette <code>.ps-cover</code>', 'Carrée, 70 % de la largeur, celle du mood, jamais celle de l’album ; le disque, à peine plus petit, en sort à moitié. C’est le vinyle choisi dans la collection, ou un disque noir à l’étiquette du mood tant qu’aucun n’est gagné. Ici, il tourne avec la musique (4 s par tour) et s’arrête en pause.'],
+    ['Pochette <code>.ps-cover</code>', 'Carrée, 70 % de la largeur, celle du mood, jamais celle de l’album ; le disque, à peine plus petit, en sort à moitié. Sa couleur change à chaque mood, toujours loin de celle de la pochette ; son motif est celui du vinyle choisi dans la collection, uni tant qu’aucun n’est gagné. Ici, il tourne avec la musique (4 s par tour) et s’arrête en pause.'],
     ['Position <code>.ps-time</code>', 'Piste de 4 px, poignée 16 px, zone tactile 44 px. Temps en mono, chiffres tabulaires.'],
     ['Commandes <code>.ps-ctl</code>', 'Trois zones de 56 px, gouttière 24. Lecture 40 px, les autres 28 px.'],
     ['À suivre <code>.ps-next</code>', 'Lignes de 52 px, 30 titres au plus.'],
