@@ -102,7 +102,7 @@ L.push({
   lead: 'Arrive en glissant depuis la droite. La barre de retour reste collée en haut de la zone d’écran pendant le défilement.',
   rows: [
     ['Retour <code>.navbar</code>', '48 px, collée en haut (<code>sticky</code>), fond panneau. Pilule retour 34 px avec le nom de l’écran précédent, titre de l’univers à côté.'],
-    ['Pochette <code>.ps-cover</code>', 'Carrée, 70 % de la largeur, la même partout ; le disque, à peine plus petit, en sort à moitié. C’est le vinyle choisi dans la collection, ou un disque noir à l’étiquette du mood tant qu’aucun n’est gagné.'],
+    ['Pochette <code>.ps-cover</code>', 'Carrée, 70 % de la largeur, avec son vinyle : voir Lecteur.'],
     ['Nom <code>.pname</code>', '56 px fixes : 24/28, deux lignes max, police d’affichage de l’univers.'],
     ['Description', '36 px fixes : 13/18, deux lignes max. Puis jauge d’énergie + bpm, 16 px.'],
     ['Actions <code>.pact</code>', 'Boutons de 40 px, gouttière 8. « Playlist » (<code>.btn.play</code>) n’apparaît que si la playlist existe sur l’appli choisie. Sinon « Titre au hasard » prend sa place et sa couleur. Puis trois carrés de 42 px : Favori, Partager, Filtrer.'],
