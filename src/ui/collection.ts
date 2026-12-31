@@ -31,7 +31,7 @@ export function screenCollection(): string {
     (nesAujourdhui().length ? moyen('data-anniv aria-haspopup="dialog"', tx('Partager un anniversaire'), gesteFait('anniv')) : '') +
     moyen('data-tab="moods"', tx('Partager un mood ou un MoodMix'), gesteFait('mood')) +
     moyen('data-insta href="' + INSTAGRAM_URL + '" target="_blank" rel="noopener"', tx('Voir Mood Box sur Instagram'), gesteFait('insta'), true) + '</div>';
-  h += '<div class="st-h">' + tx('Mes vinyles') + '</div><p class="st-note vy-aide">' + (choisi === null ? tx('Tes vinyles apparaîtront ici.') : tx('Touche ton préféré : il s’affichera sur l’accueil et dans le lecteur.')) + '</p>';
+  h += '<div class="st-h">' + tx('Mes vinyles') + '</div><p class="st-note vy-aide">' + (choisi === null ? tx('Tes vinyles apparaîtront ici.') : tx('Touche ton préféré : il s’affichera sur l’accueil, et son motif sur les pochettes.')) + '</p>';
   h += '<div class="vy-g">' + ORDRE.map((v) => {
     const a = aVinyle(v);
     return '<button type="button" class="vy" data-vinyle="' + v + '"' + (a ? ' aria-pressed="' + (v === choisi) + '"' : ' disabled') + ' aria-label="' + nomVinyle(v) + ', ' + (estDore(v) ? tx('vinyle doré') : a ? tx('dans ta collection') : tx('vinyle à trouver')) + '">' + vinyle(v) + '</button>';
