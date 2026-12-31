@@ -102,7 +102,7 @@ L.push({
   lead: 'Arrive en glissant depuis la droite. La barre de retour reste collée en haut de la zone d’écran pendant le défilement.',
   rows: [
     ['Retour <code>.navbar</code>', '48 px, collée en haut (<code>sticky</code>), fond panneau. Pilule retour 34 px avec le nom de l’écran précédent, titre de l’univers à côté.'],
-    ['Pochette <code>.hero</code>', 'Pleine largeur, ratio 16:8, arrondi <code>rec-radius</code> + 6.'],
+    ['Pochette <code>.ps-cover</code>', 'Carrée, 70 % de la largeur, avec son vinyle : voir Lecteur.'],
     ['Nom <code>.pname</code>', '56 px fixes : 24/28, deux lignes max, police d’affichage de l’univers.'],
     ['Description', '36 px fixes : 13/18, deux lignes max. Puis jauge d’énergie + bpm, 16 px.'],
     ['Actions <code>.pact</code>', 'Boutons de 40 px, gouttière 8. « Playlist » (<code>.btn.play</code>) n’apparaît que si la playlist existe sur l’appli choisie. Sinon « Titre au hasard » prend sa place et sa couleur. Puis trois carrés de 42 px : Favori, Partager, Filtrer.'],
@@ -187,7 +187,7 @@ L.push({
   summary: 'L’onglet Surprise : une seule carte avec la pochette du mood, le titre tiré au hasard, l’artiste et les actions Écouter / Relancer.',
   lead: 'Un écran, une carte, une décision. « Un autre » relance le tirage sans quitter l’écran.',
   rows: [
-    ['Carte <code>.sp-card</code>', 'Arrondi <code>rec-radius</code> + 8, ombre portée. Pochette 16:9 sans arrondi propre.'],
+    ['Carte <code>.sp-card</code>', 'Arrondi <code>rec-radius</code> + 8, ombre portée. Pochette carrée et vinyle, à 14 px du bord.'],
     ['Corps <code>.sp-body</code>', '150 px fixes, padding 12 / 14 / 14 : origine 16 px mono, titre 60 px (24/30, deux lignes), artiste 20 px.'],
     ['Actions <code>.sp-actions</code>', 'Grille 2 colonnes, gouttière 8 : « Écouter » sur toute la largeur, puis deux secondaires.'],
     ['Aide <code>.sp-hint</code>', '34 px, 12 px <code>ink-soft</code>.'],
@@ -280,7 +280,7 @@ L.push({
   rows: [
     ['Mini-lecteur <code>.player</code>', '56 px, au-dessus des onglets : titre 14/19, artiste 12/16, précédent, pause, suivant, fermer (44 px chacun). Filet de progression 2 px en haut.'],
     ['Feuille <code>.ps</code>', '92 % de la hauteur au plus. Monte en 0,44 s, <code>cubic-bezier(.32,.72,0,1)</code>.'],
-    ['Pochette <code>.ps-cover</code>', 'Carrée, 70 % de la largeur, celle du mood, jamais celle de l’album. Dès le premier vinyle gagné, elle se cale à gauche et le vinyle choisi, à peine plus petit, en sort à moitié : il tourne avec la musique (4 s par tour), s’arrête en pause.'],
+    ['Pochette <code>.ps-cover</code>', 'Carrée, 70 % de la largeur, celle du mood, jamais celle de l’album ; le disque, à peine plus petit, en sort à moitié. C’est le vinyle choisi dans la collection, ou un disque noir à l’étiquette du mood tant qu’aucun n’est gagné. Ici, il tourne avec la musique (4 s par tour) et s’arrête en pause.'],
     ['Position <code>.ps-time</code>', 'Piste de 4 px, poignée 16 px, zone tactile 44 px. Temps en mono, chiffres tabulaires.'],
     ['Commandes <code>.ps-ctl</code>', 'Trois zones de 56 px, gouttière 24. Lecture 40 px, les autres 28 px.'],
     ['À suivre <code>.ps-next</code>', 'Lignes de 52 px, 30 titres au plus.'],
@@ -554,14 +554,14 @@ D('Moods', 'Moods', 'Accueil, console à deux colonnes', 'L’accueil du jukebox
   ['Colonne de gauche', '248 px. Menu <code>.tab</code> en lignes de 42 px, puis univers <code>.uni</code> en lignes de 38 px.'],
   ['Cartes du jour <code>.hj-duo</code>', '2 colonnes, gouttière 16. Vignette 56 px, titre 17 px.'],
   ['Grille <code>.grid</code>', '5 colonnes, gouttière 22 / 18. 4 colonnes entre 960 et 1199 px. Largeur utile : 1400 px au plus.'],
-  ['Pochette <code>.cv</code>', 'Ratio 5:4 au lieu du carré, pour voir les dix moods sans défiler.'],
+  ['Pochette <code>.cv</code>', 'Carrée, comme sur téléphone.'],
   ['Tablette, 521 à 959 px', 'Navigation du mobile, sur toute la largeur ; grille à colonnes de 170 px au moins.'],
   ['Changement d’écran', 'Fondu court. Pas de glissé façon iPhone.'],
 ]);
 D('MoodPage', 'Page d’un mood', 'Fiche fixe, titres qui défilent', 'La page d’un mood sur ordinateur : la fiche reste en place à gauche, les 100 titres défilent à droite.', 'Le retour, la pochette et les actions sont toujours visibles, quel que soit le défilement.', [
   ['Fiche <code>.pl-tete</code>', '320 à 400 px, collante. 300 px entre 960 et 1199 px. Écart de 44 px avec les titres.'],
   ['Retour <code>.navbar</code>', '34 px, collant au-dessus de la fiche.'],
-  ['Pochette <code>.hero</code>', 'Ratio 16:11.'],
+  ['Pochette <code>.ps-cover</code>', 'Carrée avec son vinyle, dans la colonne de la fiche.'],
   ['Écouter ici <code>.ici</code>', 'Sous les actions, dans la fiche fixe : toujours visible.'],
   ['Titres <code>.tl li</code>', '56 px au lieu de 50. Titre 15 px, artiste 13 px. Survol : fond léger.'],
   ['Filtre <code>.tq-wrap</code>', 'S’ouvre au-dessus des titres, champ de 40 px.'],

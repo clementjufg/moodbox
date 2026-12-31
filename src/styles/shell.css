@@ -54,8 +54,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tab[aria-current="page"] svg{color:var(--accent)}
 @media (max-width:520px){.tabbar{padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
 .back{background:none;border:0;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:0 0 10px;cursor:pointer}
-.hero{border-radius:calc(var(--rec-radius) + 6px);overflow:hidden;position:relative;aspect-ratio:16/10;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.hero canvas{width:100%;height:100%;display:block}
 .pname{font-family:var(--display);font-style:var(--display-style);font-weight:var(--display-weight);text-transform:var(--display-tt);letter-spacing:var(--display-ls);font-size:calc(var(--display-size)*.72);line-height:1.05;margin:14px 0 4px;text-wrap:balance}
 .pdesc{color:var(--ink-soft);font-size:14px;margin:0 0 10px}
 .pmeta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}

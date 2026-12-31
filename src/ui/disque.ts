@@ -1,4 +1,5 @@
-import { aVinyle, estDore, PAR_SERIE, SERIES } from '../core/vinyles';
+import { items, PALS } from '../core/constants';
+import { aVinyle, estDore, PAR_SERIE, SERIES, vinyleChoisi } from '../core/vinyles';
 import { degradeOr } from './logos';
 
 /** Fond, motif, étiquette. */
@@ -40,3 +41,19 @@ export function disque(v: number, dore = false, classe = 'd'): string {
 
 /** Un vinyle gagné, dans sa version ; sinon un rond en pointillés. */
 export const vinyle = (v: number, classe?: string): string => (aVinyle(v) ? disque(v, estDore(v), classe) : '<span class="vy-vide"></span>');
+
+/** Disque noir à l'étiquette du mood, tant qu'aucun vinyle n'est gagné. */
+const disqueNoir = (rond: string): string => '<svg class="d" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#1b1d1f"/>' +
+  '<g fill="none" stroke="#f3eee6" stroke-width=".7" opacity=".2">' + [44, 39, 34, 29, 24].map((r) => '<circle cx="50" cy="50" r="' + r + '"/>').join('') + '</g>' +
+  '<path d="M50 6a44 44 0 0 1 31 13M50 94a44 44 0 0 1-31-13" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>' +
+  '<circle cx="50" cy="50" r="48.400" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.200"/>' +
+  '<circle cx="50" cy="50" r="17" fill="' + rond + '"/><circle cx="50" cy="50" r="3" fill="#131116"/></svg>';
+
+/** Trop proche du noir du disque pour servir d'étiquette. */
+const sombre = (c: string): boolean => [1, 3, 5].every((k) => parseInt(c.slice(k, k + 2), 16) < 100);
+
+/** Pochette d'un mood et son disque : le vinyle choisi dans la collection, sinon le noir. */
+export function pochette(i: number): string {
+  const v = vinyleChoisi(), [fond, motif] = PALS[(items[i].pal | 0) % PALS.length];
+  return '<div class="ps-cover"><canvas data-cover="' + i + '"></canvas>' + (v === null ? disqueNoir(sombre(fond) ? motif : fond) : vinyle(v)) + '</div>';
+}

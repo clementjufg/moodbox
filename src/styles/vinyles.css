@@ -71,11 +71,12 @@
 .qz-w .d{width:min(80%,96cqh);aspect-ratio:1;animation:qz .9s cubic-bezier(.2,.9,.2,1) both}
 @keyframes qz{from{transform:translateY(40%) scale(.7) rotate(-160deg);opacity:0}}
 
-/* Lecteur : le vinyle choisi dépasse de la pochette et tourne avec la musique. */
-/* Pochette carrée (70 % de la largeur) ; le disque, à peine plus petit, en sort à moitié. */
-.ps-cover.vy-on{position:relative;width:auto;aspect-ratio:10/7;overflow:visible;border-radius:0}
-.ps-cover.vy-on canvas{position:relative;z-index:1;width:70%;border-radius:4px;box-shadow:3px 0 10px rgba(0,0,0,.4)}
+/* Pochette d'un mood, partout la même : un carré (70 % de la largeur), et le disque, à peine plus petit, qui en sort à moitié. */
+.ps-cover{position:relative;aspect-ratio:10/7}
+.pl-tete .ps-cover{margin-bottom:12px}
+.ps-cover canvas{display:block;position:relative;z-index:1;width:70%;height:100%;border-radius:4px;box-shadow:3px 0 10px rgba(0,0,0,.4)}
 .ps-cover .d{position:absolute;right:0;top:2%;height:96%;aspect-ratio:1;animation:tourne 4s linear infinite paused}
+/* Dans le lecteur, il tourne avec la musique. */
 .joue .ps-cover .d{animation-play-state:running}
 @keyframes tourne{to{transform:rotate(360deg)}}
 
