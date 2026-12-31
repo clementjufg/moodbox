@@ -128,7 +128,7 @@
   },
   "warehouse": {
     "id": "4qgharxQQll9KBcvunEE4t",
-    "n": 90,
+    "n": 100,
     "img": "c11c4a58ea4d",
     "desc": "Sombre, hypnotique, stroboscope et fumée. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
@@ -248,7 +248,7 @@
   },
   "acid-a-fond": {
     "id": "0WasElPjeFt3SBKJ6NEo5N",
-    "n": 93,
+    "n": 100,
     "img": "bd3ddc632a96",
     "desc": "La 303 qui hurle, résonance au max. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com"
   },
@@ -323,5 +323,41 @@
     "n": 57,
     "desc": "Pour étudier : crépitements et accords jazz. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
     "img": "128419ea2d35"
+  },
+  "oldies": {
+    "id": "4c7EbVdGQDu6T4aZMQGSwc",
+    "n": 100,
+    "desc": "Rock'n'roll, doo-wop et twist : les pépites des années 50 et du début des 60s. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "9dd13de9d257"
+  },
+  "salsa": {
+    "id": "7v1Q7EHjumPjXS3ylCdqXu",
+    "n": 96,
+    "desc": "Cuivres, clave et percussions, de La Havane au Bronx. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "e3ee602e5661"
+  },
+  "afterwork": {
+    "id": "19PhkZ3ax5fu9eqWlyIf5a",
+    "n": 89,
+    "desc": "House chaleureuse pour décrocher du boulot. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "8f98fc79a72e"
+  },
+  "uk-garage": {
+    "id": "7tNA7R5PTezws7rONp1Zxv",
+    "n": 95,
+    "desc": "Rythmiques cassées, basses profondes, Londres la nuit. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "0358121f28f7"
+  },
+  "power-ballads": {
+    "id": "4uxpknKK9IL49FwnQiJqVv",
+    "n": 100,
+    "desc": "Briquets levés : les grandes ballades hard rock des années 80 et 90. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "1615ccb5ee1f"
+  },
+  "annees-50": {
+    "id": "0TU6P2jvwAX5YMy3kQDvhY",
+    "n": 100,
+    "desc": "Rock’n’roll, crooners et juke-box. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "8c3c131068d4"
   }
 }
