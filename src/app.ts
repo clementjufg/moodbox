@@ -3,7 +3,7 @@ import { ENERGY, items, ROW_NAMES, ROW_SKINS, RS, reduceMotion, type Skin } from
 import { loadPrefs, prefs, savePrefs, setPref, st, suitTelephone, type Snapshot } from './core/state';
 import { $, bpmRange } from './core/utils';
 import { onLang, tx, type Lang } from './core/i18n';
-import { avecBac, boutonsLcd, ecranBac, onLargeur, petitEcran, poseBac, screenBac, suitLecture, universDuMoment } from './ui/bac';
+import { avecBac, boutonsLcd, ecranBac, onLargeur, petitEcran, poseBac, quitteBac, screenBac, suitLecture, universDuMoment } from './ui/bac';
 import { drawCovers } from './ui/covers';
 import { fermeLecteur, joueMood, joueTitre, lecteurOuvert } from './ui/lecteur-web';
 import { openIntro, type IntroExit } from './ui/intro';
@@ -140,6 +140,7 @@ export function render(scrollTo = 0, anim?: Anim): void {
 function draw(scrollTo: number): void {
   if (st.tab === 'surprise' && !st.sp) pickSurprise();
   const bac = avecBac(), app = $('app'), avant = app.classList.contains('bac-on');
+  quitteBac(); // avant de toucher à la page : plus aucun défilement de l'ancien écran n'est écouté
   app.classList.toggle('bac-on', bac);
   if (!bac) app.classList.remove('lcd-off');
   applySkin();

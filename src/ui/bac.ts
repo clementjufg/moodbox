@@ -106,9 +106,31 @@ export function screenBac(): string {
 }
 
 let bac: HTMLElement | null = null, fiches: HTMLElement[] = [], haut = 390, oeil: ResizeObserver | null = null;
-/** Vrai pendant une remise en place : le défilement ne choisit alors pas de mood. */
-let fige = false;
-let sauve = 0, degel = 0, image = 0, doigt = false;
+let sauve = 0, image = 0, doigt = false;
+
+/**
+ * Places tenues, en pixels : un défileur remis en place y reste une seconde, ou jusqu'au prochain geste. Sans cela, Safari peut ramener
+ * un défileur aimanté tout neuf à son premier cran, et l'accueil rouvrait sur le premier univers.
+ */
+const tenus = new Map<HTMLElement, { x: number; y: number; fin: number }>();
+function tiens(el: HTMLElement, x: number, y: number): void {
+  tenus.set(el, { x, y, fin: performance.now() + 1000 });
+  el.scrollTo({ left: x, top: y, behavior: 'instant' });
+}
+/** Vrai si le défileur est tenu : ce défilement ne vient pas de la personne. S'il a bougé, on le remet. */
+function tenu(el: HTMLElement): boolean {
+  const t = tenus.get(el);
+  if (!t) return false;
+  if (performance.now() > t.fin) { tenus.delete(el); return false; } // VoiceOver fait défiler sans toucher l'écran
+  if (Math.abs(el.scrollLeft - t.x) + Math.abs(el.scrollTop - t.y) > 2) el.scrollTo({ left: t.x, top: t.y, behavior: 'instant' });
+  return true;
+}
+/** Un geste sur le bac : ce qui est sous le doigt redevient libre. */
+function lache(e: Event): void {
+  if (bac) tenus.delete(bac);
+  const rg = (e.target as Element).closest?.<HTMLElement>('.rang');
+  if (rg) tenus.delete(rg);
+}
 
 const corps = (r: number): HTMLElement => fiches[r].lastElementChild as HTMLElement;
 const rangee = (r: number): HTMLElement | null => corps(r).querySelector('.rang');
@@ -150,8 +172,10 @@ function peuple(r: number): void {
 function centre(i: number, doux: boolean): void {
   const rg = rangee(univers(i));
   if (!rg) return;
-  if (!doux) { fige = true; clearTimeout(degel); degel = window.setTimeout(() => { fige = false; }, 120); }
-  rg.scrollTo({ left: (i % RS) * cran(rg), behavior: glisse(doux) });
+  const x = (i % RS) * cran(rg);
+  if (!doux) { tiens(rg, x, 0); return; }
+  tenus.delete(rg);
+  rg.scrollTo({ left: x, behavior: glisse(true) });
 }
 
 /** Le disque du mood en cours sort de sa pochette et tourne ; les autres restent rangés. */
@@ -163,7 +187,7 @@ function tourne(): void {
 /** Place chaque fiche selon le défilement : celle du milieu s'ouvre, les autres se rangent. */
 function place(): void {
   if (!bac) return;
-  const p = Math.max(0, Math.min(fiches.length - 1, bac.scrollTop / PAS)), k = Math.round(p);
+  const y0 = tenu(bac) ? tenus.get(bac)!.y : bac.scrollTop, p = Math.max(0, Math.min(fiches.length - 1, y0 / PAS)), k = Math.round(p);
   const total = (fiches.length - 1) * ONGLET + haut;
   let y = -Math.max(0, Math.min(total - bac.clientHeight, (p - 1) * ONGLET));
   fiches.forEach((f, r) => {
@@ -175,7 +199,7 @@ function place(): void {
     corps(r).inert = r !== k;
     corps(r).style.visibility = loin < 0.99 ? '' : 'hidden'; // rangé, il dépasserait derrière les coins arrondis de la fiche suivante
     if (loin < 1.6) peuple(r);
-    else if (loin > 3) corps(r).replaceChildren();
+    else if (loin > 3 && corps(r).firstChild) { tenus.delete(rangee(r)!); corps(r).replaceChildren(); }
   });
   if (k === st.row) return;
   st.row = k;
@@ -184,7 +208,12 @@ function place(): void {
   garde();
 }
 
-const va = (r: number, doux = true): void => bac?.scrollTo({ top: r * PAS, behavior: glisse(doux) });
+function va(r: number, doux = true): void {
+  if (!bac) return;
+  if (!doux) { tiens(bac, 0, r * PAS); return; }
+  tenus.delete(bac);
+  bac.scrollTo({ top: r * PAS, behavior: glisse(true) });
+}
 
 /** Taille des pochettes selon la place libre, puis tout est remis où c'était. */
 function mesure(): void {
@@ -192,6 +221,7 @@ function mesure(): void {
   const r = st.row;
   haut = Math.max(290, Math.min(innerWidth > 600 ? 520 : 390, bac.clientHeight - ONGLET * 2));
   bac.style.setProperty('--h', haut + 'px');
+  tenus.clear();
   fiches.forEach((_, i) => corps(i).replaceChildren());
   va(r, false);
   place();
@@ -199,7 +229,7 @@ function mesure(): void {
 
 /** Branche le bac qui vient d'être dessiné. ouvre : touche sur le nom de l'univers déjà ouvert ; mood : sur la pochette du centre. */
 export function poseBac(sc: HTMLElement, ouvre: (r: number) => void, mood: (i: number) => void): void {
-  oeil?.disconnect();
+  quitteBac();
   bac = sc.querySelector<HTMLElement>('.bac');
   if (!bac) return;
   const b = bac;
@@ -211,8 +241,9 @@ export function poseBac(sc: HTMLElement, ouvre: (r: number) => void, mood: (i: n
   mesure();
   b.addEventListener('scroll', (e) => {
     const rg = e.target as HTMLElement;
+    if (b !== bac) return;
     if (rg === b) { if (!image) image = requestAnimationFrame(() => { image = 0; if (b === bac) place(); }); return; }
-    if (fige || !rg.classList.contains('rang')) return;
+    if (!rg.classList.contains('rang') || tenu(rg)) return;
     const r = +(rg.dataset.r ?? 0), i = r * RS + Math.max(0, Math.min(RS - 1, Math.round(rg.scrollLeft / cran(rg))));
     if (i === vedette(r)) return;
     prefs.bac[r] = i;
@@ -221,7 +252,9 @@ export function poseBac(sc: HTMLElement, ouvre: (r: number) => void, mood: (i: n
     infos(r);
     garde();
   }, { capture: true, passive: true });
-  b.addEventListener('touchstart', () => { doigt = isNative(); }, { passive: true });
+  b.addEventListener('touchstart', (e) => { doigt = isNative(); lache(e); }, { passive: true });
+  b.addEventListener('pointerdown', lache, { passive: true });
+  b.addEventListener('wheel', lache, { passive: true });
   b.addEventListener('click', (e) => {
     const t = e.target as Element, v = t.closest<HTMLElement>('[data-va]'), p = t.closest<HTMLElement>('[data-pochette]');
     doigt = false; // le toucher a déjà son retour haptique
@@ -238,6 +271,15 @@ export function poseBac(sc: HTMLElement, ouvre: (r: number) => void, mood: (i: n
   let h = b.clientHeight, w = b.clientWidth;
   oeil = new ResizeObserver(() => { if (b === bac && b.clientHeight && (b.clientHeight !== h || b.clientWidth !== w)) { h = b.clientHeight; w = b.clientWidth; mesure(); } });
   oeil.observe(b);
+}
+
+/** L'accueil laisse la place à un autre écran : un défilement encore en cours ne doit plus rien changer. */
+export function quitteBac(): void {
+  oeil?.disconnect();
+  cancelAnimationFrame(image);
+  image = 0;
+  tenus.clear();
+  bac = null;
 }
 
 /** La lecture a changé : boutons et disques suivent, sans redessiner le bac. */
