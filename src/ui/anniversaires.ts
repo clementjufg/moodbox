@@ -28,6 +28,12 @@ export function annivCard(): string {
     (n > 1 ? tx('{0} fête ses {1} ans, et {2} autres', nom, ans, n) : n ? tx('{0} fête ses {1} ans, et 1 autre', nom, ans) : tx('{0} fête ses {1} ans', nom, ans)) + '</b></span></button>';
 }
 
+/** Tuile de l'accueil du téléphone : le premier artiste du jour. */
+export function annivCourt(): string {
+  const l = nesAujourdhui(), a = l[0];
+  return a ? '<button type="button" class="jr anni" data-anniv aria-haspopup="dialog" aria-label="' + esc((l.length > 1 ? tx('Anniversaires du jour') : tx('Anniversaire du jour')) + ' : ' + l.map((x) => x.nom).join(', ')) + '"><span>' + tx('Anniversaire') + '</span><b>' + esc(a.nom) + '</b></button>' : '';
+}
+
 /** Feuille du jour : chaque artiste avec un morceau à lancer. Les clics de lecture sont ceux de l'app (src/app.ts). */
 export function openAnniversaires(host: HTMLElement, onShare: (a: Anniversaire) => void): void {
   const l = nesAujourdhui();

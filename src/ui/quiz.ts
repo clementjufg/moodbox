@@ -16,6 +16,12 @@ export function quizCard(): string {
     '<span><small>' + (fait ? tx('Quiz du jour fait') : tx('Le quiz du jour')) + '</small><b>' + (fait ? tx('Prochain quiz demain') : tx('3 questions, 1 vinyle à gagner')) + '</b></span></button>';
 }
 
+/** Tuile de l'accueil du téléphone ; le quiz fait, elle mène aussi à la collection. */
+export function quizCourt(): string {
+  const fait = quizFait();
+  return '<button type="button" class="jr quiz" ' + (fait ? 'data-tab="collection"' : 'data-quiz aria-haspopup="dialog"') + '><span>Quiz</span><b>' + (fait ? tx('À demain') : tx('{0} questions', NB)) + '</b></button>';
+}
+
 /** « 12 vinyles sur 60 ». */
 export const compte = (): string => { const n = nbVinyles(); return n === 1 ? tx('1 vinyle sur {0}', NB_VINYLES) : tx('{0} vinyles sur {1}', n, NB_VINYLES); };
 /** Ce qui reste avant le prochain logo ; vide quand tout est débloqué. */

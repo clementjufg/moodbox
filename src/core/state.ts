@@ -34,6 +34,10 @@ export interface Prefs {
   last: { tab: Tab; row: number; sel: number } | null;
   /** Plateforme d'écoute ; null = pas encore choisie (demandée au premier titre). */
   platform: Platform | null;
+  /** Dernier titre lancé (mood i, rang n), pour « Reprendre ». */
+  reprise: { i: number; n: number } | null;
+  /** Mood au centre de chaque univers, sur l'accueil du téléphone. */
+  bac: number[];
   /** Langue choisie d'un drapeau ; null = celle du téléphone. */
   lang: Lang | null;
 }
@@ -41,7 +45,7 @@ export interface Prefs {
 const PK = 'moodbox-mobile-prefs';
 
 const store: Storage | null = (() => { try { return localStorage; } catch { return null; } })();
-const fresh = (): Prefs => ({ skin: 'auto', anim: true, recent: [], last: null, platform: null, lang: null });
+const fresh = (): Prefs => ({ skin: 'auto', anim: true, recent: [], last: null, platform: null, reprise: null, bac: [], lang: null });
 export const prefs: Prefs = fresh();
 
 const isPlatform = (p: unknown): p is Platform => p === 'apple' || p === 'spotify' || p === 'deezer';
@@ -59,6 +63,8 @@ export function loadPrefs(): void {
     if (Array.isArray(p.recent)) prefs.recent = p.recent.filter((i: number) => i >= 0 && i < items.length).slice(0, 8);
     if (isPlatform(p.platform)) prefs.platform = p.platform;
     if (isLang(p.lang)) prefs.lang = p.lang;
+    if (items[p.reprise?.i]?.tracks[p.reprise.n]) prefs.reprise = { i: p.reprise.i, n: p.reprise.n };
+    if (Array.isArray(p.bac)) p.bac.slice(0, 10).forEach((i: unknown, r: number) => { if (Number.isInteger(i) && items[i as number]) prefs.bac[r] = i as number; });
     if (p.last && p.last.sel >= 0 && p.last.sel < items.length) prefs.last = p.last;
   } catch { /* stockage indisponible */ } finally { suitTelephone(); }
 }

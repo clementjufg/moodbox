@@ -1,0 +1,74 @@
+/* ---------- Accueil du téléphone : les univers rangés dans un bac, leurs moods de gauche à droite (src/ui/bac.ts) ---------- */
+
+/* En-tête : sa hauteur suit l'écran LCD, éteint tant que rien n'a joué. */
+.app.bac-on .top,.app.bac-on .top.compact{height:auto;padding-bottom:10px;box-shadow:none;transition:none}
+.app.bac-on .brandline{margin-bottom:8px}
+.app.bac-on .top .lcd{height:72px;transition:none}
+.app.bac-on .top .scope{height:20px;margin-top:0;opacity:1;transition:none}
+.app.bac-on .lcd-row,.app.bac-on .lcd-name{padding-right:60px}
+.app.lcd-off .top{padding-bottom:0}
+.app.lcd-off .lcd,.app.lcd-off .lcd-b{display:none}
+.lcd-b{display:none}
+.app.bac-on .lcd-b{display:block;position:absolute;left:14px;right:14px;bottom:10px;height:72px}
+.lcd-o{position:absolute;inset:0;width:100%;padding:0;border:0;border-radius:10px;background:none;cursor:pointer}
+.lcd-p{position:absolute;right:12px;top:12px;width:48px;height:48px;padding:0;border:0;border-radius:var(--mb-btn-radius);display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);cursor:pointer;-webkit-touch-callout:none}
+.lcd-p svg{width:22px;height:22px}
+/* L'écran LCD tient lieu de lecteur réduit. Seul « En entier » (site, extraits) a encore besoin de la barre. */
+.app.bac-on .player:not(:has(.pl-ent)){display:none}
+
+.app.bac-on .screen{display:flex;flex-direction:column;padding:0;overflow:hidden}
+
+/* Le quotidien, toujours visible */
+.jour{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:2px 14px 10px}
+.jr{height:54px;padding:0 10px;border:0;border-radius:8px;color:#1b1d1f;font-family:var(--body);text-align:left;cursor:pointer}
+.jr.hist{background:#ff8a3d}.jr.anni{background:#ffd23f}.jr.quiz{background:#9cc2ff}
+.jr span,.jr b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jr span{font-size:13px;line-height:17px}
+.jr b{font-size:16px;line-height:20px;font-weight:600}
+
+/* Le bac : un défilement aimanté ; la pile reste en place et ses fiches glissent. */
+.bac{position:relative;flex:1;min-height:0;overflow-y:scroll;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none}
+.bac::-webkit-scrollbar,.rang::-webkit-scrollbar{display:none}
+.pile{position:sticky;top:0;height:100%;overflow:hidden;overflow:clip}
+.crans i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
+.fiche{position:absolute;left:0;right:0;top:0;height:calc(var(--h) + 130px);border-radius:14px 14px 0 0;background:var(--fond);color:var(--encre);box-shadow:0 -3px 8px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35);will-change:transform}
+.onglet{display:flex;align-items:center;gap:10px;width:100%;height:46px;padding:0 16px;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.onglet i{flex:none;width:18px;font:600 12px/1 var(--mono);color:var(--doux)}
+.onglet .nom{flex:1;min-width:0;font:var(--nom);text-transform:var(--casse,none);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onglet .ps-cover{flex:none;width:43px;transition:opacity .2s}
+.onglet .ps-cover canvas{border-radius:2px;box-shadow:none}
+.ouverte .onglet .ps-cover{opacity:0}
+
+/* Les moods de l'univers ouvert */
+.corps{padding:2px 16px 0}
+.rang{display:flex;gap:18px;margin:0 -16px;padding:0 calc(50% + 16px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pd{flex:none;width:var(--l);padding:0;border:0;background:none;scroll-snap-align:center;cursor:pointer}
+.pd:first-child{margin-left:calc(var(--l)/-2)}
+.pd:last-child{margin-right:calc(var(--l)/-2)}
+.pd:focus-visible{outline-offset:-3px}
+.pd .d{transition:right .5s cubic-bezier(.2,.8,.2,1)}
+.pd.joue .d{right:-6%}
+.infos .titre{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.infos h2{flex:1;min-width:0;margin:0;font:600 21px/25px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.infos .titre span{flex:none;font:400 13px/1 var(--mono);color:var(--doux)}
+.infos p{margin:0 0 10px;font-size:15px;line-height:19px;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r2,.r3{display:grid;gap:10px}
+.r2{grid-template-columns:1.35fr 1fr}
+.r3{grid-template-columns:1fr 2fr 1fr}
+.infos .btn{height:50px;font-size:13px;letter-spacing:.06em;gap:10px}
+.infos .btn svg{width:20px;height:20px}
+/* Filet clair, le même partout : sans lui, un bouton noir disparaît sur un univers sombre. */
+.infos .btn:not(.play){box-shadow:0 3px 0 var(--btn-shadow),inset 0 0 0 1px rgba(255,255,255,.34)}
+@media (prefers-reduced-motion:reduce){.pd .d,.onglet .ps-cover{transition:none}}
+
+/* Le look de chaque univers, rangé comme ouvert : mêmes fonds et mêmes lettres que skins.css. */
+.fiche[data-s="veille"]{--fond:linear-gradient(#1b2342,#131a33),#151213;--encre:#e4e8f7;--doux:#9ca7cc;--nom:italic 600 27px/1.35 'Cormorant Garamond',Georgia,serif}
+.fiche[data-s="lounge"]{--fond:linear-gradient(#f5ead2,#e7d6b3),#e6e6e2;--encre:#2e1c10;--doux:#6e5440;--nom:900 19px/1.35 Fraunces,Georgia,serif}
+.fiche[data-s="velours"]{--fond:linear-gradient(#24121a,#170b11),#151213;--encre:#f2e6dc;--doux:#b59a8f;--nom:italic 600 27px/1.35 'Cormorant Garamond','Playfair Display',Georgia,serif}
+.fiche[data-s="club"]{--fond:linear-gradient(#eceeef 0%,#cdd0d2 45%,#a7abae 100%),#e6e6e2;--encre:#1b1d1f;--doux:#4b5056;--nom:400 18px/1.35 Michroma,Eurostile,'Arial Black',sans-serif;--casse:uppercase}
+.fiche[data-s="overdrive"]{--fond:repeating-linear-gradient(45deg,rgba(255,255,255,0.035) 0px,rgba(255,255,255,0.035) 1px,rgba(0,0,0,0) 1px,rgba(0,0,0,0) 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,0.28) 0px,rgba(0,0,0,0.28) 1px,rgba(0,0,0,0) 1px,rgba(0,0,0,0) 3px),linear-gradient(#1f1b1a,#100e0e),#151213;--encre:#efe6d0;--doux:#b5a78b;--nom:400 31px/1.35 'Pirata One',UnifrakturMaguntia,Georgia,serif}
+.fiche[data-s="projection"]{--fond:linear-gradient(#17161a,#0e0d10),#151213;--encre:#f1ece0;--doux:#a39b88;--nom:700 20px/1.35 Oswald,'Arial Narrow',sans-serif;--casse:uppercase}
+.fiche[data-s="concert"]{--fond:linear-gradient(#fbf6e8,#efe5cc),#e6e6e2;--encre:#2a1712;--doux:#6e5a4a;--nom:italic 700 19px/1.35 'Playfair Display',Georgia,serif}
+.fiche[data-s="calendrier"]{--fond:#ffffff;--encre:#2b2340;--doux:#7a6f8f;--nom:800 22px/1.35 'Baloo 2','Trebuchet MS',sans-serif}
+.fiche[data-s="chrome"]{--fond:linear-gradient(#fdf6e7,#f3e6cc),#e6e6e2;--encre:#1f2a33;--doux:#5e6b74;--nom:400 19px/1.35 Righteous,'Arial Black',sans-serif}
+.fiche[data-s="block"]{--fond:radial-gradient(circle at 15% 20%,rgba(0,0,0,0.06) 0px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0) 3px),linear-gradient(#d9d9d4,#c4c4be),#e6e6e2;--encre:#141414;--doux:#4a4a48;--nom:400 18px/1.35 Bungee,'Arial Black',sans-serif;--casse:uppercase}

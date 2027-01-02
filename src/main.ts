@@ -12,6 +12,7 @@ import './styles/histoire.css';
 import './styles/vinyles.css';
 import './styles/univers.css';
 import './styles/launch.css';
+import './styles/bac.css';
 import './styles/ordinateur.css';
 import { start } from './app';
 

@@ -40,6 +40,7 @@ src/
     scope.ts               oscilloscope du LCD
     covers.ts              pochettes génératives
     intro.ts               page d'accueil animée
+    bac.ts                 accueil du téléphone : univers de haut en bas, moods de gauche à droite
   moodmix/
     engine.ts              évènements, questions, composition des 100 titres
     ui.ts                  écrans et état du MoodMix, mix gardés

@@ -24,6 +24,12 @@ export function histoireCard(court = false): string {
     '<span><small>' + (court ? tx('L’histoire du jour') : tx('L’histoire du jour · 1 min')) + '</small><b>' + esc(h.title) + '</b></span></button>';
 }
 
+/** Tuile de l'accueil du téléphone : le morceau dont parle l'histoire. */
+export function histoireCourte(): string {
+  const h = histoireDuJour();
+  return '<button type="button" class="jr hist" data-hj aria-label="' + esc(tx('L’histoire du jour') + ' : ' + h.title) + '"><span>' + tx('Histoire') + '</span><b>' + esc(h.track) + '</b></button>';
+}
+
 const art = (a: Art, mood: number): string => '<div class="hj-art ' + a + '">' + (a === 'cover' ? '<canvas data-cover="' + mood + '" data-live></canvas>' : DESSINS[a].svg()) + '</div>';
 
 /* ---------- Lecture ---------- */

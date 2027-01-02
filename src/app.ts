@@ -3,6 +3,7 @@ import { ENERGY, items, ROW_NAMES, ROW_SKINS, RS, reduceMotion, type Skin } from
 import { loadPrefs, prefs, savePrefs, setPref, st, suitTelephone, type Snapshot } from './core/state';
 import { $, bpmRange } from './core/utils';
 import { onLang, tx, type Lang } from './core/i18n';
+import { avecBac, boutonsLcd, ecranBac, onLargeur, petitEcran, poseBac, screenBac, suitLecture, universDuMoment } from './ui/bac';
 import { drawCovers } from './ui/covers';
 import { fermeLecteur, joueMood, joueTitre, lecteurOuvert } from './ui/lecteur-web';
 import { openIntro, type IntroExit } from './ui/intro';
@@ -13,11 +14,11 @@ import { loadLiens, majLiens } from './core/liens';
 import type { Platform, Track } from './core/types';
 import { frame, initScope, readScope, resizeScope, scopeTarget } from './ui/scope';
 import {
-  favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenProfile, screenSearch, screenStyle, screenSurprise, searchHtml, wishMail, tracksHtml, univers,
+  favMoodBtn, filteredTracks, pickSurprise, screenLibrary, screenMix, screenMoods, screenPlaylist, screenProfile, screenSearch, screenStyle, screenSurprise, screenUnivers, searchHtml, wishMail, tracksHtml, univers,
 } from './ui/screens';
 import { clearPlayed, favLabel, pushPlayed, refOf, toggleFav } from './core/library';
 import { compteApple, deconnecteApple } from './core/apple-web';
-import { closePlayer, control, enEntier, now, onPlayer, openNow, playHere, playsHere, refresh } from './core/player';
+import { closePlayer, control, current, enEntier, now, onPlayer, openNow, playHere, playsHere, refresh } from './core/player';
 import { markPlaying, openPlayerSheet, renderPlayer } from './ui/player';
 import { openLaunch } from './ui/launch';
 import { onRemoteChange, startSync } from './core/account';
@@ -45,7 +46,8 @@ import { mxAfter, mxClick, mxGenerate, mxRestore, mxs, mxSave, mxText } from './
 function skinFor(): Skin {
   if (prefs.skin !== 'auto') return prefs.skin;
   if (st.tab === 'mix' && mxs.step === 'result' && mxs.res) return ROW_SKINS[Math.floor(mxs.res.dom / RS)];
-  return ROW_SKINS[['moods', 'collection', 'rewards'].includes(st.tab) ? st.row : Math.floor(st.sel / RS)];
+  if (avecBac()) return 'club'; // le bac garde un cadre neutre : chaque univers y porte déjà son look
+  return ROW_SKINS[['moods', 'univers', 'collection', 'rewards'].includes(st.tab) ? st.row : Math.floor(st.sel / RS)];
 }
 
 function applySkin(): void {
@@ -59,6 +61,7 @@ function applySkin(): void {
 /** Écran LCD du haut : code, nom et tempo du mood (ou du MoodMix). */
 function renderTop(): void {
   if (st.tab === 'mix') {
+    $('lcd-b').innerHTML = '';
     const done = mxs.step === 'result' && mxs.res;
     $('llab').textContent = 'MoodMix';
     $('lcode').textContent = '';
@@ -67,6 +70,8 @@ function renderTop(): void {
     scopeTarget(items[done ? mxs.res!.dom : st.sel], false);
     return;
   }
+  if (avecBac()) { ecranAccueil(); return; }
+  $('lcd-b').innerHTML = '';
   const m = items[st.sel], sp = st.tab === 'surprise' ? st.sp : null;
   const lcd = (lab: string, mid: string, name: string, right: string) => {
     $('llab').textContent = lab; $('lcode').textContent = mid; $('lname').textContent = name; $('lbpm').textContent = right;
@@ -82,10 +87,23 @@ function renderTop(): void {
   scopeTarget(m);
 }
 
+/** Accueil du téléphone : l'écran LCD s'allume quand un titre joue ou attend d'être repris. */
+function ecranAccueil(): void {
+  const e = ecranBac(), app = $('app'), change = app.classList.contains('lcd-off') === !!e;
+  app.classList.toggle('lcd-off', !e);
+  if (change) resizeScope();
+  const pose = (id: string, s: string) => { if ($(id).textContent !== s) $(id).textContent = s; }; // lu par VoiceOver seulement s'il change
+  pose('llab', e?.etat ?? ''); pose('lcode', ''); pose('lname', e?.titre ?? ''); pose('lbpm', '');
+  const b = $('lcd-b'), focus = b.contains(document.activeElement) ? document.activeElement!.className : '';
+  b.innerHTML = boutonsLcd();
+  if (focus) b.querySelector<HTMLElement>('.' + focus)?.focus();
+  if (e) scopeTarget(items[e.mood]);
+}
+
 function renderTabs(): void {
   // Une page de mood ou Ma sélection s'ouvrent depuis Moods ou Profil : l'onglet de départ reste allumé.
   const own = st.tab === 'style' || st.hist[0]?.tab === 'profile';
-  const cur = own ? 'profile' : ['playlist', 'library', 'collection', 'rewards'].includes(st.tab) ? 'moods' : st.tab;
+  const cur = own ? 'profile' : ['playlist', 'univers', 'library', 'collection', 'rewards'].includes(st.tab) ? 'moods' : st.tab;
   document.querySelectorAll('.tabbar [data-tab]').forEach((b) => {
     if (b.getAttribute('data-tab') === cur) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
@@ -94,7 +112,7 @@ function renderTabs(): void {
 }
 
 const SCREENS: Record<Tab, () => string> = {
-  moods: screenMoods, playlist: screenPlaylist, mix: screenMix, search: screenSearch, surprise: screenSurprise, profile: screenProfile, style: screenStyle, library: screenLibrary, collection: screenCollection, rewards: screenRewards,
+  moods: screenMoods, playlist: screenPlaylist, mix: screenMix, search: screenSearch, surprise: screenSurprise, profile: screenProfile, style: screenStyle, library: screenLibrary, collection: screenCollection, rewards: screenRewards, univers: screenUnivers,
 };
 
 export type Anim = 'in' | 'back' | 'fade';
@@ -121,12 +139,16 @@ export function render(scrollTo = 0, anim?: Anim): void {
 
 function draw(scrollTo: number): void {
   if (st.tab === 'surprise' && !st.sp) pickSurprise();
+  const bac = avecBac(), app = $('app'), avant = app.classList.contains('bac-on');
+  app.classList.toggle('bac-on', bac);
+  if (!bac) app.classList.remove('lcd-off');
   applySkin();
   renderTop();
+  if (avant !== bac) resizeScope();
   renderTabs();
   const sc = $('screen');
   sc.dataset.ecran = st.tab;
-  sc.innerHTML = SCREENS[st.tab]();
+  sc.innerHTML = bac ? screenBac() : SCREENS[st.tab]();
   sc.scrollTop = scrollTo;
   compactTop(sc.scrollTop > 40);
 
@@ -139,6 +161,7 @@ function draw(scrollTo: number): void {
   $('sq')?.addEventListener('input', (e) => { st.q = (e.target as HTMLInputElement).value; $('sres').innerHTML = searchHtml(); markPlaying(); requestAnimationFrame(drawCovers); });
   // Synchrone : la capture de la transition doit voir les pochettes déjà dessinées.
   drawCovers();
+  if (bac) poseBac(sc, openUnivers, openMood);
   markPlaying();
   if (st.tab === 'mix') requestAnimationFrame(() => mxAfter(sc, mxs, '--accent'));
 }
@@ -151,8 +174,24 @@ function snap(): Snapshot {
 
 /** Mémorise le dernier écran pour le retrouver à la prochaine ouverture. */
 function remember(): void {
-  prefs.last = { tab: ['mix', 'surprise', 'collection', 'rewards'].includes(st.tab) ? 'moods' : st.tab === 'style' ? 'profile' : st.tab, row: st.row, sel: st.sel };
+  prefs.last = { tab: ['mix', 'surprise', 'univers', 'collection', 'rewards'].includes(st.tab) ? 'moods' : st.tab === 'style' ? 'profile' : st.tab, row: st.row, sel: st.sel };
   savePrefs();
+}
+
+/** Grille des 10 moods d'un univers, depuis le bac. */
+function openUnivers(r: number): void {
+  st.hist.push(snap());
+  st.row = r;
+  st.tab = 'univers';
+  render(0, 'in');
+}
+
+/** Un titre est lancé : il rejoint les écoutes récentes, et c'est lui qu'on reprendra. */
+function note(t: Listenable): void {
+  pushPlayed(t);
+  const r = refOf(t);
+  if (r) { prefs.reprise = r; savePrefs(); }
+  setTimeout(() => { if (avecBac()) ecranAccueil(); }); // après l'ouverture du lien touché, qui est peut-être sur l'écran LCD
 }
 
 function openMood(i: number): void {
@@ -241,6 +280,8 @@ type Listenable = NonNullable<ReturnType<typeof trackOf>>;
 
 /** Suite de la lecture : la liste touchée, sinon (hasard, surprise) le mood du titre dans le désordre. */
 function queueFor(a: Element, t: Listenable): Listenable[] {
+  const suite = a.getAttribute('data-suite');
+  if (suite) return items[+suite].tracks; // « Écouter » du bac : tout le mood, dans l'ordre
   const list = a.closest('ol');
   if (list) return [...list.querySelectorAll('a[data-listen]')].map((x) => trackOf(+(x.getAttribute('data-listen') ?? -1))).filter((x): x is Listenable => !!x);
   const ref = refOf(t), rest: Track[] = ref ? items[ref.i].tracks.filter((x) => x !== t) : [];
@@ -255,10 +296,10 @@ function onClick(e: MouseEvent): void {
   const listen = target.closest('a[data-listen]');
   if (listen) {
     const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1));
-    if (tr && prefs.platform) pushPlayed(tr);
+    if (tr && prefs.platform) note(tr);
     if (tr?.sp && lecteurOuvert() && !playsHere(tr)) { // le lecteur de la page est ouvert : le titre y joue, sans nouvel onglet
       e.preventDefault();
-      if (!prefs.platform) pushPlayed(tr);
+      if (!prefs.platform) note(tr);
       const l = items[st.sel].tracks, k = st.tab === 'playlist' ? l.findIndex((x) => x === tr) : -1;
       joueTitre(tr as Track, k < 0 ? [] : l.slice(k + 1));
       return;
@@ -274,7 +315,7 @@ function onClick(e: MouseEvent): void {
   const ici = target.closest('[data-ici]');
   if (ici) {
     const m = items[+(ici.getAttribute('data-ici') ?? 0)], t = m.tracks.find(playsHere);
-    if (t) { pushPlayed(t); if (lecteurOuvert()) fermeLecteur(); void playHere(t, m.tracks); }
+    if (t) { note(t); if (lecteurOuvert()) fermeLecteur(); void playHere(t, m.tracks); }
     else { if (now) closePlayer(); joueMood(m); }
     return;
   }
@@ -321,7 +362,7 @@ function onClick(e: MouseEvent): void {
     return;
   }
   if (target.closest('[data-filter]')) { toggleFilter(); return; }
-  if (target.closest('[data-clear-played]')) { clearPlayed(); render($('screen').scrollTop); return; }
+  if (target.closest('[data-clear-played]')) { clearPlayed(); prefs.reprise = null; savePrefs(); render($('screen').scrollTop); return; }
   const acc = target.closest('[data-acc]');
   if (acc) { onAccount(acc.getAttribute('data-acc') || ''); return; }
   const mix = target.closest('[data-mix]');
@@ -336,14 +377,14 @@ function onClick(e: MouseEvent): void {
   if (listen && !prefs.platform) {
     // Premier titre : on demande la plateforme, puis on ouvre le morceau dessus.
     e.preventDefault();
-    const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1)), queue = tr ? queueFor(listen, tr) : [];
+    const tr = trackOf(+(listen.getAttribute('data-listen') ?? -1)), queue = tr ? queueFor(listen, tr) : [], suite = listen.getAttribute('data-suite');
     openPlatformSheet($('app'), (p) => {
       setPlatform(p);
       if (!tr) return;
-      pushPlayed(tr);
+      note(tr);
       openConnexion(p, $('app'), () => {
         if (playsHere(tr)) void playHere(tr, queue);
-        else window.open(linkOn(p, tr), '_blank', 'noopener');
+        else window.open((suite && playlistOn(p, items[+suite])) || linkOn(p, tr), '_blank', 'noopener');
       });
     });
     return;
@@ -494,6 +535,14 @@ function majSite(): void {
   });
 }
 
+/** Le lecteur a changé : barre, accueil et titre à reprendre suivent. */
+function lecture(): void {
+  renderPlayer();
+  const t = now?.playing ? current() : null, r = t && refOf(t);
+  if (r && (r.i !== prefs.reprise?.i || r.n !== prefs.reprise.n)) { prefs.reprise = r; savePrefs(); }
+  if (avecBac() && $('app').classList.contains('bac-on')) { ecranAccueil(); suitLecture(); }
+}
+
 let planT = 0;
 /** Textes posés dans index.html, et notifications déjà programmées : ils suivent la langue. */
 onLang((l) => {
@@ -638,7 +687,7 @@ function bindSwipeBack(app: HTMLElement): void {
   let sx: number | null = null, sy = 0;
   app.addEventListener('touchstart', (e) => {
     const r = app.getBoundingClientRect(), t = e.touches[0];
-    const can = st.tab === 'playlist' || ['library', 'style', 'collection', 'rewards'].includes(st.tab) || (st.tab === 'mix' && mxs.step !== 'event' && mxs.step !== 'gen');
+    const can = st.tab === 'playlist' || ['univers', 'library', 'style', 'collection', 'rewards'].includes(st.tab) || (st.tab === 'mix' && mxs.step !== 'event' && mxs.step !== 'gen');
     sx = t.clientX - r.left < 28 && can ? t.clientX : null;
     sy = t.clientY;
   }, { passive: true });
@@ -676,6 +725,9 @@ export function start(): void {
     st.row = prefs.last.row;
     st.sel = prefs.last.sel;
     st.tab = prefs.last.tab === 'playlist' ? 'moods' : prefs.last.tab === 'style' ? 'profile' : prefs.last.tab;
+  } else if (petitEcran()) {
+    st.row = universDuMoment();
+    st.sel = st.row * RS;
   }
   document.addEventListener('click', onClick);
   document.addEventListener('input', onProfileInput);
@@ -693,7 +745,8 @@ export function start(): void {
   bindSwipeBack($('app'));
   bindClavier($('app'));
   onRemoteChange(onRemote);
-  onPlayer(renderPlayer);
+  onPlayer(lecture);
+  onLargeur(() => { if (st.tab === 'moods') render(); });
   startSync();
   majSite();
   initScope(items[st.sel]);
@@ -701,7 +754,8 @@ export function start(): void {
   readScope();
   // Lien partagé : on ouvre directement le mood ou le mix, sans la présentation.
   let direct = openShared();
-  openLaunch(() => { if (!direct) openIntro($('app'), introClose, { surprise: true, mix: true, onPlatform: (p) => openConnexion(p, $('app')) }); });
+  // Sur téléphone, le bac se comprend seul : la présentation reste sous le « ? ».
+  openLaunch(() => { if (!direct && !petitEcran()) openIntro($('app'), introClose, { surprise: true, mix: true, onPlatform: (p) => openConnexion(p, $('app')) }); });
   onWidgetMood((id) => {
     const i = items.findIndex((m) => m.id === id);
     if (i < 0) return;

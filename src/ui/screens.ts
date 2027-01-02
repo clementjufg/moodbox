@@ -56,6 +56,20 @@ const collectionLink = (): string => homeLink('collection', vinyleIcone(), tx('M
 export const univers = (): string => ROW_NAMES.map((n, r) => '<button type="button" data-row="' + r + '" aria-pressed="' + (st.row === r) + '"><i aria-hidden="true">' +
   SW[ROW_SKINS[r]].map((c) => '<b style="background:' + c + '"></b>').join('') + '</i>' + n + '</button>').join('');
 
+/** Les 10 moods de l'univers affiché. */
+function grille(): string {
+  let h = '<h2 class="rowtitle">' + ROW_NAMES[st.row] + '</h2><div class="grid" id="grid">';
+  for (let i = st.row * RS; i < Math.min(items.length, st.row * RS + RS); i++) {
+    const m = items[i], n = trackCount(m);
+    h += '<button type="button" class="card" data-open="' + i + '"><div class="cv"><canvas data-cover="' + i + '"></canvas></div><div class="t"><b>' + esc(m.name) + '</b><span>' + meter(m.energy) +
+      (n ? (m.bpm ? esc(m.bpm) + ' bpm' : tx('{0} titres', n)) : tx('à venir')) + '</span></div></button>';
+  }
+  return h + '</div>';
+}
+
+/** Un univers, ouvert depuis le bac de l'accueil. */
+export const screenUnivers = (): string => navbar(tx('Univers')) + grille();
+
 export function screenMoods(): string {
   // Les deux cartes du jour partagent une rangée ; seule, chacune prend toute la largeur.
   const anniv = hj.annivShow ? annivCard() : '', duo = hj.show && !!anniv;
@@ -63,13 +77,8 @@ export function screenMoods(): string {
   for (let r = 0; r < ROW_NAMES.length; r++) {
     h += '<button type="button" class="rowtab" data-row="' + r + '" aria-pressed="' + (st.row === r) + '">' + ROW_NAMES[r] + '</button>';
   }
-  h += '</div><h2 class="rowtitle">' + ROW_NAMES[st.row] + '</h2><div class="grid" id="grid">';
-  for (let i = st.row * RS; i < Math.min(items.length, st.row * RS + RS); i++) {
-    const m = items[i], n = trackCount(m);
-    h += '<button type="button" class="card" data-open="' + i + '"><div class="cv"><canvas data-cover="' + i + '"></canvas></div><div class="t"><b>' + esc(m.name) + '</b><span>' + meter(m.energy) +
-      (n ? (m.bpm ? esc(m.bpm) + ' bpm' : tx('{0} titres', n)) : tx('à venir')) + '</span></div></button>';
-  }
-  h += '</div><div class="home-more">' + homeLink('mix', MIX_ICON, tx('Créer un MoodMix'), tx('100 titres pour ton évènement, en 3 questions'));
+  h += '</div>' + grille();
+  h += '<div class="home-more">' + homeLink('mix', MIX_ICON, tx('Créer un MoodMix'), tx('100 titres pour ton évènement, en 3 questions'));
   h += homeLink('library', HEART_ICON, tx('Ma sélection'), tx('Tes favoris, tes mixes et tes écoutes')) + collectionLink();
   return h + '</div>';
 }
@@ -79,7 +88,7 @@ export function screenMoods(): string {
 export function backLabel(): string {
   const p = st.hist[st.hist.length - 1];
   if (!p) return st.tab === 'rewards' ? tx('Ma collection') : 'Moods';
-  return p.tab === 'moods' ? 'Moods' : p.tab === 'search' ? tx('Recherche') : p.tab === 'surprise' ? tx('Surprise')
+  return p.tab === 'moods' ? 'Moods' : p.tab === 'univers' ? ROW_NAMES[p.row] : p.tab === 'search' ? tx('Recherche') : p.tab === 'surprise' ? tx('Surprise')
     : p.tab === 'mix' ? 'MoodMix' : p.tab === 'library' ? tx('Ma sélection') : p.tab === 'collection' ? tx('Ma collection') : p.tab === 'profile' ? tx('Profil') : p.tab === 'playlist' ? items[p.sel].name : tx('Retour');
 }
 

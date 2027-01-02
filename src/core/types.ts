@@ -30,4 +30,4 @@ export interface Mood {
   skin: string;
 }
 
-export type Tab = 'moods' | 'playlist' | 'mix' | 'search' | 'surprise' | 'profile' | 'style' | 'library' | 'collection' | 'rewards';
+export type Tab = 'moods' | 'playlist' | 'mix' | 'search' | 'surprise' | 'profile' | 'style' | 'library' | 'collection' | 'rewards' | 'univers';
