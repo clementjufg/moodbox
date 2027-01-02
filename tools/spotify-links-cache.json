@@ -106,6 +106,15 @@
   "i": "USIR10300033",
   "via": "isrc"
  },
+ "7 year bitch | the scratch": {
+  "u": "https://open.spotify.com/track/3eU0KGjcpzaQ7UXGMEcOtB",
+  "s": "ok",
+  "a": "7 Year Bitch",
+  "t": "The Scratch",
+  "c": "Viva Zapata!",
+  "i": "US99R0510000",
+  "via": "isrc"
+ },
  "808 state | cubik": {
   "u": "https://open.spotify.com/track/7zfmOHxbFJRsAAd5lOA3Jm",
   "s": "ok",
@@ -356,6 +365,24 @@
   "i": "GBYG52175019",
   "via": "isrc"
  },
+ "abel korzeniowski | stillness of the mind": {
+  "u": "https://open.spotify.com/track/7BmrpmPKOa1E6nx1EKnIe6",
+  "s": "ok",
+  "a": "Abel Korzeniowski",
+  "t": "Stillness Of The Mind",
+  "c": "A Single Man (Original Motion Picture Soundtrack)",
+  "i": "US6LQ0900076",
+  "via": "isrc"
+ },
+ "above & beyond | sun & moon": {
+  "u": "https://open.spotify.com/track/072qkZtviQdaPDhfHPtnZi",
+  "s": "ok",
+  "a": "Above & Beyond",
+  "t": "Sun & Moon",
+  "c": "Acoustic",
+  "i": "GBEWA1300805",
+  "via": "isrc"
+ },
  "ac/dc | back in black": {
   "u": "https://open.spotify.com/track/08mG3Y1vljYA6bvDt4Wqkj",
   "s": "ok",
@@ -586,6 +613,15 @@
   "t": "Walk This Way",
   "c": "Toys In The Attic",
   "i": "USSM19906481",
+  "via": "isrc"
+ },
+ "afghan whigs | debonair": {
+  "u": "https://open.spotify.com/track/2NGa00eaFm9aMGzn6GkE9z",
+  "s": "ok",
+  "a": "The Afghan Whigs",
+  "t": "Debonair - Remastered",
+  "c": "Gentlemen (Remastered)",
+  "i": "USEE11400745",
   "via": "isrc"
  },
  "afro-cuban all stars | amor verdadero": {
@@ -883,6 +919,15 @@
   "i": "US2HK1341204",
   "via": "isrc"
  },
+ "alabama 3 | woke up this morning": {
+  "u": "https://open.spotify.com/track/1cuclT4cacekr88IvVtCpz",
+  "s": "ok",
+  "a": "Alabama 3",
+  "t": "Woke Up This Morning",
+  "c": "Woke Up This Morning (From 'The Sopranos')",
+  "i": "GBCDP9800101",
+  "via": "isrc"
+ },
  "alain bashung | gaby oh gaby": {
   "u": "https://open.spotify.com/track/05qoPv4EaGAQ0OqOPtm186",
   "s": "ok",
@@ -1000,6 +1045,91 @@
   "i": "FR08V0700010",
   "via": "isrc"
  },
+ "alan silvestri | arrival at aguas calientes": {
+  "u": "https://open.spotify.com/track/0U5PzwgonQMLxp9zYvkHy6",
+  "s": "doubt",
+  "a": "Daniel Foster",
+  "t": "Arrival",
+  "c": "Arrival",
+  "i": "QZK6N2530202"
+ },
+ "alan silvestri | back to the future": {
+  "u": "https://open.spotify.com/track/1FI5hblwy9ZwyPg4Jr5hni",
+  "s": "ok",
+  "a": "Alan Silvestri",
+  "t": "Back To The Future: Back To The Future - From \"Back To The Future\"",
+  "c": "The Back To The Future Trilogy",
+  "i": "US3M59995001",
+  "via": "isrc"
+ },
+ "alan silvestri | contact: main title": {
+  "u": "https://open.spotify.com/track/1WFeS7XvAnOVA0hTYEHt5Q",
+  "s": "ok",
+  "a": "Alan Silvestri",
+  "t": "Contact - End Credits",
+  "c": "Contact Soundtrack",
+  "i": "USWB19700964"
+ },
+ "alan silvestri | forrest gump suite": {
+  "u": "https://open.spotify.com/track/655OjsI6LbHdo3565qEfbE",
+  "s": "ok",
+  "a": "Alan Silvestri",
+  "t": "Forrest Gump Suite",
+  "c": "Forrest Gump - The Soundtrack",
+  "i": "USLIC0601869",
+  "via": "isrc"
+ },
+ "alan silvestri | portals": {
+  "u": "https://open.spotify.com/track/0OVtnS3l4vThGxkdqCxN6K",
+  "s": "ok",
+  "a": "Alan Silvestri",
+  "t": "Portals",
+  "c": "Avengers: Endgame (Original Motion Picture Soundtrack)",
+  "i": "USHR11939151",
+  "via": "isrc"
+ },
+ "alan silvestri | predator main title": {
+  "u": "https://open.spotify.com/track/1eFAbHxOdvejiM9R5g0qHG",
+  "s": "ok",
+  "a": "Alan Silvestri",
+  "t": "Predator- Main Title from the Motion Picture",
+  "c": "Predator - Main Title from the Motion Picture (Alan Silvestri)",
+  "i": "QMT281200889",
+  "via": "isrc"
+ },
+ "alan silvestri | the abyss": {
+  "u": "https://open.spotify.com/track/6W34m8zqoSO8QFbktaCa6I",
+  "s": "doubt",
+  "a": "Frixion Fanatic",
+  "t": "The Abyss",
+  "c": "Obs.cur 12",
+  "i": "FRDKW2206250"
+ },
+ "alan silvestri | the avengers": {
+  "u": "https://open.spotify.com/track/5SXsXjVJCWeJuf7FHvgBYR",
+  "s": "ok",
+  "a": "Alan Silvestri",
+  "t": "The Avengers",
+  "c": "The Avengers (Original Motion Picture Soundtrack)",
+  "i": "USHR11233664",
+  "via": "isrc"
+ },
+ "alan silvestri | the mummy returns main title": {
+  "u": "https://open.spotify.com/track/6GjARxfOJwGhYBofMVey1j",
+  "s": "ok",
+  "a": "Alan Silvestri",
+  "t": "The Mummy Returns - From \"The Mummy Returns\" Soundtrack",
+  "c": "The Mummy Returns (Original Motion Picture Soundtrack)",
+  "i": "USUMC0110173"
+ },
+ "alan silvestri | van helsing main title": {
+  "u": "https://open.spotify.com/track/52SJgD0Wime6thaUBG1GbZ",
+  "s": "doubt",
+  "a": "Mark Mothersbaugh",
+  "t": "Van Helsing Main Title - (From \"Hotel Transylvania\" Soundtrack)",
+  "c": "Hôtel Transylvanie: Bande originale des films",
+  "i": "US4DG1800426"
+ },
  "albin de la simone | mes épaules": {
   "u": "https://open.spotify.com/track/6kf4LyUmvOgHhL3I90ELFE",
   "s": "ok",
@@ -1027,6 +1157,15 @@
   "i": "FRU540700054",
   "via": "isrc"
  },
+ "alexander courage | star trek theme": {
+  "u": "https://open.spotify.com/track/2gWRVVlT7O3LjER4sw0KcL",
+  "s": "ok",
+  "a": "Alexander Courage",
+  "t": "Star Trek Theme (Main Title)",
+  "c": "Star Trek: Volume 1 - The Cage and Where No Man Has Gone Before",
+  "i": "US29S0401594",
+  "via": "isrc"
+ },
  "alexander scriabin | étude in d-sharp minor, op. 8 no. 12": {
   "u": "https://open.spotify.com/track/4WY0PgtNasyMuXwdvxEtNN",
   "s": "ok",
@@ -1045,6 +1184,53 @@
   "i": "CA0RZ1800001",
   "via": "isrc"
  },
+ "alexandre astier | kaamelott générique": {
+  "miss": true
+ },
+ "alexandre desplat | courtyard apocalypse": {
+  "u": "https://open.spotify.com/track/5s9J2tSD2NGzr82jW87gw1",
+  "s": "ok",
+  "a": "Alexandre Desplat",
+  "t": "Courtyard Apocalypse",
+  "c": "Harry Potter and the Deathly Hallows, Pt. 2 (Original Motion Picture Soundtrack)",
+  "i": "USNLR1100311",
+  "via": "isrc"
+ },
+ "alexandre desplat | lily's theme": {
+  "u": "https://open.spotify.com/track/3Ra4rkq1ExwPXwrPQeHBWg",
+  "s": "ok",
+  "a": "Alexandre Desplat",
+  "t": "Lily's Theme",
+  "c": "Harry Potter and the Deathly Hallows, Pt. 2 (Original Motion Picture Soundtrack)",
+  "i": "USNLR1100297",
+  "via": "isrc"
+ },
+ "alexandre desplat | obliviate": {
+  "u": "https://open.spotify.com/track/3yHrZ0f21yKyzG0ox65nB0",
+  "s": "ok",
+  "a": "Alexandre Desplat",
+  "t": "Obliviate",
+  "c": "Harry Potter and the Deathly Hallows, Pt. 1 (Original Motion Picture Soundtrack)",
+  "i": "USNLR1000521",
+  "via": "isrc"
+ },
+ "alexandre desplat | the shape of water": {
+  "u": "https://open.spotify.com/track/1VCQFcGqPx94xe3RtCroAQ",
+  "s": "ok",
+  "a": "Alexandre Desplat",
+  "t": "The Shape Of Water - From \"The Shape Of Water\" Soundtrack",
+  "c": "The Shape Of Water (From \"The Shape Of Water\" Soundtrack)",
+  "i": "GBUM71705448",
+  "via": "isrc"
+ },
+ "alf clausen | the simpsons end credits": {
+  "u": "https://open.spotify.com/track/4y0tIOU0dAcxmuAXpxdQfx",
+  "s": "doubt",
+  "a": "The Simpsons",
+  "t": "The Simpsons End Credits Theme (\"Hill Street Blues\" Homage)",
+  "c": "Songs in the Key of Springfield (Original Music from the Television Series)",
+  "i": "USFM90500190"
+ },
  "alfa mist | keep on": {
   "u": "https://open.spotify.com/track/1GzBTeJLSh6frMPWxvNygc",
   "s": "ok",
@@ -1052,6 +1238,15 @@
   "t": "Keep On",
   "c": "Antiphon",
   "i": "USCGH1770624",
+  "via": "isrc"
+ },
+ "alfred newman | 20th century fox fanfare": {
+  "u": "https://open.spotify.com/track/1BcA0zkechiOT1Vb2RqSTI",
+  "s": "ok",
+  "a": "Alfred Newman",
+  "t": "20th Century Fox Fanfare",
+  "c": "Battle of the Sexes (Original Motion Picture Soundtrack)",
+  "i": "USFM91700433",
   "via": "isrc"
  },
  "alice coltrane | journey in satchidananda": {
@@ -1124,6 +1319,33 @@
   "t": "Nutshell",
   "c": "Jar Of Flies",
   "i": "USSM10025671",
+  "via": "isrc"
+ },
+ "alice in chains | rooster": {
+  "u": "https://open.spotify.com/track/0wvIGFIgbyz4JNwQhZgTv2",
+  "s": "ok",
+  "a": "Alice In Chains",
+  "t": "Rooster (2022 Remaster)",
+  "c": "Dirt (2022 Remaster)",
+  "i": "USSM19200881",
+  "via": "isrc"
+ },
+ "alice in chains | them bones": {
+  "u": "https://open.spotify.com/track/4A065x9kJt955eGVqf813g",
+  "s": "ok",
+  "a": "Alice In Chains",
+  "t": "Them Bones (2022 Remaster)",
+  "c": "Dirt (2022 Remaster)",
+  "i": "USSM19200799",
+  "via": "isrc"
+ },
+ "alice in chains | would?": {
+  "u": "https://open.spotify.com/track/5sFDReWLrZHLFZFjHsjUTS",
+  "s": "ok",
+  "a": "Alice In Chains",
+  "t": "Would? (2022 Remaster)",
+  "c": "Dirt (2022 Remaster)",
+  "i": "USSM19200805",
   "via": "isrc"
  },
  "alicia keys | fallin'": {
@@ -1527,6 +1749,24 @@
   "t": "Heartbeat Loud",
   "c": "Heartbeat Loud",
   "i": "GBAHS1400344",
+  "via": "isrc"
+ },
+ "andy c | what bass": {
+  "u": "https://open.spotify.com/track/1CFxmzRPmVEL8Q1PLpewOV",
+  "s": "ok",
+  "a": "Andy C",
+  "t": "What Bass",
+  "c": "What Bass",
+  "i": "GB5KW1701293",
+  "via": "isrc"
+ },
+ "andy c | workout": {
+  "u": "https://open.spotify.com/track/5XH2T7g6s9b3tHFrxsWtcP",
+  "s": "ok",
+  "a": "Andy C",
+  "t": "Workout",
+  "c": "Workout",
+  "i": "GBBZH1300122",
   "via": "isrc"
  },
  "andy shauf | the magician": {
@@ -1947,6 +2187,15 @@
   "t": "Ventolin - Video Edit",
   "c": "...I Care Because You Do",
   "i": "GBBPW9500096",
+  "via": "isrc"
+ },
+ "aphex twin | vordhosbn": {
+  "u": "https://open.spotify.com/track/0AjQvTAlYcWQ6JpJcUdsKw",
+  "s": "ok",
+  "a": "Aphex Twin",
+  "t": "Vordhosbn",
+  "c": "Drukqs",
+  "i": "GBBPW0100135",
   "via": "isrc"
  },
  "aphex twin | xtal": {
@@ -2512,6 +2761,15 @@
   "i": "TCACS1631600",
   "via": "isrc"
  },
+ "astrix | deep jungle walk": {
+  "u": "https://open.spotify.com/track/5gXKDmafOQ8i4lYr62wxTk",
+  "s": "ok",
+  "a": "Astrix",
+  "t": "Deep Jungle Walk",
+  "c": "He.art",
+  "i": "USA2P1611449",
+  "via": "isrc"
+ },
  "astrud gilberto & stan getz | the girl from ipanema": {
   "u": "https://open.spotify.com/track/1mzKd4lul92VCIdehoP8rg",
   "s": "ok",
@@ -2563,6 +2821,24 @@
   "t": "The Girl From Ipanema",
   "c": "Verve Jazz Masters 9: Astrud Gilberto",
   "i": "USPR39400266",
+  "via": "isrc"
+ },
+ "atb | 9 pm (till i come)": {
+  "u": "https://open.spotify.com/track/5KwpWZxOUmXnpFddmQqxZG",
+  "s": "ok",
+  "a": "ATB",
+  "t": "9 Pm - Till I Come",
+  "c": "9 PM (Till I Come)",
+  "i": "DEN060301008",
+  "via": "isrc"
+ },
+ "austin wintory | apotheosis": {
+  "u": "https://open.spotify.com/track/6NlKpIgOeU0y4puwrTFI2w",
+  "s": "ok",
+  "a": "Austin Wintory",
+  "t": "Apotheosis",
+  "c": "Journey (Original Video Game Soundtrack)",
+  "i": "USGSS1200076",
   "via": "isrc"
  },
  "autechre | basscadet": {
@@ -2726,6 +3002,15 @@
   "i": "USZ4V1200043",
   "via": "isrc"
  },
+ "babes in toyland | bruise violet": {
+  "u": "https://open.spotify.com/track/0o0fnK2CqZvI3jONRDv6ax",
+  "s": "ok",
+  "a": "Babes In Toyland ",
+  "t": "Bruise Violet",
+  "c": "Fontanelle",
+  "i": "USRE10000700",
+  "via": "isrc"
+ },
  "baby d | (everybody's got to learn sometime) i need your loving": {
   "u": "https://open.spotify.com/track/6J3qbmHPCeqdTcPmx8Dc5f",
   "s": "check",
@@ -2805,6 +3090,15 @@
   "t": "Tití Me Preguntó",
   "c": "Un Verano Sin Ti",
   "i": "QM6MZ2214878",
+  "via": "isrc"
+ },
+ "bad company uk | the nine": {
+  "u": "https://open.spotify.com/track/4SQfru2JwRHATPltjQFLEL",
+  "s": "ok",
+  "a": "Bad Company UK",
+  "t": "The Nine - Remastered",
+  "c": "The Nine (Remastered)",
+  "i": "GBTEL1400013",
   "via": "isrc"
  },
  "bad company | can't get enough": {
@@ -3029,6 +3323,23 @@
   "c": "Blackpool Boulevard",
   "i": "GBCFB2100730"
  },
+ "barry gray | captain scarlet": {
+  "u": "https://open.spotify.com/track/6hR6Ykk5lEqLANKeUtAEgC",
+  "s": "check",
+  "a": "Barry Gray",
+  "t": "Captain Scarlet - The Spectrum Version",
+  "c": "Captain Scarlet and The Mysterons (Original Television Soundtrack)",
+  "i": "GBAJC0304376",
+  "via": "isrc"
+ },
+ "barry gray | thunderbirds march": {
+  "u": "https://open.spotify.com/track/4SIdH9w6eDI1wQVtzfs0cR",
+  "s": "ok",
+  "a": "Barry Gray",
+  "t": "Thunderbirds - Main Theme (Excerpt)",
+  "c": "Running In The Family (Super Deluxe Edition)",
+  "i": "GBUM71205142"
+ },
  "barry white | can't get enough of your love, babe": {
   "u": "https://open.spotify.com/track/3mWpUEBYnv9SIFWfixSJFx",
   "s": "ok",
@@ -3136,6 +3447,38 @@
   "i": "DEW259400126",
   "via": "isrc"
  },
+ "basil poledouris | anvil of crom": {
+  "u": "https://open.spotify.com/track/2GzVHY8oKzcN8RsN48flKC",
+  "s": "doubt",
+  "a": "Celestial Aeon Project",
+  "t": "Anvil of Crom - From \"Conan the Barbarian\"",
+  "c": "Film Music Covers, Vol. 2",
+  "i": "QZGWW1964008"
+ },
+ "basil poledouris | riddle of steel": {
+  "u": "https://open.spotify.com/track/6amuMU4GaziLSZtBNpcd1R",
+  "s": "doubt",
+  "a": "Buck Johnson",
+  "t": "Riddle of Steel",
+  "c": "Riddle of Steel",
+  "i": "QZZ7R2664956"
+ },
+ "basil poledouris | starship troopers: klendathu drop": {
+  "u": "https://open.spotify.com/track/6yZADCHdcUwYz0SZUca7Fh",
+  "s": "doubt",
+  "a": "Hollywood Pictures Orchestra",
+  "t": "Starship Troopers - Klendathu Drop",
+  "c": "Science Fiction / The Music",
+  "i": "FR6V81922370"
+ },
+ "basil poledouris | the hunt for red october": {
+  "u": "https://open.spotify.com/track/1fhnCLiuchh555pMTJqbx4",
+  "s": "doubt",
+  "a": "Broadway Dramatiks",
+  "t": "The Hunt for Red October",
+  "c": "Red October",
+  "i": "USQY51300067"
+ },
  "bassheads | is there anybody out there?": {
   "u": "https://open.spotify.com/track/15PO1qd6dPMYoBfWDTPB99",
   "s": "ok",
@@ -3225,6 +3568,69 @@
   "i": "USSUB1512203",
   "via": "isrc"
  },
+ "bear mccreary | all along the watchtower": {
+  "u": "https://open.spotify.com/track/6u4j7iBlbnPv0QEmlpf3W8",
+  "s": "ok",
+  "a": "Bear McCreary",
+  "t": "All Along the Watchtower",
+  "c": "Battlestar Galactica: Season 3 (Original Soundtrack) [Remastered]",
+  "i": "USGYL2138020",
+  "via": "isrc"
+ },
+ "bear mccreary | battlestar galactica: passacaglia": {
+  "u": "https://open.spotify.com/track/3Og3XeO8atTJIKBBHo56BP",
+  "s": "doubt",
+  "a": "Geek Music",
+  "t": "Battlestar Galactica - Main Theme",
+  "c": "Battlestar Galactica - Main Theme",
+  "i": "QZ5FN1885837"
+ },
+ "bear mccreary | battlestar galactica: wander my friends": {
+  "miss": true
+ },
+ "bear mccreary | black sails main title": {
+  "u": "https://open.spotify.com/track/4fXUNBReKQOmpAu2OWx1ck",
+  "s": "ok",
+  "a": "Bear McCreary",
+  "t": "Black Sails Main Title",
+  "c": "Black Sails (A Starz Original Series Soundtrack)",
+  "i": "USGYL1401120",
+  "via": "isrc"
+ },
+ "bear mccreary | foundation main title": {
+  "u": "https://open.spotify.com/track/61oU2dZYvjGXhQtMXlgTau",
+  "s": "ok",
+  "a": "Bear McCreary",
+  "t": "Foundation Main Title",
+  "c": "Foundation: Season 1 (Apple TV+ Original Series Soundtrack)",
+  "i": "USLS52106901",
+  "via": "isrc"
+ },
+ "bear mccreary | god of war": {
+  "u": "https://open.spotify.com/track/6ZMwwuUOx8kefl32gWOjtY",
+  "s": "ok",
+  "a": "Bear McCreary",
+  "t": "God of War (From \"God of War\" Soundtrack)",
+  "c": "God of War (PlayStation Soundtrack)",
+  "i": "USGSS1800002",
+  "via": "isrc"
+ },
+ "bear mccreary | the lord of the rings: the rings of power main title": {
+  "u": "https://open.spotify.com/track/1Pq3YxJEgAuvJZMCHKzRsh",
+  "s": "doubt",
+  "a": "Howard Shore",
+  "t": "The Lord of the Rings: The Rings of Power Main Title",
+  "c": "The Lord of the Rings: The Rings of Power (Season One: Amazon Original Series Soundtrack)",
+  "i": "QZ57D2200003"
+ },
+ "bear mccreary | the walking dead main title": {
+  "u": "https://open.spotify.com/track/30O5IJnQp0CbRFQVMNF7hE",
+  "s": "ok",
+  "a": "Bear McCreary, Steven Kaplan, Baltic House Orchestra",
+  "t": "The Walking Dead (Main Title Theme)",
+  "c": "The Best TV Themes, Vol. 1",
+  "i": "QZ22B2028015"
+ },
  "beastie boys | (you gotta) fight for your right (to party!)": {
   "u": "https://open.spotify.com/track/5NLuC70kZQv8q34QyQa1DP",
   "s": "ok",
@@ -3286,6 +3692,15 @@
   "t": "Lágrimas Negras",
   "c": "Lágrimas Negras",
   "i": "ES40G1400003",
+  "via": "isrc"
+ },
+ "beck | loser": {
+  "u": "https://open.spotify.com/track/1sSGeqRSi9FODicdyOllbM",
+  "s": "ok",
+  "a": "Beck",
+  "t": "Loser",
+  "c": "Loser",
+  "i": "USGF19463401",
   "via": "isrc"
  },
  "beck | lost cause": {
@@ -3531,6 +3946,14 @@
   "i": "FR42T0000001",
   "via": "isrc"
  },
+ "benjamin wallfisch | blade runner 2049: 2049": {
+  "u": "https://open.spotify.com/track/5cdx6h6N1E4PwKkOwb8Gzl",
+  "s": "ok",
+  "a": "Hans Zimmer, Benjamin Wallfisch",
+  "t": "Blade Runner",
+  "c": "Blade Runner 2049 (Original Motion Picture Soundtrack)",
+  "i": "QMCXZ1700081"
+ },
  "benjamin wallfisch | blade runner 2049: mesa": {
   "u": "https://open.spotify.com/track/5cdx6h6N1E4PwKkOwb8Gzl",
   "s": "ok",
@@ -3600,6 +4023,15 @@
   "c": "EARGASM VOL 1",
   "i": "QZMHK2697143"
  },
+ "bernard herrmann | jason and the argonauts prelude": {
+  "u": "https://open.spotify.com/track/4EJDiodeJENDC65hQiBA3I",
+  "s": "ok",
+  "a": "Bernard Herrmann, National Philharmonic Orchestra",
+  "t": "Jason And The Argonauts - Prelude",
+  "c": "Music From The Great Film Classics",
+  "i": "USA371248657",
+  "via": "isrc"
+ },
  "bernard herrmann | marnie prelude": {
   "u": "https://open.spotify.com/track/0TVZJjL3jGVemADNmY3U1u",
   "s": "ok",
@@ -3616,6 +4048,15 @@
   "c": "The Golden Age of Hollywood, Vol. 2",
   "i": "GBGRH0700061"
  },
+ "bernard herrmann | prelude (vertigo)": {
+  "u": "https://open.spotify.com/track/3kOLSO0EZvDZvJh1uX3J5X",
+  "s": "ok",
+  "a": "Bernard Herrmann",
+  "t": "Prelude",
+  "c": "Psycho (The Complete Original Motion Picture Score)",
+  "i": "US3M59776501",
+  "via": "isrc"
+ },
  "bernard herrmann | psycho prelude": {
   "u": "https://open.spotify.com/track/765i2WKhGOQlH3RWGoWdYP",
   "s": "ok",
@@ -3623,6 +4064,15 @@
   "t": "Psycho (A Narrative for Orchestra): Prelude",
   "c": "Hitchcock: The Great Movie Thrillers",
   "i": "GBF076923761"
+ },
+ "bernard herrmann | taxi driver (main title)": {
+  "u": "https://open.spotify.com/track/1lWBSMDvovI7mNu9xXQN51",
+  "s": "ok",
+  "a": "Bernard Herrmann",
+  "t": "Taxi Driver",
+  "c": "Sax And Violence (Music From The Dark Side Of The Screen)",
+  "i": "US3M59556201",
+  "via": "isrc"
  },
  "bernard herrmann | taxi driver main title": {
   "u": "https://open.spotify.com/track/0KKh5T4ty9RN3h0WaMk2Sf",
@@ -3644,6 +4094,14 @@
   "i": "US3M59776517",
   "via": "isrc"
  },
+ "bernard herrmann | the twilight zone": {
+  "u": "https://open.spotify.com/track/3TcVVJaNAqINEGTiUrfoe7",
+  "s": "ok",
+  "a": "Bernard Herrmann",
+  "t": "The Twilight Zone",
+  "c": "Great Tv Tunes Vol. 1",
+  "i": "USV351329057"
+ },
  "bernard herrmann | twisted nerve": {
   "u": "https://open.spotify.com/track/1IEXxWtGnT08kAMk8RPlFW",
   "s": "ok",
@@ -3659,6 +4117,24 @@
   "t": "Vertigo: Prelude",
   "c": "Hitchcock: The Great Movie Thrillers",
   "i": "GBF076923781"
+ },
+ "bernard minet | dragon ball z": {
+  "u": "https://open.spotify.com/track/0Qi6GfBBExd55kZtrKn8d1",
+  "s": "ok",
+  "a": "Bernard Minet",
+  "t": "Dragon Ball Z Rap",
+  "c": "Dragon Ball Z (Générique et chansons officiels)",
+  "i": "FRE429500700",
+  "via": "isrc"
+ },
+ "bernard minet | les chevaliers du zodiaque": {
+  "u": "https://open.spotify.com/track/2QIXi9Xis6J8piC8NRw62U",
+  "s": "ok",
+  "a": "Bernard Minet",
+  "t": "Les chevaliers du Zodiaque",
+  "c": "La compil des génériques TV",
+  "i": "FRE429300550",
+  "via": "isrc"
  },
  "bert jansch | blackwaterside": {
   "u": "https://open.spotify.com/track/4eAvrg0llMC1Xyi2o7Y969",
@@ -3903,6 +4379,14 @@
   "i": "USIR10000922",
   "via": "isrc"
  },
+ "bill conti | dynasty": {
+  "u": "https://open.spotify.com/track/0heE5tAAaDQmnGhVDImPl2",
+  "s": "doubt",
+  "a": "MIIA",
+  "t": "Dynasty",
+  "c": "Dynasty",
+  "i": "US43C1500932"
+ },
  "bill conti | gonna fly now": {
   "u": "https://open.spotify.com/track/7iXYRR70wewzVYzWScm99j",
   "s": "ok",
@@ -4125,6 +4609,15 @@
   "i": "USUMG0000142",
   "via": "isrc"
  },
+ "binary finary | 1998": {
+  "u": "https://open.spotify.com/track/0ZcJZSx8cZndVwZrudIFy9",
+  "s": "ok",
+  "a": "Binary Finary",
+  "t": "1998",
+  "c": "1998",
+  "i": "AUKJ30800023",
+  "via": "isrc"
+ },
  "biosphere | hyperborea": {
   "u": "https://open.spotify.com/track/1Sw8rWRv7yASSHcGgOPKR0",
   "s": "ok",
@@ -4296,6 +4789,15 @@
  },
  "blazo | the fable story": {
   "miss": true
+ },
+ "blind melon | no rain": {
+  "u": "https://open.spotify.com/track/5Cr3dgYZKJrUTJjy2bEaYa",
+  "s": "ok",
+  "a": "Blind Melon",
+  "t": "No Rain",
+  "c": "Blind Melon",
+  "i": "USCA29200194",
+  "via": "isrc"
  },
  "bloc party | banquet": {
   "u": "https://open.spotify.com/track/5uUqahEQ64ladqfLV7yPm1",
@@ -5278,6 +5780,15 @@
   "i": "USSM17600941",
   "via": "isrc"
  },
+ "bou | closer": {
+  "u": "https://open.spotify.com/track/0f97n6kmc8RYUwMyialr8y",
+  "s": "ok",
+  "a": "Bou, Slay",
+  "t": "Closer",
+  "c": "Closer",
+  "i": "GBUM72303098",
+  "via": "isrc"
+ },
  "bourvil | la tactique du gendarme": {
   "u": "https://open.spotify.com/track/6veez6Aqy3M17W19yQigyz",
   "s": "ok",
@@ -5530,6 +6041,15 @@
   "i": "GBAAA0500075",
   "via": "isrc"
  },
+ "brian eno | under stars": {
+  "u": "https://open.spotify.com/track/2iOzx4XrUNl9UiS0SdghEQ",
+  "s": "ok",
+  "a": "Brian Eno",
+  "t": "Under Stars - Remastered 2019",
+  "c": "Apollo: Atmospheres And Soundtracks (Extended Edition)",
+  "i": "GBUM71900374",
+  "via": "isrc"
+ },
  "brian mcknight | back at one": {
   "u": "https://open.spotify.com/track/6mwA6YiKDjAUG8kWvRRUPh",
   "s": "ok",
@@ -5537,6 +6057,32 @@
   "t": "Back At One",
   "c": "Back At One",
   "i": "USMO19900016",
+  "via": "isrc"
+ },
+ "brian tyler | avengers: age of ultron": {
+  "u": "https://open.spotify.com/track/1Gr42a4vVKYW4hTgPjklvh",
+  "s": "ok",
+  "a": "Brian Tyler",
+  "t": "Avengers: Age of Ultron Title",
+  "c": "Avengers: Age of Ultron (Original Motion Picture Soundtrack)",
+  "i": "USHR11536393",
+  "via": "isrc"
+ },
+ "brian tyler | children of dune main title": {
+  "u": "https://open.spotify.com/track/0YBxWoWeC7JnNat8p6MYDE",
+  "s": "ok",
+  "a": "Brian Tyler",
+  "t": "Children Of Dune",
+  "c": "Children Of Dune (Original Television Soundtrack)",
+  "i": "US3M50245434"
+ },
+ "brian tyler | thor: the dark world": {
+  "u": "https://open.spotify.com/track/5rQmuNRjKT6t33JlNJbc6I",
+  "s": "ok",
+  "a": "Brian Tyler",
+  "t": "Thor: The Dark World - From \"Thor: The Dark World\"/Score",
+  "c": "Thor: The Dark World (Original Motion Picture Soundtrack)",
+  "i": "USHR11335262",
   "via": "isrc"
  },
  "bright eyes | first day of my life": {
@@ -5618,6 +6164,15 @@
   "i": "GBAAP0200005",
   "via": "isrc"
  },
+ "brookes brothers | tear you down": {
+  "u": "https://open.spotify.com/track/0kD1xbJTVGnCF9HE3dvJvX",
+  "s": "ok",
+  "a": "Brookes Brothers",
+  "t": "Tear You Down",
+  "c": "Tear You Down",
+  "i": "GBKBH0828001",
+  "via": "isrc"
+ },
  "bruce haack | electric to me turn": {
   "u": "https://open.spotify.com/track/0QcAnlgP4jnctg2GwD28CP",
   "s": "ok",
@@ -5643,6 +6198,15 @@
   "t": "Born to Run",
   "c": "Born To Run",
   "i": "USSM17500423",
+  "via": "isrc"
+ },
+ "bruno coulais | vois sur ton chemin": {
+  "u": "https://open.spotify.com/track/0HfK6NPVb69533dKqTPokh",
+  "s": "ok",
+  "a": "Bruno Coulais, La Maîtrise de Saint Marc - LES CHORISTES",
+  "t": "Vois sur ton chemin",
+  "c": "Les Choristes (Bande originale du film)",
+  "i": "FR26S2004005",
   "via": "isrc"
  },
  "bruno mars & lady gaga | die with a smile": {
@@ -5954,6 +6518,24 @@
   "i": "GBLZC0700020",
   "via": "isrc"
  },
+ "bush | glycerine": {
+  "u": "https://open.spotify.com/track/5buITai6eMzU8rJonMEI6e",
+  "s": "ok",
+  "a": "Bush",
+  "t": "Glycerine - Remastered",
+  "c": "Sixteen Stone (Remastered)",
+  "i": "QM7YK1400024",
+  "via": "isrc"
+ },
+ "bush | machinehead": {
+  "u": "https://open.spotify.com/track/1wrhhPzd2ncJPNgUcGgBGg",
+  "s": "ok",
+  "a": "Bush",
+  "t": "Machinehead - Remastered 2014",
+  "c": "Sixteen Stone (Remastered)",
+  "i": "QM7YK1400021",
+  "via": "isrc"
+ },
  "busy p | to protect and entertain": {
   "u": "https://open.spotify.com/track/79ivi2AJOZZFbw2DmAHVUd",
   "s": "ok",
@@ -6117,6 +6699,15 @@
  "calvin harris | acceptable in the 80s": {
   "miss": true
  },
+ "calvin harris | bounce": {
+  "u": "https://open.spotify.com/track/7qCsypEBairW1WF0pgu92o",
+  "s": "check",
+  "a": "Calvin Harris, Kelis",
+  "t": "Bounce (feat. Kelis) - Radio Edit",
+  "c": "Bounce",
+  "i": "GBARL1100468",
+  "via": "isrc"
+ },
  "calvin harris | feel so close": {
   "u": "https://open.spotify.com/track/2Q9xfsMeYEPqiLcVwgEeTE",
   "s": "ok",
@@ -6142,6 +6733,15 @@
   "t": "This Is What You Came For",
   "c": "This Is What You Came For",
   "i": "GBARL1600460",
+  "via": "isrc"
+ },
+ "calyx & teebee | elevate this sound": {
+  "u": "https://open.spotify.com/track/4f4RvZFZK8HXFPNMUrPUqM",
+  "s": "ok",
+  "a": "Calyx & TeeBee, Calyx, TeeBee",
+  "t": "Elevate This Sound",
+  "c": "Elevate This Sound / Hurting",
+  "i": "GBBZH1200036",
   "via": "isrc"
  },
  "cameo | word up!": {
@@ -6196,6 +6796,15 @@
   "t": "Young Hearts Run Free",
   "c": "Young Hearts Run Free (US Internet Release)",
   "i": "USWB19700370",
+  "via": "isrc"
+ },
+ "candlebox | far behind": {
+  "u": "https://open.spotify.com/track/3mhOmh4tRKsMfnRmgZfeBm",
+  "s": "ok",
+  "a": "Candlebox",
+  "t": "Far Behind",
+  "c": "Candlebox",
+  "i": "USMV20100025",
   "via": "isrc"
  },
  "canned heat | going up the country": {
@@ -6482,6 +7091,14 @@
   "t": "Fargo",
   "c": "Hollywood '96 (Themes From The Year's Biggest Films)",
   "i": "US3M59676403"
+ },
+ "carter burwell | fargo, north dakota": {
+  "u": "https://open.spotify.com/track/7ol98sitJ35Jg8vUyosZlz",
+  "s": "doubt",
+  "a": "The Soundlike Ensemble",
+  "t": "Fargo, North Dakota - from Fargo",
+  "c": "Cine Collection Vol.3",
+  "i": "ARF060901776"
  },
  "carter burwell | no country for old men": {
   "u": "https://open.spotify.com/track/4Go0sWgNUb6ZimTNuMkRFw",
@@ -6904,6 +7521,14 @@
   "c": "A Nightmare on Elm Street 35th Anniversary (Selections from Wes Craven's A Nightmare On Elm Street)",
   "i": "USNLR1900990",
   "via": "isrc"
+ },
+ "charles fox | happy days": {
+  "u": "https://open.spotify.com/track/1VJcd6jsDWGY8rNZtaouoc",
+  "s": "doubt",
+  "a": "Dominik Hauser",
+  "t": "Happy Days - Theme Song",
+  "c": "Happy Days - Theme from the TV Series (Charles Fox, Norman Gimbel)",
+  "i": "QMT281200724"
  },
  "charles gounod | funeral march of a marionette": {
   "u": "https://open.spotify.com/track/3vRpccJxm5swPAGcMGDakB",
@@ -7531,6 +8156,14 @@
   "i": "USWB19901344",
   "via": "isrc"
  },
+ "christopher franke | babylon 5 main title": {
+  "u": "https://open.spotify.com/track/7CM5tR0SK4a3xAsouG3ECM",
+  "s": "doubt",
+  "a": "Justin Hurwitz",
+  "t": "Babylon",
+  "c": "Babylon (Music from the Motion Picture)",
+  "i": "USKLP2200891"
+ },
  "christopher young | drag me to hell": {
   "u": "https://open.spotify.com/track/1jjwXZwC4QZxjC1cU93cC5",
   "s": "ok",
@@ -8050,6 +8683,14 @@
  "cliff martinez | only god forgives: wanna fight": {
   "miss": true
  },
+ "cliff martinez | solaris (first sight)": {
+  "u": "https://open.spotify.com/track/4X14vpoHLLevtSZLXUjKXQ",
+  "s": "doubt",
+  "a": "Pneumatix",
+  "t": "Solaris",
+  "c": "Solaris",
+  "i": "QM42K2328478"
+ },
  "cliff martinez | solaris: first sleep": {
   "u": "https://open.spotify.com/track/6RiFmLjeXzsi3ivJmwalQk",
   "s": "doubt",
@@ -8057,6 +8698,14 @@
   "t": "Solaris",
   "c": "Solaris",
   "i": "SE4RG2500272"
+ },
+ "cliff martinez | solaris: will she come back": {
+  "u": "https://open.spotify.com/track/4Hkiul7JlD992HjbPbHXVd",
+  "s": "doubt",
+  "a": "Mathias Fritsche, Rob Landes",
+  "t": "Solaris",
+  "c": "Solaris",
+  "i": "QZYD92501575"
  },
  "cliff martinez | they go unseen": {
   "u": "https://open.spotify.com/track/3Kp3yYv7PgFS1118042ivn",
@@ -8083,6 +8732,15 @@
   "c": "The Eraser",
   "i": "GBBKS0600030"
  },
+ "clint mansell | death is the road to awe": {
+  "u": "https://open.spotify.com/track/3RoQX4ou3qYEASsuC7YAWD",
+  "s": "ok",
+  "a": "Clint Mansell, Kronos Quartet",
+  "t": "Death Is the Road to Awe (feat. Kronos Quartet)",
+  "c": "The Fountain OST",
+  "i": "USNO10600917",
+  "via": "isrc"
+ },
  "clint mansell | lux aeterna": {
   "u": "https://open.spotify.com/track/62Da3JOu9H9EIgmqV7DoLG",
   "s": "ok",
@@ -8091,6 +8749,14 @@
   "c": "Requiem for a Dream / OST",
   "i": "USNO10061132",
   "via": "isrc"
+ },
+ "clint mansell | moon: memories (someone we'll never know)": {
+  "u": "https://open.spotify.com/track/2XilllM3LNVQPvCrOX749W",
+  "s": "doubt",
+  "a": "Toshiki Soejima, Nahokimama",
+  "t": "Moon",
+  "c": "Scene",
+  "i": "US23A1588493"
  },
  "clint mansell | moon: welcome to lunar industries": {
   "miss": true
@@ -8268,6 +8934,15 @@
   "t": "Hereditary (Reborn)",
   "c": "Halloween",
   "i": "TCADY1804430"
+ },
+ "collective soul | shine": {
+  "u": "https://open.spotify.com/track/77YKoNCjP5hWqiXMRG2839",
+  "s": "ok",
+  "a": "Collective Soul",
+  "t": "Shine",
+  "c": "Hints, Allegations & Things Left Unsaid",
+  "i": "USAT29300016",
+  "via": "isrc"
  },
  "college & electric youth | a real hero": {
   "u": "https://open.spotify.com/track/1aJrVsHwcQMZ8TZ6mlvT5J",
@@ -8448,6 +9123,14 @@
   "i": "GB03A1300566",
   "via": "isrc"
  },
+ "craig armstrong | balcony scene": {
+  "u": "https://open.spotify.com/track/7mcaEHewUtNhqJZxVj8RQe",
+  "s": "ok",
+  "a": "Craig Armstrong, Claire Jones, The Claire Jones String Ensemble",
+  "t": "Balcony Scene (From “Romeo + Juliet”)",
+  "c": "This Love",
+  "i": "GBAJC1700136"
+ },
  "craig armstrong | weather storm": {
   "u": "https://open.spotify.com/track/65DB237WSLhs9CsYKRnGgT",
   "s": "ok",
@@ -8557,6 +9240,18 @@
   "t": "Acid Pipo (Nik la bak)",
   "c": "Acid Pipo (Nik la bak)",
   "i": "QM42K1940336",
+  "via": "isrc"
+ },
+ "cristobal tapia de veer | the white lotus: aloha!": {
+  "miss": true
+ },
+ "cristobal tapia de veer | utopia": {
+  "u": "https://open.spotify.com/track/3q72sJn2XWIh6ZzhqcQ3PY",
+  "s": "ok",
+  "a": "Cristobal Tapia De Veer",
+  "t": "Utopia Finale",
+  "c": "Utopia (Original Television Soundtrack)",
+  "i": "GBAJC1300456",
   "via": "isrc"
  },
  "crosby, stills & nash | guinnevere": {
@@ -9374,6 +10069,33 @@
   "c": "After-School Confidential",
   "i": "DEXO12631692"
  },
+ "danny byrd | ill behaviour": {
+  "u": "https://open.spotify.com/track/3Km0RauD4dMDCWJe6ejJRJ",
+  "s": "ok",
+  "a": "Danny Byrd, I-Kay",
+  "t": "Ill Behaviour",
+  "c": "Ill Behaviour",
+  "i": "GBCJY1017501",
+  "via": "isrc"
+ },
+ "danny elfman | batman theme": {
+  "u": "https://open.spotify.com/track/7nAekyCLAz6FQjG5RlNbb7",
+  "s": "ok",
+  "a": "Danny Elfman",
+  "t": "Batman Theme Reprise",
+  "c": "Batman (Original Motion Picture Score)",
+  "i": "USWB10000102",
+  "via": "isrc"
+ },
+ "danny elfman | batman: the animated series main title": {
+  "u": "https://open.spotify.com/track/5l2FbSEaZJtQNv6Z2h1DnK",
+  "s": "ok",
+  "a": "Danny Elfman",
+  "t": "Batman: The Animated Series (Main Title)",
+  "c": "Batman: The Animated Series, Vol. 1 (Original Soundtrack from the Warner Bros. Television Series)",
+  "i": "USNLR1400355",
+  "via": "isrc"
+ },
  "danny elfman | beetlejuice main title": {
   "u": "https://open.spotify.com/track/4LKMPMRj6kVykEMgerS7NC",
   "s": "doubt",
@@ -9381,6 +10103,40 @@
   "t": "Beetlejuice - Theme from the Animated Series",
   "c": "Beetlejuice - Theme from the Animated Series (Single) (Danny Elfman)",
   "i": "QMT281202224"
+ },
+ "danny elfman | desperate housewives": {
+  "u": "https://open.spotify.com/track/2iuPMHqU7dvKK4ezEBTAgh",
+  "s": "ok",
+  "a": "Danny Elfman",
+  "t": "Desperate Housewives Theme",
+  "c": "Desperate Housewives (TV Soundtrack)",
+  "i": "USHR10521804",
+  "via": "isrc"
+ },
+ "danny elfman | ice dance": {
+  "u": "https://open.spotify.com/track/6HH8ZoDIe5qw8EYTTHVZh7",
+  "s": "ok",
+  "a": "Danny Elfman",
+  "t": "Ice Dance",
+  "c": "Edward Scissorhands",
+  "i": "USMC19034095",
+  "via": "isrc"
+ },
+ "danny elfman | mars attacks! main title": {
+  "u": "https://open.spotify.com/track/2YL99Zh1Cqpqs6MKAbO2wI",
+  "s": "doubt",
+  "a": "L'Intégrale Des Musiques De Films",
+  "t": "Mars Attacks (Thème)",
+  "c": "Vol. 6 : Films De Science Fiction",
+  "i": "FRY510883948"
+ },
+ "danny elfman | men in black main title": {
+  "u": "https://open.spotify.com/track/2FK7fxjzQEXD7Z32HSF0Hl",
+  "s": "doubt",
+  "a": "Will Smith",
+  "t": "Men In Black - From \"Men In Black\" Soundtrack",
+  "c": "Big Willie Style",
+  "i": "USSM19700762"
  },
  "danny elfman | mission: impossible theme": {
   "u": "https://open.spotify.com/track/1lJOpbGH9gjjgcIumHIBrT",
@@ -9391,6 +10147,14 @@
   "i": "NLA509611402",
   "via": "isrc"
  },
+ "danny elfman | pee-wee's playhouse": {
+  "u": "https://open.spotify.com/track/08HgrVYFiNKYqUEgSuP6IZ",
+  "s": "doubt",
+  "a": "Michael Trabucco",
+  "t": "Pee-wee's Playhouse",
+  "c": "Spün",
+  "i": "GX5MX2110002"
+ },
  "danny elfman | sleepy hollow main title": {
   "u": "https://open.spotify.com/track/05kCzrboAVMjdkiEHTDs2s",
   "s": "doubt",
@@ -9398,6 +10162,35 @@
   "t": "Sleepy Hollow",
   "c": "Dolce vita",
   "i": "QT6632633960"
+ },
+ "danny elfman | spider-man main title": {
+  "miss": true
+ },
+ "danny elfman | tales from the crypt": {
+  "u": "https://open.spotify.com/track/2ArRALfrjJlrJFSux7WOEn",
+  "s": "ok",
+  "a": "Danny Elfman",
+  "t": "Tales from the Crypt",
+  "c": "Original Music From Tales From The Crypt",
+  "i": "USGI10100522",
+  "via": "isrc"
+ },
+ "danny elfman | the grand finale": {
+  "u": "https://open.spotify.com/track/0mmxSt64YKkf6mX7C481QR",
+  "s": "ok",
+  "a": "Danny Elfman",
+  "t": "The Grand Finale",
+  "c": "Edward Scissorhands",
+  "i": "USMC19034093",
+  "via": "isrc"
+ },
+ "danny elfman | the simpsons theme": {
+  "u": "https://open.spotify.com/track/47mBp0k1Naxp5EKNuT6gRD",
+  "s": "ok",
+  "a": "Danny Elfman, The City of Prague Philharmonic Orchestra, The Williams Family Singers, James Fitzpatrick",
+  "t": "The Simpsons Theme",
+  "c": "TV Themes",
+  "i": "GBAJC0500386"
  },
  "danny elfman | this is halloween": {
   "u": "https://open.spotify.com/track/1CYjYSg9sdtbBoxSf8uhFD",
@@ -9407,6 +10200,22 @@
   "c": "Nightmare Before Christmas Special Edition",
   "i": "USWD10629955",
   "via": "isrc"
+ },
+ "dario marianelli | dawn": {
+  "u": "https://open.spotify.com/track/2k2MprlqkmDMKKOOWGREzW",
+  "s": "ok",
+  "a": "Dario Marianelli, Jean-Yves Thibaudet",
+  "t": "Dawn - From \"Pride & Prejudice\" Soundtrack",
+  "c": "Pride and Prejudice - OST",
+  "i": "GBEKZ0500051"
+ },
+ "dario marianelli | elegy for dunkirk": {
+  "u": "https://open.spotify.com/track/1Hjp8hBdWx7tGuGddOq9Ib",
+  "s": "ok",
+  "a": "Dario Marianelli, English Chamber Orchestra, Benjamin Wallfisch, Jean-Yves Thibaudet",
+  "t": "Elegy For Dunkirk",
+  "c": "Cinéma - Soundtrack Masters",
+  "i": "GBUM70704839"
  },
  "darius | maliblue": {
   "u": "https://open.spotify.com/track/4GewEpv4Jnqy25VsNsLs7j",
@@ -9452,6 +10261,15 @@
   "i": "GBBHN1000231",
   "via": "isrc"
  },
+ "darude | sandstorm": {
+  "u": "https://open.spotify.com/track/3dxDj8pDPlIHCIrUPXuCeG",
+  "s": "ok",
+  "a": "Darude",
+  "t": "Sandstorm",
+  "c": "Before the Storm",
+  "i": "FISGC9900001",
+  "via": "isrc"
+ },
  "daughter | medicine": {
   "u": "https://open.spotify.com/track/2I07Lbee7UvoAdlTAl37AM",
   "s": "ok",
@@ -9488,6 +10306,41 @@
   "i": "GB5KW2300293",
   "via": "isrc"
  },
+ "dave grusin | st. elsewhere": {
+  "u": "https://open.spotify.com/track/44dUDYMwdzZHQ6EyujHXNt",
+  "s": "check",
+  "a": "Dave Grusin, Lee Ritenour, Dave Valentin, Diane Schuur",
+  "t": "St. Elsewhere - Live At Record Plant, Los Angeles, 1985",
+  "c": "GRP Live In Session",
+  "i": "USUM72410271",
+  "via": "isrc"
+ },
+ "dave porter | better call saul": {
+  "u": "https://open.spotify.com/track/41fWOLOAoyRdiN2kjvmCef",
+  "s": "ok",
+  "a": "Dave Porter",
+  "t": "Better Call Saul End Credits",
+  "c": "Better Call Saul, Vol. 1 (Original Score from the TV Series)",
+  "i": "USJPL1600371",
+  "via": "isrc"
+ },
+ "dave porter | breaking bad main title": {
+  "u": "https://open.spotify.com/track/2hsLpiKNkWpd4e9QuVdhar",
+  "s": "ok",
+  "a": "Dave Porter",
+  "t": "Breaking Bad Main Title Theme (Extended)",
+  "c": "Breaking Bad: Original Score from the Television Series",
+  "i": "USJPL1200008",
+  "via": "isrc"
+ },
+ "david arnold & michael price | sherlock main theme": {
+  "u": "https://open.spotify.com/track/5y8co9DmLOhlFYYx37oIAL",
+  "s": "doubt",
+  "a": "Geek Music",
+  "t": "Sherlock Main Theme",
+  "c": "Sherlock Main Theme",
+  "i": "QZS1Z1630816"
+ },
  "david bowie | changes": {
   "u": "https://open.spotify.com/track/0LrwgdLsFaWh9VXIjBRe8t",
   "s": "ok",
@@ -9522,6 +10375,24 @@
   "t": "Life on Mars? - 2015 Remaster",
   "c": "Hunky Dory (2015 Remaster)",
   "i": "USJT11500131",
+  "via": "isrc"
+ },
+ "david bowie | space oddity": {
+  "u": "https://open.spotify.com/track/72Z17vmmeQKAg8bptWvpVG",
+  "s": "ok",
+  "a": "David Bowie",
+  "t": "Space Oddity - 2015 Remaster",
+  "c": "David Bowie (aka Space Oddity) [2015 Remaster]",
+  "i": "USJT11500173",
+  "via": "isrc"
+ },
+ "david bowie | starman": {
+  "u": "https://open.spotify.com/track/0pQskrTITgmCMyr85tb9qq",
+  "s": "ok",
+  "a": "David Bowie",
+  "t": "Starman - 2012 Remaster",
+  "c": "The Rise and Fall of Ziggy Stardust and the Spiders from Mars (2012 Remaster)",
+  "i": "USJT11200004",
   "via": "isrc"
  },
  "david bowie | ziggy stardust": {
@@ -9577,6 +10448,14 @@
   "i": "GB28K1100179",
   "via": "isrc"
  },
+ "david newman | galaxy quest": {
+  "u": "https://open.spotify.com/track/1WU1NEJ1Rp3H9yhvfnfAHo",
+  "s": "doubt",
+  "a": "Obroven",
+  "t": "Galaxy",
+  "c": "Galaxy",
+  "i": "QZX8H2346984"
+ },
  "david shire | the conversation main title": {
   "u": "https://open.spotify.com/track/5tX7JQGUJrWaFoq8UUf21G",
   "s": "ok",
@@ -9618,6 +10497,15 @@
   "t": "Wir Leben Für Die Nacht - Original Mix",
   "c": "The Invisible Man EP",
   "i": "GBJX38209003",
+  "via": "isrc"
+ },
+ "days of the new | touch, peel and stand": {
+  "u": "https://open.spotify.com/track/2eG7o3BfbzohiETArwsX1K",
+  "s": "ok",
+  "a": "Days Of The New",
+  "t": "Touch, Peel And Stand",
+  "c": "Days Of The New",
+  "i": "USOU19700402",
   "via": "isrc"
  },
  "dazz band | let it whip": {
@@ -9816,6 +10704,15 @@
   "c": "Doctor Who: The Krotons (Original Television Soundtrack)",
   "i": "GBAJC6800037"
  },
+ "delta heavy | ghost": {
+  "u": "https://open.spotify.com/track/5fub2sTRhCcD4JJHvNvcwj",
+  "s": "ok",
+  "a": "Delta Heavy",
+  "t": "Ghost",
+  "c": "Ghost / Tremors",
+  "i": "GBBZH1500110",
+  "via": "isrc"
+ },
  "demon | you are my high": {
   "u": "https://open.spotify.com/track/4HUMMFH06dIfzUG2ht1BJN",
   "s": "ok",
@@ -9858,6 +10755,15 @@
   "t": "Touch The Sky",
   "c": "Late Registration",
   "i": "USUM70502527"
+ },
+ "dennis mccarthy | star trek: deep space nine main title": {
+  "u": "https://open.spotify.com/track/3mwDiIsIvoyLSzrigUnKVK",
+  "s": "ok",
+  "a": "Dennis McCarthy",
+  "t": "Star Trek: Deep Space Nine - Main Title",
+  "c": "Star Trek: Deep Space Nine - The Emissary",
+  "i": "US29S0401951",
+  "via": "isrc"
  },
  "depeche mode | enjoy the silence": {
   "u": "https://open.spotify.com/track/6WK9dVrRABMkUXFLNlgWFh",
@@ -10056,6 +10962,15 @@
   "c": "Anti War Dub",
   "i": "UKHAU2000357"
  },
+ "dillinja | hard noize": {
+  "u": "https://open.spotify.com/track/6rss0fwMuD4r2elmYIFdF7",
+  "s": "check",
+  "a": "Dillinja, Break",
+  "t": "Hard Noize - Break Remix",
+  "c": "Hard Noize (Break Remix) / Tubes",
+  "i": "FRIDO2010590",
+  "via": "isrc"
+ },
  "dimension | desire": {
   "u": "https://open.spotify.com/track/507UUx311ghfFTMSuHUeyS",
   "s": "ok",
@@ -10080,6 +10995,24 @@
   "t": "Sacré français",
   "c": "Yellow Productions: 20 Years of Music",
   "i": "FR4E41410640",
+  "via": "isrc"
+ },
+ "dinosaur jr. | feel the pain": {
+  "u": "https://open.spotify.com/track/6xUMt58RCX98m7g0KcMwAS",
+  "s": "ok",
+  "a": "Dinosaur Jr.",
+  "t": "Feel the Pain",
+  "c": "Without a Sound",
+  "i": "GBAHT0105761",
+  "via": "isrc"
+ },
+ "dinosaur jr. | freak scene": {
+  "u": "https://open.spotify.com/track/7FIhuHZUdUxWX2hDMGdIbF",
+  "s": "ok",
+  "a": "Dinosaur Jr.",
+  "t": "Freak Scene",
+  "c": "Bug",
+  "i": "USMRG0566023",
   "via": "isrc"
  },
  "dion and the belmonts | a teenager in love": {
@@ -10457,6 +11390,15 @@
   "t": "Turn Down for What",
   "c": "Turn Down for What",
   "i": "USSM11308174",
+  "via": "isrc"
+ },
+ "dj zinc | super sharp shooter": {
+  "u": "https://open.spotify.com/track/5F1E5uRR1cZ6zKMLVjgOyF",
+  "s": "ok",
+  "a": "DJ Zinc",
+  "t": "Super Sharp Shooter",
+  "c": "Super Sharp Shooter",
+  "i": "GBARL9600255",
   "via": "isrc"
  },
  "django reinhardt | minor swing": {
@@ -11030,6 +11972,14 @@
   "i": "USEE11300315",
   "via": "isrc"
  },
+ "earle hagen | the andy griffith show": {
+  "u": "https://open.spotify.com/track/2E5xgUvkH3be0RJ9acVJSn",
+  "s": "doubt",
+  "a": "The Bellamy Brothers",
+  "t": "The Andy Griffith Show",
+  "c": "Rip Off The Knob",
+  "i": "USCRB0201494"
+ },
  "earth, wind & fire | boogie wonderland": {
   "u": "https://open.spotify.com/track/6ztstiyZL6FXzh4aG46ZPD",
   "s": "ok",
@@ -11109,6 +12059,15 @@
   "t": "Something In Your Eyes - K Warren Mix",
   "c": "Something In Your Eyes (K Warren Mix)",
   "i": "GBRBR1100001",
+  "via": "isrc"
+ },
+ "ed rush & optical | wormhole": {
+  "u": "https://open.spotify.com/track/4y6FzZYAPrYOkI3vJNR0uT",
+  "s": "ok",
+  "a": "Ed Rush, Optical",
+  "t": "Wormhole",
+  "c": "Wormhole",
+  "i": "GBTKW9890151",
   "via": "isrc"
  },
  "ed sheeran | bad habits": {
@@ -11579,6 +12538,23 @@
  "ellis dee | rave is back": {
   "miss": true
  },
+ "elmer bernstein | the great escape march": {
+  "u": "https://open.spotify.com/track/2HKyFnDEofzvH1H1QAqxul",
+  "s": "doubt",
+  "a": "The Band Of The Royal Military School",
+  "t": "The Great Escape March",
+  "c": "World War II Film Themes",
+  "i": "GBAYE9500298"
+ },
+ "elmer bernstein | the magnificent seven": {
+  "u": "https://open.spotify.com/track/0lEtONdoCJJwUfmXUS2Zmk",
+  "s": "ok",
+  "a": "Elmer Bernstein",
+  "t": "The Magnificent Seven",
+  "c": "The Magnificent Seven (Original Motion Picture Soundtrack)",
+  "i": "USQX91601893",
+  "via": "isrc"
+ },
  "elsa | t'en va pas": {
   "u": "https://open.spotify.com/track/6JCIbXPH5LIawW4NRLvYE8",
   "s": "ok",
@@ -11837,6 +12813,24 @@
   "i": "DEL022210001",
   "via": "isrc"
  },
+ "ennio morricone | c'era una volta il west": {
+  "u": "https://open.spotify.com/track/1EysNNSmOCCTaQgtwl1pxM",
+  "s": "ok",
+  "a": "Ennio Morricone, Edda Dell'Orso",
+  "t": "C'era una volta il West - Titoli",
+  "c": "Il était une fois dans l'Ouest (Bande annonce du film) [Remasterisé]",
+  "i": "ITF730500404",
+  "via": "isrc"
+ },
+ "ennio morricone | chi mai": {
+  "u": "https://open.spotify.com/track/16EcTlm2ae1JUgmsL2AUGE",
+  "s": "ok",
+  "a": "Ennio Morricone",
+  "t": "Chi mai",
+  "c": "Le professionnel (Bande originale du film)",
+  "i": "FRZ728118019",
+  "via": "isrc"
+ },
  "ennio morricone | exorcist ii: magic and ecstasy": {
   "miss": true
  },
@@ -11867,6 +12861,15 @@
   "i": "GBHGA1421008",
   "via": "isrc"
  },
+ "ennio morricone | nuovo cinema paradiso": {
+  "u": "https://open.spotify.com/track/7npNCcivFSLFr53hA7BhEZ",
+  "s": "ok",
+  "a": "Ennio Morricone",
+  "t": "Nuovo Cinema Paradiso (Titoli)",
+  "c": "Nuovo Cinema Paradiso (Original Motion Picture Soundtrack) [Remastered Edition]",
+  "i": "ITD061103145",
+  "via": "isrc"
+ },
  "ennio morricone | peur sur la ville": {
   "u": "https://open.spotify.com/track/41FQ3IJk4thKkODIkcwCVr",
   "s": "ok",
@@ -11883,6 +12886,15 @@
   "t": "The Bird With the Crystal Plumage",
   "c": "Planet of the Vampires II",
   "i": "ushm80772362"
+ },
+ "ennio morricone | the ecstasy of gold": {
+  "u": "https://open.spotify.com/track/6PrKZUXJPmBiobMN44yR8Y",
+  "s": "ok",
+  "a": "Ennio Morricone",
+  "t": "The Ecstasy Of Gold - 2004 Remaster",
+  "c": "The Good, The Bad And The Ugly [Original Motion Picture Soundtrack / (Remastered & Expanded)]",
+  "i": "USNPD0800979",
+  "via": "isrc"
  },
  "ennio morricone | the thing": {
   "u": "https://open.spotify.com/track/3prpCQntkUBMO4AYhHlGZr",
@@ -12008,6 +13020,48 @@
   "c": "Pjanoo",
   "i": "GBCEN0800951",
   "via": "isrc"
+ },
+ "eric serra | le grand bleu": {
+  "u": "https://open.spotify.com/track/7eMoTDl13HivZYNnWfARHD",
+  "s": "doubt",
+  "a": "Soprano, MC Solaar",
+  "t": "Le grand bleu (feat. MC Solaar)",
+  "c": "Chasseur d'étoiles",
+  "i": "FRZ042100785"
+ },
+ "eric serra | the big blue overture": {
+  "u": "https://open.spotify.com/track/4VLzHPk1iZ2X5ZI7JeLVHY",
+  "s": "ok",
+  "a": "Éric Serra",
+  "t": "The Big Blue - Ouverture",
+  "c": "The Big Blue (Original Motion Picture Soundtrack)",
+  "i": "FRR418800001",
+  "via": "isrc"
+ },
+ "eric serra | the diva dance": {
+  "u": "https://open.spotify.com/track/5BZAhQYLSqjtF4Xio5MIQd",
+  "s": "ok",
+  "a": "Éric Serra, Inva Mula",
+  "t": "The Diva Dance",
+  "c": "Le cinquième élément (Original Motion Picture Soundtrack)",
+  "i": "FRR419700014",
+  "via": "isrc"
+ },
+ "eric serra | the fifth element": {
+  "u": "https://open.spotify.com/track/1dkiYmYDf20YkXT9f578UZ",
+  "s": "doubt",
+  "a": "Acid Division",
+  "t": "The Fifth Element",
+  "c": "The Fifth Element",
+  "i": "QZMHP2059704"
+ },
+ "erich wolfgang korngold | the adventures of robin hood: main title": {
+  "u": "https://open.spotify.com/track/29YzL2ADcQe8iABctd2MBD",
+  "s": "ok",
+  "a": "Erich Wolfgang Korngold, Charles Gerhardt, National Philharmonic Orchestra",
+  "t": "The Adventures of Robin Hood",
+  "c": "Charles Gerhardt Conducts Classic Film Scores",
+  "i": "USBC10402649"
  },
  "erik satie | gnossienne no. 1": {
   "u": "https://open.spotify.com/track/0LZNQF8LymynItVKYhGIDR",
@@ -12274,6 +13328,15 @@
   "i": "USRC17708313",
   "via": "isrc"
  },
+ "everclear | santa monica": {
+  "u": "https://open.spotify.com/track/72oAuKZFmh2ZHiCTJGPaMh",
+  "s": "ok",
+  "a": "Everclear",
+  "t": "Santa Monica - Remastered 2025",
+  "c": "Sparkle And Fade (30th Anniversary Remastered Deluxe Edition)",
+  "i": "USCA29500185",
+  "via": "isrc"
+ },
  "explosions in the sky | first breath after coma": {
   "u": "https://open.spotify.com/track/6NJRQeKsUeXBwhRt7J3hRu",
   "s": "ok",
@@ -12344,6 +13407,15 @@
   "c": "Zombi 2 (Original Motion Picture Soundtrack)",
   "i": "ITD412100059"
  },
+ "failure | stuck on you": {
+  "u": "https://open.spotify.com/track/6vvy5pRjQOXeigpYE2TDbZ",
+  "s": "ok",
+  "a": "Failure",
+  "t": "Stuck on You",
+  "c": "Fantastic Planet",
+  "i": "GBAAP0300060",
+  "via": "isrc"
+ },
  "fairport convention | matty groves": {
   "u": "https://open.spotify.com/track/4VqNDs8F2k4Yoq3h8AEdND",
   "s": "ok",
@@ -12378,6 +13450,15 @@
   "t": "This Kiss",
   "c": "Faith",
   "i": "USWB19701735",
+  "via": "isrc"
+ },
+ "faith no more | epic": {
+  "u": "https://open.spotify.com/track/4ReyTz0y3TGkX48wO3Llot",
+  "s": "ok",
+  "a": "Faith No More",
+  "t": "Epic",
+  "c": "The Real Thing",
+  "i": "GBANC8900003",
   "via": "isrc"
  },
  "faithless | god is a dj": {
@@ -13261,6 +14342,42 @@
   "i": "USRW30500001",
   "via": "isrc"
  },
+ "foo fighters | everlong": {
+  "u": "https://open.spotify.com/track/5UWwZ5lm5PKu6eKsHAGxOk",
+  "s": "ok",
+  "a": "Foo Fighters",
+  "t": "Everlong",
+  "c": "The Colour And The Shape",
+  "i": "USRW29600011",
+  "via": "isrc"
+ },
+ "foo fighters | monkey wrench": {
+  "u": "https://open.spotify.com/track/44wXefe8WB9Fd6xwtmAwbR",
+  "s": "ok",
+  "a": "Foo Fighters",
+  "t": "Monkey Wrench",
+  "c": "The Colour And The Shape",
+  "i": "USRW29600001",
+  "via": "isrc"
+ },
+ "foo fighters | my hero": {
+  "u": "https://open.spotify.com/track/4dVbhS6OiYvFikshyaQaCN",
+  "s": "ok",
+  "a": "Foo Fighters",
+  "t": "My Hero",
+  "c": "The Colour And The Shape",
+  "i": "USRW29600007",
+  "via": "isrc"
+ },
+ "foo fighters | this is a call": {
+  "u": "https://open.spotify.com/track/2wO8aOvN1ogLy1N8XT1WJE",
+  "s": "ok",
+  "a": "Foo Fighters",
+  "t": "This Is a Call",
+  "c": "Foo Fighters",
+  "i": "USRW29500014",
+  "via": "isrc"
+ },
  "force md's | tender love": {
   "u": "https://open.spotify.com/track/6D527hFJzl1vWSzosEbyQk",
   "s": "doubt",
@@ -13528,6 +14645,23 @@
   "c": "Sarbacane (Remastered)",
   "i": "FRG951300230",
   "via": "isrc"
+ },
+ "francis lai | love story (where do i begin)": {
+  "u": "https://open.spotify.com/track/0snll6jz0hQuosVPYrHpT0",
+  "s": "ok",
+  "a": "Francis Lai",
+  "t": "Love Story (From \"Love Story\")",
+  "c": "Collection Francis Lai: Made in France, Vol. 4 (Bandes originales de films)",
+  "i": "FRX087190133",
+  "via": "isrc"
+ },
+ "francis lai | un homme et une femme": {
+  "u": "https://open.spotify.com/track/41GeHFz9Rga2ZigTfd7UPh",
+  "s": "ok",
+  "a": "Nicole Croisille, Pierre Barouh, Francis Lai",
+  "t": "Un homme et une femme",
+  "c": "Un homme et une femme (Original Motion Picture Soundtrack)",
+  "i": "FRP366600070"
  },
  "francis poulenc | improvisation no. 15 \"hommage à édith piaf\"": {
   "u": "https://open.spotify.com/track/2yj35O7A9fKllxbePaHVEs",
@@ -13860,6 +14994,14 @@
   "i": "CH1956780340",
   "via": "isrc"
  },
+ "françois de roubaix | les chevaliers du ciel": {
+  "u": "https://open.spotify.com/track/4UJLhos7vKxD1iQ5bbeiqh",
+  "s": "doubt",
+  "a": "Johnny Hallyday",
+  "t": "Les chevaliers du ciel - Bande originale du feuilleton télévisé \"Les chevaliers du ciel\"",
+  "c": "70eme Anniversaire",
+  "i": "FRZ036500350"
+ },
  "françois feldman | les valses de vienne": {
   "u": "https://open.spotify.com/track/6J8iEzFAr5Y3rlUWwCgvA0",
   "s": "ok",
@@ -13958,6 +15100,15 @@
   "i": "GBAHS1901368",
   "via": "isrc"
  },
+ "fred again.. | leavemealone": {
+  "u": "https://open.spotify.com/track/1MVqeIAwhD4T44AKVkIfic",
+  "s": "ok",
+  "a": "Fred again.., Baby Keem",
+  "t": "leavemealone",
+  "c": "leavemealone",
+  "i": "GBAHS2301465",
+  "via": "isrc"
+ },
  "fred again.. | marea (we've lost dancing)": {
   "u": "https://open.spotify.com/track/1t0Jmqg1pKVBbxjQFZebeR",
   "s": "ok",
@@ -13992,6 +15143,14 @@
   "c": "The Many Sides Of Fred Neil",
   "i": "USCA29601958",
   "via": "isrc"
+ },
+ "fred v & grafix | recovery": {
+  "u": "https://open.spotify.com/track/0gvyS5QqsQiGZ0e9fDxChn",
+  "s": "doubt",
+  "a": "James Arthur",
+  "t": "Recovery",
+  "c": "James Arthur (Deluxe)",
+  "i": "GBHMU1300262"
  },
  "fred wesley & the j.b.'s | doing it to death": {
   "u": "https://open.spotify.com/track/0TWmdV0K7dNPxRYg3Ha4aF",
@@ -14082,6 +15241,15 @@
   "i": "KRB871430008",
   "via": "isrc"
  },
+ "fuel | shimmer": {
+  "u": "https://open.spotify.com/track/7vVYqVFAdEFbiAMh8aPFaJ",
+  "s": "ok",
+  "a": "Fuel",
+  "t": "Shimmer",
+  "c": "Sunburn",
+  "i": "USSM19702935",
+  "via": "isrc"
+ },
  "fugees | killing me softly with his song": {
   "u": "https://open.spotify.com/track/0Q0IVlqMV64kNLlwjPj0Hl",
   "s": "ok",
@@ -14145,6 +15313,15 @@
   "i": "DEUE11885001",
   "via": "isrc"
  },
+ "gabriel yared | the english patient": {
+  "u": "https://open.spotify.com/track/01MZY91gz0wcoqWHQ6BMAl",
+  "s": "ok",
+  "a": "Gabriel Yared",
+  "t": "The English Patient: End Credits - From \"The English Patient\"",
+  "c": "Great Movie Love Themes",
+  "i": "US3M50240002",
+  "via": "isrc"
+ },
  "gal costa | baby": {
   "u": "https://open.spotify.com/track/0C13P4IghHNFPjt4zIJ8vX",
   "s": "ok",
@@ -14188,6 +15365,33 @@
   "t": "Hi Tech Jazz",
   "c": "Movement: Torino Music Festival (Off Series) [Issue I]",
   "i": "NOAPI1215109",
+  "via": "isrc"
+ },
+ "garbage | only happy when it rains": {
+  "u": "https://open.spotify.com/track/6jJ5cFVTklW3Pg2Z934l6G",
+  "s": "ok",
+  "a": "Garbage",
+  "t": "Only Happy When It Rains - 2015 Remaster",
+  "c": "Garbage (20th Anniversary Edition)",
+  "i": "USGF19500403",
+  "via": "isrc"
+ },
+ "garbage | stupid girl": {
+  "u": "https://open.spotify.com/track/1UY2ckWejBDI9OeiTldDlO",
+  "s": "ok",
+  "a": "Garbage",
+  "t": "Stupid Girl - 2015 Remaster",
+  "c": "Garbage (20th Anniversary Edition)",
+  "i": "USGF19500408",
+  "via": "isrc"
+ },
+ "gareth emery | concrete angel": {
+  "u": "https://open.spotify.com/track/3qKkpIAtpmcKalGQ0wvFWs",
+  "s": "ok",
+  "a": "Gareth Emery, Christina Novelli",
+  "t": "Concrete Angel",
+  "c": "A State Of Trance 1000 - Celebration Mix (Selected by Armin van Buuren)",
+  "i": "GB2CT0900149",
   "via": "isrc"
  },
  "gary jules | mad world": {
@@ -14476,6 +15680,15 @@
   "c": "Destination Paris",
   "i": "GBAYC2301408"
  },
+ "georges delerue | thème de camille": {
+  "u": "https://open.spotify.com/track/7Co8hwFEFmBnL2VVsd2tO1",
+  "s": "ok",
+  "a": "Georges Delerue",
+  "t": "Thème de Camille",
+  "c": "Le Mépris (Original Motion Picture Soundtrack)",
+  "i": "CAC901630501",
+  "via": "isrc"
+ },
  "georges moustaki | le métèque": {
   "u": "https://open.spotify.com/track/2s87dcsw2KjuhDnVqJ98Cu",
   "s": "ok",
@@ -14674,6 +15887,15 @@
   "i": "FR7U61200156",
   "via": "isrc"
  },
+ "gin blossoms | hey jealousy": {
+  "u": "https://open.spotify.com/track/5YIH6xhcjqeZtL7EfXf1zC",
+  "s": "ok",
+  "a": "Gin Blossoms",
+  "t": "Hey Jealousy",
+  "c": "New Miserable Experience",
+  "i": "USAM19201246",
+  "via": "isrc"
+ },
  "ginuwine | differences": {
   "u": "https://open.spotify.com/track/0Uyh92tLyb9JawG8lmWCzJ",
   "s": "ok",
@@ -14807,6 +16029,14 @@
   "t": "Don't Forget Me (When I'm Gone)",
   "c": "The Thin Red Line",
   "i": "CAE158600001"
+ },
+ "glen a. larson | knight rider": {
+  "u": "https://open.spotify.com/track/0LJlsKtNLJ2Y9FkmJngpaF",
+  "s": "doubt",
+  "a": "Dominik Hauser",
+  "t": "Knight Rider Theme from the TV Series",
+  "c": "\"Knight Rider\"-Theme from The TV Series By Stu Phillips and Glen A. Larson",
+  "i": "QMT281200734"
  },
  "glenn underground | atmospheric beats": {
   "u": "https://open.spotify.com/track/1ZSk1iMmfayr2ISgLNE40e",
@@ -15254,6 +16484,15 @@
   "i": "USRE10400992",
   "via": "isrc"
  },
+ "green river | swallow my pride": {
+  "u": "https://open.spotify.com/track/1LvJ1PFobtIm5DwzRrK0jG",
+  "s": "ok",
+  "a": "Green River",
+  "t": "Swallow My Pride",
+  "c": "Dry as a Bone/Rehab Doll",
+  "i": "USSUB0701111",
+  "via": "isrc"
+ },
  "green velvet | flash": {
   "u": "https://open.spotify.com/track/2L9BBx9601VBbqTdVNtvPC",
   "s": "ok",
@@ -15533,6 +16772,57 @@
   "i": "USQY51564352",
   "via": "isrc"
  },
+ "gustav holst | jupiter, the bringer of jollity": {
+  "u": "https://open.spotify.com/track/7sDR8ZqnDovR5xtsjSdV1u",
+  "s": "ok",
+  "a": "Gustav Holst, London Symphony Chorus, London Symphony Orchestra, Geoffry Simon",
+  "t": "Jupiter - The Bringer of Jollity",
+  "c": "The Planets.",
+  "i": "USA371011431"
+ },
+ "gustav holst | mars, the bringer of war": {
+  "u": "https://open.spotify.com/track/1xeoljwts5sVq9zcv326f6",
+  "s": "doubt",
+  "a": "Joe Parrish-James",
+  "t": "Mars the Bringer of War",
+  "c": "The Planets for Electric Guitar",
+  "i": "QT6652580034"
+ },
+ "gustavo santaolalla | babel": {
+  "u": "https://open.spotify.com/track/2gF1rTLPivB3g85L1q0YEr",
+  "s": "check",
+  "a": "Gustavo Santaolalla",
+  "t": "Babel - Remix",
+  "c": "Babel (Remix)",
+  "i": "GB8KE2413403"
+ },
+ "gustavo santaolalla | de ushuaia a la quiaca": {
+  "u": "https://open.spotify.com/track/4vSbZNwBpZHYAyokxVme7J",
+  "s": "ok",
+  "a": "Gustavo Santaolalla",
+  "t": "De Ushuaia a La Quiaca - 2024 Remaster",
+  "c": "Ronroco (2024 Remaster)",
+  "i": "USNO12300301",
+  "via": "isrc"
+ },
+ "gustavo santaolalla | the last of us": {
+  "u": "https://open.spotify.com/track/285ieonEuLkll3zknYK2TY",
+  "s": "ok",
+  "a": "Gustavo Santaolalla",
+  "t": "The Last of Us",
+  "c": "The Last of Us",
+  "i": "USGSS1300097",
+  "via": "isrc"
+ },
+ "gustavo santaolalla | the wings": {
+  "u": "https://open.spotify.com/track/0NLinDVPDkD2OCCqhh6PZ5",
+  "s": "ok",
+  "a": "Gustavo Santaolalla",
+  "t": "The Wings",
+  "c": "Brokeback Mountain Soundtrack",
+  "i": "USUG10500521",
+  "via": "isrc"
+ },
  "guy lombardo | auld lang syne": {
   "u": "https://open.spotify.com/track/62EgbgUGe0KsXwMX6dXUUp",
   "s": "ok",
@@ -15549,6 +16839,15 @@
   "t": "Hollaback Girl",
   "c": "Hollaback Girl",
   "i": "USIR10500048",
+  "via": "isrc"
+ },
+ "györgy ligeti | atmosphères": {
+  "u": "https://open.spotify.com/track/7hy6QsqmiPuMx2YhM1LnXo",
+  "s": "ok",
+  "a": "György Ligeti",
+  "t": "Atmospheres",
+  "c": "A Young Person's Guide to the Avant-Garde",
+  "i": "GBHBR0405239",
   "via": "isrc"
  },
  "gérard blanc | une autre histoire": {
@@ -15622,6 +16921,22 @@
   "c": "What I Was Running From",
   "i": "NLCK42220927",
   "via": "isrc"
+ },
+ "haim saban & shuki levy | inspecteur gadget": {
+  "u": "https://open.spotify.com/track/5DW5txotzNHKCYLhin9jAA",
+  "s": "doubt",
+  "a": "Jacques Cardona",
+  "t": "Inspecteur Gadget",
+  "c": "L'inspecteur Gadget (Bande originale de la TV)",
+  "i": "FRT218100004"
+ },
+ "haim saban & shuki levy | ulysse 31": {
+  "u": "https://open.spotify.com/track/1RW9hlDLwi2Go9nu6SBIPO",
+  "s": "doubt",
+  "a": "Lionel Leroy",
+  "t": "Ulysse 31 (générique de fin)",
+  "c": "Ulysse 31 (Bande originale de la série télévisée)",
+  "i": "FR6F31511880"
  },
  "haim | don't save me": {
   "u": "https://open.spotify.com/track/6hzUhWGMBWKntf3kcv0oGu",
@@ -15756,6 +17071,23 @@
   "c": "Creature from the Black Lagoon",
   "i": "QTA2Z2626150"
  },
+ "hans zimmer | blade runner 2049: tears in the rain": {
+  "u": "https://open.spotify.com/track/1EiV45O69maOghkqKL5mEJ",
+  "s": "doubt",
+  "a": "Geek Music",
+  "t": "Blade Runner 2049 - Tears In The Rain - Main Theme",
+  "c": "Blade Runner 2049 - Tears In The Rain - Main Theme",
+  "i": "QZ5FN1834654"
+ },
+ "hans zimmer | chevaliers de sangreal": {
+  "u": "https://open.spotify.com/track/64q5EfFKR9hYJ1FHqSClxe",
+  "s": "ok",
+  "a": "Hans Zimmer, Richard Harvey",
+  "t": "Chevaliers De Sangreal - From The Da Vinci Code Original Motion Picture Soundtrack",
+  "c": "The Da Vinci Code",
+  "i": "USUM70602461",
+  "via": "isrc"
+ },
  "hans zimmer | cornfield chase": {
   "u": "https://open.spotify.com/track/6pWgRkpqVfxnj3WuIcJ7WP",
   "s": "ok",
@@ -15768,6 +17100,63 @@
  "hans zimmer | dark knight rises: rise": {
   "miss": true
  },
+ "hans zimmer | day one": {
+  "u": "https://open.spotify.com/track/4WmB04GBqS4xPMYN9dHgBw",
+  "s": "ok",
+  "a": "Hans Zimmer",
+  "t": "Day One (Interstellar Theme)",
+  "c": "Interstellar (Original Motion Picture Soundtrack) [Expanded Edition]",
+  "i": "USNLR1400776",
+  "via": "isrc"
+ },
+ "hans zimmer | dream is collapsing": {
+  "u": "https://open.spotify.com/track/5xKVYMxOHB2XRLCUafFrz6",
+  "s": "ok",
+  "a": "Hans Zimmer",
+  "t": "Dream Is Collapsing",
+  "c": "Inception (Music from the Motion Picture)",
+  "i": "USRE11000568",
+  "via": "isrc"
+ },
+ "hans zimmer | dune: part two – a time of quiet between the storms": {
+  "miss": true
+ },
+ "hans zimmer | dune: paul's dream": {
+  "u": "https://open.spotify.com/track/727Z4R72JLHwq9HYJgTlvJ",
+  "s": "check",
+  "a": "Hans Zimmer, The Disruptive Collective",
+  "t": "Dune: Paul's Dream - Live",
+  "c": "Dune: Paul's Dream (Live)",
+  "i": "DEE862201640",
+  "via": "isrc"
+ },
+ "hans zimmer | dune: ripples in the sand": {
+  "u": "https://open.spotify.com/track/13tycftWlaClboy063OON5",
+  "s": "doubt",
+  "a": "Avery's Ambient",
+  "t": "Dune",
+  "c": "Ripples in the Sand",
+  "i": "NL1Y62400879"
+ },
+ "hans zimmer | interstellar main theme": {
+  "u": "https://open.spotify.com/track/5DlD6B3snLsSQv9FvLhGRE",
+  "s": "ok",
+  "a": "Hans Zimmer, Paul C. Schmidt",
+  "t": "Interstellar Main Theme",
+  "c": "Expressions (Kompositionen und Interpretationen am Klavier)",
+  "i": "DEGR81506960"
+ },
+ "hans zimmer | interstellar: cornfield chase": {
+  "u": "https://open.spotify.com/track/0Dpd6s2c93trtEYT35y4m9",
+  "s": "ok",
+  "a": "Hans Zimmer, Alex Gibson, Ryan Rubin, Cameron Carpenter, Rahel Senn, NDR Radiophilharmonie, Michael England",
+  "t": "Interstellar Cornfield Chase",
+  "c": "Interstellar Cornfield Chase",
+  "i": "DEE861903689"
+ },
+ "hans zimmer | interstellar: stay": {
+  "miss": true
+ },
  "hans zimmer | like a dog chasing cars": {
   "u": "https://open.spotify.com/track/6NGXyvnDAmYHc1WOEeA5Lq",
   "s": "ok",
@@ -15777,6 +17166,23 @@
   "i": "USWB10803340",
   "via": "isrc"
  },
+ "hans zimmer | molossus": {
+  "u": "https://open.spotify.com/track/1N7LRc9YuyMjWKEkrmlogM",
+  "s": "ok",
+  "a": "James Newton Howard, Hans Zimmer",
+  "t": "Molossus",
+  "c": "Batman Begins (Original Motion Picture Soundtrack)",
+  "i": "USAHF0500010"
+ },
+ "hans zimmer | mombasa": {
+  "u": "https://open.spotify.com/track/77QDBf1zTvyegtTpAO5EpH",
+  "s": "ok",
+  "a": "Hans Zimmer",
+  "t": "Mombasa",
+  "c": "Inception (Music from the Motion Picture)",
+  "i": "USRE11000572",
+  "via": "isrc"
+ },
  "hans zimmer | no time for caution": {
   "u": "https://open.spotify.com/track/5aaXqH8rgKZxg61HjECldi",
   "s": "ok",
@@ -15784,6 +17190,42 @@
   "t": "No Time for Caution",
   "c": "Interstellar (Original Motion Picture Soundtrack) [Expanded Edition]",
   "i": "USNLR1400860",
+  "via": "isrc"
+ },
+ "hans zimmer | now we are free": {
+  "u": "https://open.spotify.com/track/68srGl1H5RBlqHJvknkwm8",
+  "s": "ok",
+  "a": "Hans Zimmer, Lisa Gerrard, The City of Prague Philharmonic Orchestra",
+  "t": "Now We Are Free - From \"Gladiator\"",
+  "c": "Epics - The History of the World According to Hollywood",
+  "i": "GBAJC0404782",
+  "via": "isrc"
+ },
+ "hans zimmer | supermarine": {
+  "u": "https://open.spotify.com/track/4NwpP2y4ijBR77Voiq9pS1",
+  "s": "ok",
+  "a": "Hans Zimmer",
+  "t": "Supermarine",
+  "c": "Dunkirk (Original Motion Picture Soundtrack)",
+  "i": "USNLR1700527",
+  "via": "isrc"
+ },
+ "hans zimmer | the battle": {
+  "u": "https://open.spotify.com/track/33LRg9ZfI2ZdKr3u8t0TB4",
+  "s": "ok",
+  "a": "Hans Zimmer, Gan Gou, Jian Wang, Lang Lang",
+  "t": "The Battle of Legends",
+  "c": "Kung Fu Panda 3 (Music from the Motion Picture)",
+  "i": "USSM11509269",
+  "via": "isrc"
+ },
+ "hans zimmer | the crown main title": {
+  "u": "https://open.spotify.com/track/1ANL2BgNRtASnJjzbE5Vbr",
+  "s": "ok",
+  "a": "Hans Zimmer",
+  "t": "The Crown Main Title",
+  "c": "The Crown: Season One (Soundtrack from the Netflix Original Series)",
+  "i": "USJPL1600301",
   "via": "isrc"
  },
  "hans zimmer | why so serious?": {
@@ -15866,6 +17308,15 @@
   "i": "DEP999300003",
   "via": "isrc"
  },
+ "hardwell | spaceman": {
+  "u": "https://open.spotify.com/track/3Nnq6YSHQ5LwRKkioGIjhb",
+  "s": "ok",
+  "a": "Hardwell",
+  "t": "Spaceman",
+  "c": "Spaceman",
+  "i": "NLS241204177",
+  "via": "isrc"
+ },
  "harmonia & eno '76 | by the riverside": {
   "u": "https://open.spotify.com/track/3RE5k7o9WL2i9utgk3oocV",
   "s": "ok",
@@ -15911,6 +17362,15 @@
   "i": "USMC18416586",
   "via": "isrc"
  },
+ "harold faltermeyer | top gun anthem": {
+  "u": "https://open.spotify.com/track/1ZkmPku85veww4fF66aUFF",
+  "s": "ok",
+  "a": "Harold Faltermeyer, Lady Gaga, Hans Zimmer, Lorne Balfe",
+  "t": "Top Gun Anthem",
+  "c": "Top Gun: Maverick (Music From The Motion Picture)",
+  "i": "USKLP2200336",
+  "via": "isrc"
+ },
  "harold melvin & the blue notes | if you don't know me by now": {
   "u": "https://open.spotify.com/track/1PIgcyfWEVxSZ4LWdrRye3",
   "s": "ok",
@@ -15953,6 +17413,33 @@
   "c": "Belafonte",
   "i": "USRC19205541",
   "via": "isrc"
+ },
+ "harry gregson-williams | kingdom of heaven": {
+  "u": "https://open.spotify.com/track/46hIrVEmtK8RUjXUlrZvkh",
+  "s": "doubt",
+  "a": "13th Floor Elevators",
+  "t": "Kingdom of Heaven (Is Within You) [2008 Remastered Original Mono LP Version]",
+  "c": "The Psychedelic Sounds of the 13th Floor Elevators - 2008 Remaster",
+  "i": "GBAWA0915833"
+ },
+ "harry gregson-williams | narnia: the wardrobe": {
+  "u": "https://open.spotify.com/track/2WD9ol33fhiIf0GFZnxiTT",
+  "s": "doubt",
+  "a": "Mathias Fritsche",
+  "t": "Narnia - The Battle (Epic Orchestra)",
+  "c": "Narnia - The Battle (Epic Orchestra)",
+  "i": "QZYD92402792"
+ },
+ "harry gregson-williams | the chronicles of narnia: the battle": {
+  "u": "https://open.spotify.com/track/7vJFpsCoGkYptFuurOe74X",
+  "s": "check",
+  "a": "Harry Gregson-Williams, Lakota West High School Concert Band",
+  "t": "The Chronicles of Narnia: The Battle / The Blitz, 1940 / Evacuating London (arr. P. Murtha)",
+  "c": "Lakota West High School 2019 Spring Band Concert",
+  "i": "USLZJ1963467"
+ },
+ "harry gregson-williams | the martian: crossing the atlantic": {
+  "miss": true
  },
  "harry manfredini | friday the 13th main title": {
   "u": "https://open.spotify.com/track/2cHNNf9B9BqEqB4FIWmIBf",
@@ -16139,6 +17626,15 @@
   "c": "Eingya",
   "i": "USTCG1097479"
  },
+ "helmet | unsung": {
+  "u": "https://open.spotify.com/track/0z25tUQgEI4cIyNZ1TgWig",
+  "s": "ok",
+  "a": "Helmet",
+  "t": "Unsung",
+  "c": "Meantime",
+  "i": "USIR19200544",
+  "via": "isrc"
+ },
  "henri salvador | dans mon île": {
   "u": "https://open.spotify.com/track/3B0A0AbPSCerFYJwk1FvjU",
   "s": "ok",
@@ -16191,6 +17687,53 @@
   "t": "Oriente",
   "c": "Fe, Esperanza y Caridad",
   "i": "USLGD0710064",
+  "via": "isrc"
+ },
+ "henry jackman | captain america: the winter soldier suite": {
+  "u": "https://open.spotify.com/track/2ZQ4lypCihgYLjIdvLRqyW",
+  "s": "ok",
+  "a": "Henry Jackman",
+  "t": "Captain America",
+  "c": "Captain America: The Winter Soldier (Original Motion Picture Soundtrack)",
+  "i": "USHR11435442"
+ },
+ "henry jackman | pirates of the caribbean: on stranger tides suite": {
+  "miss": true
+ },
+ "henry jackman | x-men: first class": {
+  "u": "https://open.spotify.com/track/6sdk2mZkozPd5SDMyk8c3L",
+  "s": "ok",
+  "a": "Henry Jackman",
+  "t": "X-Men",
+  "c": "X-MEN: FIRST CLASS",
+  "i": "USFM91100253",
+  "via": "isrc"
+ },
+ "henry mancini | moon river": {
+  "u": "https://open.spotify.com/track/0gljCof9FFOHKvxznqNR23",
+  "s": "ok",
+  "a": "Henry Mancini",
+  "t": "Moon River",
+  "c": "Breakfast at Tiffany's",
+  "i": "USRC18904293",
+  "via": "isrc"
+ },
+ "henry mancini | peter gunn": {
+  "u": "https://open.spotify.com/track/2hrpYhjZ4z3vRlnFaiEOBi",
+  "s": "ok",
+  "a": "Henry Mancini, Quincy Jones, John Williams, Herbie Hancock, Arturo Sandoval",
+  "t": "Peter Gunn",
+  "c": "Peter Gunn",
+  "i": "QZUDB2201529",
+  "via": "isrc"
+ },
+ "henry mancini | the pink panther theme": {
+  "u": "https://open.spotify.com/track/0juPSJLFnLFim7BK6VzTes",
+  "s": "ok",
+  "a": "Henry Mancini, Plas Johnson",
+  "t": "The Pink Panther Theme - From \"The Pink Panther\"",
+  "c": "The Pink Panther - Original Soundtrack",
+  "i": "USRC16302654",
   "via": "isrc"
  },
  "henry mancini | wait until dark": {
@@ -16328,6 +17871,15 @@
   "i": "GBSXS1600053",
   "via": "isrc"
  },
+ "high contrast | return of forever": {
+  "u": "https://open.spotify.com/track/5VpbsXJefkSrAiZD2wtH4c",
+  "s": "ok",
+  "a": "High Contrast",
+  "t": "Return Of Forever",
+  "c": "Return Of Forever",
+  "i": "GBCJY0240001",
+  "via": "isrc"
+ },
  "hildur guðnadóttir | bathroom dance": {
   "u": "https://open.spotify.com/track/4WiqPbWvLbv317E8fB4SJC",
   "s": "ok",
@@ -16389,6 +17941,33 @@
   "t": "GREEN",
   "c": "Green",
   "i": "USDEA2019205",
+  "via": "isrc"
+ },
+ "hole | celebrity skin": {
+  "u": "https://open.spotify.com/track/2V4Bc2I962j7acQj1N0PiQ",
+  "s": "ok",
+  "a": "Hole",
+  "t": "Celebrity Skin",
+  "c": "Celebrity Skin",
+  "i": "USGF19816401",
+  "via": "isrc"
+ },
+ "hole | doll parts": {
+  "u": "https://open.spotify.com/track/49t1GWE6ZiEoBgN92oMDdM",
+  "s": "ok",
+  "a": "Hole",
+  "t": "Doll Parts",
+  "c": "Live Through This",
+  "i": "USGF19963106",
+  "via": "isrc"
+ },
+ "hole | violet": {
+  "u": "https://open.spotify.com/track/6CHENx8iqzMwavTIz8s0gm",
+  "s": "ok",
+  "a": "Hole",
+  "t": "Violet",
+  "c": "Live Through This",
+  "i": "USGF19963101",
   "via": "isrc"
  },
  "hoogway | tides": {
@@ -16473,6 +18052,24 @@
   "c": "Brol La Suite",
   "i": "BE8HB1990007"
  },
+ "howard goodall | blackadder": {
+  "u": "https://open.spotify.com/track/12AQ2udF0AcKjtpjnccWlj",
+  "s": "ok",
+  "a": "Howard Goodall",
+  "t": "Blackadder Went Forth",
+  "c": "Inspired",
+  "i": "GBUM71207826",
+  "via": "isrc"
+ },
+ "howard goodall | mr. bean": {
+  "u": "https://open.spotify.com/track/5yB0VncbtAZveUW1OyxZ7L",
+  "s": "ok",
+  "a": "Howard Goodall",
+  "t": "Mr Bean Animated Series Theme Tune",
+  "c": "Mr Bean Animated Series Theme Tune",
+  "i": "GBKPL1032588",
+  "via": "isrc"
+ },
  "howard jones | what is love?": {
   "u": "https://open.spotify.com/track/5DavNXYIpQ5tcLvUk0rkMm",
   "s": "ok",
@@ -16482,8 +18079,78 @@
   "i": "GBAHS0600042",
   "via": "isrc"
  },
+ "howard shore | concerning hobbits": {
+  "u": "https://open.spotify.com/track/644es5aYPJghtZLjM1rmSP",
+  "s": "ok",
+  "a": "Howard Shore",
+  "t": "Concerning Hobbits",
+  "c": "The Lord of the Rings: The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+  "i": "USRE10102103",
+  "via": "isrc"
+ },
+ "howard shore | into the west": {
+  "u": "https://open.spotify.com/track/37HfHbiMTL4WfDivB6tmrS",
+  "s": "ok",
+  "a": "Howard Shore, Fran Walsh, Annie Lennox, Jean Danton, Doug Hammer, Steve Chaggaris",
+  "t": "Into The West (From \"The Lord Of The Rings\")",
+  "c": "A Change In Me",
+  "i": "USAB11345217"
+ },
+ "howard shore | minas tirith": {
+  "u": "https://open.spotify.com/track/75UQxtu6gUPT5DdipRTM2s",
+  "s": "ok",
+  "a": "Howard Shore, Ben Del Maestro",
+  "t": "Minas Tirith (feat. Ben Del Maestro)",
+  "c": "The Lord of the Rings: The Return of the King (Original Motion Picture Soundtrack)",
+  "i": "USRE10301618",
+  "via": "isrc"
+ },
+ "howard shore | misty mountains": {
+  "u": "https://open.spotify.com/track/3AAwJ043uT1wXSKDtGyuxF",
+  "s": "doubt",
+  "a": "Richard Armitage, The Dwarf Cast",
+  "t": "Misty Mountains",
+  "c": "The Hobbit: An Unexpected Journey (Original Motion Picture Soundtrack)",
+  "i": "USNLR1200477"
+ },
  "howard shore | se7en main title": {
   "miss": true
+ },
+ "howard shore | the breaking of the fellowship": {
+  "u": "https://open.spotify.com/track/1ykbtFnlIjmIFnZ8j6wg6i",
+  "s": "ok",
+  "a": "Howard Shore, Edward Ross",
+  "t": "The Breaking of the Fellowship (feat. \"In Dreams\")",
+  "c": "The Lord of the Rings: The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+  "i": "USRE10102118",
+  "via": "isrc"
+ },
+ "howard shore | the bridge of khazad-dûm": {
+  "u": "https://open.spotify.com/track/6HYCOHzY2xR4W2dOokH3ed",
+  "s": "ok",
+  "a": "Howard Shore",
+  "t": "The Bridge of Khazad Dum",
+  "c": "The Lord of the Rings: The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+  "i": "USRE10102114",
+  "via": "isrc"
+ },
+ "howard shore | the ride of the rohirrim": {
+  "u": "https://open.spotify.com/track/2l0xjJ6Fj72Bw4ReAJBrAo",
+  "s": "ok",
+  "a": "Howard Shore",
+  "t": "The Ride of the Rohirrim",
+  "c": "The Lord of the Rings: The Return of the King (Original Motion Picture Soundtrack)",
+  "i": "USRE10301622",
+  "via": "isrc"
+ },
+ "howard shore | the riders of rohan": {
+  "u": "https://open.spotify.com/track/1mJxXKuqwo0TBwf13vBUKH",
+  "s": "ok",
+  "a": "Howard Shore",
+  "t": "The Riders of Rohan",
+  "c": "The Lord of the Rings: The Two Towers (Original Motion Picture Soundtrack)",
+  "i": "USRE10201344",
+  "via": "isrc"
  },
  "howard shore | the silence of the lambs main title": {
   "u": "https://open.spotify.com/track/3nxGFsb5z86VoWNYoRcRUC",
@@ -16565,6 +18232,15 @@
   "i": "FRZ016600200",
   "via": "isrc"
  },
+ "hum | stars": {
+  "u": "https://open.spotify.com/track/6lQE6LF3MU63Z6VyhPxaV3",
+  "s": "ok",
+  "a": "Hum",
+  "t": "Stars",
+  "c": "You'd Prefer An Astronaut",
+  "i": "USRC19401473",
+  "via": "isrc"
+ },
  "humanoid | stakker humanoid": {
   "u": "https://open.spotify.com/track/78zB5GFOUsmkbvnFSiRvlR",
   "s": "ok",
@@ -16572,6 +18248,15 @@
   "t": "Stakker Humanoid",
   "c": "30303 EP",
   "i": "GBKPL1828343",
+  "via": "isrc"
+ },
+ "hybrid minds | lost": {
+  "u": "https://open.spotify.com/track/4KoGpBp9fw3IJa22mxdjhO",
+  "s": "ok",
+  "a": "Hybrid Minds",
+  "t": "Lost",
+  "c": "Hybrid Minds",
+  "i": "GB2LD0900942",
   "via": "isrc"
  },
  "hybrid minds | touch": {
@@ -16870,6 +18555,15 @@
   "i": "FRZ058200040",
   "via": "isrc"
  },
+ "infected mushroom | becoming insane": {
+  "u": "https://open.spotify.com/track/22DnBQIIXFPJNRGuNjWlSg",
+  "s": "ok",
+  "a": "Infected Mushroom",
+  "t": "Becoming Insane",
+  "c": "Vicious Delicious",
+  "i": "IL1080708106",
+  "via": "isrc"
+ },
  "inner circle | sweat (a la la la la long)": {
   "u": "https://open.spotify.com/track/0kqUHsUVBbK9l1c4HF9e8I",
   "s": "ok",
@@ -16932,6 +18626,14 @@
   "c": "Slow Hands",
   "i": "USMTD0461605",
   "via": "isrc"
+ },
+ "inva mula | lucia di lammermoor – il dolce suono": {
+  "u": "https://open.spotify.com/track/3izkWzJAaJPvbrfIzpdtGt",
+  "s": "ok",
+  "a": "Éric Serra, Inva Mula",
+  "t": "Lucia di lammermoor",
+  "c": "Le cinquième élément (Original Motion Picture Soundtrack)",
+  "i": "FRR419700013"
  },
  "inxs | need you tonight": {
   "u": "https://open.spotify.com/track/3h04eZTnmFLRMjZajbrp2R",
@@ -17183,6 +18885,15 @@
   "t": "Photomaton",
   "c": "Pola",
   "i": "FR6V81326649",
+  "via": "isrc"
+ },
+ "jack elliott | charlie's angels": {
+  "u": "https://open.spotify.com/track/14KcyQBxmemOOuQHctmcYs",
+  "s": "check",
+  "a": "Jack Elliott, Allyn Ferguson, Black Caviar",
+  "t": "Charlie’s Angels Theme - Black Caviar Remix",
+  "c": "Bangin Beatz Vol 14",
+  "i": "US4DG1900401",
   "via": "isrc"
  },
  "jack harlow | first class": {
@@ -17545,6 +19256,115 @@
   "i": "GBUZD1304004",
   "via": "isrc"
  },
+ "james horner | aliens: bishop's countdown": {
+  "u": "https://open.spotify.com/track/5xse8rDGtCPI4RhMbqsQPe",
+  "s": "ok",
+  "a": "James Horner, Cliff Eidelman, Royal Scottish National Orchestra",
+  "t": "Aliens: Bishop's Countdown - From \"Aliens\"",
+  "c": "The Alien Trilogy (Original Scores)",
+  "i": "US3M59675310",
+  "via": "isrc"
+ },
+ "james horner | avatar: i see you": {
+  "u": "https://open.spotify.com/track/7ry2P9Odx7gh3R6XIRXTME",
+  "s": "ok",
+  "a": "James Horner, Royal Philharmonic Orchestra, Nic Raine",
+  "t": "Avatar: I See You",
+  "c": "Hollywood Blockbusters",
+  "i": "GBGRH1100018"
+ },
+ "james horner | avatar: jake enters his avatar world": {
+  "miss": true
+ },
+ "james horner | avatar: war": {
+  "miss": true
+ },
+ "james horner | braveheart main title": {
+  "u": "https://open.spotify.com/track/2CbVUbJMNES5yF2CW1qXie",
+  "s": "doubt",
+  "a": "The Starlite Orchestra & Singers",
+  "t": "Braveheart (Main Title)",
+  "c": "68th Academy Awards Nominee Movie Songs",
+  "i": "CAM460407815"
+ },
+ "james horner | for the love of a princess": {
+  "u": "https://open.spotify.com/track/22yxHt6UqZpH7tP6W4PooI",
+  "s": "ok",
+  "a": "James Horner, London Symphony Orchestra",
+  "t": "For The Love Of A Princess",
+  "c": "Braveheart (Original Motion Picture Soundtrack)",
+  "i": "GBBBA9570211",
+  "via": "isrc"
+ },
+ "james horner | southampton": {
+  "u": "https://open.spotify.com/track/6czpNT2EPCiKiPIpK0dsc1",
+  "s": "ok",
+  "a": "James Horner",
+  "t": "Southampton - From \"Titanic\" Soundtrack",
+  "c": "Titanic: Music from the Motion Picture Soundtrack",
+  "i": "USSM19702326",
+  "via": "isrc"
+ },
+ "james horner | star trek ii: battle in the mutara nebula": {
+  "u": "https://open.spotify.com/track/7yfZybf51ZCHG1waqcDsiu",
+  "s": "doubt",
+  "a": "Michael Giacchino",
+  "t": "Star Trek",
+  "c": "Star Trek (Music From The Motion Picture)",
+  "i": "US3M50996601"
+ },
+ "james horner | star trek ii: main title": {
+  "u": "https://open.spotify.com/track/7yfZybf51ZCHG1waqcDsiu",
+  "s": "doubt",
+  "a": "Michael Giacchino",
+  "t": "Star Trek",
+  "c": "Star Trek (Music From The Motion Picture)",
+  "i": "US3M50996601"
+ },
+ "james horner | the ludlows": {
+  "u": "https://open.spotify.com/track/6vtY2LUeXJ7KISwgiTu0Ph",
+  "s": "ok",
+  "a": "James Horner",
+  "t": "The Ludlows (From \"Legends Of The Fall\" Soundtrack)",
+  "c": "Legends Of The Fall Original Motion Picture Soundtrack",
+  "i": "USSM10017402",
+  "via": "isrc"
+ },
+ "james horner | the mask of zorro: the plaza of execution": {
+  "u": "https://open.spotify.com/track/2rt2zFCkZZN4NrK5ZQUUsN",
+  "s": "ok",
+  "a": "James Horner, City Light Symphony Orchestra",
+  "t": "The Mask of Zorro (Suite)",
+  "c": "The Mask of Zorro (Suite)",
+  "i": "CHE272502169"
+ },
+ "james horner | titanic suite": {
+  "u": "https://open.spotify.com/track/0OQ5ZtA9gGhjqFQYnOiPdG",
+  "s": "ok",
+  "a": "James Horner",
+  "t": "Titanic Suite - From \"Titanic\" Soundtrack",
+  "c": "Back to Titanic - More Music from the Motion Picture",
+  "i": "USSM19803258",
+  "via": "isrc"
+ },
+ "james horner | willow's theme": {
+  "u": "https://open.spotify.com/track/2Dy9bSUlnypC8Rm5O1iTOZ",
+  "s": "ok",
+  "a": "James Horner",
+  "t": "Willow's Theme",
+  "c": "Willow (Original Motion Picture Soundtrack)",
+  "i": "USWD12214295",
+  "via": "isrc"
+ },
+ "james newton howard | signs": {
+  "u": "https://open.spotify.com/track/71YpnBV5u4HHWtHu7Ef4Mu",
+  "s": "ok",
+  "a": "James Newton Howard, Jean-Yves Thibaudet",
+  "t": "Signs: The Cornfield",
+  "c": "Night After Night (Music from the Movies of M. Night Shyamalan)",
+  "i": "USSM12300303",
+  "via": "isrc"
+ },
  "james newton howard | signs main title": {
   "u": "https://open.spotify.com/track/5My9kwEenYScabe0g7BrDZ",
   "s": "doubt",
@@ -17552,6 +19372,15 @@
   "t": "Signs",
   "c": "Signs",
   "i": "UK6822403866"
+ },
+ "james newton howard | the hanging tree": {
+  "u": "https://open.spotify.com/track/416MsJxvxSKY96DCmbJIRs",
+  "s": "ok",
+  "a": "James Newton Howard, Jennifer Lawrence",
+  "t": "The Hanging Tree - From \"The Hunger Games: Mockingjay\" Soundtrack",
+  "c": "The Hunger Games: Mockingjay Pt. 1 (Original Motion Picture Score)",
+  "i": "USUG11401803",
+  "via": "isrc"
  },
  "james newton howard | the sixth sense: malcolm is dead": {
   "miss": true
@@ -17700,6 +19529,15 @@
   "i": "USMC18518657",
   "via": "isrc"
  },
+ "jane's addiction | been caught stealing": {
+  "u": "https://open.spotify.com/track/4Qievb8Mqy0qxdLNVl02zt",
+  "s": "ok",
+  "a": "Jane's Addiction",
+  "t": "Been Caught Stealing",
+  "c": "Ritual De Lo Habitual",
+  "i": "USWB19000038",
+  "via": "isrc"
+ },
  "janelle monáe | make me feel": {
   "u": "https://open.spotify.com/track/79GsUxLyzxgnN4I1E11dtO",
   "s": "ok",
@@ -17752,6 +19590,15 @@
   "t": "I'm Yours",
   "c": "I'm Yours",
   "i": "USEE10800667",
+  "via": "isrc"
+ },
+ "javier navarrete | long, long time ago": {
+  "u": "https://open.spotify.com/track/1tc3Ab2gQn7GVegMGPjzOm",
+  "s": "ok",
+  "a": "Javier Navarrete",
+  "t": "Long, Long Time Ago",
+  "c": "Pan's Labyrinth (Original Motion Picture Soundtrack)",
+  "i": "US5940510518",
   "via": "isrc"
  },
  "jay-z | 99 problems": {
@@ -17879,6 +19726,15 @@
   "i": "CAAA11611902",
   "via": "isrc"
  },
+ "jean-michel jarre | equinoxe (part 5)": {
+  "u": "https://open.spotify.com/track/7b8Oh5XiT72EWTIdyjjPX6",
+  "s": "ok",
+  "a": "Jean-Michel Jarre",
+  "t": "Équinoxe, Pt. 4",
+  "c": "Équinoxe",
+  "i": "FR14F1100540",
+  "via": "isrc"
+ },
  "jean-michel jarre | oxygène (part iv)": {
   "u": "https://open.spotify.com/track/4pbzF8W8RnqlN5epqkI1Qf",
   "s": "ok",
@@ -17951,6 +19807,15 @@
   "i": "FRZ118306187",
   "via": "isrc"
  },
+ "jeff beal | house of cards main title": {
+  "u": "https://open.spotify.com/track/51pqlgzFBtqcRmb1CKdc56",
+  "s": "ok",
+  "a": "Jeff Beal",
+  "t": "House Of Cards Main Title Theme",
+  "c": "House Of Cards (Music From The Netflix Original Series)",
+  "i": "US3M51319101",
+  "via": "isrc"
+ },
  "jeff buckley | corpus christi carol": {
   "u": "https://open.spotify.com/track/4apuooN0LA5LZXeHog3nvb",
   "s": "ok",
@@ -18019,6 +19884,31 @@
   "c": "The Bells",
   "i": "FRX201785612"
  },
+ "jeff russo | fargo main title": {
+  "u": "https://open.spotify.com/track/5dKHMai0qLUGbxVtCmLoNQ",
+  "s": "doubt",
+  "a": "Coded Channel",
+  "t": "Fargo (Main Title Theme)",
+  "c": "Remember the Themes, Vol. 6",
+  "i": "GBRBE0795062"
+ },
+ "jeff russo | star trek: discovery main title": {
+  "u": "https://open.spotify.com/track/4g9cFBkId9qKk6d7XeuXGf",
+  "s": "doubt",
+  "a": "Geek Music",
+  "t": "Star Trek Discovery - Main Theme",
+  "c": "Star Trek Discovery - Main Theme",
+  "i": "QZ5FN1786435"
+ },
+ "jeff russo | star trek: picard main title": {
+  "u": "https://open.spotify.com/track/0uEYKo2KL1AK6G2gd6JltZ",
+  "s": "ok",
+  "a": "Jeff Russo",
+  "t": "Star Trek Picard Main Title",
+  "c": "Star Trek: Picard – Season 1 (Original Series Soundtrack)",
+  "i": "USLS52058501",
+  "via": "isrc"
+ },
  "jefferson airplane | somebody to love": {
   "u": "https://open.spotify.com/track/4uGIJG1jYFonGc4LGp5uQL",
   "s": "ok",
@@ -18064,6 +19954,14 @@
   "i": "USUM71104034",
   "via": "isrc"
  },
+ "jerrold immel | dallas": {
+  "u": "https://open.spotify.com/track/3kacmwmYxvUgTbe4ik9jmo",
+  "s": "check",
+  "a": "Jerrold Immel, Marc Reift, Philharmonic Wind Orchestra",
+  "t": "Dallas (Arr. John Glenesk Mortimer)",
+  "c": "Around The World, Vol. 14",
+  "i": "CH1602412418"
+ },
  "jerry fielding | the getaway": {
   "u": "https://open.spotify.com/track/3426QVzJtOO5w144lXB3Ca",
   "s": "doubt",
@@ -18081,6 +19979,15 @@
   "i": "US3M59675301",
   "via": "isrc"
  },
+ "jerry goldsmith | alien: the landing": {
+  "u": "https://open.spotify.com/track/7yWR030yHvmlurR4WZ3INv",
+  "s": "ok",
+  "a": "Jerry Goldsmith, Cliff Eidelman, Royal Scottish National Orchestra",
+  "t": "Alien: The Landing - From \"Alien\"",
+  "c": "The Alien Trilogy (Original Scores)",
+  "i": "US3M59675303",
+  "via": "isrc"
+ },
  "jerry goldsmith | ave satani": {
   "u": "https://open.spotify.com/track/2n2Uugl3wR9s2pYjIKbbL9",
   "s": "ok",
@@ -18090,6 +19997,14 @@
   "i": "US3M50128801",
   "via": "isrc"
  },
+ "jerry goldsmith | basic instinct (main title)": {
+  "u": "https://open.spotify.com/track/0vnx1Cy4f7eJkgg5HJB4e3",
+  "s": "ok",
+  "a": "Jerry Goldsmith, Die 12 Cellisten der Berliner Philharmoniker",
+  "t": "Basic Instinct (Main Theme)",
+  "c": "Filmmusik - Berliner Philharmoniker",
+  "i": "GBAYC0401090"
+ },
  "jerry goldsmith | basic instinct main title": {
   "u": "https://open.spotify.com/track/4qt6BJkh4l4hAWAowiqDFq",
   "s": "doubt",
@@ -18098,7 +20013,19 @@
   "c": "Music from the Movies",
   "i": "AUXN22468962"
  },
+ "jerry goldsmith | chinatown (love theme)": {
+  "u": "https://open.spotify.com/track/2AEXdkqV2i7ZFuDnIJDqll",
+  "s": "ok",
+  "a": "Jerry Goldsmith",
+  "t": "Chinatown",
+  "c": "Sax And Violence (Music From The Dark Side Of The Screen)",
+  "i": "US3M59556207",
+  "via": "isrc"
+ },
  "jerry goldsmith | chinatown: love theme": {
+  "miss": true
+ },
+ "jerry goldsmith | first knight: arthur's fanfare": {
   "miss": true
  },
  "jerry goldsmith | gremlins rag": {
@@ -18109,6 +20036,9 @@
   "c": "Gremlins (Lfe)",
   "i": "FR0Z41300501"
  },
+ "jerry goldsmith | klingon battle": {
+  "miss": true
+ },
  "jerry goldsmith | poltergeist: carol anne's theme": {
   "u": "https://open.spotify.com/track/1irmVQOyIqPBwqGMqdXJme",
   "s": "doubt",
@@ -18117,6 +20047,81 @@
   "c": "Blood-Curling Strings: Vsq Performs Horror Classics",
   "i": "USEWC1183775"
  },
+ "jerry goldsmith | rambo: first blood main title": {
+  "u": "https://open.spotify.com/track/0XvSktJygVx0Qo6yYJaVfL",
+  "s": "doubt",
+  "a": "The London Theatre Orchestra",
+  "t": "Rambo (First Blood)",
+  "c": "Action Themes",
+  "i": "GBBLG9600158"
+ },
+ "jerry goldsmith | star trek v: the mountain": {
+  "u": "https://open.spotify.com/track/43B5NwirruWiXQi5V1LaOd",
+  "s": "ok",
+  "a": "Jerry Goldsmith, Boston Pops Orchestra, John Williams",
+  "t": "Star Trek - The Motion Picture: Main Title",
+  "c": "Pops Out Of This World",
+  "i": "NLA508310906"
+ },
+ "jerry goldsmith | star trek: first contact": {
+  "u": "https://open.spotify.com/track/2hpfxGc2lJ7DzTiIlQPmfO",
+  "s": "ok",
+  "a": "Jerry Goldsmith, City Light Symphony Orchestra",
+  "t": "Star Trek - First Contact (End Credits)",
+  "c": "Star Trek - First Contact (End Credits)",
+  "i": "CHE272502178"
+ },
+ "jerry goldsmith | star trek: nemesis main title": {
+  "u": "https://open.spotify.com/track/43B5NwirruWiXQi5V1LaOd",
+  "s": "ok",
+  "a": "Jerry Goldsmith, Boston Pops Orchestra, John Williams",
+  "t": "Star Trek - The Motion Picture: Main Title",
+  "c": "Pops Out Of This World",
+  "i": "NLA508310906"
+ },
+ "jerry goldsmith | star trek: the motion picture main title": {
+  "u": "https://open.spotify.com/track/43B5NwirruWiXQi5V1LaOd",
+  "s": "ok",
+  "a": "Jerry Goldsmith, Boston Pops Orchestra, John Williams",
+  "t": "Star Trek - The Motion Picture: Main Title",
+  "c": "Pops Out Of This World",
+  "i": "NLA508310906"
+ },
+ "jerry goldsmith | star trek: the next generation main title": {
+  "u": "https://open.spotify.com/track/5uVt4uR9bdqYnhcQ0IUhVc",
+  "s": "ok",
+  "a": "Jerry Goldsmith, Dennis McCarthy",
+  "t": "Star Trek: The Next Generation - Main Title",
+  "c": "Star Trek: The Next Generation - Encounter at Farpoint",
+  "i": "US29S0401749",
+  "via": "isrc"
+ },
+ "jerry goldsmith | star trek: voyager": {
+  "u": "https://open.spotify.com/track/6zqrAStxnMBLa0tvm3lXMP",
+  "s": "ok",
+  "a": "Jerry Goldsmith",
+  "t": "Star Trek: Voyager - Main Title",
+  "c": "Star Trek: Voyager (From the Premiere Episode Caretaker)",
+  "i": "US29S0402023",
+  "via": "isrc"
+ },
+ "jerry goldsmith | star trek: voyager main title": {
+  "u": "https://open.spotify.com/track/6zqrAStxnMBLa0tvm3lXMP",
+  "s": "ok",
+  "a": "Jerry Goldsmith",
+  "t": "Star Trek: Voyager - Main Title",
+  "c": "Star Trek: Voyager (From the Premiere Episode Caretaker)",
+  "i": "US29S0402023",
+  "via": "isrc"
+ },
+ "jerry goldsmith | the mummy main title": {
+  "u": "https://open.spotify.com/track/6AYlTyHRLVMN0XO8Qjsb8P",
+  "s": "ok",
+  "a": "Jerry Goldsmith",
+  "t": "The Mummy",
+  "c": "The Mummy (Original Motion Picture Soundtrack)",
+  "i": "GBF079910013"
+ },
  "jerry goldsmith | the omen: ave satani": {
   "u": "https://open.spotify.com/track/7CcKKtrMq9O3LZwPAQg9Hf",
   "s": "doubt",
@@ -18124,6 +20129,22 @@
   "t": "The Omen (Ave Satan)",
   "c": "The Director's Cut",
   "i": "USA371371791"
+ },
+ "jerry goldsmith | the waltons": {
+  "u": "https://open.spotify.com/track/1QjRZoVDCXsVkE4SsnvC9R",
+  "s": "ok",
+  "a": "Mark Northam, Jerry Goldsmith",
+  "t": "The Waltons - Theme from the Television Series",
+  "c": "The Waltons - Theme from the Television Series (Jerry Goldsmith)",
+  "i": "QMT281200796"
+ },
+ "jerry goldsmith | total recall: the dream": {
+  "u": "https://open.spotify.com/track/0LAYjyovRSoNhZU5Av0nlm",
+  "s": "doubt",
+  "a": "The Avalanches, Mike Patton",
+  "t": "Total Recall (feat. Mike Patton)",
+  "c": "No Bad Memories",
+  "i": "AUUM72600311"
  },
  "jerry lee lewis | great balls of fire": {
   "u": "https://open.spotify.com/track/5jw1zzcYFivmuJK52JrnMK",
@@ -18521,6 +20542,24 @@
   "i": "GBRTB1100088",
   "via": "isrc"
  },
+ "joe hisaishi | merry-go-round of life": {
+  "u": "https://open.spotify.com/track/2HnfAgeuxy9ETk7NSZ8a5N",
+  "s": "ok",
+  "a": "Joe Hisaishi",
+  "t": "Merry-Go-Round of Life - from 'Howl's Moving Castle'",
+  "c": "Merry-Go-Round of Life (from 'Howl's Moving Castle')",
+  "i": "JPPO00430640",
+  "via": "isrc"
+ },
+ "joe hisaishi | one summer's day": {
+  "u": "https://open.spotify.com/track/0MuweuHQKWyu6GdgpRgAnN",
+  "s": "ok",
+  "a": "Joe Hisaishi",
+  "t": "One Summer's Day - From 'Spirited Away'",
+  "c": "The Tokyo Concert",
+  "i": "JPT900200001",
+  "via": "isrc"
+ },
  "joe hisaishi | summer": {
   "u": "https://open.spotify.com/track/23HUlzt20YuALl5Q2gWsKu",
   "s": "ok",
@@ -18528,6 +20567,15 @@
   "t": "Summer",
   "c": "菊次郎の夏 (オリジナル・サウンドトラック)",
   "i": "JPPO09900690",
+  "via": "isrc"
+ },
+ "joe hisaishi | the path of the wind": {
+  "u": "https://open.spotify.com/track/664N2Stjzhk5g8OMNfKD0M",
+  "s": "ok",
+  "a": "Joe Hisaishi, Royal Philharmonic Orchestra",
+  "t": "The Path of the Wind - from 'My Neighbor Totoro'",
+  "c": "A Symphonic Celebration - Music from the Studio Ghibli Films of Hayao Miyazaki",
+  "i": "JPPO02300871",
   "via": "isrc"
  },
  "joe smooth | promised land": {
@@ -18614,6 +20662,15 @@
   "i": "DEF058803212",
   "via": "isrc"
  },
+ "johann strauss ii | on the beautiful blue danube": {
+  "u": "https://open.spotify.com/track/1w0Tqe6gyeDRvfJSuxQrwd",
+  "s": "ok",
+  "a": "Johann Strauss II, Vienna State Opera Orchestra, Victor Desarzens",
+  "t": "On the Beautiful Blue Danube",
+  "c": "Classical Greats",
+  "i": "USA561281144",
+  "via": "isrc"
+ },
  "johannes brahms | intermezzo in a major, op. 118 no. 2": {
   "u": "https://open.spotify.com/track/0hJpCGTmPURhsRk2gHloFA",
   "s": "ok",
@@ -18630,6 +20687,41 @@
   "t": "Waltz in A-Flat Major, Op. 39: No. 15",
   "c": "The Classical Dreamer, Vol. 2",
   "i": "US3L61201403",
+  "via": "isrc"
+ },
+ "john barry | moonraker: space lazer battle": {
+  "u": "https://open.spotify.com/track/6Rx8naM1yD6U7yLXAlJAF9",
+  "s": "ok",
+  "a": "John Barry, Danish National Symphony Orchestra, Antony Hermus",
+  "t": "Moonraker (James Bond)",
+  "c": "Galaxymphony II: Galaxymphony Strikes Back",
+  "i": "DEU901501476"
+ },
+ "john barry | out of africa (main title)": {
+  "u": "https://open.spotify.com/track/3lDqlQGS0wZl0ugVWSwLPX",
+  "s": "ok",
+  "a": "John Barry",
+  "t": "Out Of Africa (End Credits) - From \"Out Of Africa\"",
+  "c": "Out Of Africa",
+  "i": "US3M59781618",
+  "via": "isrc"
+ },
+ "john barry | somewhere in time": {
+  "u": "https://open.spotify.com/track/3yT55Np2TMakrCLc30ZxP4",
+  "s": "ok",
+  "a": "John Barry",
+  "t": "Somewhere In Time - Main Theme",
+  "c": "Somewhere In Time (Original Motion Picture)",
+  "i": "US3M59891101",
+  "via": "isrc"
+ },
+ "john barry | the john dunbar theme": {
+  "u": "https://open.spotify.com/track/1ghqlcFUP85h1Gxn4Oa2Kt",
+  "s": "ok",
+  "a": "John Barry, Royal Philharmonic Orchestra",
+  "t": "The John Dunbar Theme (From \"Dance with Wolves\" Soundtrack)",
+  "c": "Dances With Wolves - Original Motion Picture Soundtrack",
+  "i": "USSM19000541",
   "via": "isrc"
  },
  "john carpenter | assault on precinct 13": {
@@ -18784,6 +20876,105 @@
   "i": "QMLPR1200035",
   "via": "isrc"
  },
+ "john murphy | sunshine: adagio in d minor": {
+  "u": "https://open.spotify.com/track/50ExtKr8j9cHTY3OEw282G",
+  "s": "ok",
+  "a": "John Murphy",
+  "t": "Sunshine (Adagio in D Minor)",
+  "c": "Sunshine (Adagio in D Minor)",
+  "i": "QMLPR1200030",
+  "via": "isrc"
+ },
+ "john powell | how to train your dragon: forbidden friendship": {
+  "u": "https://open.spotify.com/track/0ODYhbJ3X0mKVxnKK25S7e",
+  "s": "doubt",
+  "a": "London Music Works",
+  "t": "How to Train Your Dragon - Forbidden Friendship",
+  "c": "Iconic Soundtracks: Cinematic Moments",
+  "i": "GBUM72601827"
+ },
+ "john powell | romantic flight": {
+  "u": "https://open.spotify.com/track/51v7yO07BdGgP6hv0OaDe2",
+  "s": "ok",
+  "a": "John Powell",
+  "t": "Romantic Flight - From How To Train Your Dragon Music From The Motion Picture",
+  "c": "How To Train Your Dragon (Music From The Motion Picture)",
+  "i": "US3M51001215",
+  "via": "isrc"
+ },
+ "john powell | solo: the adventures of han": {
+  "miss": true
+ },
+ "john powell | test drive": {
+  "u": "https://open.spotify.com/track/2QTDuJIGKUjR7E2Q6KupIh",
+  "s": "ok",
+  "a": "John Powell",
+  "t": "Test Drive - From How To Train Your Dragon Music From The Motion Picture",
+  "c": "How To Train Your Dragon (Music From The Motion Picture)",
+  "i": "US3M51001211",
+  "via": "isrc"
+ },
+ "john sullivan | only fools and horses": {
+  "u": "https://open.spotify.com/track/6Dm9rLDsVZin3kG9MAJXRN",
+  "s": "doubt",
+  "a": "Original West End Cast of Only Fools and Horses",
+  "t": "Only Fools and Horses Hooky Street",
+  "c": "Only Fools and Horses: The Musical (Original West End Cast Recording)",
+  "i": "GBAJC1900545"
+ },
+ "john williams | across the stars": {
+  "u": "https://open.spotify.com/track/757Azo0GkANYBAaNackdry",
+  "s": "ok",
+  "a": "John Williams, London Symphony Orchestra",
+  "t": "Across the Stars (Love Theme from \"Star Wars: Attack of the Clones\")",
+  "c": "Star Wars: L'Attaque des Clones (Bande Originale du Film)",
+  "i": "USWD11785324",
+  "via": "isrc"
+ },
+ "john williams | battle of the heroes": {
+  "u": "https://open.spotify.com/track/6IppLN2xxBlqPq3bRs26Zm",
+  "s": "ok",
+  "a": "John Williams, London Symphony Orchestra",
+  "t": "Battle of the Heroes",
+  "c": "Star Wars: La Revanche des Sith (Bande Originale du Film)",
+  "i": "USWD11785338",
+  "via": "isrc"
+ },
+ "john williams | binary sunset": {
+  "u": "https://open.spotify.com/track/1GOUHpBXUXMcDeNe4uYchl",
+  "s": "ok",
+  "a": "John Williams, London Symphony Orchestra",
+  "t": "Binary Sunset - From \"Star Wars: A New Hope\"/Alternate",
+  "c": "Star Wars Sampler",
+  "i": "USSM10411566"
+ },
+ "john williams | duel of the fates": {
+  "u": "https://open.spotify.com/track/7bOxfICJnT0av0ICxY2tZS",
+  "s": "ok",
+  "a": "John Williams, London Symphony Orchestra",
+  "t": "Duel of the Fates",
+  "c": "Star Wars: La Menace Fantôme (Bande Originale du Film)",
+  "i": "USWD11785380",
+  "via": "isrc"
+ },
+ "john williams | flying theme": {
+  "u": "https://open.spotify.com/track/64qrAu1kvvu1uLuI8TP5XU",
+  "s": "ok",
+  "a": "John Williams, London Symphony Orchestra",
+  "t": "Flying Theme (From \"E.T. the Extra-Terrestrial\")",
+  "c": "The Hollywood Sound",
+  "i": "USSM19603560",
+  "via": "isrc"
+ },
+ "john williams | hedwig's theme": {
+  "u": "https://open.spotify.com/track/1n8NKQRg8LVHy7oUhUgbFF",
+  "s": "ok",
+  "a": "John Williams",
+  "t": "Hedwig's Theme",
+  "c": "Harry Potter and The Sorcerer's Stone Original Motion Picture Soundtrack",
+  "i": "USAT20109275",
+  "via": "isrc"
+ },
  "john williams | jaws main title": {
   "u": "https://open.spotify.com/track/1iCmwaGmFJHML55zRaqVaC",
   "s": "check",
@@ -18791,6 +20982,94 @@
   "t": "Jaws - Main Title (2025 Mix)",
   "c": "Jaws (Original Motion Picture Score - Remastered)",
   "i": "USQ4E2400943"
+ },
+ "john williams | jurassic park theme": {
+  "u": "https://open.spotify.com/track/5F6nH9kNbB48FusY2hFH01",
+  "s": "ok",
+  "a": "John Williams, The Piano Guys",
+  "t": "Jurassic Park Theme",
+  "c": "Main Title (From \"Jurassic Park\")",
+  "i": "USSM11504966"
+ },
+ "john williams | lost in space": {
+  "u": "https://open.spotify.com/track/3b0razYJifc1xDw8nGtKtV",
+  "s": "ok",
+  "a": "John Williams, Daniel Caine Orchestra, Nicholas Charles Raine, The City of Prague Philharmonic Orchestra",
+  "t": "Lost in Space",
+  "c": "\"The Art of the Score: John Williams\"",
+  "i": "GBAJC9700645"
+ },
+ "john williams | princess leia's theme": {
+  "u": "https://open.spotify.com/track/5cQ1tmA8RvC6IM62VeF4WQ",
+  "s": "ok",
+  "a": "John Williams, London Symphony Orchestra",
+  "t": "Princess Leia's Theme",
+  "c": "Star Wars: Un Nouvel Espoir (Bande Originale du Film)",
+  "i": "USWD11785405",
+  "via": "isrc"
+ },
+ "john williams | raiders march": {
+  "u": "https://open.spotify.com/track/5duZVZ4m1TaJDTCbeHG8TG",
+  "s": "ok",
+  "a": "John Williams",
+  "t": "Raiders March",
+  "c": "Indiana Jones and the Kingdom of the Crystal Skull (Original Motion Picture Soundtrack)",
+  "i": "USC4R0816782",
+  "via": "isrc"
+ },
+ "john williams | rey's theme": {
+  "u": "https://open.spotify.com/track/3ZoGG8r4xJS6vn2BiPCCQ1",
+  "s": "ok",
+  "a": "John Williams",
+  "t": "Rey's Theme",
+  "c": "Star Wars: Le Réveil de la Force (Bande Originale du Film)",
+  "i": "USWD11575426",
+  "via": "isrc"
+ },
+ "john williams | star wars (main title)": {
+  "u": "https://open.spotify.com/track/08n0huWcEnZULHWNvKgvjc",
+  "s": "ok",
+  "a": "John Williams, London Symphony Orchestra",
+  "t": "Star Wars (Main Theme)",
+  "c": "Star Wars: L'Empire Contre-Attaque (Bande Originale du Film)",
+  "i": "USWD11785362",
+  "via": "isrc"
+ },
+ "john williams | superman march": {
+  "u": "https://open.spotify.com/track/18X1KK5GDEWngBMnTb48pJ",
+  "s": "check",
+  "a": "John Williams",
+  "t": "Superman March - Alternate Version",
+  "c": "Superman: The Movie (Original Motion Picture Soundtrack)",
+  "i": "USWB10203648",
+  "via": "isrc"
+ },
+ "john williams | the imperial march": {
+  "u": "https://open.spotify.com/track/3qm6zpkCBmWrJJS9Sfu5kz",
+  "s": "ok",
+  "a": "John Williams, London Symphony Orchestra",
+  "t": "The Imperial March (Darth Vader's Theme)",
+  "c": "Star Wars: L'Empire Contre-Attaque (Bande Originale du Film)",
+  "i": "USWD11785366",
+  "via": "isrc"
+ },
+ "john williams | the throne room": {
+  "u": "https://open.spotify.com/track/0Zim5q4zT2r2ylCXkbligU",
+  "s": "ok",
+  "a": "John Williams, London Symphony Orchestra",
+  "t": "The Throne Room and End Title",
+  "c": "Star Wars: Un Nouvel Espoir (Bande Originale du Film)",
+  "i": "USWD11785419",
+  "via": "isrc"
+ },
+ "john williams | theme from schindler's list": {
+  "u": "https://open.spotify.com/track/42gZM6AQ9BDMaTyTmMDVlN",
+  "s": "ok",
+  "a": "John Williams, Itzhak Perlman, Boston Symphony Orchestra",
+  "t": "Theme From Schindler's List",
+  "c": "Schindler's List",
+  "i": "USMC19341929",
+  "via": "isrc"
  },
  "johnny alf | rapaz de bem": {
   "u": "https://open.spotify.com/track/3BZHR1AKEk9EwDx7uQBcg9",
@@ -19131,6 +21410,24 @@
   "i": "USRE19600224",
   "via": "isrc"
  },
+ "jonny greenwood | house of woodcock": {
+  "u": "https://open.spotify.com/track/6FZDedaCzYhO4sdG3VYcHZ",
+  "s": "ok",
+  "a": "Jonny Greenwood",
+  "t": "House of Woodcock",
+  "c": "Phantom Thread (Original Motion Picture Soundtrack)",
+  "i": "USNO11700822",
+  "via": "isrc"
+ },
+ "jonny greenwood | open spaces": {
+  "u": "https://open.spotify.com/track/1clSpczl9DzLXuQYM5ND2i",
+  "s": "ok",
+  "a": "Jonny Greenwood",
+  "t": "Open Spaces",
+  "c": "There Will Be Blood (Music from the Motion Picture)",
+  "i": "USNO11800728",
+  "via": "isrc"
+ },
  "jonny greenwood | there will be blood: open spaces": {
   "u": "https://open.spotify.com/track/3EfXUSGohost6yUXpx9k4E",
   "s": "ok",
@@ -19274,6 +21571,17 @@
   "c": "The Conjuring (Original Motion Picture Soundtrack)",
   "i": "USNLR1300376",
   "via": "isrc"
+ },
+ "joseph trapanese | oblivion": {
+  "u": "https://open.spotify.com/track/0CShxQaSFFKXY2PxrJIhrB",
+  "s": "doubt",
+  "a": "Astor Piazzolla",
+  "t": "Oblivion",
+  "c": "Piazzolla Tangos 6",
+  "i": "ARF310500025"
+ },
+ "joseph trapanese | tron uprising": {
+  "miss": true
  },
  "josh wink | don't laugh": {
   "u": "https://open.spotify.com/track/3zuIWnGP7Xha57Kho5npb8",
@@ -19550,6 +21858,15 @@
   "i": "USJ5G1611002",
   "via": "isrc"
  },
+ "julie driscoll | this wheel's on fire": {
+  "u": "https://open.spotify.com/track/26ADwZU5NiEq14qcdPbSTa",
+  "s": "ok",
+  "a": "Julie Driscoll, Brian Auger & The Trinity",
+  "t": "This Wheel's On Fire",
+  "c": "Let The Sun Shine In",
+  "i": "GBAKW6700093",
+  "via": "isrc"
+ },
  "julien clerc | ce n'est rien": {
   "u": "https://open.spotify.com/track/0klbnFP6UwMYpUuKjhleKT",
   "s": "ok",
@@ -19667,6 +21984,21 @@
   "i": "BEP010310083",
   "via": "isrc"
  },
+ "junkie xl | brothers in arms": {
+  "u": "https://open.spotify.com/track/0rljrAA4HuyJxO5Y4ksY4S",
+  "s": "ok",
+  "a": "Junkie XL",
+  "t": "Brothers In Arms",
+  "c": "Mad Max: Fury Road (Original Motion Picture Soundtrack)",
+  "i": "USNLR1500088",
+  "via": "isrc"
+ },
+ "junkie xl | mad max: fury road blood bag": {
+  "miss": true
+ },
+ "junkie xl | mad max: fury road storm is coming": {
+  "miss": true
+ },
  "justice vs simian | we are your friends": {
   "u": "https://open.spotify.com/track/5f5RzlEgheGXEsYAvmYil8",
   "s": "ok",
@@ -19783,6 +22115,24 @@
   "i": "USUM71516760",
   "via": "isrc"
  },
+ "justin hurwitz | epilogue": {
+  "u": "https://open.spotify.com/track/5DR8s345zSb3DB8A4YGa24",
+  "s": "ok",
+  "a": "Justin Hurwitz",
+  "t": "Epilogue",
+  "c": "La La Land (Original Motion Picture Soundtrack)",
+  "i": "USUG11600658",
+  "via": "isrc"
+ },
+ "justin hurwitz | mia & sebastian's theme": {
+  "u": "https://open.spotify.com/track/7ryfSa1UvPTM3GCiIgC7Hc",
+  "s": "ok",
+  "a": "Justin Hurwitz",
+  "t": "Mia & Sebastian’s Theme",
+  "c": "La La Land (Original Motion Picture Soundtrack)",
+  "i": "USUG11600660",
+  "via": "isrc"
+ },
  "justin timberlake | can't stop the feeling!": {
   "u": "https://open.spotify.com/track/6JV2JOEocMgcZxYSZelKcc",
   "s": "ok",
@@ -19846,6 +22196,14 @@
   "i": "DEN961630801",
   "via": "isrc"
  },
+ "jóhann jóhannsson | arrival: first encounter": {
+  "u": "https://open.spotify.com/track/4KBwrmtoKe5QjfW2RhhpOf",
+  "s": "ok",
+  "a": "Jóhann Jóhannsson",
+  "t": "Arrival",
+  "c": "Arrival (Original Motion Picture Soundtrack)",
+  "i": "DEN961630801"
+ },
  "jóhann jóhannsson | arrival: heptapod b": {
   "u": "https://open.spotify.com/track/4KBwrmtoKe5QjfW2RhhpOf",
   "s": "ok",
@@ -19853,6 +22211,15 @@
   "t": "Arrival",
   "c": "Arrival (Original Motion Picture Soundtrack)",
   "i": "DEN961630801"
+ },
+ "jóhann jóhannsson | cambridge, 1963": {
+  "u": "https://open.spotify.com/track/7iLVpb0WAgeVRn2wSdmdrd",
+  "s": "ok",
+  "a": "Jóhann Jóhannsson",
+  "t": "Cambridge, 1963",
+  "c": "The Theory of Everything (Original Motion Picture Soundtrack)",
+  "i": "USQ4E1401092",
+  "via": "isrc"
  },
  "jóhann jóhannsson | flight from the city": {
   "u": "https://open.spotify.com/track/3Sy6wgTNEp6vSgLs4EyXAf",
@@ -19883,6 +22250,14 @@
   "t": "Sicario",
   "c": "Sicario",
   "i": "FXR852600063"
+ },
+ "jóhann jóhannsson | the beginning of time": {
+  "u": "https://open.spotify.com/track/60P8BC6jjUZrE04Kl2atjM",
+  "s": "doubt",
+  "a": "Eesah, Capleton, Lutan Fyah",
+  "t": "The Beginning of Time",
+  "c": "The Beginning of Time",
+  "i": "QZNJY2001542"
  },
  "jóhann jóhannsson | the sun's gone dim and the sky's turned black": {
   "u": "https://open.spotify.com/track/2wA8cQwmSw0eVVhOfNRDuZ",
@@ -19988,6 +22363,14 @@
   "c": "Sin Miedo (del Amor y Otros Demonios) ∞",
   "i": "GBUM72005748",
   "via": "isrc"
+ },
+ "kanine | loving you": {
+  "u": "https://open.spotify.com/track/4T1JlEsHdrxGxBltSFe5yA",
+  "s": "doubt",
+  "a": "Michael Jackson",
+  "t": "Loving You",
+  "c": "XSCAPE",
+  "i": "USSM11401746"
  },
  "kano | p's and q's": {
   "u": "https://open.spotify.com/track/4d7EzLODiMp4Cuf6tRxn7s",
@@ -20585,6 +22968,9 @@
   "i": "USRC10900433",
   "via": "isrc"
  },
+ "kevin kiner | star wars: the clone wars": {
+  "miss": true
+ },
  "kevin lyttle | turn me on": {
   "u": "https://open.spotify.com/track/0RmXtDH1cBMGImRrmn5xL6",
   "s": "ok",
@@ -21049,6 +23435,33 @@
   "i": "DEY472171885",
   "via": "isrc"
  },
+ "klaus badelt | barbossa is hungry": {
+  "u": "https://open.spotify.com/track/7IxJI1ffpERSc6Ii8UGI3G",
+  "s": "ok",
+  "a": "Klaus Badelt",
+  "t": "Barbossa Is Hungry",
+  "c": "Pirates Of The Caribbean Original Soundtrack",
+  "i": "USWD10321333",
+  "via": "isrc"
+ },
+ "klaus badelt | he's a pirate": {
+  "u": "https://open.spotify.com/track/4AD2dterIUjNt1LFNI9Bvi",
+  "s": "ok",
+  "a": "Klaus Badelt",
+  "t": "He's a Pirate",
+  "c": "Pirates Of The Caribbean Original Soundtrack",
+  "i": "USWD10321341",
+  "via": "isrc"
+ },
+ "klaus badelt | the medallion calls": {
+  "u": "https://open.spotify.com/track/067Qz6nAyHu3oX22dQpAjs",
+  "s": "ok",
+  "a": "Klaus Badelt",
+  "t": "The Medallion Calls",
+  "c": "Pirates Of The Caribbean Original Soundtrack",
+  "i": "USWD10321328",
+  "via": "isrc"
+ },
  "klaus schulze | bayreuth return": {
   "u": "https://open.spotify.com/track/6haFLeX0GbLCP4AStyg6gm",
   "s": "ok",
@@ -21147,6 +23560,15 @@
   "t": "Nur Dich",
   "c": "Nur Dich",
   "i": "DEA612601094"
+ },
+ "konflict | messiah": {
+  "u": "https://open.spotify.com/track/5mZ43GKQGTutLd6ZcSRIUC",
+  "s": "ok",
+  "a": "Konflict",
+  "t": "Messiah",
+  "c": "Guerilla Warfare Sampler, Pt. 1",
+  "i": "GBQXF0530005",
+  "via": "isrc"
  },
  "kool & the gang | celebration": {
   "u": "https://open.spotify.com/track/3K7Q9PHUWPTaknlbFPThn2",
@@ -21429,6 +23851,15 @@
   "i": "SEBGA1500071",
   "via": "isrc"
  },
+ "kyle dixon & michael stein | kids": {
+  "u": "https://open.spotify.com/track/68gzf3AleOyt4NlKwpV0MY",
+  "s": "ok",
+  "a": "Kyle Dixon & Michael Stein",
+  "t": "Kids",
+  "c": "Stranger Things, Vol. 1 (A Netflix Original Series Soundtrack)",
+  "i": "USLS51683402",
+  "via": "isrc"
+ },
  "kyle dixon & michael stein | stranger things": {
   "u": "https://open.spotify.com/track/0kwuKfWntoGh0EWyYb7Mpf",
   "s": "ok",
@@ -21579,6 +24010,15 @@
   "t": "Love Ballad",
   "c": "Love To The World",
   "i": "USAM17601263",
+  "via": "isrc"
+ },
+ "l7 | pretend we're dead": {
+  "u": "https://open.spotify.com/track/3z5ggGtcs4t8pizW521gW9",
+  "s": "ok",
+  "a": "L7",
+  "t": "Pretend We're Dead",
+  "c": "Bricks Are Heavy",
+  "i": "USRH10901858",
   "via": "isrc"
  },
  "la compagnie créole | c'est bon pour le moral": {
@@ -21741,6 +24181,15 @@
   "t": "Dirty Harry",
   "c": "Latin Soul / Dirty Harry",
   "i": "USGR10300649"
+ },
+ "lalo schifrin | mission: impossible theme": {
+  "u": "https://open.spotify.com/track/0VlxbRzdOyA56BviBK9vkc",
+  "s": "ok",
+  "a": "Lalo Schifrin",
+  "t": "Mission: Impossible",
+  "c": "Music From Mission: Impossible (Original Television Soundtrack)",
+  "i": "USMC16846967",
+  "via": "isrc"
  },
  "lamb | gabriel": {
   "u": "https://open.spotify.com/track/0QKQfBRO7yv8XCefwEax14",
@@ -21982,6 +24431,15 @@
   "t": "No Stress",
   "c": "No Stress",
   "i": "FRYEY0700560",
+  "via": "isrc"
+ },
+ "laurie johnson | the avengers": {
+  "u": "https://open.spotify.com/track/1DawlclygSCIJYRqG3v5X6",
+  "s": "ok",
+  "a": "Laurie Johnson",
+  "t": "The Avengers - Theme",
+  "c": "The Rose and The Gun",
+  "i": "GBBFF0900005",
   "via": "isrc"
  },
  "laurie spiegel | patchwork": {
@@ -22819,6 +25277,15 @@
   "i": "USRC18705901",
   "via": "isrc"
  },
+ "little barrie | better call saul main title": {
+  "u": "https://open.spotify.com/track/7bfsr4blCxi101cuqR1JKo",
+  "s": "ok",
+  "a": "Little Barrie",
+  "t": "Better Call Saul Main Title Theme (Extended)",
+  "c": "Better Call Saul: Season 1 (Original Television Soundtrack)",
+  "i": "USJPL1500201",
+  "via": "isrc"
+ },
  "little richard | good golly, miss molly": {
   "u": "https://open.spotify.com/track/23L41QJxVLtDcwu0lh9LKq",
   "s": "ok",
@@ -22852,6 +25319,15 @@
   "t": "Tutti Frutti",
   "c": "Here's Little Richard (Deluxe Edition)",
   "i": "USC4R1100478",
+  "via": "isrc"
+ },
+ "live | lightning crashes": {
+  "u": "https://open.spotify.com/track/5vVmnv4EN3X2VBa5Fo3UFM",
+  "s": "ok",
+  "a": "Live",
+  "t": "Lightning Crashes",
+  "c": "Throwing Copper",
+  "i": "USRR29442180",
   "via": "isrc"
  },
  "lizzo | about damn time": {
@@ -22915,6 +25391,24 @@
   "t": "Sexy And I Know It",
   "c": "Sorry For Party Rocking",
   "i": "USUM71108090",
+  "via": "isrc"
+ },
+ "local h | bound for the floor": {
+  "u": "https://open.spotify.com/track/3cbTV3IZZvSBYVcl0xuZbY",
+  "s": "ok",
+  "a": "Local H",
+  "t": "Bound For The Floor",
+  "c": "As Good As Dead",
+  "i": "USIR29600091",
+  "via": "isrc"
+ },
+ "logistics | together": {
+  "u": "https://open.spotify.com/track/3yrnISitdrskHsZOne0Syc",
+  "s": "ok",
+  "a": "Logistics",
+  "t": "Together",
+  "c": "Future Sound Of Cambridge",
+  "i": "GBCJY0474003",
   "via": "isrc"
  },
  "lomepal | trop beau": {
@@ -23033,6 +25527,14 @@
   "c": "Près de toi",
   "i": "FR43U0000010",
   "via": "isrc"
+ },
+ "lorne balfe | top gun: maverick main title": {
+  "u": "https://open.spotify.com/track/76JzlNG4mSdxot9TTRXXWH",
+  "s": "doubt",
+  "a": "The Theme System",
+  "t": "Top Gun: Maverick (Theme Music)",
+  "c": "Ultimate Movie & TV Soundtracks, Vol. 2",
+  "i": "AUXN22293254"
  },
  "los del río | macarena": {
   "u": "https://open.spotify.com/track/07DcH2UllHvVRKjD2HEJuC",
@@ -23202,6 +25704,15 @@
   "c": "The Everlasting Love Affair",
   "i": "GBBBN6700001"
  },
+ "love battery | between the eyes": {
+  "u": "https://open.spotify.com/track/3XTTk5s0RTsiie4fkPTcdU",
+  "s": "ok",
+  "a": "Love Battery",
+  "t": "Between The Eyes",
+  "c": "Between The Eyes",
+  "i": "USSUB0310061",
+  "via": "isrc"
+ },
  "love | alone again or": {
   "u": "https://open.spotify.com/track/1XuccRABkfUVB4FjSVhjL1",
   "s": "ok",
@@ -23285,8 +25796,53 @@
   "i": "ITC490700114",
   "via": "isrc"
  },
+ "ludwig göransson | can you hear the music": {
+  "u": "https://open.spotify.com/track/4VnDmjYCZkyeqeb0NIKqdA",
+  "s": "ok",
+  "a": "Ludwig Göransson",
+  "t": "Can You Hear The Music",
+  "c": "Oppenheimer (Original Motion Picture Soundtrack)",
+  "i": "USQ4E2204391",
+  "via": "isrc"
+ },
+ "ludwig göransson | destroyer of worlds": {
+  "u": "https://open.spotify.com/track/3NQtYTbGk64fHf8ZIppj69",
+  "s": "ok",
+  "a": "Ludwig Göransson",
+  "t": "Destroyer Of Worlds",
+  "c": "Oppenheimer (Original Motion Picture Soundtrack)",
+  "i": "USQ4E2204412",
+  "via": "isrc"
+ },
  "ludwig göransson | tenet: rainy night in tallinn": {
   "miss": true
+ },
+ "ludwig göransson | the mandalorian": {
+  "u": "https://open.spotify.com/track/6tJFtthY0rI1x06qb8NjK0",
+  "s": "ok",
+  "a": "Ludwig Göransson",
+  "t": "The Mandalorian",
+  "c": "The Mandalorian: Chapter 1 (Original Score)",
+  "i": "USWD11995118",
+  "via": "isrc"
+ },
+ "ludwig göransson | the mandalorian: main title": {
+  "u": "https://open.spotify.com/track/6tJFtthY0rI1x06qb8NjK0",
+  "s": "ok",
+  "a": "Ludwig Göransson",
+  "t": "The Mandalorian",
+  "c": "The Mandalorian: Chapter 1 (Original Score)",
+  "i": "USWD11995118",
+  "via": "isrc"
+ },
+ "ludwig göransson | wakanda": {
+  "u": "https://open.spotify.com/track/2mjbf9ZvCoYqTi0RZ2FTUJ",
+  "s": "ok",
+  "a": "Ludwig Göransson, Baaba Maal",
+  "t": "Wakanda",
+  "c": "Black Panther (Original Score)",
+  "i": "USHR11838382",
+  "via": "isrc"
  },
  "ludwig van beethoven | bagatelle, op. 126 no. 5": {
   "u": "https://open.spotify.com/track/4osF6TdMfdujVqXfQw3tOo",
@@ -23559,6 +26115,14 @@
   "i": "QMMZN1300560",
   "via": "isrc"
  },
+ "mac quayle | mr. robot": {
+  "u": "https://open.spotify.com/track/7riALqychaoHJYc2Cw6Q4j",
+  "s": "doubt",
+  "a": "Les Baxter",
+  "t": "Mr. Robot",
+  "c": "Space Escapade",
+  "i": "USCA20707380"
+ },
  "maceo & the macks | cross the tracks (we better go back)": {
   "u": "https://open.spotify.com/track/4KH9JXMYuaYOb2lNR4EuWt",
   "s": "ok",
@@ -23620,6 +26184,15 @@
   "t": "Thrift Shop (feat. Wanz)",
   "c": "The Heist (Deluxe Edition)",
   "i": "GMM881200003",
+  "via": "isrc"
+ },
+ "mad season | river of deceit": {
+  "u": "https://open.spotify.com/track/3e2fDgC93LGc9Lbdvr6I9k",
+  "s": "ok",
+  "a": "Mad Season",
+  "t": "River Of Deceit",
+  "c": "Above",
+  "i": "USSM10025232",
   "via": "isrc"
  },
  "maddix | 90s bitch": {
@@ -24268,6 +26841,14 @@
   "i": "BRONE0500116",
   "via": "isrc"
  },
+ "marius constant | the twilight zone theme": {
+  "u": "https://open.spotify.com/track/5HXGOD7FKB8jEqqCpPLngE",
+  "s": "doubt",
+  "a": "Dominik Hauser",
+  "t": "The Twilight Zone - Season 2 End Title (Marius Constant)",
+  "c": "The Twilight Zone - End Title from Season Two (Marius Constant)",
+  "i": "QMT281200426"
+ },
  "mark korven | the witch: what went we": {
   "u": "https://open.spotify.com/track/3StBOhlCO3hBjkrtZSN8tQ",
   "s": "doubt",
@@ -24283,6 +26864,14 @@
   "t": "Speed (Theme)",
   "c": "Vol. 8 : Suspense Movies",
   "i": "FRY510883817"
+ },
+ "mark mothersbaugh | rugrats theme": {
+  "u": "https://open.spotify.com/track/2y3lxmqMmlab1Kz6XvoYvt",
+  "s": "doubt",
+  "a": "Stuart Petty",
+  "t": "Rugrats Theme",
+  "c": "Rugrats Theme",
+  "i": "QM2PV1789156"
  },
  "mark ronson & amy winehouse | valerie": {
   "u": "https://open.spotify.com/track/4fQP5D2Nx7x3thVgobp0MQ",
@@ -24319,6 +26908,14 @@
   "c": "Valerie (feat. Amy Winehouse)",
   "i": "GBARL0701011",
   "via": "isrc"
+ },
+ "mark snow | the x-files theme": {
+  "u": "https://open.spotify.com/track/20WRmcjG5aXEqmAiBu29w6",
+  "s": "check",
+  "a": "Mark Snow, Thomas Krüger",
+  "t": "The X-Files Theme - Piano Version",
+  "c": "Indecision",
+  "i": "DEOS72300042"
  },
  "marlon hoffstadt | daddy's in the club": {
   "u": "https://open.spotify.com/track/00yeg0pPKfNGa7B5Lx6GUv",
@@ -24399,6 +26996,15 @@
   "t": "(Your Love Is Like A) Heat Wave - Mono",
   "c": "Nothing But A Man",
   "i": "USMO10119945",
+  "via": "isrc"
+ },
+ "martin garrix | animals": {
+  "u": "https://open.spotify.com/track/0A9mHc7oYUoCECqByV8cQR",
+  "s": "ok",
+  "a": "Martin Garrix",
+  "t": "Animals",
+  "c": "Animals",
+  "i": "NLZ541300467",
   "via": "isrc"
  },
  "martin solveig & dragonette | hello": {
@@ -24700,6 +27306,15 @@
   "i": "FR62N9800030",
   "via": "isrc"
  },
+ "matrix & futurebound | magnetic eyes": {
+  "u": "https://open.spotify.com/track/3zW4sW9zklXUCdccgCO14i",
+  "s": "check",
+  "a": "Matrix & Futurebound, Baby Blue",
+  "t": "Magnetic Eyes - Radio Edit",
+  "c": "Magnetic Eyes",
+  "i": "GBSXS1200277",
+  "via": "isrc"
+ },
  "matt corby | resolution": {
   "u": "https://open.spotify.com/track/3Q4XRpk21TVZD98QsRJgDR",
   "s": "ok",
@@ -24724,6 +27339,32 @@
   "t": "Drugs From Amsterdam",
   "c": "Drugs From Amsterdam",
   "i": "GBK6Y2251421",
+  "via": "isrc"
+ },
+ "maurice jarre | lara's theme": {
+  "u": "https://open.spotify.com/track/64DF980QUr0onW8r9TWZtZ",
+  "s": "ok",
+  "a": "Maurice Jarre, André Rieu, Johann Strauss Orchestra",
+  "t": "Lara's Theme (From \"Doctor Zhivago\")",
+  "c": "La Vie Est Belle",
+  "i": "DEN120002317"
+ },
+ "maurice jarre | lawrence of arabia (overture)": {
+  "u": "https://open.spotify.com/track/1mAL7wSMv1ZodWxeeRk0lF",
+  "s": "ok",
+  "a": "Maurice Jarre",
+  "t": "Lawrence of Arabia - Suite",
+  "c": "Le pont de la rivière Kwaï - The Bridge On the River Kwai (David Lean's Original Motion Picture Soundtrack)",
+  "i": "FRZ810403651",
+  "via": "isrc"
+ },
+ "maurice jarre | lawrence of arabia overture": {
+  "u": "https://open.spotify.com/track/4d5ciIbpIkTUAWZWuZJnm9",
+  "s": "ok",
+  "a": "Maurice Jarre",
+  "t": "Lawrence of Arabia (Overture)",
+  "c": "Lawrence of Arabia & The Longest Day - Film Soundtracks",
+  "i": "GBDAG9300987",
   "via": "isrc"
  },
  "maurice joshua | this is acid": {
@@ -24770,6 +27411,14 @@
   "c": "Emergence",
   "i": "GB45A1600429",
   "via": "isrc"
+ },
+ "max richter | ad astra: encounter": {
+  "u": "https://open.spotify.com/track/1dcywVLqlThchSWBGtXcpV",
+  "s": "doubt",
+  "a": "STARSET",
+  "t": "AD ASTRA",
+  "c": "SILOS",
+  "i": "US5262527595"
  },
  "max richter | dream 1 (before the wind blows it away)": {
   "u": "https://open.spotify.com/track/3FVy3aVs0TFzLv6FEiLqC2",
@@ -24839,6 +27488,24 @@
   "c": "Recomposed By Max Richter: Vivaldi, The Four Seasons",
   "i": "DEUM71201995"
  },
+ "max richter | the departure": {
+  "u": "https://open.spotify.com/track/3KG9I4JXpDwNQOsotE3uLh",
+  "s": "ok",
+  "a": "Max Richter",
+  "t": "The Departure",
+  "c": "The Leftovers: Season 1 (Music from the HBO Series)",
+  "i": "USNLR1400837",
+  "via": "isrc"
+ },
+ "max richter | the leftovers: the departure": {
+  "u": "https://open.spotify.com/track/1uAgKduGLihtZ2cb0mz9lY",
+  "s": "ok",
+  "a": "Max Richter",
+  "t": "The Leftovers (Main Title Theme)",
+  "c": "The Leftovers: Season 1 (Music from the HBO Series)",
+  "i": "USNLR1400836",
+  "via": "isrc"
+ },
  "max richter | vladimir's blues": {
   "u": "https://open.spotify.com/track/1LaBcaMLZVXsLmoZiiijPO",
   "s": "perf",
@@ -24846,6 +27513,15 @@
   "t": "Vladimir's Blues",
   "c": "Max Richter: Piano Works",
   "i": "GBKPL1786869",
+  "via": "isrc"
+ },
+ "max steiner | gone with the wind: tara's theme": {
+  "u": "https://open.spotify.com/track/7Bols2jjbEBPXGwaov3yAW",
+  "s": "ok",
+  "a": "Max Steiner",
+  "t": "Gone With The Wind - Tara's Theme",
+  "c": "Epic themes",
+  "i": "ITDD82105454",
   "via": "isrc"
  },
  "maxime le forestier | san francisco": {
@@ -24955,6 +27631,24 @@
   "i": "GBAAA9301399",
   "via": "isrc"
  },
+ "meat puppets | backwater": {
+  "u": "https://open.spotify.com/track/3KZVWVH4epY2JGaqRs8bqg",
+  "s": "ok",
+  "a": "Meat Puppets",
+  "t": "Backwater",
+  "c": "Too High To Die",
+  "i": "GBAAP9400050",
+  "via": "isrc"
+ },
+ "meco | star wars theme / cantina band": {
+  "u": "https://open.spotify.com/track/4MVA30NmvNtpbDon1ZG7mk",
+  "s": "ok",
+  "a": "Meco",
+  "t": "Star Wars Theme/Cantina Band",
+  "c": "Music Inspired By Star Wars And Other Galactic Funk",
+  "i": "USUM71511789",
+  "via": "isrc"
+ },
  "meduza | piece of your heart": {
   "u": "https://open.spotify.com/track/1DFD5Fotzgn6yYXkYsKiGs",
   "s": "ok",
@@ -24983,6 +27677,15 @@
   "t": "Lay Down (Candles In the Rain) (with The Edwin Hawkins Singers)",
   "c": "Candles In The Rain",
   "i": "USBR10100029",
+  "via": "isrc"
+ },
+ "melvins | honey bucket": {
+  "u": "https://open.spotify.com/track/5oABn2E9jiDrmhDdiNWbKS",
+  "s": "ok",
+  "a": "Melvins",
+  "t": "Honey Bucket",
+  "c": "Houdini",
+  "i": "USAT20103379",
   "via": "isrc"
  },
  "men at work | down under": {
@@ -25055,6 +27758,15 @@
   "t": "Whiskey In The Jar",
   "c": "Garage Inc.",
   "i": "GBAMC9800041",
+  "via": "isrc"
+ },
+ "metrik | freefall": {
+  "u": "https://open.spotify.com/track/2XgXDP8vGNBQeSiZXC0qTb",
+  "s": "ok",
+  "a": "Metrik, Reija Lee",
+  "t": "Freefall",
+  "c": "Freefall",
+  "i": "GBTMZ1200164",
   "via": "isrc"
  },
  "metronomy | the look": {
@@ -25188,6 +27900,18 @@
  "michael abels | us: anthem": {
   "miss": true
  },
+ "michael giacchino | jurassic world: as the park is opening": {
+  "miss": true
+ },
+ "michael giacchino | labor of love": {
+  "u": "https://open.spotify.com/track/5LHkeC8hBkHZx4TwORK577",
+  "s": "ok",
+  "a": "Michael Giacchino",
+  "t": "Labor Of Love",
+  "c": "Star Trek (Music From The Motion Picture)",
+  "i": "US3M50996603",
+  "via": "isrc"
+ },
  "michael giacchino | lost: main title": {
   "u": "https://open.spotify.com/track/3tcofk47uMjeNLSh9b9ZOb",
   "s": "doubt",
@@ -25195,6 +27919,48 @@
   "t": "Lost",
   "c": "Lost",
   "i": "GB2LD1700406"
+ },
+ "michael giacchino | rogue one suite": {
+  "u": "https://open.spotify.com/track/0O5xBn8C6Reu3ihKbSBgB7",
+  "s": "ok",
+  "a": "Michael Giacchino",
+  "t": "Rogue One",
+  "c": "Rogue One: A Star Wars Story (Original Motion Picture Soundtrack)",
+  "i": "USWD11678378",
+  "via": "isrc"
+ },
+ "michael giacchino | rogue one: jyn erso & hope suite": {
+  "u": "https://open.spotify.com/track/6Nl5MCBmi8jhPY7Rot2fB2",
+  "s": "ok",
+  "a": "Michael Giacchino, Deutsche Philharmonie Merck, Ben Palmer",
+  "t": "Rogue One - A Star Wars Story: I, Jyn Erso & Hope Suite",
+  "c": "Magic of Movie 2",
+  "i": "DEX991992610"
+ },
+ "michael giacchino | star trek into darkness: london calling": {
+  "u": "https://open.spotify.com/track/7yfZybf51ZCHG1waqcDsiu",
+  "s": "ok",
+  "a": "Michael Giacchino",
+  "t": "Star Trek",
+  "c": "Star Trek (Music From The Motion Picture)",
+  "i": "US3M50996601"
+ },
+ "michael giacchino | star trek: enterprising young men": {
+  "u": "https://open.spotify.com/track/4hRgBCf3DSW3hZafaAhCy1",
+  "s": "doubt",
+  "a": "Geek Music",
+  "t": "Star Trek - Enterprising Young Men",
+  "c": "Star Trek - Mini Compilation",
+  "i": "QZ5FN1982642"
+ },
+ "michael giacchino | the incredibles": {
+  "u": "https://open.spotify.com/track/1dDB9IQuEXhWixzcM5mT0f",
+  "s": "ok",
+  "a": "Michael Giacchino",
+  "t": "The Incredibles Suite",
+  "c": "Exotic Themes for the Silver Screen, Vol. 1",
+  "i": "ZZOPM2446226",
+  "via": "isrc"
  },
  "michael hoenig | departure from the northern wasteland": {
   "u": "https://open.spotify.com/track/5jDJUQ7mGAJxJbUKTdeXWZ",
@@ -25276,6 +28042,14 @@
   "c": "Guyz Nite Meanz Everything / Bachelor Party Campout",
   "i": "USTC10742307"
  },
+ "michael kamen | robin hood: prince of thieves overture": {
+  "u": "https://open.spotify.com/track/0FKhKGe5Y0WlituUlGC26M",
+  "s": "ok",
+  "a": "Michael Kamen, Paul Lavender, Koninklijk HarmonieOrkest Schelle",
+  "t": "Robin Hood Prince of Thieves",
+  "c": "Music for a Festive Occasion",
+  "i": "TCABO1301318"
+ },
  "michael kiwanuka | love & hate": {
   "u": "https://open.spotify.com/track/7oOEFDLSQscl0uGulnIEmG",
   "s": "ok",
@@ -25292,6 +28066,15 @@
   "t": "I Keep Forgettin' (Every Time You're Near)",
   "c": "If That's What It Takes",
   "i": "USWB19903128",
+  "via": "isrc"
+ },
+ "michael nyman | chasing sheep is best left to shepherds": {
+  "u": "https://open.spotify.com/track/0feTlhjFos3fCI03QjbflE",
+  "s": "ok",
+  "a": "Michael Nyman",
+  "t": "Chasing Sheep Is Best Left To Shepherds - 2004 Digital Remaster",
+  "c": "The Draughtsman's Contract: Music From The Motion Picture",
+  "i": "GBAAA0400004",
   "via": "isrc"
  },
  "michael nyman | the heart asks pleasure first": {
@@ -25427,8 +28210,26 @@
   "i": "FRT238400010",
   "via": "isrc"
  },
+ "michel legrand | les parapluies de cherbourg": {
+  "u": "https://open.spotify.com/track/72Smvhw0uNQxPNybvTAF0c",
+  "s": "ok",
+  "a": "Michel Legrand",
+  "t": "Les Parapluies de Cherbourg (Theme) [From \"Les Parapluies de Cherbourg\"]",
+  "c": "The Music of Michel Legrand",
+  "i": "JPKI01111095",
+  "via": "isrc"
+ },
  "michel legrand | the thomas crown affair main title": {
   "miss": true
+ },
+ "michel legrand | the windmills of your mind": {
+  "u": "https://open.spotify.com/track/76h5XaSnrPcbPnkyefYU5B",
+  "s": "ok",
+  "a": "Michel Legrand",
+  "t": "The Windmills of Your Mind (Theme from the Thomas Crown Affair ) - with Vocals by Noel Harrison",
+  "c": "The Thomas Crown Affair",
+  "i": "USA371369734",
+  "via": "isrc"
  },
  "michel polnareff | la poupée qui fait non": {
   "u": "https://open.spotify.com/track/245la2fLeLCOpBWDjgE8rj",
@@ -25593,6 +28394,72 @@
   "t": "Tubular Bells - Pt. I",
   "c": "Tubular Bells",
   "i": "GBUM70904642",
+  "via": "isrc"
+ },
+ "mike post | hill street blues": {
+  "u": "https://open.spotify.com/track/0Lh4uLQcDvNYPRkwpRrmuD",
+  "s": "check",
+  "a": "Mike Post, Polizeimusikkorps Baden-Württemberg, Toni Scholl",
+  "t": "Hill Street Blues (Arr. by Marcel Peeters)",
+  "c": "New Compositions For Concert Band 41: Streetlife",
+  "i": "QMFME2008221"
+ },
+ "mike post | law & order": {
+  "u": "https://open.spotify.com/track/70kWNHEyqP9v16CZstgCBw",
+  "s": "ok",
+  "a": "Mike Post, Daniel Caine Orchestra, Derek Wadsworth",
+  "t": "Law and Order",
+  "c": "TV Themes",
+  "i": "GBAJC9801511"
+ },
+ "mike post | magnum p.i.": {
+  "u": "https://open.spotify.com/track/0GvOYcu4CpencfthBguxeo",
+  "s": "ok",
+  "a": "Mike Post, Pete Carpenter",
+  "t": "Magnum (Générique)",
+  "c": "This is 80's",
+  "i": "FR8GV2100340"
+ },
+ "mike post | nypd blue": {
+  "u": "https://open.spotify.com/track/6CQRQFTa5iOzOZzTn9K8hY",
+  "s": "doubt",
+  "a": "Mark Ayres",
+  "t": "NYPD Blue",
+  "c": "The Essential Mike Post TV theme Collection",
+  "i": "GBAJC9902210"
+ },
+ "mike post | the a-team": {
+  "u": "https://open.spotify.com/track/0mdtYfR8hE1Eb6hwLMJWRX",
+  "s": "ok",
+  "a": "Dominik Hauser, Mike Post, Roy Wiegand",
+  "t": "The A-Team - Theme from the TV Series",
+  "c": "The \"A\" Team - Theme from the Television Series (Mike Post)",
+  "i": "QMT281200707"
+ },
+ "mikis theodorakis | zorba's dance": {
+  "u": "https://open.spotify.com/track/2W0qJJZcWVzKcs5x3eDFdu",
+  "s": "ok",
+  "a": "Mikis Theodorakis",
+  "t": "Zorba's Dance",
+  "c": "Zorba The Greek - Original Soundtrack",
+  "i": "GRCB11401011",
+  "via": "isrc"
+ },
+ "miklós rózsa | ben-hur parade of the charioteers": {
+  "u": "https://open.spotify.com/track/20k4OHhC71te2IzdWpk86r",
+  "s": "ok",
+  "a": "Miklós Rózsa, Arthur Fiedler, Boston Pops Orchestra",
+  "t": "Ben Hur: Parade of the Charioteers",
+  "c": "Marches In Hi Fi",
+  "i": "USBC16200258"
+ },
+ "miklós rózsa | el cid overture": {
+  "u": "https://open.spotify.com/track/4EC0QxMWLLykaAZm0SRYnx",
+  "s": "ok",
+  "a": "Miklós Rózsa",
+  "t": "El Cid Overture (From \"El Cid\")",
+  "c": "Great Epic Film Score Suites",
+  "i": "QM6MZ1747046",
   "via": "isrc"
  },
  "miles davis | blue in green": {
@@ -26229,6 +29096,14 @@
   "i": "US5NR1903007",
   "via": "isrc"
  },
+ "morton stevens | hawaii five-o": {
+  "u": "https://open.spotify.com/track/5AqmrddJyhTTGiKqXmNMHc",
+  "s": "ok",
+  "a": "Morton Stevens, Don B.Ray, Bruce Broughton, Ensemble Crossover, Tomas Blank In Harmony",
+  "t": "Hawaii Five-O - from The TV-serie with the same name, 1968",
+  "c": "FILM, MUSICAL & TV MUSIC, vol.1",
+  "i": "SE5XG2514039"
+ },
  "moses sumney | doomed": {
   "u": "https://open.spotify.com/track/4gMq3Nq7QcG7sCqJvIJapB",
   "s": "ok",
@@ -26495,6 +29370,24 @@
   "i": "USSM17600224",
   "via": "isrc"
  },
+ "mudhoney | in 'n' out of grace": {
+  "u": "https://open.spotify.com/track/04ht92ligGikm4Iv0a35bH",
+  "s": "ok",
+  "a": "Mudhoney",
+  "t": "In 'n' Out of Grace",
+  "c": "Superfuzz Bigmuff (Deluxe Edition)",
+  "i": "USSUB0877309",
+  "via": "isrc"
+ },
+ "mudhoney | touch me i'm sick": {
+  "u": "https://open.spotify.com/track/2x5FYXo5rL4Phmn3UPdkK3",
+  "s": "ok",
+  "a": "Mudhoney",
+  "t": "Touch Me I'm Sick",
+  "c": "Superfuzz Bigmuff (Deluxe Edition)",
+  "i": "USSUB0877301",
+  "via": "isrc"
+ },
  "mujo | vibes": {
   "u": "https://open.spotify.com/track/0J8SaNDSey1dVKohr3Hpte",
   "s": "doubt",
@@ -26548,6 +29441,24 @@
   "i": "GBUM71601308",
   "via": "isrc"
  },
+ "murray gold | i am the doctor": {
+  "u": "https://open.spotify.com/track/7fHTZD0Db9WKyximIhivCS",
+  "s": "ok",
+  "a": "Murray Gold",
+  "t": "I Am The Doctor",
+  "c": "Doctor Who: Series 5 (Soundtrack from the TV Series) [Deluxe Version]",
+  "i": "GBAJC1000345",
+  "via": "isrc"
+ },
+ "murray gold | the doctor's theme": {
+  "u": "https://open.spotify.com/track/0ETChj741twTnt261j42L3",
+  "s": "ok",
+  "a": "Murray Gold",
+  "t": "The Doctor's Theme",
+  "c": "Doctor Who (Original Television Soundtrack)",
+  "i": "GBAJC0600346",
+  "via": "isrc"
+ },
  "muse | supermassive black hole": {
   "u": "https://open.spotify.com/track/2zrIyIdqafYozfsgiMY0Ae",
   "s": "ok",
@@ -26592,6 +29503,9 @@
   "c": "Welcome to the Black Parade",
   "i": "USRE10602613",
   "via": "isrc"
+ },
+ "mychael danna | pi's lullaby": {
+  "miss": true
  },
  "mylo | in my arms": {
   "u": "https://open.spotify.com/track/7LEI0K1MRm46wN7vvnQE1V",
@@ -26897,6 +29811,15 @@
   "i": "USUM70826981",
   "via": "isrc"
  },
+ "neal hefti | batman theme": {
+  "u": "https://open.spotify.com/track/32xNgVoPndTWTdjzRBVu2M",
+  "s": "ok",
+  "a": "Fat Freddy, Neal Hefti",
+  "t": "Batman Theme",
+  "c": "Fanfarras de Ópio",
+  "i": "PTBZ10300007",
+  "via": "isrc"
+ },
  "neil diamond | sweet caroline": {
   "u": "https://open.spotify.com/track/62AuGbAkt8Ox2IrFFb8GKV",
   "s": "ok",
@@ -27020,6 +29943,15 @@
   "t": "Come Alive",
   "c": "Come Alive",
   "i": "GBCJY1200116",
+  "via": "isrc"
+ },
+ "netsky | memory lane": {
+  "u": "https://open.spotify.com/track/1WwY9Dre9hiYT6TDo5NHx7",
+  "s": "ok",
+  "a": "Netsky",
+  "t": "Memory Lane",
+  "c": "Sick Music 2 Sampler 1",
+  "i": "GBCJY1015912",
   "via": "isrc"
  },
  "netsky | rio": {
@@ -27146,6 +30078,42 @@
   "t": "Pendant que les champs brûlent",
   "c": "Religion",
   "i": "FRZ029000550",
+  "via": "isrc"
+ },
+ "nicholas britell | andor main title": {
+  "u": "https://open.spotify.com/track/3DsfQmoME4Fe6d4L7H2FJi",
+  "s": "ok",
+  "a": "Nicholas Britell",
+  "t": "Andor (Main Title Theme) - Episode 1",
+  "c": "Andor: Vol. 1 (Episodes 1-4) [Original Score]",
+  "i": "USWD12217391",
+  "via": "isrc"
+ },
+ "nicholas britell | succession main title": {
+  "u": "https://open.spotify.com/track/0bSHwuTOZVJUXWT03H9oD2",
+  "s": "ok",
+  "a": "Nicholas Britell",
+  "t": "Succession (Main Title Theme)",
+  "c": "Succession: Season 1 (HBO Original Series Soundtrack)",
+  "i": "US5941411059",
+  "via": "isrc"
+ },
+ "nicholas hooper | dumbledore's army": {
+  "u": "https://open.spotify.com/track/2GY8VKvfP3ZtKSk1byDYb1",
+  "s": "ok",
+  "a": "Nicholas Hooper",
+  "t": "Dumbledore's Army",
+  "c": "Harry Potter And The Order Of The Phoenix (Original Motion Picture Soundtrack)",
+  "i": "USWB10702230",
+  "via": "isrc"
+ },
+ "nicholas hooper | fireworks": {
+  "u": "https://open.spotify.com/track/2lRDMjTOqv4a9mrIrgZYmX",
+  "s": "ok",
+  "a": "Nicholas Hooper",
+  "t": "Fireworks",
+  "c": "Harry Potter And The Order Of The Phoenix (Original Motion Picture Soundtrack)",
+  "i": "USWB10702226",
   "via": "isrc"
  },
  "nick cave & the bad seeds | into my arms": {
@@ -27525,6 +30493,23 @@
   "i": "FRZ016700980",
   "via": "isrc"
  },
+ "nino rota | speak softly love (love theme from the godfather)": {
+  "u": "https://open.spotify.com/track/6mBok68Ff7VauISzNaqvM9",
+  "s": "ok",
+  "a": "Nino Rota, Larry Kusik, The Strings Of Paris",
+  "t": "Speak Softly Love",
+  "c": "Sleepy Shores",
+  "i": "BRMVP0601145"
+ },
+ "nino rota | the godfather waltz": {
+  "u": "https://open.spotify.com/track/7C7VLxXI4bX0JWzWVBRaTH",
+  "s": "ok",
+  "a": "Nino Rota, Carlo Savina",
+  "t": "The Godfather Waltz (Main Title)",
+  "c": "Love Theme From \"The Godfather\" / The Godfather Waltz (Main Title)",
+  "i": "USMC17251829",
+  "via": "isrc"
+ },
  "niotech | acid symphony": {
   "u": "https://open.spotify.com/track/2Co6WGCGid3n1qqkwn2yyV",
   "s": "ok",
@@ -27559,6 +30544,24 @@
   "t": "Come As You Are",
   "c": "Nevermind (Remastered)",
   "i": "USGF19942503",
+  "via": "isrc"
+ },
+ "nirvana | heart-shaped box": {
+  "u": "https://open.spotify.com/track/144IMbY4x1EeUnjYr2uDcB",
+  "s": "ok",
+  "a": "Nirvana",
+  "t": "Heart-Shaped Box",
+  "c": "In Utero (Super Deluxe Edition)",
+  "i": "USGF19960703",
+  "via": "isrc"
+ },
+ "nirvana | lithium": {
+  "u": "https://open.spotify.com/track/5vHLwhxxlGzmClMcxRRFPr",
+  "s": "ok",
+  "a": "Nirvana",
+  "t": "Lithium",
+  "c": "Nevermind (Remastered)",
+  "i": "USGF19942505",
   "via": "isrc"
  },
  "nirvana | smells like teen spirit": {
@@ -27603,6 +30606,15 @@
   "t": "Stick Season",
   "c": "Stick Season",
   "i": "USUM72212470",
+  "via": "isrc"
+ },
+ "noam | goldorak go !": {
+  "u": "https://open.spotify.com/track/5hrokyVrEj3Xa1oOXbd0jz",
+  "s": "ok",
+  "a": "Noam",
+  "t": "Goldorak",
+  "c": "Goldorak (Générique original de la série TV) - Single",
+  "i": "FRT218100019",
   "via": "isrc"
  },
  "nohidea | tidal": {
@@ -28506,6 +31518,15 @@
   "i": "FR58F8000050",
   "via": "isrc"
  },
+ "our lady peace | superman's dead": {
+  "u": "https://open.spotify.com/track/67IoG9lldXHtQkxBLH2QR5",
+  "s": "ok",
+  "a": "Our Lady Peace",
+  "t": "Superman's Dead",
+  "c": "Clumsy",
+  "i": "CAC229700002",
+  "via": "isrc"
+ },
  "outkast | hey ya!": {
   "u": "https://open.spotify.com/track/2PpruBYCo4H7WOBJ7Q2EwM",
   "s": "ok",
@@ -28864,6 +31885,15 @@
   "i": "FRZ058900110",
   "via": "isrc"
  },
+ "patrick doyle | harry in winter": {
+  "u": "https://open.spotify.com/track/4H3KBBAe2Fcgv9lH6E10Oe",
+  "s": "ok",
+  "a": "Patrick Doyle",
+  "t": "Harry in Winter",
+  "c": "Harry Potter And The Goblet Of Fire (Original Motion Picture Soundtrack)",
+  "i": "USWB10504708",
+  "via": "isrc"
+ },
  "patrick hernandez | born to be alive": {
   "u": "https://open.spotify.com/track/3XIEWK1V9n25PS9Vb6axj5",
   "s": "ok",
@@ -28933,6 +31963,14 @@
   "c": "Bossa Nova - This Is Jazz # 29",
   "i": "USSM17400119",
   "via": "isrc"
+ },
+ "paul englishby | luther main title": {
+  "u": "https://open.spotify.com/track/3cZpbae27DqOiEStlGTy0B",
+  "s": "doubt",
+  "a": "TV Themes",
+  "t": "Luther - The Main Title Theme",
+  "c": "TV Favourites Vol. 4",
+  "i": "UKDNQ1524068"
  },
  "paul johnson | get get down": {
   "u": "https://open.spotify.com/track/4h4AEqy0iBbjdlbtWvIx5O",
@@ -29006,6 +32044,24 @@
   "i": "USSM11002275",
   "via": "isrc"
  },
+ "paul van dyk | for an angel": {
+  "u": "https://open.spotify.com/track/3PbDqZ1VMsBTjXCbs6Jv7P",
+  "s": "ok",
+  "a": "Paul van Dyk",
+  "t": "For an Angel",
+  "c": "45 RPM",
+  "i": "DEW760900143",
+  "via": "isrc"
+ },
+ "paul van dyk | nothing but you": {
+  "u": "https://open.spotify.com/track/5qwtQRNEhvzSEX4hrdDmRT",
+  "s": "ok",
+  "a": "Paul van Dyk, Hemstock, Jennings",
+  "t": "Nothing but You",
+  "c": "Reflections",
+  "i": "DEW760300013",
+  "via": "isrc"
+ },
  "paul woolford | untitled (call out your name)": {
   "u": "https://open.spotify.com/track/2g9rWPf76LbXUDFd2Pi2y8",
   "s": "ok",
@@ -29059,6 +32115,33 @@
   "i": "BRMVP0300297",
   "via": "isrc"
  },
+ "pavement | cut your hair": {
+  "u": "https://open.spotify.com/track/4tBl1xhBg5PETpBvFnQmGl",
+  "s": "ok",
+  "a": "Pavement",
+  "t": "Cut Your Hair",
+  "c": "Crooked Rain, Crooked Rain",
+  "i": "USMTD9407904",
+  "via": "isrc"
+ },
+ "pavement | gold soundz": {
+  "u": "https://open.spotify.com/track/3QVtDnXU5zqGWxWDFBMiDj",
+  "s": "ok",
+  "a": "Pavement",
+  "t": "Gold Soundz",
+  "c": "Crooked Rain, Crooked Rain",
+  "i": "USMTD9407907",
+  "via": "isrc"
+ },
+ "paw | jessie": {
+  "u": "https://open.spotify.com/track/2l5kLItrukYUQ9UM40mFOT",
+  "s": "ok",
+  "a": "Paw",
+  "t": "Jessie",
+  "c": "Dragline",
+  "i": "USWWW0140015",
+  "via": "isrc"
+ },
  "pearl jam | alive": {
   "u": "https://open.spotify.com/track/1L94M3KIu7QluZe63g64rv",
   "s": "ok",
@@ -29075,6 +32158,24 @@
   "t": "Black",
   "c": "Ten",
   "i": "USSM19100412",
+  "via": "isrc"
+ },
+ "pearl jam | even flow": {
+  "u": "https://open.spotify.com/track/6QewNVIDKdSl8Y3ycuHIei",
+  "s": "ok",
+  "a": "Pearl Jam",
+  "t": "Even Flow",
+  "c": "Ten",
+  "i": "USSM19100673",
+  "via": "isrc"
+ },
+ "pearl jam | jeremy": {
+  "u": "https://open.spotify.com/track/62nQ8UZVqR2RMvkJHkcO2o",
+  "s": "ok",
+  "a": "Pearl Jam",
+  "t": "Jeremy",
+  "c": "Ten",
+  "i": "USSM19100674",
   "via": "isrc"
  },
  "peggy gou | (it goes like) nanana": {
@@ -29328,6 +32429,15 @@
   "i": "USDBB0600184",
   "via": "isrc"
  },
+ "pete rugolo | the fugitive": {
+  "u": "https://open.spotify.com/track/3adO38eVNgqPn0tl4Of8Mi",
+  "s": "ok",
+  "a": "Pete Rugolo",
+  "t": "The Fugitive",
+  "c": "The Fugitive (Original Movie Sound Track)",
+  "i": "ZA42A1528652",
+  "via": "isrc"
+ },
  "pete seeger | where have all the flowers gone?": {
   "u": "https://open.spotify.com/track/1NTlofVf29qbhhdpxva0id",
   "s": "ok",
@@ -29500,6 +32610,24 @@
   "t": "Opening",
   "c": "Philip Glass Solo",
   "i": "US65R2316801",
+  "via": "isrc"
+ },
+ "philip glass | the poet acts": {
+  "u": "https://open.spotify.com/track/0XiMoe7Dh3CcF5sYNWIwYR",
+  "s": "ok",
+  "a": "Philip Glass",
+  "t": "The Poet Acts",
+  "c": "The Hours (Music from the Motion Picture Soundtrack)",
+  "i": "USNO10269301",
+  "via": "isrc"
+ },
+ "philip glass | truman sleeps": {
+  "u": "https://open.spotify.com/track/4N7h4IHWRaJCOo1VFdTMHV",
+  "s": "ok",
+  "a": "Philip Glass",
+  "t": "Truman Sleeps",
+  "c": "The Truman Show (Original Motion Picture Soundtrack)",
+  "i": "US5940900690",
   "via": "isrc"
  },
  "philippe lavil | il tape sur des bambous": {
@@ -29815,6 +32943,42 @@
   "t": "Timber",
   "c": "Global Warming: Meltdown (Deluxe Version)",
   "i": "USRC11301695",
+  "via": "isrc"
+ },
+ "pixies | debaser": {
+  "u": "https://open.spotify.com/track/5cy5IStIn7OSHDEIgXeDyq",
+  "s": "ok",
+  "a": "Pixies",
+  "t": "Debaser",
+  "c": "Doolittle",
+  "i": "GBAFL9700091",
+  "via": "isrc"
+ },
+ "pixies | here comes your man": {
+  "u": "https://open.spotify.com/track/4IvZLDtwBHmBmwgDIUbuwa",
+  "s": "ok",
+  "a": "Pixies",
+  "t": "Here Comes Your Man",
+  "c": "Doolittle",
+  "i": "GBAFL9700090",
+  "via": "isrc"
+ },
+ "pixies | monkey gone to heaven": {
+  "u": "https://open.spotify.com/track/7hPdFrQJwLDXETcjsRWjdW",
+  "s": "ok",
+  "a": "Pixies",
+  "t": "Monkey Gone to Heaven",
+  "c": "Monkey Gone to Heaven",
+  "i": "GBAFL9700103",
+  "via": "isrc"
+ },
+ "pixies | where is my mind?": {
+  "u": "https://open.spotify.com/track/0KzAbK6nItSqNh8q70tb0K",
+  "s": "ok",
+  "a": "Pixies",
+  "t": "Where Is My Mind?",
+  "c": "Death to the Pixies",
+  "i": "GBAFL9700100",
   "via": "isrc"
  },
  "plaid | eyen": {
@@ -30318,6 +33482,14 @@
   "c": "Fiji",
   "i": "DE1H32400188"
  },
+ "psapp | cosy in the rocket": {
+  "u": "https://open.spotify.com/track/4ZYI8hLIvDwCCmwskImgZr",
+  "s": "doubt",
+  "a": "The Seattle Grace Choir",
+  "t": "Cosy in the Rocket",
+  "c": "Grey's Anatomy Soundtrack (Music Inspired from the TV Series)",
+  "i": "QMVRR1437762"
+ },
  "psirico | lepo lepo": {
   "u": "https://open.spotify.com/track/3t5gQBexbFJHgW6275r06P",
   "s": "ok",
@@ -30505,6 +33677,24 @@
   "i": "GBUM71029610",
   "via": "isrc"
  },
+ "queen | flash's theme": {
+  "u": "https://open.spotify.com/track/3TttLLrm7zV6QJfAJ610yr",
+  "s": "ok",
+  "a": "Queen",
+  "t": "Flash's Theme",
+  "c": "Flash Gordon (Original Soundtrack)",
+  "i": "GBUM71103355",
+  "via": "isrc"
+ },
+ "queen | football fight": {
+  "u": "https://open.spotify.com/track/0mHWL5i7RT4E8v3EFoKVIV",
+  "s": "ok",
+  "a": "Queen",
+  "t": "Football Fight",
+  "c": "Flash / Football Fight",
+  "i": "GBUM71103357",
+  "via": "isrc"
+ },
  "queen | radio ga ga": {
   "u": "https://open.spotify.com/track/0i2w1mslfNQcMH0uDi6i7L",
   "s": "ok",
@@ -30612,6 +33802,24 @@
   "i": "USSM11500753",
   "via": "isrc"
  },
+ "rachel portman | chocolat (main titles)": {
+  "u": "https://open.spotify.com/track/6eZx2FyLa3e1EgrXUr11bg",
+  "s": "ok",
+  "a": "Rachel Portman",
+  "t": "Chocolat: Piano Suite",
+  "c": "Chocolat: Piano Suite",
+  "i": "DEE862200222",
+  "via": "isrc"
+ },
+ "rachel portman | the cider house rules (main titles)": {
+  "u": "https://open.spotify.com/track/0T7aVa8RpGJxDfth5Yve9x",
+  "s": "ok",
+  "a": "Rachel Portman",
+  "t": "The Cider House Rules: Piano Suite",
+  "c": "Beyond the Screen - Film Works on Piano",
+  "i": "DEE862200232",
+  "via": "isrc"
+ },
  "rachid taha | ya rayah": {
   "u": "https://open.spotify.com/track/1wJNH6cko8Whrp2zMnpKML",
   "s": "ok",
@@ -30673,6 +33881,15 @@
   "t": "How to Disappear Completely",
   "c": "Kid A",
   "i": "GBAYE0000813",
+  "via": "isrc"
+ },
+ "radiohead | just": {
+  "u": "https://open.spotify.com/track/1dyTcli07c77mtQK3ahUZR",
+  "s": "ok",
+  "a": "Radiohead",
+  "t": "Just",
+  "c": "The Bends",
+  "i": "GBAYE9400060",
   "via": "isrc"
  },
  "radiohead | karma police": {
@@ -30763,6 +33980,74 @@
   "c": "Down To Earth",
   "i": "USPR37930021",
   "via": "isrc"
+ },
+ "ramin djawadi | 3 body problem main title": {
+  "u": "https://open.spotify.com/track/3u0SN2HSCTjYkLse9RqmSE",
+  "s": "ok",
+  "a": "Ramin Djawadi",
+  "t": "3 Body Problem",
+  "c": "3 Body Problem (Soundtrack from the Netflix Series)",
+  "i": "QZ8BZ2408227"
+ },
+ "ramin djawadi | game of thrones main title": {
+  "u": "https://open.spotify.com/track/2kgJYQKyQ1CK5GWcCUGwwh",
+  "s": "ok",
+  "a": "Ramin Djawadi",
+  "t": "Game Of Thrones",
+  "c": "Game Of Thrones (Music From The HBO Series)",
+  "i": "US3M51109721",
+  "via": "isrc"
+ },
+ "ramin djawadi | house of the dragon": {
+  "u": "https://open.spotify.com/track/5jEjnSEuixQUCqfvGdN7OH",
+  "s": "doubt",
+  "a": "Baltic House Orchestra",
+  "t": "House Of The Dragon (Trailer Theme) - Epic Version",
+  "c": "House Of The Dragon (Trailer Theme) [Epic Version]",
+  "i": "QZPJ32169959"
+ },
+ "ramin djawadi | iron fist": {
+  "u": "https://open.spotify.com/track/5GLfSOVpSKwPBlqfjGqvfy",
+  "s": "doubt",
+  "a": "Motörhead",
+  "t": "Iron Fist",
+  "c": "Iron Fist",
+  "i": "GBAJE8200018"
+ },
+ "ramin djawadi | light of the seven": {
+  "u": "https://open.spotify.com/track/1SbsbLsUMnAKWHx1zAV6ER",
+  "s": "ok",
+  "a": "Ramin Djawadi",
+  "t": "Light of the Seven",
+  "c": "Game Of Thrones: Season 6 (Music from the HBO Series)",
+  "i": "USNLR1600338",
+  "via": "isrc"
+ },
+ "ramin djawadi | main title": {
+  "u": "https://open.spotify.com/track/2q6fxAvSpqXR4jx9Ne7RGz",
+  "s": "ok",
+  "a": "Ramin Djawadi",
+  "t": "Main Title",
+  "c": "Game Of Thrones (Music From The HBO Series)",
+  "i": "US3M51109701",
+  "via": "isrc"
+ },
+ "ramin djawadi | pacific rim": {
+  "u": "https://open.spotify.com/track/0lEHnMNNYusZtbon9XyA2W",
+  "s": "ok",
+  "a": "Ramin Djawadi, Tom Morello",
+  "t": "Pacific Rim (feat. Tom Morello)",
+  "c": "Pacific Rim (Soundtrack from Warner Bros. Pictures and Legendary Pictures)",
+  "i": "USNLR1300401",
+  "via": "isrc"
+ },
+ "ramin djawadi | prison break main title": {
+  "u": "https://open.spotify.com/track/0jToRRz13uoZMFWYyWtfDr",
+  "s": "doubt",
+  "a": "TV Themes",
+  "t": "Prison Break - The Main Title Theme",
+  "c": "TV Favourites Vol. 9",
+  "i": "UKDNQ1524045"
  },
  "ramon tapia | 303 state": {
   "u": "https://open.spotify.com/track/0Elc8hZdMIbX5KPINrH0nO",
@@ -31241,6 +34526,15 @@
   "t": "J'entends siffler le train",
   "c": "tous ses succes",
   "i": "FRZ116200960",
+  "via": "isrc"
+ },
+ "richard strauss | also sprach zarathustra": {
+  "u": "https://open.spotify.com/track/0bEnNUzS9YGNbYbLKaqFft",
+  "s": "check",
+  "a": "Richard Strauss, Michael Stenov",
+  "t": "Also sprach Zarathustra, Op. 30 (Arr. Stenov for Organ)",
+  "c": "Also sprach Zarathustra, Op. 30 (Arr. Stenov for Organ)",
+  "i": "HKG732542969",
   "via": "isrc"
  },
  "richard thompson | 1952 vincent black lightning": {
@@ -31782,6 +35076,22 @@
   "i": "GB5KW2000812",
   "via": "isrc"
  },
+ "ron grainer | doctor who theme": {
+  "u": "https://open.spotify.com/track/4H5C44dji0OCr7eUnDcFqH",
+  "s": "ok",
+  "a": "Ron Grainer, London Music Works",
+  "t": "Doctor Who Theme",
+  "c": "TV Themes",
+  "i": "GBAJC1200211"
+ },
+ "ron grainer | the prisoner": {
+  "u": "https://open.spotify.com/track/6gEtSPkzlVleoVbN9e5FcE",
+  "s": "doubt",
+  "a": "The Saints",
+  "t": "The Prisoner - 2004 Remaster",
+  "c": "Prehistoric Sounds (2004 Remaster)",
+  "i": "GBAYE0400543"
+ },
  "ron hardy | sensation": {
   "u": "https://open.spotify.com/track/3WdgafphoKHRYPnV3Raru2",
   "s": "check",
@@ -31789,6 +35099,14 @@
   "t": "Sensation - Long Version",
   "c": "Sensation",
   "i": "GBBLG0100405"
+ },
+ "ron jones | ducktales theme": {
+  "u": "https://open.spotify.com/track/0vAFCGyEGZ4i18fl2nxr3b",
+  "s": "doubt",
+  "a": "Daniel Hanson",
+  "t": "DuckTales Theme Song [Short]",
+  "c": "DuckTales Theme Song [Short]",
+  "i": "QZPJ32373791"
  },
  "ron trent & chez damier | morning factory": {
   "u": "https://open.spotify.com/track/5Ss4qt2UmN2MIugKdbCR6K",
@@ -31807,6 +35125,14 @@
   "c": "Altered States - EP",
   "i": "USQGN0810008",
   "via": "isrc"
+ },
+ "ron wasserman | mighty morphin power rangers": {
+  "u": "https://open.spotify.com/track/6qaT5qKMUNDeHDI3ZUGInM",
+  "s": "check",
+  "a": "Power Rangers, Ron Wasserman",
+  "t": "Mighty Morphin Power Rangers Theme Song - Reignited Version",
+  "c": "Mighty Morphin Power Rangers Theme Song (Reignited Version)",
+  "i": "QM7282689116"
  },
  "rone | bye bye macadam": {
   "u": "https://open.spotify.com/track/609ztq0z70ty0fFR3KUuJl",
@@ -31843,6 +35169,22 @@
   "c": "New Forms (20th Anniversary Edition)",
   "i": "GBF089700307",
   "via": "isrc"
+ },
+ "ronnie hazlehurst | are you being served?": {
+  "u": "https://open.spotify.com/track/3izlmH6aDBdrw9iyxrbulu",
+  "s": "doubt",
+  "a": "Hammerheads",
+  "t": "Are You Being Served",
+  "c": "The Hammerheads",
+  "i": "ushm21361217"
+ },
+ "ronnie hazlehurst | some mothers do 'ave 'em": {
+  "u": "https://open.spotify.com/track/1CvJXj3Zzso8HdBmWLZB0v",
+  "s": "doubt",
+  "a": "Reuben",
+  "t": "Some Mothers Do 'Ave 'Em",
+  "c": "Very Fast Very Dangerous",
+  "i": "GBHAH0500023"
  },
  "room 5 | make luv": {
   "u": "https://open.spotify.com/track/6xXEw4y39shgIp6pacKQFH",
@@ -32202,6 +35544,15 @@
   "i": "USAT20000151",
   "via": "isrc"
  },
+ "ry cooder | paris, texas": {
+  "u": "https://open.spotify.com/track/1idiifjTcCoGfBeZiYOdim",
+  "s": "ok",
+  "a": "Ry Cooder",
+  "t": "Paris, Texas",
+  "c": "Music by Ry Cooder",
+  "i": "USWB19903331",
+  "via": "isrc"
+ },
  "ryuichi sakamoto | andata": {
   "u": "https://open.spotify.com/track/2DuFmqmY2DatBTiWz2tXcF",
   "s": "ok",
@@ -32254,6 +35605,24 @@
   "t": "solari",
   "c": "async",
   "i": "JPB601700373",
+  "via": "isrc"
+ },
+ "ryuichi sakamoto | the last emperor (theme)": {
+  "u": "https://open.spotify.com/track/1aYcHiwZJDqqFg09IOnbMJ",
+  "s": "ok",
+  "a": "Ryuichi Sakamoto",
+  "t": "The Last Emperor",
+  "c": "1996 (Re-Mastered)",
+  "i": "USA6D1110404",
+  "via": "isrc"
+ },
+ "ryuichi sakamoto | the revenant main theme": {
+  "u": "https://open.spotify.com/track/4QrLwgJt0OGkUFBbQKk0fL",
+  "s": "ok",
+  "a": "Ryuichi Sakamoto",
+  "t": "The Revenant Main Theme",
+  "c": "The Revenant (Original Motion Picture Soundtrack)",
+  "i": "US5941405853",
   "via": "isrc"
  },
  "röyksopp | eple": {
@@ -32900,6 +36269,24 @@
   "i": "USSM10005633",
   "via": "isrc"
  },
+ "screaming trees | all i know": {
+  "u": "https://open.spotify.com/track/2gAHUkKPQSy5PFcjcGWCrJ",
+  "s": "ok",
+  "a": "Screaming Trees",
+  "t": "All I Know",
+  "c": "Dust",
+  "i": "USSM19502814",
+  "via": "isrc"
+ },
+ "screaming trees | nearly lost you": {
+  "u": "https://open.spotify.com/track/7qzFXUvBk7lELXuxVREypV",
+  "s": "ok",
+  "a": "Screaming Trees",
+  "t": "Nearly Lost You",
+  "c": "Sweet Oblivion",
+  "i": "USSM19200962",
+  "via": "isrc"
+ },
  "sdm | bolide allemand": {
   "u": "https://open.spotify.com/track/0EzNyXyU7gHzj2TN8qYThj",
   "s": "ok",
@@ -32908,6 +36295,14 @@
   "c": "Liens du 100",
   "i": "FRUM72202503",
   "via": "isrc"
+ },
+ "sean callery | 24 main title": {
+  "u": "https://open.spotify.com/track/6OaDFLp2D6QOUxehMRGxgm",
+  "s": "doubt",
+  "a": "TV Sounds Unlimited",
+  "t": "24 (Main Theme)",
+  "c": "Best Tv Soundtracks of All Times",
+  "i": "CAM460439958"
  },
  "sean paul | get busy": {
   "u": "https://open.spotify.com/track/287NMNikZezvQLEQgvqFZz",
@@ -33188,6 +36583,15 @@
   "i": "USHR10522028",
   "via": "isrc"
  },
+ "seven mary three | cumbersome": {
+  "u": "https://open.spotify.com/track/6u1yKoh00WaoSpNp46RzKF",
+  "s": "ok",
+  "a": "Seven Mary Three",
+  "t": "Cumbersome",
+  "c": "American Standard",
+  "i": "USAT20901831",
+  "via": "isrc"
+ },
  "sex pistols | anarchy in the u.k.": {
   "u": "https://open.spotify.com/track/2EMPjK3b3YRaeKSKQU6Z3e",
   "s": "ok",
@@ -33419,6 +36823,15 @@
   "c": "The Vice of the People",
   "i": "GB9Z91200010"
  },
+ "shirley walker | batman: the animated series": {
+  "u": "https://open.spotify.com/track/6tve8sx75Jz8bRbVSXoRXT",
+  "s": "ok",
+  "a": "Shirley Walker",
+  "t": "Batman: The Animated Series - Alternate Main Title",
+  "c": "Batman: The Animated Series, Vol. 2 (Original Soundtrack from the Warner Bros. Television Series)",
+  "i": "USNLR1400390",
+  "via": "isrc"
+ },
  "shovels & rope | birmingham": {
   "u": "https://open.spotify.com/track/0jfAQzhA6qYMXo8qqhhBbD",
   "s": "ok",
@@ -33605,6 +37018,24 @@
   "i": "USEE10900542",
   "via": "isrc"
  },
+ "silverchair | freak": {
+  "u": "https://open.spotify.com/track/2RDgs05sg2vrpwiAEUkWd0",
+  "s": "ok",
+  "a": "Silverchair",
+  "t": "Freak",
+  "c": "Freak Show",
+  "i": "AUSM09600249",
+  "via": "isrc"
+ },
+ "silverchair | tomorrow": {
+  "u": "https://open.spotify.com/track/71Q7DFKyxpsbl9h7bgPQrg",
+  "s": "ok",
+  "a": "Silverchair",
+  "t": "Tomorrow",
+  "c": "Frogstomp (Remastered)",
+  "i": "AUBM01500029",
+  "via": "isrc"
+ },
  "simon & garfunkel | april come she will": {
   "u": "https://open.spotify.com/track/0djZ2ndRfAL69WYNra5jRC",
   "s": "ok",
@@ -33693,6 +37124,15 @@
   "t": "The Sound of Silence - Electric Version",
   "c": "Sounds Of Silence",
   "i": "USSM16401131",
+  "via": "isrc"
+ },
+ "simon may | eastenders": {
+  "u": "https://open.spotify.com/track/5bvFBrpbHyl0IJg1p1WaXq",
+  "s": "ok",
+  "a": "Simon May",
+  "t": "Eastenders Theme - 1985 Recording From the Original TV Series \"Eastenders\"",
+  "c": "Doof, Doof",
+  "i": "GBCAD1500411",
   "via": "isrc"
  },
  "simple minds | alive and kicking": {
@@ -33891,6 +37331,15 @@
   "t": "Youth Gone Wild",
   "c": "Skid Row",
   "i": "USAT20901908",
+  "via": "isrc"
+ },
+ "skin yard | start at the top": {
+  "u": "https://open.spotify.com/track/35ei2xQUNuhDEpjLtvX7Ab",
+  "s": "ok",
+  "a": "Skin Yard",
+  "t": "Start at the Top",
+  "c": "Start at the Top",
+  "i": "US99R1200047",
   "via": "isrc"
  },
  "skream | midnight request line": {
@@ -34224,6 +37673,15 @@
   "i": "US6R21394757",
   "via": "isrc"
  },
+ "smashing pumpkins | zero": {
+  "u": "https://open.spotify.com/track/4YFcGTdgmEuw8xTO4XrxbB",
+  "s": "ok",
+  "a": "The Smashing Pumpkins",
+  "t": "Zero - Remastered 2012",
+  "c": "Mellon Collie And The Infinite Sadness (Deluxe Edition)",
+  "i": "USVI21200895",
+  "via": "isrc"
+ },
  "smile high | mmm hmm": {
   "u": "https://open.spotify.com/track/5AcpOmbZKJKdvtoBMUtx15",
   "s": "doubt",
@@ -34403,6 +37861,33 @@
   "i": "DEPX41200006",
   "via": "isrc"
  },
+ "sonic youth | 100%": {
+  "u": "https://open.spotify.com/track/5bNpYsNWgvF3kLC54vplp8",
+  "s": "ok",
+  "a": "Sonic Youth",
+  "t": "100%",
+  "c": "Dirty",
+  "i": "USGF19948501",
+  "via": "isrc"
+ },
+ "sonic youth | kool thing": {
+  "u": "https://open.spotify.com/track/1ZozGivTAYsOwhy6LVHsPX",
+  "s": "ok",
+  "a": "Sonic Youth",
+  "t": "Kool Thing",
+  "c": "Goo",
+  "i": "USGF19029704",
+  "via": "isrc"
+ },
+ "sonic youth | teen age riot": {
+  "u": "https://open.spotify.com/track/0WIbzDVEpmOyBnqqdtqIL9",
+  "s": "check",
+  "a": "Sonic Youth",
+  "t": "Teen Age Riot (Album Version)",
+  "c": "Daydream Nation (Deluxe Edition)",
+  "i": "USGF18351501",
+  "via": "isrc"
+ },
  "sonny & cher | i got you babe": {
   "u": "https://open.spotify.com/track/4SGBuq37Ol4HJr7pQqFMKa",
   "s": "ok",
@@ -34447,6 +37932,15 @@
   "i": "FRZ111400704",
   "via": "isrc"
  },
+ "soul asylum | runaway train": {
+  "u": "https://open.spotify.com/track/3TW48DvQ7ChwY1Yy1tkMaP",
+  "s": "ok",
+  "a": "Soul Asylum",
+  "t": "Runaway Train (2022 Remaster)",
+  "c": "Grave Dancers Union (2022 Remaster)",
+  "i": "USSM19200235",
+  "via": "isrc"
+ },
  "soundgarden | black hole sun": {
   "u": "https://open.spotify.com/track/4xdHI4eFNst0vTZuuKrWjr",
   "s": "ok",
@@ -34463,6 +37957,24 @@
   "t": "Fell On Black Days",
   "c": "Superunknown (20th Anniversary)",
   "i": "USAM19400003",
+  "via": "isrc"
+ },
+ "soundgarden | outshined": {
+  "u": "https://open.spotify.com/track/4VwPsMcRt1HPVKIdcwY9Uj",
+  "s": "ok",
+  "a": "Soundgarden",
+  "t": "Outshined - Remastered 2016",
+  "c": "Badmotorfinger (25th Anniversary Remaster)",
+  "i": "USAM19104304",
+  "via": "isrc"
+ },
+ "soundgarden | spoonman": {
+  "u": "https://open.spotify.com/track/1jMaB19DiVR8OihLSuYFOt",
+  "s": "ok",
+  "a": "Soundgarden",
+  "t": "Spoonman",
+  "c": "Superunknown (20th Anniversary)",
+  "i": "USAM19400008",
   "via": "isrc"
  },
  "space 92 | acid waves": {
@@ -34606,6 +38118,15 @@
   "t": "Two Princes",
   "c": "Pocket Full Of Kryptonite (Anniversary Edition)",
   "i": "USSM19000350",
+  "via": "isrc"
+ },
+ "sponge | plowed": {
+  "u": "https://open.spotify.com/track/3vaONhSGEscyYeYoGpMLW4",
+  "s": "ok",
+  "a": "Sponge",
+  "t": "Plowed",
+  "c": "Rotting Pinata",
+  "i": "USSM19400412",
   "via": "isrc"
  },
  "squarepusher | my red hot car": {
@@ -34873,6 +38394,15 @@
   "i": "FRZ019100540",
   "via": "isrc"
  },
+ "stephen warbeck | the beginning of the partnership": {
+  "u": "https://open.spotify.com/track/3sl0y5fb9UU2u34Czkit8v",
+  "s": "ok",
+  "a": "Stephen Warbeck, Royal Shakespeare Theatre Orchestra, John Woolf",
+  "t": "The Beginning of the Partnership",
+  "c": "A Shakespeare Celebration",
+  "i": "GBLWD0005119",
+  "via": "isrc"
+ },
  "steppenwolf | born to be wild": {
   "u": "https://open.spotify.com/track/4Xa8gLCBqRfBS9HK2enrKs",
   "s": "ok",
@@ -34899,6 +38429,27 @@
   "c": "Where All Is Fled",
   "i": "USNCB1519802",
   "via": "isrc"
+ },
+ "steve jablonsky | arrival to earth": {
+  "u": "https://open.spotify.com/track/4u4VElxO7JM4IR4jR4TL1s",
+  "s": "ok",
+  "a": "Steve Jablonsky",
+  "t": "Arrival to Earth",
+  "c": "Transformers: The Score",
+  "i": "USWB10703613",
+  "via": "isrc"
+ },
+ "steve jablonsky | autobots": {
+  "u": "https://open.spotify.com/track/1hQMzVXdoDZXcO16GOhWc5",
+  "s": "ok",
+  "a": "Steve Jablonsky",
+  "t": "Autobots",
+  "c": "Transformers: The Score",
+  "i": "USWB10703602",
+  "via": "isrc"
+ },
+ "steve jablonsky | transformers: scorponok": {
+  "miss": true
  },
  "steve lacy | bad habit": {
   "u": "https://open.spotify.com/track/5CM4UuQ9Gnd6K2YyKGPMoK",
@@ -34943,6 +38494,15 @@
   "t": "Structures From Silence - 30th Anniversary Remaster, Deluxe",
   "c": "Structures From Silence (30th Anniversary Remaster, Deluxe)",
   "i": "USHK91430203",
+  "via": "isrc"
+ },
+ "steven price | gravity": {
+  "u": "https://open.spotify.com/track/2mFea4DOhY3iShay4BQ0se",
+  "s": "ok",
+  "a": "Steven Price",
+  "t": "Gravity",
+  "c": "Gravity (Original Motion Picture Soundtrack)",
+  "i": "USNLR1300563",
   "via": "isrc"
  },
  "stevie nicks | edge of seventeen": {
@@ -35080,6 +38640,15 @@
   "i": "USAM18700040",
   "via": "isrc"
  },
+ "stone temple pilots | interstate love song": {
+  "u": "https://open.spotify.com/track/600s08VdbjiyAjDGDjYSFI",
+  "s": "ok",
+  "a": "Stone Temple Pilots",
+  "t": "Interstate Love Song",
+  "c": "Thank You",
+  "i": "USAT20181162",
+  "via": "isrc"
+ },
  "stone temple pilots | plush": {
   "u": "https://open.spotify.com/track/3jJZVeExYzVYiV6Y9Fl3DX",
   "s": "ok",
@@ -35087,6 +38656,24 @@
   "t": "Plush",
   "c": "Core",
   "i": "USAT29200016",
+  "via": "isrc"
+ },
+ "stone temple pilots | sex type thing": {
+  "u": "https://open.spotify.com/track/2nWjhmRImt6LScZIPQMBnM",
+  "s": "ok",
+  "a": "Stone Temple Pilots",
+  "t": "Sex Type Thing",
+  "c": "Core",
+  "i": "USAT29200009",
+  "via": "isrc"
+ },
+ "stone temple pilots | vasoline": {
+  "u": "https://open.spotify.com/track/5SrnKN9CdGLLHIOUQMHNod",
+  "s": "ok",
+  "a": "Stone Temple Pilots",
+  "t": "Vasoline",
+  "c": "Thank You",
+  "i": "USAT20181160",
   "via": "isrc"
  },
  "stormzy | shut up": {
@@ -35143,6 +38730,23 @@
   "i": "BET671300182",
   "via": "isrc"
  },
+ "stu phillips | battlestar galactica": {
+  "u": "https://open.spotify.com/track/5ZH2ISplp2uwnu4oyM3zCR",
+  "s": "ok",
+  "a": "Stu Phillips",
+  "t": "Battlestar Galactica Theme",
+  "c": "Battlestar Galactica",
+  "i": "US3M59994902",
+  "via": "isrc"
+ },
+ "stu phillips | battlestar galactica main title": {
+  "u": "https://open.spotify.com/track/6gZNsRj7cR5NZAXzr3r8ln",
+  "s": "doubt",
+  "a": "Stuart Philips, Glen Larson, Boston Pops Orchestra, John Williams",
+  "t": "Battlestar Galactica: Main Title",
+  "c": "Pops Out Of This World",
+  "i": "NLA508310905"
+ },
  "sub focus | endorphins": {
   "u": "https://open.spotify.com/track/47Os4vbaBGadG6PBtgLiNs",
   "s": "ok",
@@ -35159,6 +38763,15 @@
   "t": "Rock It",
   "c": "Sub Focus",
   "i": "GBBZH0991306",
+  "via": "isrc"
+ },
+ "sub focus | solar system": {
+  "u": "https://open.spotify.com/track/5cRDn5aGMLvWsldoRmOOz0",
+  "s": "ok",
+  "a": "Sub Focus",
+  "t": "Solar System",
+  "c": "Solar System / Siren",
+  "i": "GBUM71903244",
   "via": "isrc"
  },
  "sub focus | turn back time": {
@@ -35482,6 +39095,14 @@
   "i": "USCW61018201",
   "via": "isrc"
  },
+ "sylvester levay | airwolf": {
+  "u": "https://open.spotify.com/track/0TZa14ho6ZRl6OjF6v4rCl",
+  "s": "doubt",
+  "a": "Rick Patterson",
+  "t": "Airwolf Main Theme",
+  "c": "Airwolf - Main Theme from the Television Series (Sylvester Levay)",
+  "i": "QMT281200350"
+ },
  "sylvester | you make me feel (mighty real)": {
   "u": "https://open.spotify.com/track/0RnCUYXa7jhgTXtiMXF2PQ",
   "s": "ok",
@@ -35748,6 +39369,9 @@
   "t": "Long Distance",
   "c": "Long Distance",
   "i": "SE5W32600069"
+ },
+ "tad | jack pepsi": {
+  "miss": true
  },
  "talk talk | it's my life": {
   "u": "https://open.spotify.com/track/4jhsuQCUCJKA5f0bXb6XdJ",
@@ -36148,6 +39772,24 @@
   "t": "Marquee Moon",
   "c": "Marquee Moon",
   "i": "USEE10181884",
+  "via": "isrc"
+ },
+ "temple of the dog | hunger strike": {
+  "u": "https://open.spotify.com/track/0W7AbEauB7cP4pidLclApe",
+  "s": "ok",
+  "a": "Temple Of The Dog",
+  "t": "Hunger Strike",
+  "c": "Temple Of The Dog",
+  "i": "USAM10000264",
+  "via": "isrc"
+ },
+ "temple of the dog | say hello 2 heaven": {
+  "u": "https://open.spotify.com/track/4L2S9GbwEgwfSbHjTCvNQX",
+  "s": "ok",
+  "a": "Temple Of The Dog",
+  "t": "Say Hello 2 Heaven",
+  "c": "Temple Of The Dog",
+  "i": "USAM10000348",
   "via": "isrc"
  },
  "tems | free mind": {
@@ -36675,6 +40317,15 @@
   "t": "The Letter",
   "c": "The Letter/Neon Rainbow",
   "i": "USAR17200009",
+  "via": "isrc"
+ },
+ "the breeders | cannonball": {
+  "u": "https://open.spotify.com/track/05jUpJAbg7xtLzB5lsnm64",
+  "s": "ok",
+  "a": "The Breeders",
+  "t": "Cannonball",
+  "c": "Cannonball",
+  "i": "GBAFL9300109",
   "via": "isrc"
  },
  "the brothers johnson | stomp!": {
@@ -37435,6 +41086,15 @@
   "i": "USPR38205279",
   "via": "isrc"
  },
+ "the gits | second skin": {
+  "u": "https://open.spotify.com/track/4Rvwe2nPrL4QiylcSD6lcy",
+  "s": "ok",
+  "a": "The Gits",
+  "t": "Second Skin - 2024 Remaster",
+  "c": "Frenching The Bully (2024 Remaster)",
+  "i": "USSUB2464813",
+  "via": "isrc"
+ },
  "the grass roots | let's live for today": {
   "u": "https://open.spotify.com/track/4UteAW3ZmZaB2Ru3FjB0dp",
   "s": "ok",
@@ -37442,6 +41102,15 @@
   "t": "Let's Live For Today - Uncensored Version",
   "c": "Let's Live For Today",
   "i": "USMC16755344",
+  "via": "isrc"
+ },
+ "the handsome family | far from any road": {
+  "u": "https://open.spotify.com/track/5tWPG0AU9LVjONRofHcLD0",
+  "s": "ok",
+  "a": "The Handsome Family",
+  "t": "Far from Any Road",
+  "c": "Singing Bones",
+  "i": "GBJCP0900421",
   "via": "isrc"
  },
  "the headhunters | god make me funky": {
@@ -38223,6 +41892,14 @@
   "i": "USSM17200048",
   "via": "isrc"
  },
+ "the offspring | come out and play": {
+  "u": "https://open.spotify.com/track/5JJDu0Z5DKe7mR31MGksSg",
+  "s": "ok",
+  "a": "The Offspring",
+  "t": "Come Out and Play",
+  "c": "Smash",
+  "i": "USEP40312207"
+ },
  "the offspring | self esteem": {
   "u": "https://open.spotify.com/track/1FkoVC85Ds3mFoK0fVqEqP",
   "s": "ok",
@@ -38507,6 +42184,15 @@
   "i": "USAT21402943",
   "via": "isrc"
  },
+ "the rembrandts | i'll be there for you": {
+  "u": "https://open.spotify.com/track/15tHagkk8z306XkyOHqiip",
+  "s": "ok",
+  "a": "The Rembrandts",
+  "t": "I'll Be There for You - Theme From \"Friends\"",
+  "c": "L.P.",
+  "i": "USEE10001295",
+  "via": "isrc"
+ },
  "the righteous brothers | unchained melody": {
   "u": "https://open.spotify.com/track/2Z7n84gh60kWWWrxAWoE0p",
   "s": "ok",
@@ -38772,6 +42458,42 @@
   "t": "Itchycoo Park (2012 Mono Remaster)",
   "c": "Itchycoo Park",
   "i": "GBA7H1244605"
+ },
+ "the smashing pumpkins | 1979": {
+  "u": "https://open.spotify.com/track/5QLHGv0DfpeXLNFo7SFEy1",
+  "s": "ok",
+  "a": "The Smashing Pumpkins",
+  "t": "1979 - Remastered 2012",
+  "c": "Mellon Collie And The Infinite Sadness (Deluxe Edition)",
+  "i": "USVI21200910",
+  "via": "isrc"
+ },
+ "the smashing pumpkins | bullet with butterfly wings": {
+  "u": "https://open.spotify.com/track/6GtX0jaNL8IjVQfrDBx81z",
+  "s": "ok",
+  "a": "The Smashing Pumpkins",
+  "t": "Bullet With Butterfly Wings - Remastered 2012",
+  "c": "Mellon Collie And The Infinite Sadness (Deluxe Edition)",
+  "i": "USVI21200897",
+  "via": "isrc"
+ },
+ "the smashing pumpkins | cherub rock": {
+  "u": "https://open.spotify.com/track/0fIC59ZyS8ThtUF0Um6zuD",
+  "s": "ok",
+  "a": "The Smashing Pumpkins",
+  "t": "Cherub Rock - 2011 Remaster",
+  "c": "Siamese Dream (2011 - Remaster)",
+  "i": "USVI21100146",
+  "via": "isrc"
+ },
+ "the smashing pumpkins | today": {
+  "u": "https://open.spotify.com/track/4XizBlyqR7ZGVTX0Fyonm2",
+  "s": "ok",
+  "a": "The Smashing Pumpkins",
+  "t": "Today - 2011 Remaster",
+  "c": "Siamese Dream (2011 - Remaster)",
+  "i": "USVI21100148",
+  "via": "isrc"
  },
  "the smiths | bigmouth strikes again": {
   "u": "https://open.spotify.com/track/1JXpzsOgH0lA3JU7wyRzwJ",
@@ -39660,6 +43382,14 @@
   "i": "GBGXG1300440",
   "via": "isrc"
  },
+ "theodore shapiro | severance main title": {
+  "u": "https://open.spotify.com/track/1t4bDTuT7PLmtx2tjX2FOX",
+  "s": "doubt",
+  "a": "The Forever Now",
+  "t": "Severance Main Title Theme",
+  "c": "Severance Main Title Theme",
+  "i": "CA9912600002"
+ },
  "thievery corporation | lebanese blonde": {
   "u": "https://open.spotify.com/track/0KVNBXWdsyZs5dicoOTUyq",
   "s": "ok",
@@ -39712,6 +43442,15 @@
   "t": "The Boys Are Back In Town",
   "c": "Jailbreak",
   "i": "GBF087600063",
+  "via": "isrc"
+ },
+ "third eye blind | semi-charmed life": {
+  "u": "https://open.spotify.com/track/4XGdSnLIlE9BqySbTWxf7r",
+  "s": "ok",
+  "a": "Third Eye Blind",
+  "t": "Semi-Charmed Life - 2006 Remaster",
+  "c": "A Collection",
+  "i": "USEE10608087",
   "via": "isrc"
  },
  "this mortal coil | song to the siren": {
@@ -39770,6 +43509,33 @@
   "i": "USDW10010007",
   "via": "isrc"
  },
+ "thomas newman | any other name": {
+  "u": "https://open.spotify.com/track/33B1XmfncHqnfkrYZIcHbD",
+  "s": "ok",
+  "a": "Thomas Newman",
+  "t": "Any Other Name",
+  "c": "American Beauty (Original Motion Picture Score)",
+  "i": "USDW19921012",
+  "via": "isrc"
+ },
+ "thomas newman | brooks was here": {
+  "u": "https://open.spotify.com/track/5FRGTGPZ7uA6JaLAH55PVV",
+  "s": "ok",
+  "a": "Thomas Newman, The Hollywood Studio Symphony",
+  "t": "Brooks Was Here",
+  "c": "The Shawshank Redemption",
+  "i": "USSM10408702",
+  "via": "isrc"
+ },
+ "thomas newman | dead already": {
+  "u": "https://open.spotify.com/track/5uuZI0l5SMRMAIVzPl1xgU",
+  "s": "ok",
+  "a": "Thomas Newman",
+  "t": "Dead Already",
+  "c": "American Beauty (Original Motion Picture Score)",
+  "i": "USDW19921001",
+  "via": "isrc"
+ },
  "thomas newman | road to perdition": {
   "u": "https://open.spotify.com/track/1ybtJbR4ARqmjl6dD2VtYU",
   "s": "ok",
@@ -39778,6 +43544,14 @@
   "c": "Road To Perdition (Original Motion Picture Soundtrack)",
   "i": "USDW10200401",
   "via": "isrc"
+ },
+ "thomas newman | so was red": {
+  "u": "https://open.spotify.com/track/4IXpj0463g2HAjiDaMHLk9",
+  "s": "ok",
+  "a": "Thomas Newman, Tom Newton",
+  "t": "So Was Red",
+  "c": "The Shawshank Redemption",
+  "i": "USSM10904615"
  },
  "thomas newman | the shawshank redemption: brooks was here": {
   "u": "https://open.spotify.com/track/5QJmskwrvK7AT8UzwVyyF6",
@@ -40012,6 +43786,15 @@
   "i": "USDBB0601109",
   "via": "isrc"
  },
+ "tiësto | adagio for strings": {
+  "u": "https://open.spotify.com/track/2dQiovh8KeYEOc1uHdFjcC",
+  "s": "ok",
+  "a": "Tiësto",
+  "t": "Adagio For Strings",
+  "c": "A State Of Trance - 15 Years",
+  "i": "NLE710582353",
+  "via": "isrc"
+ },
  "tlc | red light special": {
   "u": "https://open.spotify.com/track/6dW75XbJ1WAMljOXWjTK46",
   "s": "ok",
@@ -40028,6 +43811,15 @@
   "t": "Waterfalls",
   "c": "Crazysexycool",
   "i": "USLF29400133",
+  "via": "isrc"
+ },
+ "toadies | possum kingdom": {
+  "u": "https://open.spotify.com/track/56SkdBKyR2zOkjk6wVFI9s",
+  "s": "ok",
+  "a": "Toadies",
+  "t": "Possum Kingdom",
+  "c": "Rubberneck",
+  "i": "USIR19500420",
   "via": "isrc"
  },
  "todd edwards | saved my life": {
@@ -40236,6 +44028,14 @@
   "i": "USLF29600015",
   "via": "isrc"
  },
+ "tony hatch | neighbours": {
+  "u": "https://open.spotify.com/track/3k91aNXoFa7wwpKmpq3Nfg",
+  "s": "doubt",
+  "a": "Camouflage",
+  "t": "Neighbours",
+  "c": "Voices & Images",
+  "i": "DEF088802030"
+ },
  "tony! toni! toné! | anniversary": {
   "u": "https://open.spotify.com/track/1Z0QdPM5YcMIAwhVD6wBBM",
   "s": "ok",
@@ -40297,6 +44097,15 @@
   "t": "Africa",
   "c": "Toto IV",
   "i": "USSM19801941",
+  "via": "isrc"
+ },
+ "toto | dune: prophecy theme": {
+  "u": "https://open.spotify.com/track/2k0DlbLDjAfyqa9D17xrRz",
+  "s": "ok",
+  "a": "TOTO",
+  "t": "Dune (Desert Theme)",
+  "c": "Dune (Original Motion Picture Soundtrack)",
+  "i": "USA298400100",
   "via": "isrc"
  },
  "toto | i'll be over you": {
@@ -40467,6 +44276,15 @@
   "c": "Led Zeppelin III (Remaster)",
   "i": "USAT21300934"
  },
+ "trent reznor & atticus ross | in motion": {
+  "u": "https://open.spotify.com/track/50CgC2wKmbWm4WLQKY87oP",
+  "s": "ok",
+  "a": "Trent Reznor and Atticus Ross",
+  "t": "In Motion",
+  "c": "The Social Network",
+  "i": "TCAAR1068149",
+  "via": "isrc"
+ },
  "trent reznor & atticus ross | what have we done to each other?": {
   "u": "https://open.spotify.com/track/4MZ5bInx0P1oZXbU8QPVeN",
   "s": "ok",
@@ -40512,6 +44330,35 @@
   "i": "DEL020550002",
   "via": "isrc"
  },
+ "trevor jones | promentory": {
+  "u": "https://open.spotify.com/track/0NA8uE9ctlsQYeiyGKN5LO",
+  "s": "ok",
+  "a": "Trevor Jones",
+  "t": "Promentory",
+  "c": "Last of the Mohicans (Original Motion Picture Soundtrack)",
+  "i": "DEH840400643",
+  "via": "isrc"
+ },
+ "trevor jones | the gael": {
+  "u": "https://open.spotify.com/track/6R52Yp7q1bVX8rcezf7DbG",
+  "s": "doubt",
+  "a": "Dougie MacLean",
+  "t": "The Gael",
+  "c": "The Search",
+  "i": "GBADQ9001106"
+ },
+ "trevor jones | the kiss": {
+  "u": "https://open.spotify.com/track/5umoZmJLW98rlImZulfLp5",
+  "s": "ok",
+  "a": "Trevor Jones",
+  "t": "The Kiss",
+  "c": "Last of the Mohicans (Original Motion Picture Soundtrack)",
+  "i": "DEH840400640",
+  "via": "isrc"
+ },
+ "trevor morris | vikings: if i had a heart": {
+  "miss": true
+ },
  "trey songz | can't help but wait": {
   "u": "https://open.spotify.com/track/2xMW0vHk66Bkzb3WrvZj7v",
   "s": "ok",
@@ -40555,6 +44402,15 @@
   "t": "Out of Your Mind (feat. Victoria Beckham) - Radio Edit",
   "c": "Out of Your Mind (feat. Victoria Beckham) [Radio Edit]",
   "i": "GBARK0000160"
+ },
+ "truly | blue flame": {
+  "u": "https://open.spotify.com/track/1iDcMugJQTaUtNM0l7myLW",
+  "s": "ok",
+  "a": "Truly",
+  "t": "Blue Flame Ford",
+  "c": "Fast Stories...From Kid Coma",
+  "i": "USCA20807474",
+  "via": "isrc"
  },
  "trust | antisocial": {
   "u": "https://open.spotify.com/track/5UWKKImzJ3kW8BGZXvAwOL",
@@ -41451,6 +45307,15 @@
   "i": "GBAHS0104437",
   "via": "isrc"
  },
+ "vangelis | blade runner: end titles": {
+  "u": "https://open.spotify.com/track/1u1ATklwZesAvq1whHsI8Z",
+  "s": "ok",
+  "a": "Vangelis",
+  "t": "Blade Runner - End Titles",
+  "c": "Blade Runner (Music From The Original Soundtrack)",
+  "i": "GBAHS0104441",
+  "via": "isrc"
+ },
  "vangelis | chariots of fire": {
   "u": "https://open.spotify.com/track/6GxhckZeqoWNF9n9XS91HS",
   "s": "ok",
@@ -41458,6 +45323,15 @@
   "t": "Chariots Of Fire",
   "c": "Chariots Of Fire - The Play",
   "i": "GBUM71204411",
+  "via": "isrc"
+ },
+ "vangelis | conquest of paradise": {
+  "u": "https://open.spotify.com/track/5avVpUakfMHD6qGpaH26CF",
+  "s": "ok",
+  "a": "Vangelis",
+  "t": "Conquest of Paradise",
+  "c": "1492: Conquest of Paradise",
+  "i": "GBAHS0200210",
   "via": "isrc"
  },
  "vangelis | hymne": {
@@ -41503,6 +45377,15 @@
   "t": "Spiral",
   "c": "Spiral",
   "i": "GBARL7700002",
+  "via": "isrc"
+ },
+ "vangelis | tears in rain": {
+  "u": "https://open.spotify.com/track/2LxEIWrZkzfc55c3rk05DH",
+  "s": "ok",
+  "a": "Vangelis",
+  "t": "Tears in Rain",
+  "c": "Blade Runner (Music From The Original Soundtrack)",
+  "i": "GBAHS0104442",
   "via": "isrc"
  },
  "vanilla ice | ice ice baby": {
@@ -41566,6 +45449,15 @@
   "t": "Boom, Boom, Boom, Boom!!",
   "c": "Boom, Boom, Boom, Boom!!",
   "i": "NLC529811150",
+  "via": "isrc"
+ },
+ "veruca salt | seether": {
+  "u": "https://open.spotify.com/track/6QldOsduESUPyeg83UfMlB",
+  "s": "ok",
+  "a": "Veruca Salt",
+  "t": "Seether",
+  "c": "American Thighs",
+  "i": "USA2N0740353",
   "via": "isrc"
  },
  "vianney | beau-papa": {
@@ -41655,6 +45547,15 @@
   "t": "Fanny ardant et moi",
   "c": "Vincent delerm",
   "i": "FR79W0200370",
+  "via": "isrc"
+ },
+ "vini vici | the tribe": {
+  "u": "https://open.spotify.com/track/3nwUX7DkMuGPcuHrOXN5VM",
+  "s": "ok",
+  "a": "Vini Vici",
+  "t": "The Tribe",
+  "c": "Future Classics",
+  "i": "DKZVA1560767",
   "via": "isrc"
  },
  "vinicius de moraes & toquinho | tarde em itapoã": {
@@ -41756,6 +45657,15 @@
   "i": "FR0NT1710001",
   "via": "isrc"
  },
+ "vladimir cosma | l'amour en héritage": {
+  "u": "https://open.spotify.com/track/2zmdcF1bcoWtW6yfn6OaoA",
+  "s": "check",
+  "a": "Vladimir Cosma, Orchestre Symphonique de Paris",
+  "t": "L'amour en héritage - Instrumental",
+  "c": "L'amour en héritage (Bande originale de la série télévisée RTL - Antenne 2)",
+  "i": "NLF360800900",
+  "via": "isrc"
+ },
  "voltaire | when you're evil": {
   "u": "https://open.spotify.com/track/5VNplEIyA2PCKP0Rkb22uw",
   "s": "ok",
@@ -41826,6 +45736,23 @@
   "t": "Chanson sur ma drôle de vie",
   "c": "Duos volatils",
   "i": "FRZ051800219",
+  "via": "isrc"
+ },
+ "w.g. snuffy walden | the west wing main title": {
+  "u": "https://open.spotify.com/track/30VcndydZbmxTSaQO9BpBr",
+  "s": "doubt",
+  "a": "Jim Clayton",
+  "t": "The West Wing - Main Title",
+  "c": "Songs My Daughter Knows",
+  "i": "ushm81357448"
+ },
+ "w.g. snuffy walden | thirtysomething": {
+  "u": "https://open.spotify.com/track/2BAYFOL67O6rKXIr0cRu2d",
+  "s": "ok",
+  "a": "Snuffy",
+  "t": "thirtysomething (revisited)",
+  "c": "Music by W.G. Snuffy Walden",
+  "i": "USWH19902308",
   "via": "isrc"
  },
  "walter wanderley | so nice": {
@@ -41954,6 +45881,15 @@
   "t": "Buddy Holly",
   "c": "Weezer",
   "i": "USGF19562907",
+  "via": "isrc"
+ },
+ "weezer | say it ain't so": {
+  "u": "https://open.spotify.com/track/56MEbUIvvfEEkLIl51wxGD",
+  "s": "ok",
+  "a": "Weezer",
+  "t": "Say It Ain't So",
+  "c": "Weezer",
+  "i": "USIR10400084",
   "via": "isrc"
  },
  "wendy carlos & rachel elkind | rocky mountains": {
@@ -42204,6 +46140,15 @@
   "t": "Afterglow",
   "c": "Lazers Not Included",
   "i": "GBBZH1391803",
+  "via": "isrc"
+ },
+ "wilkinson | take you higher": {
+  "u": "https://open.spotify.com/track/2rnDPE04mBt78lfmp9JNDP",
+  "s": "ok",
+  "a": "Wilkinson",
+  "t": "Take You Higher",
+  "c": "Lazers Not Included",
+  "i": "GBBZH1300009",
   "via": "isrc"
  },
  "wilkinson | too close": {
@@ -42461,6 +46406,23 @@
   "i": "FR91U0100002",
   "via": "isrc"
  },
+ "yann tiersen | j'y suis jamais allé": {
+  "u": "https://open.spotify.com/track/6CDOerpne8cXmRWvv8a0e5",
+  "s": "ok",
+  "a": "Yann Tiersen, Anne-Marith Boone",
+  "t": "J'y suis jamais allé",
+  "c": "Whispering waters",
+  "i": "QZHNB2594014"
+ },
+ "yann tiersen | la dispute": {
+  "u": "https://open.spotify.com/track/1LhHxvlHuzoUIjOZ4DBPt3",
+  "s": "check",
+  "a": "Yann Tiersen",
+  "t": "La Dispute - Portrait Version",
+  "c": "Portrait",
+  "i": "FRPAH1900130",
+  "via": "isrc"
+ },
  "yann tiersen | la valse d'amélie": {
   "u": "https://open.spotify.com/track/7MIN37CiVP1lVjqKNmLMWk",
   "s": "ok",
@@ -42468,6 +46430,24 @@
   "t": "La valse d'Amélie",
   "c": "Le Fabuleux destin d'Amélie Poulain (Bande originale du film)",
   "i": "FR91U0100001",
+  "via": "isrc"
+ },
+ "yann tiersen | le moulin": {
+  "u": "https://open.spotify.com/track/29K9v9Y3wptKBvoR9wVTBR",
+  "s": "ok",
+  "a": "Yann Tiersen",
+  "t": "Le moulin",
+  "c": "Le Fabuleux destin d'Amélie Poulain (Bande originale du film)",
+  "i": "FR91U0100004",
+  "via": "isrc"
+ },
+ "yann tiersen | sur le fil": {
+  "u": "https://open.spotify.com/track/4FgWPDI57svI1iP8mORXTa",
+  "s": "check",
+  "a": "Yann Tiersen",
+  "t": "Sur le fil - Live",
+  "c": "C'était ici",
+  "i": "FRS940200045",
   "via": "isrc"
  },
  "yannick noah | saga africa": {
@@ -42745,6 +46725,15 @@
   "t": "Zen",
   "c": "Coffret 3Cd",
   "i": "FRZ039500300",
+  "via": "isrc"
+ },
+ "zbigniew preisner | song for the unification of europe": {
+  "u": "https://open.spotify.com/track/4uEuLNfedAeV6coYsExjyK",
+  "s": "check",
+  "a": "Zbigniew Preisner",
+  "t": "Song for the Unification of Europe - Patrice's Version",
+  "c": "Trois Couleurs: Bleu, Blanc, Rouge (Original Motion Picture Soundtrack from the Three Colors Trilogy by Kieślowski)",
+  "i": "FR13V1400001",
   "via": "isrc"
  },
  "zebda | tomber la chemise": {
@@ -43074,6 +47063,15 @@
   "t": "Saudade (When We Are Born)",
   "c": "Saudade (When We Are Born)",
   "i": "GBBBA2100001",
+  "via": "isrc"
+ },
+ "ólafur arnalds | so close": {
+  "u": "https://open.spotify.com/track/19GNIVLIe9CB4WL53OEEvX",
+  "s": "ok",
+  "a": "Ólafur Arnalds, Arnór Dan",
+  "t": "So Close",
+  "c": "Broadchurch (Music From The Original TV Series)",
+  "i": "GBUM71406774",
   "via": "isrc"
  },
  "ólafur arnalds | tomorrow's song": {

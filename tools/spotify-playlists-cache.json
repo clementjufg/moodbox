@@ -359,5 +359,35 @@
     "n": 100,
     "desc": "Rock’n’roll, crooners et juke-box. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
     "img": "8c3c131068d4"
+  },
+  "grand-ecran": {
+    "id": "1mZ2gJA97Bd1DGOP2lbWV3",
+    "n": 96,
+    "desc": "Bandes originales contemplatives : cordes, piano et grands espaces. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "5948c10563f4"
+  },
+  "cardio": {
+    "id": "74Aad6RBSenudyrflDBVCK",
+    "n": 97,
+    "desc": "Tempo élevé pour courir ou pédaler sans réfléchir. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "c4a5499c3a0d"
+  },
+  "grunge-90s": {
+    "id": "4YQFzcBudrfuQbWXWi2Xbb",
+    "n": 99,
+    "desc": "Chemise à carreaux, guitares boueuses, spleen de Seattle. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "bcaa937f0856"
+  },
+  "space-opera": {
+    "id": "1EFO0mIWRyTmpLvHUFhLlN",
+    "n": 69,
+    "desc": "Fanfares galactiques et vaisseaux en hyperespace. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "85132c18c61e"
+  },
+  "series-cultes": {
+    "id": "3he3XHwz9gPhasLcsRzwDJ",
+    "n": 65,
+    "desc": "Les thèmes qu’on fredonne dès les premières notes. 100 moods, un quiz et des mixes sur mesure : moodboxapp.com",
+    "img": "d56d62fef76a"
   }
 }
